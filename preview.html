@@ -630,10 +630,12 @@
       }
 
       // 1-b. 준비재료 / 필요재료 line (e.g. "필요재료 브러쉬드 알파카 페루 2볼")
-      const matLine = lines.find(l => /(?:준비|필요)\s*재료/.test(l)) || "";
+      const matLabelIdx = lines.findIndex(l => /(?:준비|필요)\s*재료/.test(l));
+      const matLine = matLabelIdx >= 0 ? lines[matLabelIdx] : "";
       let matName = null, matBalls = null;
       if (matLine) {
-        let rest = matLine.replace(/^.*?(?:준비|필요)\s*재료\s*[:：\-|]?\s*/, "");
+        let rest = matLine.replace(/^.*?(?:준비|필요)\s*재료\s*[:：\-|]?\s*/, "").trim();
+        if (!rest && lines[matLabelIdx + 1]) rest = lines[matLabelIdx + 1];
         rest = rest.split(/[,+]/)[0] || rest;
         const b = rest.match(/(\d{1,2})\s*(?:볼|타래|balls?)/i);
         if (b) { matBalls = Number(b[1]); rest = rest.replace(b[0], " "); }
