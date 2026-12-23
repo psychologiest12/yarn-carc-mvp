@@ -57,7 +57,11 @@
     .panel h2 { font-size: 15px; margin: 0 0 10px; }
     .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
-    @media (max-width: 600px) { .grid2, .grid3 { grid-template-columns: 1fr; } }
+    @media (max-width: 600px) {
+      .grid2, .grid3 { grid-template-columns: 1fr; }
+      .search-row { flex-direction: column; }
+      .btn-ocr { justify-content: center; padding: 10px 12px; }
+    }
 
     label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
     input, select, textarea {
