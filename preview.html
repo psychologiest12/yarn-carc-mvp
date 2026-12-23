@@ -220,6 +220,23 @@
       min-height: 44px; border: 1px solid var(--line); background: #fff; color: var(--ink);
       border-radius: 10px; padding: 10px 14px; font-size: 14px; font-weight: 700; cursor: pointer;
     }
+    .primary-actions { display: flex; flex-direction: column; gap: 8px; }
+    .btn-capture {
+      min-height: 52px; border: 1.5px solid var(--accent); background: var(--accent); color: #fff;
+      border-radius: 12px; padding: 12px 14px; font-size: 15px; font-weight: 800; cursor: pointer; width: 100%;
+    }
+    .btn-direct {
+      min-height: 48px; border: 1.5px solid var(--line); background: #fff; color: var(--ink);
+      border-radius: 12px; padding: 10px 14px; font-size: 14px; font-weight: 700; cursor: pointer; width: 100%;
+    }
+    @media (min-width: 601px) {
+      .primary-actions { flex-direction: row; }
+      .btn-capture { flex: 2; }
+      .btn-direct { flex: 1; }
+    }
+    .quick-balls { display: flex; gap: 8px; max-width: 320px; margin: 0 auto; }
+    .quick-balls input { flex: 1; text-align: center; }
+    .quick-balls button { flex: 0 0 auto; }
 
     #resultAnchor { scroll-margin-top: 76px; }
     .result-h2 { font-size: 16px; margin: 16px 0 6px; }
@@ -270,15 +287,12 @@
     <!-- TAB 1: YARN SUBSTITUTE -->
     <div id="tab-yarn">
       <section class="panel" id="searchPanel">
-        <h2>1. 도안 원작실 찾기</h2>
-        <div class="search-row">
-          <div class="search-wrap">
-            <input id="yarnSearch" type="search" inputmode="search" placeholder="브랜드·실 이름 검색 (예: Sandnes, 선데이, 다이소)" autocomplete="off" aria-label="원작실 검색" />
-            <div id="searchResults" class="search-results hidden" role="listbox"></div>
-          </div>
-          <button type="button" class="btn-ocr" id="ocrPickBtn">📷 소요량 캡처로 채우기</button>
-          <input id="ocrInput" type="file" accept="image/*" class="hidden" />
+        <h2>1. 도안 원작실 찾기 — 소요량 캡처 · 직접 입력</h2>
+        <div class="primary-actions">
+          <button type="button" class="btn-capture" id="ocrPickBtn">📷 소요량 캡처로 채우기</button>
+          <button type="button" class="btn-direct" id="directInputBtn">✍ 직접 입력</button>
         </div>
+        <input id="ocrInput" type="file" accept="image/*" class="hidden" />
 
         <div class="ocr-box" id="ocrBox">
           <div id="ocrIdle" class="ocr-hint">
@@ -309,39 +323,42 @@
         </div>
 
         <details class="more" id="origDetails">
-          <summary id="origSummary">원작실 상세 입력 (6칸) — 실을 고르면 자동으로 채워져요</summary>
+          <summary id="origSummary">원작실 상세 입력 (6칸) — 캡처나 직접 입력 후 자동으로 채워져요</summary>
           <div class="grid2" style="margin-top:8px;">
             <div>
               <label for="origName">선택된 원작실</label>
-              <input id="origName" value="Sandnes Garn · Sunday" />
+              <input id="origName" value="" placeholder="예: Sandnes Garn · Sunday" />
             </div>
             <div>
               <label for="origPrice">원작실 1볼 가격 (원 · 미확인 시 직접 입력)</label>
-              <input id="origPrice" type="number" inputmode="numeric" min="0" step="100" value="12000" />
+              <input id="origPrice" type="number" inputmode="numeric" min="0" step="100" value="" placeholder="예: 12000" />
             </div>
           </div>
           <div class="grid3" style="margin-top:10px;">
             <div>
               <label for="origBalls">도안 소요 볼 수</label>
-              <input id="origBalls" type="number" inputmode="numeric" min="1" step="1" value="8" />
+              <input id="origBalls" type="number" inputmode="numeric" min="1" step="1" value="" placeholder="예: 8" />
             </div>
             <div>
               <label for="origM">1볼 길이 (m)</label>
-              <input id="origM" type="number" inputmode="numeric" min="1" step="1" value="235" />
+              <input id="origM" type="number" inputmode="numeric" min="1" step="1" value="" placeholder="예: 235" />
             </div>
             <div>
               <label for="origG">1볼 중량 (g)</label>
-              <input id="origG" type="number" inputmode="numeric" min="1" step="1" value="50" />
+              <input id="origG" type="number" inputmode="numeric" min="1" step="1" value="" placeholder="예: 50" />
             </div>
           </div>
           <div class="grid2" style="margin-top:10px;">
             <div>
               <label for="origGauge">도안 게이지 코수 (사진에 적힌 숫자 그대로)</label>
               <div class="gauge-row">
-                <input id="origGauge" type="number" inputmode="decimal" min="1" step="0.5" value="28" aria-label="도안 게이지 코수" />
+                <input id="origGauge" type="number" inputmode="decimal" min="1" step="0.5" value="" placeholder="코수" aria-label="도안 게이지 코수" />
                 <div class="gauge-basis">
-                  <input id="origGaugeBasis" type="number" inputmode="decimal" min="1" max="30" step="1" value="10" list="gaugeBasisList" aria-label="게이지 기준 cm" />
-                  <span>cm 기준</span>
+                  <span>기준</span>
+                  <input id="origGaugeBasisW" type="number" inputmode="decimal" min="1" max="30" step="1" value="" placeholder="미확인" list="gaugeBasisList" aria-label="게이지 기준 가로 cm" />
+                  <span>×</span>
+                  <input id="origGaugeBasisH" type="number" inputmode="decimal" min="1" max="30" step="1" value="" placeholder="미확인" list="gaugeBasisList" aria-label="게이지 기준 세로 cm" />
+                  <span>cm</span>
                 </div>
               </div>
               <datalist id="gaugeBasisList"><option value="10"></option><option value="5"></option></datalist>
@@ -353,6 +370,16 @@
                 <button type="button" data-val="0.05">5%</button>
                 <button type="button" data-val="0.1" class="active">10% (추천)</button>
               </div>
+            </div>
+          </div>
+        </details>
+
+        <details class="more" id="dbSearchDetails">
+          <summary>🔍 DB에서 실 찾기 (보조 · 내장 22종)</summary>
+          <div class="search-row" style="margin-top:8px;">
+            <div class="search-wrap">
+              <input id="yarnSearch" type="search" inputmode="search" placeholder="브랜드·실 이름 검색 (예: Sandnes, 선데이, 다이소)" autocomplete="off" aria-label="원작실 검색" />
+              <div id="searchResults" class="search-results hidden" role="listbox"></div>
             </div>
           </div>
         </details>
@@ -404,8 +431,15 @@
 
       <h2 class="result-h2" id="resultAnchor">3. 한눈에 절약 비교</h2>
       <div class="empty-state" id="compareEmpty">
-        <p>아직 원작실을 고르지 않았어요.<br>위 검색창에서 실을 고르거나 <strong>📷 소요량 캡처</strong>를 올리면<br>원작 그대로 · 국내 가성비 · 다이소 3가지를 비교해 드려요.</p>
+        <p>아직 원작실을 고르지 않았어요.<br>위에서 <strong>📷 소요량 캡처</strong>를 올리거나 <strong>✍ 직접 입력</strong>하면<br>원작 그대로 · 국내 가성비 · 다이소 3가지를 비교해 드려요.</p>
         <button type="button" class="btn-ghost" id="sampleBtn">예시로 먼저 둘러보기 (Sandnes Sunday 8볼)</button>
+      </div>
+      <div class="empty-state hidden" id="compareIncomplete">
+        <p><strong>볼 수만 넣으면 비교 카드가 나와요.</strong><br>사진에서 읽은 실 정보는 채워 뒀어요. 도안에 적힌 <strong>소요 볼 수</strong>를 넣어 주세요.</p>
+        <div class="quick-balls">
+          <input id="quickBalls" type="number" inputmode="numeric" min="1" placeholder="볼 수 (예: 8)" aria-label="도안 소요 볼 수" />
+          <button type="button" class="btn-ghost" id="quickBallsBtn">적용</button>
+        </div>
       </div>
       <div id="headline" class="hidden" style="font-size:15px;font-weight:700;margin-bottom:6px;"></div>
       <div class="cards hidden" id="cards"></div>
@@ -702,11 +736,22 @@
         if (gr) gaugeRows = Number(gr[1]);
       }
 
-      // 5-b. 게이지 기준 폭 감지 (5×5cm / 5cm) — 숫자는 환산하지 않고 사진 그대로 보존
-      const isFiveBasis = /(?<![\d.])5\s*[x×X]\s*5\s*(?:cm|센)/i.test(cleanRaw)
-        || /(?<![\d.])5\s*cm\s*(?:기준|사각|스와치|×|x)/i.test(cleanRaw)
-        || /게\s*이\s*지[^\n]{0,16}(?<![\d.])5\s*(?:cm|×|x)/i.test(cleanRaw);
-      const gaugeBasisCm = isFiveBasis ? 5 : 10;
+      // 5-b. 게이지 기준 cm(가로×세로) 탐지 — 숫자는 절대 환산하지 않고 사진 원문 그대로 둔다.
+      // 사진에서 cm를 읽지 못하면 null(미확인) — 임의로 10을 채우지 않는다.
+      let gaugeBasisW = null, gaugeBasisH = null;
+      const basisPair = cleanRaw.match(/(?<![\d.])(\d{1,2}(?:\.\d+)?)\s*[x×X]\s*(\d{1,2}(?:\.\d+)?)\s*cm/i);
+      if (basisPair) {
+        gaugeBasisW = Number(basisPair[1]);
+        gaugeBasisH = Number(basisPair[2]);
+      } else {
+        const basisSingle = cleanRaw.match(/(?<![\d.])(\d{1,2}(?:\.\d+)?)\s*cm\s*(?:기준|사각|스와치)/);
+        if (basisSingle) {
+          gaugeBasisW = Number(basisSingle[1]);
+          gaugeBasisH = Number(basisSingle[1]);
+        } else if (/(?<![\d.])5\s*[x×X]\s*5(?!\s*cm)/i.test(cleanRaw)) {
+          gaugeBasisW = 5; gaugeBasisH = 5;
+        }
+      }
 
       // 6. strands(합) & needle(mm)
       const strandMatch = gaugeScope.match(/(\d)\s*합/);
@@ -720,7 +765,8 @@
         balls: ballsMatch ? Number(ballsMatch[1]) : null,
         gaugeSts,
         gaugeRows,
-        gaugeBasisCm,
+        gaugeBasisW,
+        gaugeBasisH,
         strands: strandMatch ? Number(strandMatch[1]) : null,
         needleMm: needleMatch ? needleMatch[1] + "mm" : null,
       };
@@ -808,6 +854,14 @@
       });
     }
 
+    function clearOrigFieldsForOcr() {
+      ["origName", "origPrice", "origBalls", "origM", "origG", "origGauge", "origGaugeBasisW", "origGaugeBasisH"].forEach((id) => {
+        document.getElementById(id).value = "";
+      });
+      selectedOrig = {};
+      setStrands(1);
+    }
+
     function buildOcrItems(parsed) {
       const items = [];
       if (parsed.yarn) {
@@ -832,14 +886,19 @@
       if (parsed.lengthM) items.push({ label: `길이 ${parsed.lengthM}m`, fields: ["origM"], apply: () => { document.getElementById("origM").value = parsed.lengthM; } });
       if (parsed.gaugeSts || parsed.gaugeRows) {
         const txt = [parsed.gaugeSts ? `${parsed.gaugeSts}코` : null, parsed.gaugeRows ? `${parsed.gaugeRows}단` : null].filter(Boolean).join(" × ");
-        const basisNote = parsed.gaugeBasisCm === 5 ? " · 5cm 기준 (사진 원문 그대로)" : "";
+        const hasBasis = parsed.gaugeBasisW != null && parsed.gaugeBasisH != null;
+        const basisIs10 = hasBasis && parsed.gaugeBasisW === 10 && parsed.gaugeBasisH === 10;
+        const basisNote = hasBasis
+          ? (basisIs10 ? "" : ` · ${parsed.gaugeBasisW}×${parsed.gaugeBasisH}cm 기준 (사진 원문 그대로)`)
+          : " · 기준 cm 미확인";
         items.push({
-          label: `게이지 ${txt}${basisNote}`,
-          fields: parsed.gaugeSts ? ["origGauge", "origGaugeBasis"] : [],
+          label: `게이지 ${hasBasis ? `${parsed.gaugeBasisW}×${parsed.gaugeBasisH}cm 기준 ` : ""}${txt}${basisNote}`,
+          fields: parsed.gaugeSts ? ["origGauge", "origGaugeBasisW", "origGaugeBasisH"] : [],
           apply: () => {
-            if (parsed.gaugeSts) {
-              document.getElementById("origGauge").value = parsed.gaugeSts;
-              document.getElementById("origGaugeBasis").value = parsed.gaugeBasisCm;
+            if (parsed.gaugeSts) document.getElementById("origGauge").value = parsed.gaugeSts;
+            if (hasBasis) {
+              document.getElementById("origGaugeBasisW").value = parsed.gaugeBasisW;
+              document.getElementById("origGaugeBasisH").value = parsed.gaugeBasisH;
             }
             if (parsed.gaugeRows) selectedOrig = { ...selectedOrig, gaugeRows10cm: parsed.gaugeRows };
           },
@@ -870,8 +929,9 @@
         chips.appendChild(b);
       });
 
-      // Stage 3: apply → highlight fields → scroll to result
+      // Stage 3: 이전 예시/다른 실 값이 섞이지 않도록 먼저 초기화 → apply → highlight fields → scroll to result
       if (runId !== ocrRunId) return;
+      clearOrigFieldsForOcr();
       items.forEach((it) => it.apply());
       const fieldIds = [...new Set(items.flatMap((it) => it.fields || []))];
       hasSelection = true;
@@ -953,7 +1013,10 @@
       if (y.lengthM) document.getElementById("origM").value = y.lengthM;
       if (y.weightG) document.getElementById("origG").value = y.weightG;
       if (y.gaugeSts10cm) document.getElementById("origGauge").value = y.gaugeSts10cm;
-      if (y.gaugeSts10cm) document.getElementById("origGaugeBasis").value = 10;
+      if (y.gaugeSts10cm) {
+        document.getElementById("origGaugeBasisW").value = 10;
+        document.getElementById("origGaugeBasisH").value = 10;
+      }
       if (y.priceKrw) document.getElementById("origPrice").value = y.priceKrw;
     }
 
@@ -963,7 +1026,7 @@
       document.getElementById("searchResults").classList.add("hidden");
       document.getElementById("yarnSearch").value = "";
       document.getElementById("origDetails").open = true;
-      flashFields(["origName", "origPrice", "origM", "origG", "origGauge", "origGaugeBasis"]);
+      flashFields(["origName", "origPrice", "origM", "origG", "origGauge", "origGaugeBasisW", "origGaugeBasisH"]);
       render();
       scrollToResults();
     }
@@ -1041,22 +1104,31 @@
       }
     });
 
-    function setMobileBar(text, ready) {
+    function setMobileBar(text, mode) {
       document.getElementById("mobileBarText").textContent = text;
       const btn = document.getElementById("mobileBarBtn");
-      btn.textContent = ready ? "비교 카드 보기 ↑" : "원작실 찾기 ↑";
-      btn.dataset.ready = ready ? "1" : "0";
+      btn.dataset.mode = mode;
+      btn.textContent = mode === "result" ? "비교 카드 보기 ↑" : mode === "balls" ? "볼 수 입력 ↑" : "원작실 찾기 ↑";
     }
 
     document.getElementById("mobileBarBtn").addEventListener("click", () => {
       const btn = document.getElementById("mobileBarBtn");
-      if (btn.dataset.ready === "1") {
+      if (btn.dataset.mode === "result") {
         document.getElementById("resultAnchor").scrollIntoView({ behavior: "smooth", block: "start" });
+      } else if (btn.dataset.mode === "balls") {
+        document.getElementById("compareIncomplete").scrollIntoView({ behavior: "smooth", block: "center" });
+        document.getElementById("quickBalls").focus();
       } else {
         document.getElementById("searchPanel").scrollIntoView({ behavior: "smooth", block: "start" });
-        document.getElementById("yarnSearch").focus();
       }
     });
+
+    function openDirectInput() {
+      document.getElementById("origDetails").open = true;
+      const n = document.getElementById("origName");
+      n.scrollIntoView({ behavior: "smooth", block: "center" });
+      n.focus();
+    }
 
     document.getElementById("sampleBtn").addEventListener("click", () => {
       const y = yarns.find((x) => x.id === "sandnes-sunday") || yarns.find((x) => x.tier === "original") || {};
@@ -1064,27 +1136,47 @@
       document.getElementById("origBalls").value = 8;
       hasSelection = true;
       document.getElementById("origDetails").open = true;
-      flashFields(["origName", "origPrice", "origM", "origG", "origGauge", "origGaugeBasis"]);
+      flashFields(["origName", "origPrice", "origM", "origG", "origGauge", "origGaugeBasisW", "origGaugeBasisH"]);
       render();
       scrollToResults();
     });
 
+    document.getElementById("quickBallsBtn").addEventListener("click", () => {
+      const v = parseFloat(document.getElementById("quickBalls").value);
+      if (!(v > 0)) { document.getElementById("quickBalls").focus(); return; }
+      document.getElementById("origBalls").value = v;
+      render();
+      scrollToResults();
+    });
+    document.getElementById("quickBalls").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); document.getElementById("quickBallsBtn").click(); }
+    });
+
+    function getGaugeBasis() {
+      const w = parseFloat(document.getElementById("origGaugeBasisW").value);
+      const h = parseFloat(document.getElementById("origGaugeBasisH").value);
+      return { w: w > 0 ? w : null, h: h > 0 ? h : null };
+    }
+
     function updateOrigSummary() {
       const s = document.getElementById("origSummary");
       if (!hasSelection) {
-        s.textContent = "원작실 상세 입력 (6칸) — 실을 고르면 자동으로 채워져요";
+        s.textContent = "원작실 상세 입력 (6칸) — 캡처를 올리거나 직접 입력하면 채워져요";
         return;
       }
       const name = document.getElementById("origName").value.trim() || "원작실 직접 입력";
       const m = document.getElementById("origM").value;
       const g = document.getElementById("origG").value;
       const gauge = document.getElementById("origGauge").value;
-      const basisRaw = parseFloat(document.getElementById("origGaugeBasis").value);
-      const basis = basisRaw > 0 ? basisRaw : 10;
+      const basis = getGaugeBasis();
       const balls = document.getElementById("origBalls").value;
       const needle = selectedOrig.needleMm ? ` · 바늘 ${selectedOrig.needleMm}mm` : "";
-      const basisTxt = basis !== 10 ? ` (${basis}cm 기준)` : "";
-      s.textContent = `${name} · ${m}m · ${g}g · ${gauge}코${basisTxt}${needle} · ${balls}볼 필요 (눌러서 수정)`;
+      let basisTxt = "";
+      if (gauge) {
+        if (basis.w != null && basis.h != null) basisTxt = (basis.w === 10 && basis.h === 10) ? "" : ` (${basis.w}×${basis.h}cm 기준)`;
+        else basisTxt = " (기준 cm 미확인)";
+      }
+      s.textContent = `${name} · ${m || "-"}m · ${g || "-"}g · ${gauge || "-"}코${basisTxt}${needle} · ${balls || "-"}볼 필요 (눌러서 수정)`;
     }
 
     function updateAltSummary() {
@@ -1149,13 +1241,8 @@
       document.getElementById("ocrPickBtn").addEventListener("click", pickOcrFile);
       document.getElementById("ocrReplaceBtn").addEventListener("click", pickOcrFile);
       document.getElementById("ocrResetBtn").addEventListener("click", resetOcrUi);
-      document.getElementById("ocrManualBtn").addEventListener("click", () => {
-        const det = document.getElementById("origDetails");
-        det.open = true;
-        const n = document.getElementById("origName");
-        n.focus();
-        n.scrollIntoView({ behavior: "smooth", block: "center" });
-      });
+      document.getElementById("ocrManualBtn").addEventListener("click", openDirectInput);
+      document.getElementById("directInputBtn").addEventListener("click", openDirectInput);
       document.getElementById("ocrInput").addEventListener("change", (e) => {
         const f = e.target.files && e.target.files[0];
         if (f) handleOcrFile(f);
@@ -1179,34 +1266,60 @@
       const cards = document.getElementById("cards");
       const headline = document.getElementById("headline");
       const empty = document.getElementById("compareEmpty");
+      const incompleteEl = document.getElementById("compareIncomplete");
 
       if (!hasSelection) {
         cards.innerHTML = "";
         cards.classList.add("hidden");
         headline.classList.add("hidden");
         headline.textContent = "";
+        incompleteEl.classList.add("hidden");
         empty.classList.remove("hidden");
-        setMobileBar("실을 고르거나 캡처를 올리면 절약액을 계산해 드려요", false);
+        setMobileBar("소요량 캡처를 올리거나 직접 입력하면 절약액을 계산해 드려요", "search");
         return;
       }
       empty.classList.add("hidden");
-      cards.classList.remove("hidden");
-      headline.classList.remove("hidden");
 
       const origBalls = parseFloat(document.getElementById("origBalls").value) || 0;
       const origM = parseFloat(document.getElementById("origM").value) || 0;
       const origG = parseFloat(document.getElementById("origG").value) || 0;
       const origGauge = parseFloat(document.getElementById("origGauge").value) || null;
-      const origGaugeBasisRaw = parseFloat(document.getElementById("origGaugeBasis").value);
-      const origGaugeBasis = origGaugeBasisRaw > 0 ? origGaugeBasisRaw : 10;
-      const basisFactor = 10 / origGaugeBasis;
-      const origGauge10 = origGauge ? Math.round(origGauge * basisFactor * 10) / 10 : null;
-      const origRows10 = selectedOrig.gaugeRows10cm ? Math.round(selectedOrig.gaugeRows10cm * basisFactor * 10) / 10 : null;
+      const basis = getGaugeBasis();
+      const basisKnown = basis.w != null && basis.h != null;
+      const basisIs10 = basisKnown && basis.w === 10 && basis.h === 10;
+      // 기준이 10×10cm일 때만 게이지를 일치도 비교에 넣는다 (다르거나 미확인이면 제외).
+      const origGauge10 = (origGauge && basisIs10) ? origGauge : null;
+      const origRows10 = (selectedOrig.gaugeRows10cm && basisIs10) ? selectedOrig.gaugeRows10cm : null;
       const origPrice = parseFloat(document.getElementById("origPrice").value);
       const origSpec = { ...selectedOrig, lengthM: origM, weightG: origG, gaugeSts10cm: origGauge10, gaugeRows10cm: origRows10 };
-      const origGaugeNote = origGaugeBasis !== 10
-        ? `${origGaugeBasis}cm 기준 ${origGauge ?? "-"}코${selectedOrig.gaugeRows10cm ? " × " + selectedOrig.gaugeRows10cm + "단" : ""} (사진 원문 그대로)`
-        : "";
+      const origRowsRaw = selectedOrig.gaugeRows10cm || null;
+      let origGaugeNote = "";
+      let gaugeExcludeMsg = "";
+      if (origGauge) {
+        if (basisIs10) {
+          origGaugeNote = "";
+        } else if (basisKnown) {
+          origGaugeNote = `게이지 ${basis.w}×${basis.h}cm 기준 ${origGauge}코${origRowsRaw ? " × " + origRowsRaw + "단" : ""} (사진 원문 그대로)`;
+          gaugeExcludeMsg = `게이지 기준이 ${basis.w}×${basis.h}cm라 10cm 기준 일치도 비교에서 게이지를 제외했어요.`;
+        } else {
+          origGaugeNote = `게이지 ${origGauge}코${origRowsRaw ? " × " + origRowsRaw + "단" : ""} · 기준 cm 미확인 (사진 원문 그대로)`;
+          gaugeExcludeMsg = "게이지 기준 가로·세로(cm)가 확인되지 않아 일치도 비교에서 게이지를 제외했어요. ‘원작실 상세 입력’에서 기준 cm를 직접 선택해 주세요.";
+        }
+      }
+
+      const basicsOk = origBalls > 0 && origM > 0;
+      if (!basicsOk) {
+        cards.innerHTML = "";
+        cards.classList.add("hidden");
+        headline.classList.add("hidden");
+        headline.textContent = "";
+        incompleteEl.classList.remove("hidden");
+        setMobileBar("볼 수만 넣으면 원작·국내 가성비·다이소 비교 카드가 나와요", "balls");
+        return;
+      }
+      incompleteEl.classList.add("hidden");
+      cards.classList.remove("hidden");
+      headline.classList.remove("hidden");
 
       const baseLen = origBalls * origM;
       const needLen = baseLen * (1 + bufferRate);
@@ -1248,16 +1361,17 @@
         headlineText = `필요 총 길이(여유 ${Math.round(bufferRate * 100)}% 포함): ${fmt(Math.round(needLen))}m`;
       }
       headline.textContent = headlineText;
-      setMobileBar(headlineText, true);
+      setMobileBar(headlineText, "result");
 
       cards.innerHTML = "";
 
       cards.innerHTML += `
         <article class="cmp">
-          <div class="cmp-top"><span class="tier-tag">원작 그대로</span><span>${origGauge ? origGauge + "코" + (origGaugeBasis !== 10 ? ` (${origGaugeBasis}cm)` : "") : "-"}</span></div>
+          <div class="cmp-top"><span class="tier-tag">원작 그대로</span><span>${origGauge ? origGauge + "코" + (basisKnown && !basisIs10 ? ` (${basis.w}×${basis.h}cm)` : basisKnown ? "" : " (cm 미확인)") : "-"}</span></div>
           <div class="price">${origCalc?.totalCost != null ? fmt(origCalc.totalCost) + "원" : "가격 입력"}</div>
           <div class="unit100">100m당 ${origCalc?.per100m != null ? fmt(origCalc.per100m) + "원" : "-"}</div>
-          ${origGaugeNote ? `<div class="unit100">게이지 ${origGaugeNote}</div><div class="warn-box">일치도·폭 차이 비교만 10cm 기준 ${origGauge10}코로 환산해 계산했어요.</div>` : ""}
+          ${origGaugeNote ? `<div class="unit100">${origGaugeNote}</div>` : ""}
+          ${gaugeExcludeMsg ? `<div class="warn-box">${gaugeExcludeMsg}</div>` : ""}
           <span class="score-pill score-hi">100점 · 기준 실</span>
           <div class="pros">${fiberPros(selectedOrig.fiberGroup, false, origG)}</div>
           <div class="kpi">필요 볼 수: <strong>${origCalc?.balls ?? "-"}볼</strong><br>총 무게: <strong>${origCalc?.totalG ? fmt(origCalc.totalG) + "g" : "-"}</strong></div>
