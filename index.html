@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>원작실, 꼭 그걸로 떠야 할까요? · 대체실·사이즈 계산기 v3</title>
+  <title>원작실, 꼭 그걸로 떠야 할까요? · 대체실·사이즈 계산기 v4</title>
   <style>
     :root {
       --bg: #faf7f2;
@@ -22,7 +22,7 @@
       --score-lo: #b91c1c;
     }
     * { box-sizing: border-box; }
-    html { -webkit-text-size-adjust: 100%; }
+    html { -webkit-text-size-adjust: 100%; scroll-padding-top: 84px; }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
@@ -77,6 +77,10 @@
       font-size: 16px; background: #fff; color: var(--ink); font-family: inherit;
     }
     input:focus, select:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
+    /* Hide native number spinners so short placeholders like '미확인' are never clipped */
+    input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
     @keyframes fieldFlash {
       0% { background: #fff3c4; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
       100% { background: #fff; border-color: var(--line); box-shadow: none; }
@@ -165,7 +169,7 @@
     .gauge-row { display: flex; gap: 6px; align-items: center; }
     .gauge-row > input { flex: 1; }
     .gauge-basis-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; }
-    .gauge-basis-row input { width: 78px; text-align: center; }
+    .gauge-basis-row input { width: 86px; padding-left: 6px; padding-right: 6px; text-align: center; }
     .gauge-basis-row span { font-size: 12px; color: var(--muted); white-space: nowrap; }
     .gb-preset {
       min-height: 44px; padding: 0 10px; border: 1px solid var(--line); background: #fff; color: var(--ink);
@@ -247,8 +251,25 @@
     .search-row { display: flex; gap: 8px; align-items: stretch; }
     .search-wrap { position: relative; flex: 1; min-width: 0; }
 
-    #resultAnchor { scroll-margin-top: 76px; }
+    /* Keep anchor jumps clear of the sticky tab bar (and mobile bottom bar) */
+    #searchPanel, #origDetails, #dbSearch, #altPanel, #resultAnchor, #compareEmpty,
+    #compareIncomplete, #quickBalls, #cards, .result-h2 { scroll-margin-top: 84px; }
     .result-h2 { font-size: 16px; margin: 16px 0 6px; }
+
+    .src-line {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0 6px;
+      margin-top: 4px; padding-top: 6px; border-top: 1px dashed var(--line);
+      font-size: 11px; color: var(--muted); overflow-wrap: anywhere;
+    }
+    .src-link {
+      display: inline-flex; align-items: center; min-height: 44px;
+      color: var(--accent); font-weight: 700; text-decoration: underline;
+    }
+    .src-label, .src-date { white-space: normal; }
+    .badge-note {
+      font-size: 11px; font-weight: 700; color: var(--warn); background: var(--warn-soft);
+      border-radius: 6px; padding: 1px 5px; white-space: nowrap;
+    }
 
     .prompt-out {
       background: #1f1b18; color: #f6f1ea; border-radius: 12px; padding: 14px;
@@ -283,7 +304,7 @@
 <body>
   <div class="wrap">
     <header>
-      <div class="badge">v3 · 검색 먼저 · 캡처 인식 상태표시 · 100점 일치도 · 사이즈 프롬프트</div>
+      <div class="badge">v4 · 검색 먼저 · 캡처 인식 상태표시 · 100점 일치도 · 사이즈 프롬프트</div>
       <h1>원작실, 꼭 그걸로 떠야 할까요?</h1>
       <p class="sub">도안 실을 검색하거나 소요량 캡처를 올리면 국내 가성비·다이소 실로 몇 볼, 얼마인지 계산해 드려요.</p>
     </header>
@@ -339,7 +360,7 @@
               <input id="origName" value="" placeholder="예: Sandnes Garn · Sunday" />
             </div>
             <div>
-              <label for="origPrice">원작실 1볼 가격 (원 · 미확인 시 직접 입력)</label>
+              <label for="origPrice">원작실 1볼 가격 (원 · 모르면 직접 입력)</label>
               <input id="origPrice" type="number" inputmode="numeric" min="0" step="100" value="" placeholder="예: 12000" />
             </div>
           </div>
@@ -514,7 +535,7 @@
     </div>
 
     <footer>
-      데이터 기준: yarns.json (제조사·판매처 공개 라벨 · 2026-12-23 확인). 미확인 값은 추정하지 않으며, 가격은 일치도 점수에서 제외하고 절약액·100m당 가격으로 따로 보여드려요.
+      데이터 기준: yarns.json (제조사·판매처 공개 라벨 · 2026-12-23 확인). 정보가 없는 값은 추정하지 않으며, 가격은 일치도 점수에서 제외하고 절약액·100m당 가격으로 따로 보여드려요.
     </footer>
   </div>
 
@@ -535,7 +556,7 @@
     const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
     const FIBER_LABEL = { wool: "울", wool_blend: "울혼방", acrylic: "아크릴", acrylic_blend: "아크릴혼방", mohair: "모헤어", alpaca: "알파카", cotton: "면", cotton_blend: "면혼방", poly: "폴리", other: "기타" };
-    const fiberLabel = (g) => FIBER_LABEL[g] || g || "-";
+    const fiberLabel = (g) => FIBER_LABEL[g] || g || "소재 정보 없음";
 
     // Korean-friendly fuzzy search: tense consonants collapsed (썬데이 → 선데이), spaces ignored
     const KO_TENSE = { "ㄲ": "ㄱ", "ㄸ": "ㄷ", "ㅃ": "ㅂ", "ㅆ": "ㅅ", "ㅉ": "ㅈ" };
@@ -783,8 +804,15 @@
     let ocrActiveRunId = 0;
     let ocrInFlight = false;
     let ocrObjectUrl = null;
-    let ocrWorkerReady = null;
-    let ocrWorkerRunId = 0; // runId bound to the current worker's logger
+    // Worker record kept in the cache: { token, gen, dead, rawPromise, ready, boundRunId }
+    //   token = worker instance id, bound into its logger closure at creation time
+    //   gen   = generation number; only the current generation may clear the cache or survive a timeout
+    let ocrWorkerRec = null;
+    let ocrWorkerTokenSeq = 0;
+    let ocrWorkerGen = 0;
+    let ocrActiveWorkerToken = 0; // token of the worker allowed to paint progress right now (0 = none)
+    let ocrWorkerBoundRunId = -1; // runId the current worker is bound to
+    let origBasisAssumed = false; // 10×10 basis filled from DB without an explicit label basis
 
     const OCR_STAGE_MAP = {
       "loading tesseract core": { label: "인식 엔진 불러오는 중", base: 0, span: 0.15 },
@@ -809,15 +837,26 @@
       return Promise.race([promise, timeoutPromise]).finally(() => clearTimeout(timer));
     }
 
-    async function terminateOcrWorker() {
-      const p = ocrWorkerReady;
-      ocrWorkerReady = null;
-      ocrWorkerRunId = -1;
-      if (!p) return;
-      try {
-        const w = await p;
-        if (w && typeof w.terminate === "function") await w.terminate();
-      } catch (e) { /* already failed or closed */ }
+    function killWorkerWhenReady(rec) {
+      // Detached or timed-out worker: terminate it as soon as its createWorker promise settles.
+      if (!rec || rec.dead) return;
+      rec.dead = true;
+      Promise.resolve(rec.rawPromise).then((w) => {
+        if (w && typeof w.terminate === "function") return w.terminate();
+      }).catch(() => { /* already failed or closed */ });
+    }
+
+    function terminateOcrWorker() {
+      const rec = ocrWorkerRec;
+      ocrWorkerRec = null;
+      ocrActiveWorkerToken = 0;
+      ocrWorkerBoundRunId = -1;
+      ocrWorkerGen++; // invalidate the old generation
+      if (!rec) return Promise.resolve();
+      rec.dead = true;
+      return Promise.resolve(rec.rawPromise).then((w) => {
+        if (w && typeof w.terminate === "function") return w.terminate();
+      }).catch(() => { /* already failed or closed */ });
     }
 
     function cancelActiveOcr() {
@@ -825,32 +864,59 @@
       ocrRunId++;
       ocrActiveRunId = -1;
       ocrInFlight = false;
+      ocrActiveWorkerToken = 0;
+      ocrWorkerBoundRunId = -1;
+      // Detach a worker that was mid-recognition so it cannot push stale progress into a later upload.
+      if (ocrWorkerRec) terminateOcrWorker();
       const pw = document.getElementById("ocrProgressWrap");
       if (pw) pw.classList.add("hidden");
     }
 
     function ensureOcrWorker(runId) {
       if (!window.Tesseract) return Promise.reject(new Error("ocr_engine_missing"));
-      ocrWorkerRunId = runId;
-      if (!ocrWorkerReady) {
-        const workerPromise = window.Tesseract.createWorker("kor+eng", 1, {
+      if (!ocrWorkerRec) {
+        const rec = {
+          token: ++ocrWorkerTokenSeq,
+          gen: ++ocrWorkerGen,
+          dead: false,
+          rawPromise: null,
+          ready: null,
+          boundRunId: -1,
+        };
+        const boundWorkerId = rec.token; // fixed in this logger's closure at creation time
+        const rawPromise = window.Tesseract.createWorker("kor+eng", 1, {
           logger: (m) => {
-            // Only forward progress from the exact run currently bound to this worker
-            if (!ocrInFlight || ocrWorkerRunId !== ocrRunId || ocrActiveRunId !== ocrWorkerRunId) return;
+            // Strict isolation: only the worker instance created for the exact active run may paint progress.
+            if (!ocrInFlight || boundWorkerId !== ocrActiveWorkerToken) return;
+            if (rec.boundRunId !== ocrRunId || ocrWorkerBoundRunId !== rec.boundRunId || ocrActiveRunId !== rec.boundRunId) return;
             const st = OCR_STAGE_MAP[m && m.status];
             if (!st) return;
             const prog = typeof m.progress === "number" ? m.progress : 0;
             const pct = Math.round((st.base + st.span * prog) * 100);
             showOcrProgress(st.label, pct);
           },
-        }).catch((err) => { ocrWorkerReady = null; ocrWorkerRunId = -1; throw err; });
-        ocrWorkerReady = withTimeout(workerPromise, 45000, "ocr_init_timeout").catch((err) => {
-          ocrWorkerReady = null;
-          ocrWorkerRunId = -1;
+        });
+        rec.rawPromise = rawPromise;
+        rawPromise.catch(() => {}); // rejection is handled through rec.ready below
+        rec.ready = withTimeout(rawPromise, 45000, "ocr_init_timeout").catch((err) => {
+          // Only this generation may clear the cache; an old failure must not wipe a newer worker.
+          if (ocrWorkerRec === rec && rec.gen === ocrWorkerGen) {
+            ocrWorkerRec = null;
+            ocrActiveWorkerToken = 0;
+            ocrWorkerBoundRunId = -1;
+            ocrWorkerGen++;
+          }
+          // If createWorker resolves late (after the timeout), terminate that leaked worker.
+          if (!rec.dead) killWorkerWhenReady(rec);
           throw err;
         });
+        ocrWorkerRec = rec;
       }
-      return ocrWorkerReady;
+      const rec = ocrWorkerRec;
+      rec.boundRunId = runId;
+      ocrWorkerBoundRunId = runId;
+      ocrActiveWorkerToken = rec.token;
+      return rec.ready;
     }
 
     function pickOcrFile() {
@@ -860,10 +926,14 @@
     }
 
     function resetOcrUi() {
+      const wasActive = ocrInFlight || ocrActiveRunId > 0;
       ocrRunId++;
       ocrActiveRunId = -1;
       ocrInFlight = false;
-      ocrWorkerRunId = -1;
+      ocrActiveWorkerToken = 0;
+      ocrWorkerBoundRunId = -1;
+      // Detach a worker that was mid-recognition so it cannot leak progress into the next upload.
+      if (wasActive && ocrWorkerRec) terminateOcrWorker();
       if (ocrObjectUrl) { URL.revokeObjectURL(ocrObjectUrl); ocrObjectUrl = null; }
       document.getElementById("ocrInput").value = "";
       document.getElementById("ocrState").classList.add("hidden");
@@ -904,6 +974,7 @@
         document.getElementById(id).value = "";
       });
       selectedOrig = {};
+      origBasisAssumed = false;
       setStrands(1);
     }
 
@@ -935,7 +1006,7 @@
         const basisIs10 = hasBasis && parsed.gaugeBasisW === 10 && parsed.gaugeBasisH === 10;
         const basisNote = hasBasis
           ? (basisIs10 ? "" : ` · ${parsed.gaugeBasisW}×${parsed.gaugeBasisH}cm 기준 (사진 원문 그대로)`)
-          : " · 기준 cm 미확인";
+          : " · 기준 cm 정보 없음";
         items.push({
           label: `게이지 ${hasBasis ? `${parsed.gaugeBasisW}×${parsed.gaugeBasisH}cm 기준 ` : ""}${txt}${basisNote}`,
           fields: parsed.gaugeSts ? ["origGauge", "origGaugeBasisW", "origGaugeBasisH"] : [],
@@ -944,6 +1015,7 @@
             if (hasBasis) {
               document.getElementById("origGaugeBasisW").value = parsed.gaugeBasisW;
               document.getElementById("origGaugeBasisH").value = parsed.gaugeBasisH;
+              origBasisAssumed = false;
             }
             if (parsed.gaugeRows) selectedOrig = { ...selectedOrig, gaugeRows10cm: parsed.gaugeRows };
           },
@@ -994,7 +1066,7 @@
       ocrInFlight = true;
       // If replacing a photo while an older recognition is still running, terminate the old worker
       // so its logger cannot push stale progress percentages into the new upload's bar.
-      if (wasInFlight && ocrWorkerReady) {
+      if (wasInFlight && ocrWorkerRec) {
         await terminateOcrWorker();
         if (runId !== ocrRunId) return;
       }
@@ -1027,6 +1099,8 @@
       document.getElementById("ocrFileMeta").textContent = `${w ? w + "×" + h + "px · " : ""}${Math.max(1, Math.round(file.size / 1024))}KB`;
 
       if (file.type && !file.type.startsWith("image/")) {
+        ocrInFlight = false;
+        ocrActiveRunId = -1;
         showOcrFailure("이미지 파일(JPG·PNG)이 아니에요. 캡처 이미지를 올려주세요.");
         return;
       }
@@ -1039,6 +1113,7 @@
         const res = await withTimeout(worker.recognize(file), 30000, "ocr_recognize_timeout");
         if (runId !== ocrRunId) return; // stale run: photo was removed, replaced, or user started manual input
         ocrInFlight = false;
+        ocrActiveRunId = -1;
         const raw = (res && res.data && res.data.text) || "";
         const parsed = parseOcrText(raw);
         document.getElementById("ocrRawText").textContent = raw.slice(0, 1200);
@@ -1052,6 +1127,7 @@
       } catch (err) {
         if (runId !== ocrRunId) return;
         ocrInFlight = false;
+        ocrActiveRunId = -1;
         const isTimeout = err && (err.message === "ocr_init_timeout" || err.message === "ocr_recognize_timeout");
         if (isTimeout) {
           await terminateOcrWorker();
@@ -1074,14 +1150,31 @@
       cancelActiveOcr();
       selectedOrig = { ...y };
       document.getElementById("origName").value = `${y.brand} · ${y.name}`;
-      if (y.lengthM) document.getElementById("origM").value = y.lengthM;
-      if (y.weightG) document.getElementById("origG").value = y.weightG;
-      if (y.gaugeSts10cm) document.getElementById("origGauge").value = y.gaugeSts10cm;
+      document.getElementById("origM").value = y.lengthM ?? "";
+      document.getElementById("origG").value = y.weightG ?? "";
+      document.getElementById("origPrice").value = y.priceKrw ?? "";
+      const gEl = document.getElementById("origGauge");
+      const bw = document.getElementById("origGaugeBasisW");
+      const bh = document.getElementById("origGaugeBasisH");
+      origBasisAssumed = false;
       if (y.gaugeSts10cm) {
-        document.getElementById("origGaugeBasisW").value = 10;
-        document.getElementById("origGaugeBasisH").value = 10;
+        gEl.value = y.gaugeSts10cm;
+        if (y.gaugeBasisW && y.gaugeBasisH) {
+          // Explicit basis listed in the source
+          bw.value = y.gaugeBasisW;
+          bh.value = y.gaugeBasisH;
+        } else {
+          // The DB field is named gaugeSts10cm, but the label itself did not state the basis:
+          // treat 10×10 as an assumed default and mark it clearly on the summary and card.
+          bw.value = 10;
+          bh.value = 10;
+          origBasisAssumed = true;
+        }
+      } else {
+        gEl.value = "";
+        bw.value = "";
+        bh.value = "";
       }
-      if (y.priceKrw) document.getElementById("origPrice").value = y.priceKrw;
     }
 
     function applyOrigYarn(y) {
@@ -1127,7 +1220,11 @@
         const div = document.createElement("div");
         div.className = "search-item";
         div.setAttribute("role", "option");
-        div.innerHTML = `<div class="si-main">${esc(y.brand)} · ${esc(y.name)}</div><div class="si-sub">${y.weightG ?? "-"}g · ${y.lengthM ?? "m 미표기"}m · ${y.gaugeSts10cm ?? "-"}코 · ${esc(y.needleMm || "-")}mm · ${esc(fiberLabel(y.fiberGroup))}${y.isDaiso ? " · 다이소 " + esc(y.daisoCode || "") : ""}</div>`;
+        const wTxt = y.weightG != null ? `${y.weightG}g` : "중량 정보 없음";
+        const lTxt = y.lengthM != null ? `${y.lengthM}m` : "길이 정보 없음";
+        const gTxt = y.gaugeSts10cm != null ? `${y.gaugeSts10cm}코` : "게이지 정보 없음";
+        const nTxt = y.needleMm ? (/mm/i.test(y.needleMm) ? y.needleMm : y.needleMm + "mm") : "바늘 정보 없음";
+        div.innerHTML = `<div class="si-main">${esc(y.brand)} · ${esc(y.name)}</div><div class="si-sub">${wTxt} · ${lTxt} · ${gTxt} · ${esc(nTxt)} · ${esc(fiberLabel(y.fiberGroup))}${y.isDaiso ? " · 다이소 " + esc(y.daisoCode || "") : ""}</div>`;
         div.addEventListener("click", () => applyOrigYarn(y));
         box.appendChild(div);
       });
@@ -1240,10 +1337,15 @@
       const needle = nm ? ` · 바늘 ${/mm/i.test(nm) ? nm : nm + "mm"}` : "";
       let basisTxt = "";
       if (gauge) {
-        if (basis.w != null && basis.h != null) basisTxt = (basis.w === 10 && basis.h === 10) ? "" : ` (${basis.w}×${basis.h}cm 기준)`;
-        else basisTxt = " (기준 cm 미확인)";
+        if (basis.w != null && basis.h != null) {
+          basisTxt = (basis.w === 10 && basis.h === 10)
+            ? (origBasisAssumed ? " (라벨 미확인·기본값 10×10)" : "")
+            : ` (${basis.w}×${basis.h}cm 기준)`;
+        } else {
+          basisTxt = " (기준 cm 정보 없음)";
+        }
       }
-      s.textContent = `${name} · ${m || "-"}m · ${g || "-"}g · ${gauge || "-"}코${basisTxt}${needle} · ${balls ? balls + "볼 필요" : "볼 수 미입력"} (눌러서 수정)`;
+      s.textContent = `${name} · ${m ? m + "m" : "길이 정보 없음"} · ${g ? g + "g" : "중량 정보 없음"} · ${gauge ? gauge + "코" + basisTxt : "게이지 정보 없음"}${needle} · ${balls ? balls + "볼 필요" : "볼 수 정보 없음"} (눌러서 수정)`;
     }
 
     function updateAltSummary() {
@@ -1251,7 +1353,7 @@
       const daisoPrice = parseFloat(document.getElementById("daisoPrice").value);
       const daisoM = parseFloat(document.getElementById("daisoM").value);
       const el = document.getElementById("altSummary");
-      el.textContent = `국내 ${isNaN(krPrice) ? "-" : fmt(krPrice) + "원"} · 다이소 ${isNaN(daisoPrice) ? "-" : fmt(daisoPrice) + "원"}${daisoM ? "" : " (m 입력 필요)"}`;
+      el.textContent = `국내 ${isNaN(krPrice) ? "가격 정보 없음" : fmt(krPrice) + "원"} · 다이소 ${isNaN(daisoPrice) ? "가격 정보 없음" : fmt(daisoPrice) + "원"}${daisoM ? "" : " (m 입력 필요)"}`;
     }
 
     async function init() {
@@ -1266,7 +1368,7 @@
       yarns.filter(y => y.isDaiso).forEach(y => {
         const opt = document.createElement("option");
         opt.value = y.id;
-        opt.textContent = `${y.name} (${y.weightG}g · ${y.gaugeSts10cm ?? "-"}코 · ${y.daisoCode})`;
+        opt.textContent = `${y.name} (${y.weightG ?? "중량 정보 없음"}${y.weightG != null ? "g" : ""} · ${y.gaugeSts10cm != null ? y.gaugeSts10cm + "코" : "게이지 정보 없음"} · ${y.daisoCode})`;
         daisoSel.appendChild(opt);
       });
 
@@ -1298,6 +1400,7 @@
       });
       document.querySelectorAll("#strandSeg button").forEach(btn => {
         btn.addEventListener("click", () => {
+          cancelActiveOcr(); // choosing a strand count overrides any OCR result still in flight
           document.querySelectorAll("#strandSeg button").forEach(b => b.classList.remove("active"));
           btn.classList.add("active");
           strands = parseInt(btn.dataset.val, 10);
@@ -1316,13 +1419,17 @@
       });
       ["origName", "origPrice", "origM", "origG", "origGauge", "origGaugeBasisW", "origGaugeBasisH", "origBalls"].forEach((id) => {
         const el = document.getElementById(id);
-        if (el) el.addEventListener("input", () => cancelActiveOcr(), { once: false });
+        if (el) el.addEventListener("input", () => {
+          cancelActiveOcr();
+          if (id === "origGaugeBasisW" || id === "origGaugeBasisH") origBasisAssumed = false; // user-provided basis
+        }, { once: false });
       });
       document.querySelectorAll(".gb-preset").forEach(btn => {
         btn.addEventListener("click", () => {
           cancelActiveOcr();
           document.getElementById("origGaugeBasisW").value = btn.dataset.w;
           document.getElementById("origGaugeBasisH").value = btn.dataset.h;
+          origBasisAssumed = false; // explicitly chosen by the user
           hasSelection = true;
           flashFields(["origGaugeBasisW", "origGaugeBasisH"]);
           render();
@@ -1338,6 +1445,25 @@
     function scoreBadge(res) {
       if (!res) return "";
       return `<span class="score-pill ${res.cls}">${res.score}점 · ${res.label}</span>`;
+    }
+
+    // Per-card source footer: link + domain/label + checked date, or '출처 정보 없음'
+    function sourceUrlOf(y) {
+      const u = y && (y.sourceUrl || y.officialUrl || y.source);
+      return typeof u === "string" && /^https?:\/\//i.test(u) ? u : "";
+    }
+    function sourceBlock(y) {
+      const url = sourceUrlOf(y);
+      const label = (y && (y.sourceLabel || y.retailer || y.officialLabel)) || "";
+      const date = (y && (y.updatedAt || y.checkedAt)) || "";
+      if (!url && !label && !date) return `<div class="src-line">출처 정보 없음</div>`;
+      let host = "";
+      if (url) { try { host = new URL(url).hostname.replace(/^www\./, ""); } catch (e) { host = ""; } }
+      const bits = [`<span class="src-k">출처</span>`];
+      if (url) bits.push(`<a class="src-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(host || "공식 페이지")} ↗</a>`);
+      if (label) bits.push(`<span class="src-label">${esc(label)}</span>`);
+      if (date) bits.push(`<span class="src-date">확인일 ${esc(date)}</span>`);
+      return `<div class="src-line">${bits.join(`<span class="src-sep">·</span>`)}</div>`;
     }
 
     function render() {
@@ -1378,15 +1504,19 @@
       let gaugeExcludeMsg = "";
       if (origGauge) {
         if (basisIs10) {
-          origGaugeNote = "";
+          origGaugeNote = origBasisAssumed ? "게이지 기준 10×10cm는 라벨에서 확인되지 않아 기본값으로 채운 값이에요. 라벨을 보고 ‘원작실 상세 입력’에서 수정해 주세요." : "";
         } else if (basisKnown) {
           origGaugeNote = `게이지 ${basis.w}×${basis.h}cm 기준 ${origGauge}코${origRowsRaw ? " × " + origRowsRaw + "단" : ""} (사진 원문 그대로)`;
           gaugeExcludeMsg = `게이지 기준이 ${basis.w}×${basis.h}cm라 10cm 기준 일치도 비교에서 게이지를 제외했어요.`;
         } else {
-          origGaugeNote = `게이지 ${origGauge}코${origRowsRaw ? " × " + origRowsRaw + "단" : ""} · 기준 cm 미확인 (사진 원문 그대로)`;
-          gaugeExcludeMsg = "게이지 기준 가로·세로(cm)가 확인되지 않아 일치도 비교에서 게이지를 제외했어요. ‘원작실 상세 입력’에서 기준 cm를 직접 선택해 주세요.";
+          origGaugeNote = `게이지 ${origGauge}코${origRowsRaw ? " × " + origRowsRaw + "단" : ""} · 기준 cm 정보 없음 (사진 원문 그대로)`;
+          gaugeExcludeMsg = "게이지 기준 가로·세로(cm) 정보가 없어 일치도 비교에서 게이지를 제외했어요. ‘원작실 상세 입력’에서 기준 cm를 직접 선택해 주세요.";
         }
       }
+      const origAssumedBadge = (origGauge && basisIs10 && origBasisAssumed) ? ` <span class="badge-note">(라벨 미확인·기본값)</span>` : "";
+      const origTopTxt = origGauge
+        ? origGauge + "코" + (basisKnown && !basisIs10 ? ` (${basis.w}×${basis.h}cm 기준)` : basisKnown ? "" : " (기준 cm 정보 없음)") + origAssumedBadge
+        : "게이지 정보 없음";
 
       const basicsOk = origBalls > 0 && origM > 0;
       if (!basicsOk) {
@@ -1448,44 +1578,47 @@
 
       cards.innerHTML += `
         <article class="cmp">
-          <div class="cmp-top"><span class="tier-tag">원작 그대로</span><span>${origGauge ? origGauge + "코" + (basisKnown && !basisIs10 ? ` (${basis.w}×${basis.h}cm)` : basisKnown ? "" : " (cm 미확인)") : "-"}</span></div>
-          <div class="price">${origCalc?.totalCost != null ? fmt(origCalc.totalCost) + "원" : "가격 입력"}</div>
-          <div class="unit100">100m당 ${origCalc?.per100m != null ? fmt(origCalc.per100m) + "원" : "-"}</div>
+          <div class="cmp-top"><span class="tier-tag">원작 그대로</span><span>${origTopTxt}</span></div>
+          <div class="price">${origCalc?.totalCost != null ? fmt(origCalc.totalCost) + "원" : "가격 정보 없음"}</div>
+          <div class="unit100">100m당 ${origCalc?.per100m != null ? fmt(origCalc.per100m) + "원" : "정보 없음"}</div>
           ${origGaugeNote ? `<div class="unit100">${origGaugeNote}</div>` : ""}
           ${gaugeExcludeMsg ? `<div class="warn-box">${gaugeExcludeMsg}</div>` : ""}
           <span class="score-pill score-hi">100점 · 기준 실</span>
           <div class="pros">${fiberPros(selectedOrig.fiberGroup, false, origG)}</div>
-          <div class="kpi">필요 볼 수: <strong>${origCalc?.balls ?? "-"}볼</strong><br>총 무게: <strong>${origCalc?.totalG ? fmt(origCalc.totalG) + "g" : "-"}</strong></div>
+          <div class="kpi">필요 볼 수: <strong>${origCalc?.balls != null ? origCalc.balls + "볼" : "정보 없음"}</strong><br>총 무게: <strong>${origCalc?.totalG ? fmt(origCalc.totalG) + "g" : "정보 없음"}</strong></div>
           <details><summary>계산 근거 보기</summary>기본 ${fmt(Math.round(baseLen))}m × (1+${Math.round(bufferRate * 100)}%) = ${fmt(Math.round(needLen))}m → ÷ ${origM}m 올림 = ${origCalc?.balls}볼 (남는 양 ${fmt(Math.round(origCalc?.leftoverM ?? 0))}m)</details>
+          ${sourceBlock(selectedOrig)}
         </article>`;
 
       const krSave = origCalc?.totalCost && krCalc?.totalCost ? origCalc.totalCost - krCalc.totalCost : null;
       cards.innerHTML += `
         <article class="cmp">
           <div class="cmp-top"><span class="tier-tag kr">국내 가성비로</span><span>${strands}가닥</span></div>
-          <div class="price">${krCalc?.totalCost != null ? fmt(krCalc.totalCost) + "원" : "가격 입력"}</div>
-          <div class="unit100">100m당 ${krCalc?.per100m != null ? fmt(krCalc.per100m) + "원" : "-"}</div>
+          <div class="price">${krCalc?.totalCost != null ? fmt(krCalc.totalCost) + "원" : "가격 정보 없음"}</div>
+          <div class="unit100">100m당 ${krCalc?.per100m != null ? fmt(krCalc.per100m) + "원" : "정보 없음"}</div>
           <div class="save">${krSave != null ? `${fmt(krSave)}원 아껴요 (${Math.round((krSave / origCalc.totalCost) * 100)}% 절약)` : "원작실 가격 입력 시 절약액 표시"}</div>
           ${scoreBadge(krScore)}
           <div class="pros">${fiberPros("wool_blend", false, krG)}</div>
-          <div class="kpi">필요 볼 수: <strong>${krCalc?.balls ?? "-"}볼</strong><br>총 무게: <strong>${krCalc?.totalG ? fmt(krCalc.totalG) + "g" : "-"}</strong></div>
+          <div class="kpi">필요 볼 수: <strong>${krCalc?.balls != null ? krCalc.balls + "볼" : "정보 없음"}</strong><br>총 무게: <strong>${krCalc?.totalG ? fmt(krCalc.totalG) + "g" : "정보 없음"}</strong></div>
           <details><summary>계산 근거 보기</summary>필요 ${fmt(Math.round(needLen))}m × ${strands}가닥 ÷ ${krM}m 올림 = ${krCalc?.balls}볼 (남는 양 ${fmt(Math.round(krCalc?.leftoverM ?? 0))}m)</details>
+          ${sourceBlock(null)}
         </article>`;
 
       const dSave = origCalc?.totalCost && daisoCalc?.totalCost ? origCalc.totalCost - daisoCalc.totalCost : null;
       cards.innerHTML += `
         <article class="cmp highlight">
-          <div class="cmp-top"><span class="tier-tag daiso">다이소로 절약</span><span>${daisoSel.gaugeSts10cm ? daisoSel.gaugeSts10cm + "코" : "-"}</span></div>
+          <div class="cmp-top"><span class="tier-tag daiso">다이소로 절약</span><span>${daisoSel.gaugeSts10cm ? daisoSel.gaugeSts10cm + "코" : "게이지 정보 없음"}</span></div>
           <div class="price">${daisoCalc?.totalCost != null ? fmt(daisoCalc.totalCost) + "원" : "라벨 m 입력 필요"}</div>
-          <div class="unit100">100m당 ${daisoCalc?.per100m != null ? fmt(daisoCalc.per100m) + "원" : "-"}</div>
+          <div class="unit100">100m당 ${daisoCalc?.per100m != null ? fmt(daisoCalc.per100m) + "원" : "정보 없음"}</div>
           <div class="save">${dSave != null ? `${fmt(dSave)}원 아껴요 (${Math.round((dSave / origCalc.totalCost) * 100)}% 절약)` : "라벨에 적힌 길이를 넣어주세요"}</div>
           ${scoreBadge(daisoScore)}
           <div class="pros">${fiberPros(daisoSel.fiberGroup, true, daisoSel.weightG)}</div>
-          <div class="kpi">필요 볼 수: <strong>${daisoCalc?.balls ?? "-"}볼</strong><br>품번: <strong>${daisoSel.daisoCode ?? "-"}</strong></div>
+          <div class="kpi">필요 볼 수: <strong>${daisoCalc?.balls != null ? daisoCalc.balls + "볼" : "정보 없음"}</strong><br>품번: <strong>${daisoSel.daisoCode ?? "정보 없음"}</strong></div>
           ${!daisoCalc ? `<div class="warn-box">다이소몰에 1볼 길이(m) 표기가 없어 추정하지 않습니다. 라벨에 적힌 길이를 넣어주세요.</div>` : ""}
           ${widthWarn ? `<div class="warn-box">${widthWarn}</div>` : ""}
           ${fiberWarn ? `<div class="warn-box">${fiberWarn}</div>` : ""}
           ${daisoCalc ? `<details><summary>계산 근거 보기</summary>필요 ${fmt(Math.round(needLen))}m × ${strands}가닥 ÷ ${daisoM}m 올림 = ${daisoCalc.balls}볼 (남는 양 ${fmt(Math.round(daisoCalc.leftoverM))}m)</details>` : ""}
+          ${sourceBlock(daisoSel)}
         </article>`;
     }
 
