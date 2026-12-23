@@ -362,9 +362,9 @@
       "priceNote": "다이소몰 판매가(m 표기 없음 · 실물 라벨 확인 필요)",
       "retailer": "다이소 / 다이소몰",
       "source": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1080750",
-      "checkedAt": "2026-12-23",
+      "checkedAt": "2026-12-24",
       "isDaiso": true,
-      "daisoCode": "1065625"
+      "daisoCode": "1080750"
     },
     {
       "id": "daiso-thick-acrylic",
@@ -382,9 +382,9 @@
       "priceNote": "다이소몰 판매가(m 표기 없음 · 실물 라벨 확인 필요)",
       "retailer": "다이소 / 다이소몰",
       "source": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1065620",
-      "checkedAt": "2026-12-23",
+      "checkedAt": "2026-12-24",
       "isDaiso": true,
-      "daisoCode": "1065615"
+      "daisoCode": "1065620"
     },
     {
       "id": "daiso-soft-acrylic",
@@ -394,15 +394,15 @@
       "weightG": 50,
       "lengthM": null,
       "gaugeSts10cm": 18,
-      "gaugeRows10cm": null,
-      "needleMm": "5",
+      "gaugeRows10cm": 25,
+      "needleMm": "4-5",
       "fiber": "아크릴 100%",
       "fiberGroup": "acrylic",
       "priceKrw": 1000,
       "priceNote": "다이소몰 판매가(m 표기 없음 · 실물 라벨 확인 필요)",
       "retailer": "다이소 / 다이소몰",
       "source": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1047870",
-      "checkedAt": "2026-12-23",
+      "checkedAt": "2026-12-24",
       "isDaiso": true,
       "daisoCode": "1047870"
     },
@@ -414,17 +414,17 @@
       "weightG": 35,
       "lengthM": null,
       "gaugeSts10cm": 16,
-      "gaugeRows10cm": null,
+      "gaugeRows10cm": 22,
       "needleMm": "4-5",
       "fiber": "울 100%",
       "fiberGroup": "wool",
-      "priceKrw": null,
-      "priceNote": "m·가격 실물 라벨 확인 필요",
+      "priceKrw": 1000,
+      "priceNote": "다이소몰 판매가(m 표기 없음 · 부피 180ml만 표기 · 실물 라벨 확인 필요)",
       "retailer": "다이소 / 다이소몰",
-      "source": "https://m.blog.naver.com/cyh_0919/224067723414",
-      "checkedAt": "2026-12-23",
+      "source": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1081428",
+      "checkedAt": "2026-12-24",
       "isDaiso": true,
-      "daisoCode": "1066140"
+      "daisoCode": "1081428"
     },
     {
       "id": "daiso-soft-poly",
@@ -434,17 +434,17 @@
       "weightG": 40,
       "lengthM": null,
       "gaugeSts10cm": 7,
-      "gaugeRows10cm": null,
+      "gaugeRows10cm": 12,
       "needleMm": "8-10",
       "fiber": "폴리에스터 100%",
       "fiberGroup": "poly",
-      "priceKrw": null,
-      "priceNote": "m·가격 실물 라벨 확인 필요",
+      "priceKrw": 1000,
+      "priceNote": "다이소몰 판매가(m 표기 없음 · 실물 라벨 확인 필요)",
       "retailer": "다이소 / 다이소몰",
-      "source": "https://silkiki.co.kr/retailers/daiso",
-      "checkedAt": "2026-12-23",
+      "source": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1080779",
+      "checkedAt": "2026-12-24",
       "isDaiso": true,
-      "daisoCode": "1065656"
+      "daisoCode": "1080779"
     }
   ]
 }
