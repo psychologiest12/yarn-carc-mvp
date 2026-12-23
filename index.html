@@ -779,10 +779,12 @@
     }
 
     // ---------- OCR upload state machine (4 stages) ----------
-    let ocrRunId = 0; // stale-run guard: every upload/reset bumps this; late results from an older run are ignored
+    let ocrRunId = 0; // stale-run guard: every upload/reset/manual edit/DB select bumps this; late results are ignored
     let ocrActiveRunId = 0;
+    let ocrInFlight = false;
     let ocrObjectUrl = null;
     let ocrWorkerReady = null;
+    let ocrWorkerRunId = 0; // runId bound to the current worker's logger
 
     const OCR_STAGE_MAP = {
       "loading tesseract core": { label: "인식 엔진 불러오는 중", base: 0, span: 0.15 },
@@ -799,19 +801,54 @@
       document.getElementById("ocrBarFill").style.width = Math.max(0, Math.min(100, pct)) + "%";
     }
 
-    function ensureOcrWorker() {
+    function withTimeout(promise, ms, code) {
+      let timer;
+      const timeoutPromise = new Promise((_, reject) => {
+        timer = setTimeout(() => reject(new Error(code || "ocr_timeout")), ms);
+      });
+      return Promise.race([promise, timeoutPromise]).finally(() => clearTimeout(timer));
+    }
+
+    async function terminateOcrWorker() {
+      const p = ocrWorkerReady;
+      ocrWorkerReady = null;
+      ocrWorkerRunId = -1;
+      if (!p) return;
+      try {
+        const w = await p;
+        if (w && typeof w.terminate === "function") await w.terminate();
+      } catch (e) { /* already failed or closed */ }
+    }
+
+    function cancelActiveOcr() {
+      if (!ocrInFlight && ocrActiveRunId <= 0) return;
+      ocrRunId++;
+      ocrActiveRunId = -1;
+      ocrInFlight = false;
+      const pw = document.getElementById("ocrProgressWrap");
+      if (pw) pw.classList.add("hidden");
+    }
+
+    function ensureOcrWorker(runId) {
       if (!window.Tesseract) return Promise.reject(new Error("ocr_engine_missing"));
+      ocrWorkerRunId = runId;
       if (!ocrWorkerReady) {
-        ocrWorkerReady = window.Tesseract.createWorker("kor+eng", 1, {
+        const workerPromise = window.Tesseract.createWorker("kor+eng", 1, {
           logger: (m) => {
-            if (ocrActiveRunId !== ocrRunId) return; // ignore progress from a deleted/replaced photo
+            // Only forward progress from the exact run currently bound to this worker
+            if (!ocrInFlight || ocrWorkerRunId !== ocrRunId || ocrActiveRunId !== ocrWorkerRunId) return;
             const st = OCR_STAGE_MAP[m && m.status];
             if (!st) return;
             const prog = typeof m.progress === "number" ? m.progress : 0;
             const pct = Math.round((st.base + st.span * prog) * 100);
             showOcrProgress(st.label, pct);
           },
-        }).catch((err) => { ocrWorkerReady = null; throw err; });
+        }).catch((err) => { ocrWorkerReady = null; ocrWorkerRunId = -1; throw err; });
+        ocrWorkerReady = withTimeout(workerPromise, 45000, "ocr_init_timeout").catch((err) => {
+          ocrWorkerReady = null;
+          ocrWorkerRunId = -1;
+          throw err;
+        });
       }
       return ocrWorkerReady;
     }
@@ -825,6 +862,8 @@
     function resetOcrUi() {
       ocrRunId++;
       ocrActiveRunId = -1;
+      ocrInFlight = false;
+      ocrWorkerRunId = -1;
       if (ocrObjectUrl) { URL.revokeObjectURL(ocrObjectUrl); ocrObjectUrl = null; }
       document.getElementById("ocrInput").value = "";
       document.getElementById("ocrState").classList.add("hidden");
@@ -949,8 +988,16 @@
 
     async function handleOcrFile(file) {
       if (!file) return;
+      const wasInFlight = ocrInFlight;
       const runId = ++ocrRunId;
       ocrActiveRunId = runId;
+      ocrInFlight = true;
+      // If replacing a photo while an older recognition is still running, terminate the old worker
+      // so its logger cannot push stale progress percentages into the new upload's bar.
+      if (wasInFlight && ocrWorkerReady) {
+        await terminateOcrWorker();
+        if (runId !== ocrRunId) return;
+      }
       const idle = document.getElementById("ocrIdle");
       const state = document.getElementById("ocrState");
 
@@ -986,11 +1033,12 @@
 
       try {
         // Stage 2: reading (stage label + % bar driven by Tesseract logger)
-        const worker = await ensureOcrWorker();
+        const worker = await ensureOcrWorker(runId);
         if (runId !== ocrRunId) return;
         showOcrProgress("글자 읽는 중", 50);
-        const res = await worker.recognize(file);
-        if (runId !== ocrRunId) return; // stale run: photo was removed or replaced while reading
+        const res = await withTimeout(worker.recognize(file), 30000, "ocr_recognize_timeout");
+        if (runId !== ocrRunId) return; // stale run: photo was removed, replaced, or user started manual input
+        ocrInFlight = false;
         const raw = (res && res.data && res.data.text) || "";
         const parsed = parseOcrText(raw);
         document.getElementById("ocrRawText").textContent = raw.slice(0, 1200);
@@ -1003,8 +1051,17 @@
         showOcrSuccess(items, runId);
       } catch (err) {
         if (runId !== ocrRunId) return;
-        if (!window.Tesseract) showOcrFailure("인식 엔진을 불러오지 못했어요(인터넷 연결 확인). ‘직접 입력’으로 계속할 수 있어요.");
-        else showOcrFailure("글자를 읽는 중 문제가 생겼어요. ‘다시 올리기’를 눌러보거나 ‘직접 입력’을 이용해 주세요.");
+        ocrInFlight = false;
+        const isTimeout = err && (err.message === "ocr_init_timeout" || err.message === "ocr_recognize_timeout");
+        if (isTimeout) {
+          await terminateOcrWorker();
+          showOcrFailure("인식 시간이 너무 오래 걸려 중단했어요. 다시 올리거나 ‘직접 입력’으로 계속해 주세요.");
+        } else if (!window.Tesseract) {
+          showOcrFailure("인식 엔진을 불러오지 못했어요(인터넷 연결 확인). ‘직접 입력’으로 계속할 수 있어요.");
+        } else {
+          await terminateOcrWorker();
+          showOcrFailure("글자를 읽는 중 문제가 생겼어요. ‘다시 올리기’를 눌러보거나 ‘직접 입력’을 이용해 주세요.");
+        }
       }
     }
 
@@ -1014,6 +1071,7 @@
     }
 
     function fillFromYarn(y) {
+      cancelActiveOcr();
       selectedOrig = { ...y };
       document.getElementById("origName").value = `${y.brand} · ${y.name}`;
       if (y.lengthM) document.getElementById("origM").value = y.lengthM;
@@ -1130,6 +1188,7 @@
     });
 
     function openDirectInput() {
+      cancelActiveOcr();
       document.getElementById("origDetails").open = true;
       const n = document.getElementById("origName");
       n.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -1137,6 +1196,7 @@
     }
 
     document.getElementById("sampleBtn").addEventListener("click", () => {
+      cancelActiveOcr();
       const y = yarns.find((x) => x.id === "sandnes-sunday") || yarns.find((x) => x.tier === "original") || {};
       if (y.id) fillFromYarn(y);
       document.getElementById("origBalls").value = 8;
@@ -1254,8 +1314,13 @@
         const f = e.target.files && e.target.files[0];
         if (f) handleOcrFile(f);
       });
+      ["origName", "origPrice", "origM", "origG", "origGauge", "origGaugeBasisW", "origGaugeBasisH", "origBalls"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener("input", () => cancelActiveOcr(), { once: false });
+      });
       document.querySelectorAll(".gb-preset").forEach(btn => {
         btn.addEventListener("click", () => {
+          cancelActiveOcr();
           document.getElementById("origGaugeBasisW").value = btn.dataset.w;
           document.getElementById("origGaugeBasisH").value = btn.dataset.h;
           hasSelection = true;
