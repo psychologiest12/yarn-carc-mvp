@@ -116,7 +116,7 @@
     .ocr-preview { display: flex; gap: 10px; align-items: center; }
     .ocr-preview img { width: 64px; height: 64px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); background: #fff; flex: 0 0 auto; }
     .ocr-file { min-width: 0; flex: 1; }
-    .ocr-filename { font-size: 13px; font-weight: 700; color: var(--ink); overflow-wrap: anywhere; line-height: 1.3; }
+    .ocr-filename { font-size: 13px; font-weight: 700; color: var(--ink); overflow-wrap: anywhere; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .ocr-filemeta { font-size: 12px; color: var(--muted); margin-top: 2px; }
     .ocr-progress { margin-top: 10px; }
     .ocr-stage { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
@@ -136,8 +136,8 @@
     .ocr-raw { margin-top: 6px; font-size: 12px; color: var(--muted); }
     .ocr-raw summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; color: var(--ink); }
     .ocr-raw pre { white-space: pre-wrap; margin: 4px 0 0; font-family: inherit; font-size: 12px; max-height: 180px; overflow: auto; }
-    .ocr-actions { display: flex; gap: 8px; margin-top: 10px; }
-    .ocr-actions .chip { flex: 1 1 0; padding: 8px 6px; }
+    .ocr-actions { display: flex; gap: 6px; margin-top: 10px; }
+    .ocr-actions .chip { flex: 1 1 0; padding: 8px 4px; font-size: 12px; white-space: nowrap; }
 
     details.more { margin-top: 12px; border-top: 1px dashed var(--line); padding-top: 6px; }
     details.more > summary {
@@ -164,9 +164,13 @@
     @media (max-width: 600px) { .kr-fields { grid-template-columns: 1fr 1fr; } }
     .gauge-row { display: flex; gap: 6px; align-items: center; }
     .gauge-row > input { flex: 1; }
-    .gauge-basis { display: flex; align-items: center; gap: 4px; flex: 0 0 auto; }
-    .gauge-basis input { width: 64px; text-align: center; }
-    .gauge-basis span { font-size: 12px; color: var(--muted); white-space: nowrap; }
+    .gauge-basis-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; }
+    .gauge-basis-row input { width: 78px; text-align: center; }
+    .gauge-basis-row span { font-size: 12px; color: var(--muted); white-space: nowrap; }
+    .gb-preset {
+      min-height: 44px; padding: 0 10px; border: 1px solid var(--line); background: #fff; color: var(--ink);
+      border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
 
     .seg { display: flex; gap: 6px; flex-wrap: wrap; }
     .seg button {
@@ -351,17 +355,16 @@
           <div class="grid2" style="margin-top:10px;">
             <div>
               <label for="origGauge">도안 게이지 코수 (사진에 적힌 숫자 그대로)</label>
-              <div class="gauge-row">
-                <input id="origGauge" type="number" inputmode="decimal" min="1" step="0.5" value="" placeholder="코수" aria-label="도안 게이지 코수" />
-                <div class="gauge-basis">
-                  <span>기준</span>
-                  <input id="origGaugeBasisW" type="number" inputmode="decimal" min="1" max="30" step="1" value="" placeholder="미확인" list="gaugeBasisList" aria-label="게이지 기준 가로 cm" />
-                  <span>×</span>
-                  <input id="origGaugeBasisH" type="number" inputmode="decimal" min="1" max="30" step="1" value="" placeholder="미확인" list="gaugeBasisList" aria-label="게이지 기준 세로 cm" />
-                  <span>cm</span>
-                </div>
+              <input id="origGauge" type="number" inputmode="decimal" min="1" step="0.5" value="" placeholder="코수 (예: 17.5)" aria-label="도안 게이지 코수" />
+              <div class="gauge-basis-row">
+                <span>기준</span>
+                <input id="origGaugeBasisW" type="number" inputmode="decimal" min="1" max="30" step="1" value="" placeholder="미확인" aria-label="게이지 기준 가로 cm" />
+                <span>×</span>
+                <input id="origGaugeBasisH" type="number" inputmode="decimal" min="1" max="30" step="1" value="" placeholder="미확인" aria-label="게이지 기준 세로 cm" />
+                <span>cm</span>
+                <button type="button" class="gb-preset" data-w="10" data-h="10">10×10</button>
+                <button type="button" class="gb-preset" data-w="5" data-h="5">5×5</button>
               </div>
-              <datalist id="gaugeBasisList"><option value="10"></option><option value="5"></option></datalist>
             </div>
             <div>
               <label>여유율</label>
@@ -1170,7 +1173,8 @@
       const gauge = document.getElementById("origGauge").value;
       const basis = getGaugeBasis();
       const balls = document.getElementById("origBalls").value;
-      const needle = selectedOrig.needleMm ? ` · 바늘 ${selectedOrig.needleMm}mm` : "";
+      const nm = String(selectedOrig.needleMm || "");
+      const needle = nm ? ` · 바늘 ${/mm/i.test(nm) ? nm : nm + "mm"}` : "";
       let basisTxt = "";
       if (gauge) {
         if (basis.w != null && basis.h != null) basisTxt = (basis.w === 10 && basis.h === 10) ? "" : ` (${basis.w}×${basis.h}cm 기준)`;
@@ -1246,6 +1250,15 @@
       document.getElementById("ocrInput").addEventListener("change", (e) => {
         const f = e.target.files && e.target.files[0];
         if (f) handleOcrFile(f);
+      });
+      document.querySelectorAll(".gb-preset").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.getElementById("origGaugeBasisW").value = btn.dataset.w;
+          document.getElementById("origGaugeBasisH").value = btn.dataset.h;
+          hasSelection = true;
+          flashFields(["origGaugeBasisW", "origGaugeBasisH"]);
+          render();
+        });
       });
 
       if (window.matchMedia("(min-width: 601px)").matches) document.getElementById("altPanel").open = true;
