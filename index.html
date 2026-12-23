@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>원작실, 꼭 그걸로 떠야 할까요? · 대체실·사이즈 계산기 v2</title>
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --card: #ffffff;
+      --ink: #1f1b18;
+      --muted: #6e655f;
+      --line: #e9e2d8;
+      --accent: #e05a3a;
+      --accent-soft: #fff1ed;
+      --green: #1e7f5c;
+      --green-soft: #ebf7f2;
+      --warn: #b45309;
+      --warn-soft: #fff7e6;
+      --score-hi: #166534;
+      --score-mid: #b45309;
+      --score-lo: #b91c1c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 820px; margin: 0 auto; padding: 18px 16px 68px; }
+    header { margin-bottom: 14px; }
+    .badge {
+      display: inline-block; font-size: 12px; font-weight: 700;
+      color: var(--accent); background: var(--accent-soft);
+      padding: 4px 10px; border-radius: 999px; margin-bottom: 8px;
+    }
+    h1 { font-size: 24px; line-height: 1.25; margin: 0 0 6px; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); font-size: 14px; margin: 0; }
+
+    .tabs {
+      display: flex; gap: 8px; margin: 14px 0 16px;
+      border-bottom: 1.5px solid var(--line); padding-bottom: 8px;
+    }
+    .tab-btn {
+      border: 1px solid var(--line); background: #fff; color: var(--ink);
+      padding: 9px 14px; border-radius: 999px; font-size: 14px; font-weight: 700; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .hidden { display: none !important; }
+
+    .panel {
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+      padding: 16px; margin-bottom: 14px; box-shadow: 0 2px 10px rgba(31,27,24,0.04);
+    }
+    .panel h2 { font-size: 15px; margin: 0 0 10px; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    @media (max-width: 600px) { .grid2, .grid3 { grid-template-columns: 1fr; } }
+
+    label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    input, select, textarea {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px;
+      font-size: 14px; background: #fff; color: var(--ink); font-family: inherit;
+    }
+    .search-row { display: flex; gap: 8px; align-items: stretch; }
+    .search-wrap { position: relative; flex: 1; }
+    .search-results {
+      position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 20;
+      background: #fff; border: 1px solid var(--line); border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08); max-height: 240px; overflow-y: auto;
+    }
+    .search-item {
+      padding: 10px 12px; cursor: pointer; border-bottom: 1px solid #f4efe8; font-size: 13px;
+    }
+    .search-item:last-child { border-bottom: none; }
+    .search-item:hover { background: #faf5ee; }
+    .btn-ocr {
+      white-space: nowrap; border: 1.5px solid var(--accent); background: var(--accent-soft);
+      color: var(--accent); border-radius: 10px; padding: 0 12px; font-size: 13px;
+      font-weight: 700; cursor: pointer; display: inline-flex; align-items: center;
+    }
+    .ocr-box {
+      margin-top: 10px; padding: 12px; border-radius: 12px;
+      background: #f9f6f1; border: 1px dashed #d6cbbd; font-size: 12px; color: var(--muted);
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .chip {
+      background: #fff; border: 1px solid var(--line); border-radius: 999px;
+      padding: 5px 10px; font-size: 12px; font-weight: 700; color: var(--ink); cursor: pointer;
+    }
+    .chip:hover { border-color: var(--accent); color: var(--accent); }
+
+    .seg { display: flex; gap: 6px; flex-wrap: wrap; }
+    .seg button {
+      border: 1px solid var(--line); background: #fff; color: var(--ink);
+      padding: 8px 12px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .seg button.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 10px; }
+    @media (max-width: 700px) { .cards { grid-template-columns: 1fr; } }
+    .cmp {
+      background: var(--card); border: 1.5px solid var(--line); border-radius: 16px;
+      padding: 15px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .cmp.highlight { border-color: var(--accent); background: linear-gradient(180deg, #fff8f6 0%, #fff 60%); }
+    .cmp-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .tier-tag {
+      font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+      background: #f3eee6; color: var(--ink);
+    }
+    .tier-tag.daiso { background: var(--accent-soft); color: var(--accent); }
+    .tier-tag.kr { background: var(--green-soft); color: var(--green); }
+    .price { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+    .unit100 { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .save { font-size: 13px; font-weight: 700; color: var(--green); }
+    .score-pill { font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 8px; display: inline-block; width: fit-content; }
+    .score-hi { color: var(--score-hi); background: #dcfce7; }
+    .score-mid { color: var(--score-mid); background: #fef3c7; }
+    .score-lo { color: var(--score-lo); background: #fee2e2; }
+    .pros {
+      font-size: 12px; color: var(--muted); background: #faf7f3;
+      border-radius: 8px; padding: 7px 9px;
+    }
+    .kpi { font-size: 13px; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 8px; }
+    .kpi strong { color: var(--ink); }
+    .warn-box {
+      background: var(--warn-soft); border: 1px solid #f5d8a8; color: var(--warn);
+      border-radius: 10px; padding: 8px 10px; font-size: 12px;
+    }
+    details { margin-top: 4px; font-size: 12px; color: var(--muted); }
+    summary { cursor: pointer; font-weight: 700; color: var(--ink); }
+    .checklist { margin: 8px 0 0; padding-left: 18px; font-size: 13px; color: var(--muted); }
+
+    .prompt-out {
+      background: #1f1b18; color: #f6f1ea; border-radius: 12px; padding: 14px;
+      font-size: 13px; line-height: 1.6; white-space: pre-wrap; margin-top: 10px;
+    }
+    .btn-primary {
+      background: var(--accent); color: #fff; border: none; border-radius: 10px;
+      padding: 11px 16px; font-size: 14px; font-weight: 700; cursor: pointer; width: 100%; margin-top: 10px;
+    }
+    footer { margin-top: 18px; font-size: 12px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="badge">v2 · 검색·캡처 인식·100점 일치도·사이즈 프롬프트</div>
+      <h1>원작실, 꼭 그걸로 떠야 할까요?</h1>
+      <p class="sub">도안 실을 검색하거나 소요량 캡처를 올리면 국내 가성비·다이소 실로 몇 볼, 얼마인지 계산해 드려요.</p>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="yarn">🧶 대체실·절약 계산</button>
+      <button class="tab-btn" data-tab="size">📐 사이즈 프롬프트</button>
+    </div>
+
+    <!-- TAB 1: YARN SUBSTITUTE -->
+    <div id="tab-yarn">
+      <section class="panel">
+        <h2>1. 도안 원작실 찾기 (검색 또는 소요량 캡처)</h2>
+        <div class="search-row">
+          <div class="search-wrap">
+            <input id="yarnSearch" type="text" placeholder="브랜드나 실 이름 검색 (예: Sandnes, Merinos, 다이소)" autocomplete="off" />
+            <div id="searchResults" class="search-results hidden"></div>
+          </div>
+          <label class="btn-ocr" for="ocrInput">📷 소요량 캡처로 채우기</label>
+          <input id="ocrInput" type="file" accept="image/*" class="hidden" />
+        </div>
+        <div class="ocr-box" id="ocrBox">
+          판매 페이지에서 <strong>사용 실·소요량이 보이는 부분만</strong> 잘라 올려주세요. 사진은 <strong>이 기기 안에서만 읽고 저장하지 않아요.</strong>
+          <div id="ocrStatus" style="margin-top:6px;font-weight:700;color:var(--ink);"></div>
+          <div id="ocrChips" class="chips"></div>
+        </div>
+
+        <div class="grid2" style="margin-top:12px;">
+          <div>
+            <label for="origName">선택된 원작실</label>
+            <input id="origName" value="Sandnes Garn · Sunday" />
+          </div>
+          <div>
+            <label for="origPrice">원작실 1볼 가격 (원 · 미확인 시 직접 입력)</label>
+            <input id="origPrice" type="number" min="0" step="100" value="12000" />
+          </div>
+        </div>
+        <div class="grid3" style="margin-top:10px;">
+          <div>
+            <label for="origBalls">도안 소요 볼 수</label>
+            <input id="origBalls" type="number" min="1" step="1" value="8" />
+          </div>
+          <div>
+            <label for="origM">1볼 길이 (m)</label>
+            <input id="origM" type="number" min="1" step="1" value="235" />
+          </div>
+          <div>
+            <label for="origG">1볼 중량 (g)</label>
+            <input id="origG" type="number" min="1" step="1" value="50" />
+          </div>
+        </div>
+        <div class="grid2" style="margin-top:10px;">
+          <div>
+            <label for="origGauge">도안 게이지 (10cm 코수)</label>
+            <input id="origGauge" type="number" min="1" step="0.5" value="28" />
+          </div>
+          <div>
+            <label>여유율</label>
+            <div class="seg" id="bufferSeg">
+              <button data-val="0">0%</button>
+              <button data-val="0.05">5%</button>
+              <button data-val="0.1" class="active">10% (추천)</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>2. 비교할 대체실 설정</h2>
+        <div class="grid2">
+          <div>
+            <label for="krName">국내 가성비 실 (청송·쎄비·리네아 등)</label>
+            <input id="krName" value="국내 가성비 울 혼방 (예시)" />
+          </div>
+          <div>
+            <label>1볼 m · g · 가격(원) · 10cm 코수</label>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1.2fr 0.9fr;gap:6px;">
+              <input id="krM" type="number" min="1" value="200" aria-label="국내 실 m" />
+              <input id="krG" type="number" min="1" value="50" aria-label="국내 실 g" />
+              <input id="krPrice" type="number" min="0" step="100" value="5500" aria-label="국내 실 가격" />
+              <input id="krGauge" type="number" min="1" step="0.5" value="26" aria-label="국내 실 코수" />
+            </div>
+          </div>
+        </div>
+        <div class="grid2" style="margin-top:10px;">
+          <div>
+            <label for="daisoSelect">다이소 실 선택 (m 표기 없으면 라벨 값 입력)</label>
+            <select id="daisoSelect"></select>
+          </div>
+          <div>
+            <label for="daisoM">다이소 1볼 길이 (m) · 가격(원)</label>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+              <input id="daisoM" type="number" min="1" placeholder="라벨 m 입력" />
+              <input id="daisoPrice" type="number" min="0" step="100" value="1000" aria-label="다이소 가격" />
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:10px;">
+          <label>합사 옵션 (각 가닥이 전체 길이를 사용)</label>
+          <div class="seg" id="strandSeg">
+            <button data-val="1" class="active">1가닥</button>
+            <button data-val="2">2합</button>
+            <button data-val="3">3합</button>
+          </div>
+        </div>
+      </section>
+
+      <h2 style="font-size:16px;margin:16px 0 6px;">3. 한눈에 절약 비교</h2>
+      <div id="headline" style="font-size:15px;font-weight:700;margin-bottom:6px;"></div>
+      <div class="cards" id="cards"></div>
+
+      <section class="panel" style="margin-top:14px;">
+        <h2>4. 구매 전 체크리스트 &amp; 한계 안내</h2>
+        <ul class="checklist">
+          <li><strong>같은 탕(염색 번호)인지 확인</strong>하고, <strong>여유로 1볼 더</strong> 챙겨두는 게 안전해요.</li>
+          <li><strong>스와치 먼저!</strong> 소재가 달라 완성 느낌(드레이프·신축·세탁 후 변화)은 다를 수 있어요.</li>
+          <li>배색 도안은 전체 합산이 아니라 색상별로 따로 올림해 주세요.</li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- TAB 2: SIZE PROMPT GENERATOR -->
+    <div id="tab-size" class="hidden">
+      <section class="panel">
+        <h2>도안에 없는 사이즈, AI 계산 프롬프트 생성기</h2>
+        <p class="sub" style="margin-bottom:12px;">
+          저작권 보호를 위해 <strong>도안 업로드 칸은 두지 않습니다.</strong> 숫자만 채워 본인 ChatGPT·Claude에 복붙하세요 (개인 제작 참고용, 변형 도안 재배포·판매 금지).
+        </p>
+        <div class="grid2">
+          <div>
+            <label for="spItem">작품 이름</label>
+            <input id="spItem" value="펠팅 호보백" />
+          </div>
+          <div>
+            <label for="spRepeat">무늬 반복 단위 (없으면 '없음')</label>
+            <input id="spRepeat" value="없음" />
+          </div>
+        </div>
+        <div class="grid2" style="margin-top:10px;">
+          <div>
+            <label for="spSize1">기존 사이즈 1 (가로/세로/시작코)</label>
+            <input id="spSize1" value="S 가로 22cm 세로 26cm, 시작코 48코" />
+          </div>
+          <div>
+            <label for="spSize2">기존 사이즈 2 (가로/세로/시작코)</label>
+            <input id="spSize2" value="L 가로 34cm 세로 38cm, 시작코 72코" />
+          </div>
+        </div>
+        <div class="grid2" style="margin-top:10px;">
+          <div>
+            <label for="spTarget">만들고 싶은 목표 사이즈</label>
+            <input id="spTarget" value="M 가로 28cm 세로 32cm" />
+          </div>
+          <div>
+            <label for="spGauge">내 게이지 (10cm 코수/단수)</label>
+            <input id="spGauge" value="18코 24단" />
+          </div>
+        </div>
+        <div class="grid2" style="margin-top:10px;">
+          <div>
+            <label for="spYarn">사용할 실 (1볼 g / m)</label>
+            <input id="spYarn" value="100% 울 50g 100m" />
+          </div>
+          <div>
+            <label for="spFelt">펠팅 수축률 % (펠팅 없으면 빈칸)</label>
+            <input id="spFelt" type="number" min="0" max="60" value="20" placeholder="예: 20" />
+          </div>
+        </div>
+        <div class="prompt-out" id="promptOut"></div>
+        <button class="btn-primary" id="copyPromptBtn">📋 프롬프트 복사하기</button>
+        <div id="copyMsg" style="font-size:12px;color:var(--green);margin-top:6px;text-align:center;"></div>
+      </section>
+    </div>
+
+    <footer>
+      데이터 기준: yarns.json (제조사·판매처 공개 라벨 · 2026-12-23 확인). 미확인 값은 추정하지 않으며, 가격은 일치도 점수에서 제외하고 절약액·100m당 가격으로 따로 보여드려요.
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
+  <script>
+    let yarns = [];
+    let selectedOrig = {};
+    let bufferRate = 0.1;
+    let strands = 1;
+    const fmt = (n) => Number(n).toLocaleString("ko-KR");
+
+    // Tabs
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const t = btn.dataset.tab;
+        document.getElementById("tab-yarn").classList.toggle("hidden", t !== "yarn");
+        document.getElementById("tab-size").classList.toggle("hidden", t !== "size");
+      });
+    });
+
+    function parseNeedleRange(str) {
+      if (!str) return null;
+      const nums = String(str).match(/\d+(\.\d+)?/g);
+      if (!nums || !nums.length) return null;
+      const vals = nums.map(Number);
+      return [Math.min(...vals), Math.max(...vals)];
+    }
+    function needleScore(aStr, bStr) {
+      const a = parseNeedleRange(aStr), b = parseNeedleRange(bStr);
+      if (!a || !b) return { score: 0, max: 0 };
+      if (Math.min(a[1], b[1]) >= Math.max(a[0], b[0])) return { score: 10, max: 10 };
+      const gap = Math.max(a[0] - b[1], b[0] - a[1]);
+      return { score: gap >= 1 ? 0 : Math.round(10 * (1 - gap)), max: 10 };
+    }
+    function fiberScore(origGroup, altGroup) {
+      if (!origGroup || !altGroup) return { score: 0, max: 0 };
+      if (origGroup === altGroup) return { score: 15, max: 15 };
+      const similar = (origGroup === "wool" && altGroup === "wool_blend") || (origGroup === "wool_blend" && altGroup === "wool");
+      return { score: similar ? 8 : 0, max: 15 };
+    }
+    function fiberPros(fiberGroup, isDaiso, ballG) {
+      const tips = [];
+      if (fiberGroup === "wool") tips.push("보온·탄성 좋음 / 세탁 수축 주의");
+      else if (fiberGroup === "wool_blend") tips.push("가성비·내구성 균형 / 원작 대비 촉감 차이");
+      else if (fiberGroup === "acrylic" || fiberGroup === "acrylic_blend") tips.push("저렴·가벼움 / 보풀·열에 약함");
+      else if (fiberGroup === "mohair") tips.push("가볍고 포슬한 볼륨 / 풀기 어려움");
+      else if (fiberGroup === "cotton" || fiberGroup === "cotton_blend") tips.push("탄탄·사계절용 / 신축성 적고 무거움");
+      if (isDaiso) tips.push("접근성 최고 / 품절·탕 차이 잦음");
+      if (ballG && ballG >= 200) tips.push("대용량 가성비 / 소분·합사 번거로움");
+      return tips.join(" · ") || "스펙 입력값 기준 비교";
+    }
+    function calcMatchScore(orig, alt) {
+      let earned = 0, possible = 0, cap70 = false;
+      if (orig.gaugeSts10cm && alt.gaugeSts10cm) {
+        possible += 40;
+        const diff = Math.abs(orig.gaugeSts10cm - alt.gaugeSts10cm) / orig.gaugeSts10cm;
+        if (diff <= 0.05) earned += 40;
+        else if (diff <= 0.10) earned += 20;
+        else cap70 = true;
+      }
+      if (orig.gaugeRows10cm && alt.gaugeRows10cm) {
+        possible += 10;
+        const diff = Math.abs(orig.gaugeRows10cm - alt.gaugeRows10cm) / orig.gaugeRows10cm;
+        if (diff <= 0.10) earned += 10;
+        else earned += Math.max(0, Math.round(10 * (1 - (diff - 0.10) / 0.20)));
+      }
+      const origMG = orig.lengthM && orig.weightG ? orig.lengthM / orig.weightG : null;
+      const altMG = alt.lengthM && alt.weightG ? alt.lengthM / alt.weightG : (alt.mPerG ?? null);
+      if (origMG && altMG) {
+        possible += 25;
+        const diff = Math.abs(origMG - altMG) / origMG;
+        if (diff <= 0.10) earned += 25;
+        else if (diff >= 0.30) earned += 0;
+        else earned += Math.round(25 * (1 - (diff - 0.10) / 0.20));
+      }
+      const fs = fiberScore(orig.fiberGroup, alt.fiberGroup);
+      earned += fs.score; possible += fs.max;
+      const ns = needleScore(orig.needleMm, alt.needleMm);
+      earned += ns.score; possible += ns.max;
+      if (!possible) return null;
+      let score = Math.round((earned / possible) * 100);
+      if (cap70) score = Math.min(score, 70);
+      let label = "사이즈 조정 각오하세요", cls = "score-lo";
+      if (score >= 85) { label = "거의 그대로 떠도 돼요"; cls = "score-hi"; }
+      else if (score >= 70) { label = "스와치 꼭 떠보세요"; cls = "score-mid"; }
+      return { score, label, cls, cap70 };
+    }
+    function calcNeed(totalLenM, ballM, ballG, unitPrice, strandCount) {
+      if (!ballM || ballM <= 0) return null;
+      const effLen = totalLenM * strandCount;
+      const balls = Math.ceil(effLen / ballM);
+      const totalG = ballG ? balls * ballG : null;
+      const totalCost = unitPrice !== null && unitPrice >= 0 ? balls * unitPrice : null;
+      const per100m = unitPrice !== null && ballM > 0 ? Math.round((unitPrice / ballM) * 100) : null;
+      const leftoverM = balls * ballM - effLen;
+      return { balls, totalG, totalCost, per100m, leftoverM, effLen };
+    }
+
+    // OCR local extraction
+    function parseOcrText(raw) {
+      const m = raw.match(/(\d{2,4})\s*m\b/i);
+      const g = raw.match(/(\d{2,4})\s*g\b/i);
+      const balls = raw.match(/(\d{1,2})\s*(?:볼|타래|balls?)/i);
+      const sts = raw.match(/(\d{1,2}(?:\.\d+)?)\s*코/);
+      const matchedYarn = yarns.find(y =>
+        raw.toLowerCase().includes(y.name.toLowerCase()) ||
+        (y.nameKo && raw.includes(y.nameKo))
+      );
+      return {
+        yarn: matchedYarn || null,
+        lengthM: m ? Number(m[1]) : null,
+        weightG: g ? Number(g[1]) : null,
+        balls: balls ? Number(balls[1]) : null,
+        gaugeSts: sts ? Number(sts[1]) : null,
+      };
+    }
+
+    document.getElementById("ocrInput").addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const status = document.getElementById("ocrStatus");
+      const chips = document.getElementById("ocrChips");
+      chips.innerHTML = "";
+      status.textContent = "기기 안에서 글자 읽는 중... (서버 전송 없음)";
+      try {
+        if (!window.Tesseract) throw new Error("OCR 엔진 로드 중");
+        const res = await window.Tesseract.recognize(file, "kor+eng");
+        const parsed = parseOcrText(res.data.text || "");
+        const items = [];
+        if (parsed.yarn) items.push({ label: `실 이름: ${parsed.yarn.brand} ${parsed.yarn.name}`, apply: () => applyOrigYarn(parsed.yarn) });
+        if (parsed.balls) items.push({ label: `볼 수: ${parsed.balls}볼`, apply: () => { document.getElementById("origBalls").value = parsed.balls; render(); } });
+        if (parsed.lengthM) items.push({ label: `길이(m): ${parsed.lengthM}m`, apply: () => { document.getElementById("origM").value = parsed.lengthM; render(); } });
+        if (parsed.weightG) items.push({ label: `무게(g): ${parsed.weightG}g`, apply: () => { document.getElementById("origG").value = parsed.weightG; render(); } });
+        if (parsed.gaugeSts) items.push({ label: `게이지: ${parsed.gaugeSts}코`, apply: () => { document.getElementById("origGauge").value = parsed.gaugeSts; render(); } });
+
+        if (!items.length) {
+          status.textContent = "숫자를 또렷하게 읽지 못했어요. 표 부분만 다시 잘라 올리거나, 검색으로 골라주세요.";
+          return;
+        }
+        status.textContent = "이렇게 읽었어요. 맞는지 확인해주세요";
+        items.forEach(it => {
+          const b = document.createElement("button");
+          b.type = "button"; b.className = "chip"; b.textContent = it.label + " ✓";
+          b.addEventListener("click", () => { it.apply(); b.style.borderColor = "var(--green)"; b.style.color = "var(--green)"; });
+          chips.appendChild(b);
+        });
+        const applyBtn = document.createElement("button");
+        applyBtn.type = "button";
+        applyBtn.className = "chip";
+        applyBtn.style.cssText = "background:var(--accent);color:#fff;border-color:var(--accent);";
+        applyBtn.textContent = "이대로 채우기";
+        applyBtn.addEventListener("click", () => { items.forEach(it => it.apply()); status.textContent = "입력칸에 반영했어요. 다른 값이 있으면 수정해 주세요."; });
+        chips.appendChild(applyBtn);
+        const searchLink = document.createElement("button");
+        searchLink.type = "button";
+        searchLink.className = "chip";
+        searchLink.style.cssText = "border:none;background:transparent;color:var(--muted);text-decoration:underline;";
+        searchLink.textContent = "직접 검색해서 고를게요";
+        searchLink.addEventListener("click", () => { document.getElementById("yarnSearch").focus(); });
+        chips.appendChild(searchLink);
+      } catch (err) {
+        status.textContent = "숫자를 또렷하게 읽지 못했어요. 표 부분만 다시 잘라 올리거나, 검색으로 골라주세요.";
+      }
+    });
+
+    function applyOrigYarn(y) {
+      selectedOrig = y;
+      document.getElementById("origName").value = `${y.brand} · ${y.name}`;
+      if (y.lengthM) document.getElementById("origM").value = y.lengthM;
+      if (y.weightG) document.getElementById("origG").value = y.weightG;
+      if (y.gaugeSts10cm) document.getElementById("origGauge").value = y.gaugeSts10cm;
+      if (y.priceKrw) document.getElementById("origPrice").value = y.priceKrw;
+      document.getElementById("searchResults").classList.add("hidden");
+      document.getElementById("yarnSearch").value = "";
+      render();
+    }
+
+    function updateSearch(q) {
+      const box = document.getElementById("searchResults");
+      const term = q.trim().toLowerCase();
+      if (!term) { box.classList.add("hidden"); return; }
+      const hits = yarns.filter(y =>
+        `${y.brand} ${y.name} ${y.nameKo || ""} ${y.daisoCode || ""}`.toLowerCase().includes(term)
+      ).slice(0, 8);
+      if (!hits.length) {
+        box.innerHTML = `<div class="search-item" style="color:var(--muted);">검색 결과 없음 · 아래 입력칸에 직접 입력해 주세요.</div>`;
+        box.classList.remove("hidden");
+        return;
+      }
+      box.innerHTML = "";
+      hits.forEach(y => {
+        const div = document.createElement("div");
+        div.className = "search-item";
+        div.innerHTML = `<strong>${y.brand} · ${y.name}</strong> <span style="color:var(--muted);">(${y.weightG ?? "-"}g / ${y.lengthM ?? "m 미표기"}m · ${y.gaugeSts10cm ?? "-"}코)</span>`;
+        div.addEventListener("click", () => applyOrigYarn(y));
+        box.appendChild(div);
+      });
+      box.classList.remove("hidden");
+    }
+
+    function renderPrompt() {
+      const item = document.getElementById("spItem").value.trim() || "뜨개 작품";
+      const s1 = document.getElementById("spSize1").value.trim() || "-";
+      const s2 = document.getElementById("spSize2").value.trim() || "-";
+      const target = document.getElementById("spTarget").value.trim() || "-";
+      const gauge = document.getElementById("spGauge").value.trim() || "-";
+      const repeat = document.getElementById("spRepeat").value.trim() || "없음";
+      const yarn = document.getElementById("spYarn").value.trim() || "-";
+      const felt = document.getElementById("spFelt").value.trim();
+      const feltRule = felt
+        ? `⑤ 펠팅 작품이니 수축률 ${felt}%를 반영해 펠팅 전 치수를 따로 알려줘`
+        : `⑤ 펠팅 여부 해당 없음(필요 시 세탁 수축만 참고 언급)`;
+
+      const text = `너는 뜨개 사이즈 계산 도우미야. 아래 정보로 새 사이즈의 코수·단수 조정표만 계산해줘.
+규칙: ① 도안 원문은 복제하지 마 ② 무늬 반복 단위(${repeat})를 지켜 반올림해 ③ 게이지 기준으로 치수를 코·단으로 환산하고 계산 과정을 보여줘 ④ 실 소요량은 면적 비율로 추정해줘 ${feltRule} ⑥ 애매한 부분은 단정하지 말고 확인할 점을 적어줘.
+- 작품: ${item}
+- 기존 사이즈: ${s1} / ${s2}
+- 만들고 싶은 사이즈: ${target}
+- 내 게이지: 10cm에 ${gauge}
+- 무늬 반복: ${repeat}
+- 사용할 실: ${yarn}`;
+      document.getElementById("promptOut").textContent = text;
+    }
+
+    document.getElementById("copyPromptBtn").addEventListener("click", async () => {
+      const text = document.getElementById("promptOut").textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        document.getElementById("copyMsg").textContent = "복사됐어요! 쓰는 AI에 그대로 붙여넣으세요.";
+      } catch {
+        document.getElementById("copyMsg").textContent = "길게 눌러 복사해 주세요.";
+      }
+    });
+
+    async function init() {
+      const res = await fetch("./yarns.json");
+      const data = await res.json();
+      yarns = data.yarns;
+      selectedOrig = yarns.find(y => y.tier === "original") || {};
+
+      const daisoSel = document.getElementById("daisoSelect");
+      yarns.filter(y => y.isDaiso).forEach(y => {
+        const opt = document.createElement("option");
+        opt.value = y.id;
+        opt.textContent = `${y.name} (${y.weightG}g · ${y.gaugeSts10cm ?? "-"}코 · ${y.daisoCode})`;
+        daisoSel.appendChild(opt);
+      });
+
+      document.getElementById("yarnSearch").addEventListener("input", e => updateSearch(e.target.value));
+      document.addEventListener("click", e => {
+        if (!e.target.closest(".search-wrap")) document.getElementById("searchResults").classList.add("hidden");
+      });
+
+      daisoSel.addEventListener("change", () => {
+        const y = yarns.find(x => x.id === daisoSel.value);
+        if (!y) return;
+        document.getElementById("daisoM").value = y.lengthM ?? "";
+        if (y.priceKrw) document.getElementById("daisoPrice").value = y.priceKrw;
+        render();
+      });
+
+      document.querySelectorAll("#tab-yarn input").forEach(el => {
+        if (el.id !== "yarnSearch" && el.id !== "ocrInput") el.addEventListener("input", render);
+      });
+      document.querySelectorAll("#tab-size input").forEach(el => el.addEventListener("input", renderPrompt));
+
+      document.querySelectorAll("#bufferSeg button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#bufferSeg button").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          bufferRate = parseFloat(btn.dataset.val);
+          render();
+        });
+      });
+      document.querySelectorAll("#strandSeg button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#strandSeg button").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          strands = parseInt(btn.dataset.val, 10);
+          render();
+        });
+      });
+
+      render();
+      renderPrompt();
+    }
+
+    function scoreBadge(res) {
+      if (!res) return "";
+      return `<span class="score-pill ${res.cls}">${res.score}점 · ${res.label}</span>`;
+    }
+
+    function render() {
+      const origBalls = parseFloat(document.getElementById("origBalls").value) || 0;
+      const origM = parseFloat(document.getElementById("origM").value) || 0;
+      const origG = parseFloat(document.getElementById("origG").value) || 0;
+      const origGauge = parseFloat(document.getElementById("origGauge").value) || null;
+      const origPrice = parseFloat(document.getElementById("origPrice").value);
+      const origSpec = { ...selectedOrig, lengthM: origM, weightG: origG, gaugeSts10cm: origGauge };
+
+      const baseLen = origBalls * origM;
+      const needLen = baseLen * (1 + bufferRate);
+      const origCalc = calcNeed(needLen, origM, origG, isNaN(origPrice) ? null : origPrice, 1);
+
+      const krM = parseFloat(document.getElementById("krM").value) || 0;
+      const krG = parseFloat(document.getElementById("krG").value) || 0;
+      const krPrice = parseFloat(document.getElementById("krPrice").value);
+      const krGauge = parseFloat(document.getElementById("krGauge").value) || null;
+      const krCalc = calcNeed(needLen, krM, krG, isNaN(krPrice) ? null : krPrice, strands);
+      const krScore = calcMatchScore(origSpec, {
+        lengthM: krM, weightG: krG, gaugeSts10cm: krGauge, fiberGroup: "wool_blend", needleMm: selectedOrig.needleMm
+      });
+
+      const daisoSel = yarns.find(x => x.id === document.getElementById("daisoSelect").value) || {};
+      const daisoM = parseFloat(document.getElementById("daisoM").value);
+      const daisoPrice = parseFloat(document.getElementById("daisoPrice").value);
+      const daisoCalc = !isNaN(daisoM) && daisoM > 0
+        ? calcNeed(needLen, daisoM, daisoSel.weightG ?? null, isNaN(daisoPrice) ? null : daisoPrice, strands)
+        : null;
+      const daisoScore = calcMatchScore(origSpec, { ...daisoSel, lengthM: !isNaN(daisoM) && daisoM > 0 ? daisoM : null });
+
+      let widthWarn = "";
+      if (origGauge && daisoSel.gaugeSts10cm) {
+        const diffPct = Math.round(((origGauge / daisoSel.gaugeSts10cm) - 1) * 100);
+        if (Math.abs(diffPct) >= 10) widthWarn = `같은 코수로 뜨면 폭이 약 ${diffPct > 0 ? "+" : ""}${diffPct}% 달라져요`;
+      }
+      const fiberWarn = selectedOrig.fiberGroup && daisoSel.fiberGroup && selectedOrig.fiberGroup !== daisoSel.fiberGroup
+        ? "소재가 달라 완성 느낌은 다를 수 있어요" : "";
+
+      const headline = document.getElementById("headline");
+      if (origCalc?.totalCost && daisoCalc?.totalCost) {
+        const save = origCalc.totalCost - daisoCalc.totalCost;
+        headline.textContent = `${fmt(save)}원 아껴요 (${Math.round((save / origCalc.totalCost) * 100)}% 절약) · 원작 ${fmt(origCalc.totalCost)}원 → 다이소 ${fmt(daisoCalc.totalCost)}원`;
+      } else if (origCalc?.totalCost && krCalc?.totalCost) {
+        const save = origCalc.totalCost - krCalc.totalCost;
+        headline.textContent = `${fmt(save)}원 아껴요 (${Math.round((save / origCalc.totalCost) * 100)}% 절약) · 원작 ${fmt(origCalc.totalCost)}원 → 국내 가성비 ${fmt(krCalc.totalCost)}원`;
+      } else {
+        headline.textContent = `필요 총 길이(여유 ${Math.round(bufferRate * 100)}% 포함): ${fmt(Math.round(needLen))}m`;
+      }
+
+      const cards = document.getElementById("cards");
+      cards.innerHTML = "";
+
+      cards.innerHTML += `
+        <article class="cmp">
+          <div class="cmp-top"><span class="tier-tag">원작 그대로</span><span>${origGauge ? origGauge + "코" : "-"}</span></div>
+          <div class="price">${origCalc?.totalCost != null ? fmt(origCalc.totalCost) + "원" : "가격 입력"}</div>
+          <div class="unit100">100m당 ${origCalc?.per100m != null ? fmt(origCalc.per100m) + "원" : "-"}</div>
+          <span class="score-pill score-hi">100점 · 기준 실</span>
+          <div class="pros">${fiberPros(selectedOrig.fiberGroup, false, origG)}</div>
+          <div class="kpi">필요 볼 수: <strong>${origCalc?.balls ?? "-"}볼</strong><br>총 무게: <strong>${origCalc?.totalG ? fmt(origCalc.totalG) + "g" : "-"}</strong></div>
+          <details><summary>계산 근거 보기</summary>기본 ${fmt(Math.round(baseLen))}m × (1+${Math.round(bufferRate * 100)}%) = ${fmt(Math.round(needLen))}m → ÷ ${origM}m 올림 = ${origCalc?.balls}볼 (남는 양 ${fmt(Math.round(origCalc?.leftoverM ?? 0))}m)</details>
+        </article>`;
+
+      const krSave = origCalc?.totalCost && krCalc?.totalCost ? origCalc.totalCost - krCalc.totalCost : null;
+      cards.innerHTML += `
+        <article class="cmp">
+          <div class="cmp-top"><span class="tier-tag kr">국내 가성비로</span><span>${strands}가닥</span></div>
+          <div class="price">${krCalc?.totalCost != null ? fmt(krCalc.totalCost) + "원" : "가격 입력"}</div>
+          <div class="unit100">100m당 ${krCalc?.per100m != null ? fmt(krCalc.per100m) + "원" : "-"}</div>
+          <div class="save">${krSave != null ? `${fmt(krSave)}원 아껴요 (${Math.round((krSave / origCalc.totalCost) * 100)}% 절약)` : "원작실 가격 입력 시 절약액 표시"}</div>
+          ${scoreBadge(krScore)}
+          <div class="pros">${fiberPros("wool_blend", false, krG)}</div>
+          <div class="kpi">필요 볼 수: <strong>${krCalc?.balls ?? "-"}볼</strong><br>총 무게: <strong>${krCalc?.totalG ? fmt(krCalc.totalG) + "g" : "-"}</strong></div>
+          <details><summary>계산 근거 보기</summary>필요 ${fmt(Math.round(needLen))}m × ${strands}가닥 ÷ ${krM}m 올림 = ${krCalc?.balls}볼 (남는 양 ${fmt(Math.round(krCalc?.leftoverM ?? 0))}m)</details>
+        </article>`;
+
+      const dSave = origCalc?.totalCost && daisoCalc?.totalCost ? origCalc.totalCost - daisoCalc.totalCost : null;
+      cards.innerHTML += `
+        <article class="cmp highlight">
+          <div class="cmp-top"><span class="tier-tag daiso">다이소로 절약</span><span>${daisoSel.gaugeSts10cm ? daisoSel.gaugeSts10cm + "코" : "-"}</span></div>
+          <div class="price">${daisoCalc?.totalCost != null ? fmt(daisoCalc.totalCost) + "원" : "라벨 m 입력 필요"}</div>
+          <div class="unit100">100m당 ${daisoCalc?.per100m != null ? fmt(daisoCalc.per100m) + "원" : "-"}</div>
+          <div class="save">${dSave != null ? `${fmt(dSave)}원 아껴요 (${Math.round((dSave / origCalc.totalCost) * 100)}% 절약)` : "라벨에 적힌 길이를 넣어주세요"}</div>
+          ${scoreBadge(daisoScore)}
+          <div class="pros">${fiberPros(daisoSel.fiberGroup, true, daisoSel.weightG)}</div>
+          <div class="kpi">필요 볼 수: <strong>${daisoCalc?.balls ?? "-"}볼</strong><br>품번: <strong>${daisoSel.daisoCode ?? "-"}</strong></div>
+          ${!daisoCalc ? `<div class="warn-box">다이소몰에 1볼 길이(m) 표기가 없어 추정하지 않습니다. 라벨에 적힌 길이를 넣어주세요.</div>` : ""}
+          ${widthWarn ? `<div class="warn-box">${widthWarn}</div>` : ""}
+          ${fiberWarn ? `<div class="warn-box">${fiberWarn}</div>` : ""}
+          ${daisoCalc ? `<details><summary>계산 근거 보기</summary>필요 ${fmt(Math.round(needLen))}m × ${strands}가닥 ÷ ${daisoM}m 올림 = ${daisoCalc.balls}볼 (남는 양 ${fmt(Math.round(daisoCalc.leftoverM))}m)</details>` : ""}
+        </article>`;
+    }
+
+    init();
+  </script>
+</body>
+</html>
