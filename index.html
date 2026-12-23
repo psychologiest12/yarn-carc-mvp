@@ -457,6 +457,7 @@
       </details>
 
       <h2 class="result-h2" id="resultAnchor">3. 한눈에 절약 비교</h2>
+      <p style="font-size:13px;color:var(--muted);margin:-6px 0 12px;">※ <strong>일치도 점수</strong>: 원작실과 게이지·두께(m/g)·소재·바늘이 얼마나 비슷한지 100점 만점으로 계산한 점수예요(가격 제외).</p>
       <div class="empty-state" id="compareEmpty">
         <p>아직 원작실을 고르지 않았어요.<br>위에서 <strong>📷 사진으로 채우기</strong> · <strong>✍ 직접 입력</strong> · <strong>🔍 실 목록에서 고르기</strong> 중 하나를 쓰면<br>원작 그대로 · 국내 가성비 · 다이소 3가지를 비교해 드려요.</p>
         <button type="button" class="btn-ghost" id="sampleBtn">예시로 먼저 둘러보기 (Sandnes Sunday 8볼)</button>
@@ -486,46 +487,46 @@
       <section class="panel">
         <h2>도안에 없는 사이즈 계산 질문 만들기</h2>
         <p class="sub" style="margin-bottom:12px;">
-          저작권 보호를 위해 <strong>도안 업로드 칸은 두지 않습니다.</strong> 숫자만 채워 본인 ChatGPT·Claude에 복붙하세요 (개인 제작 참고용, 변형 도안 재배포·판매 금지).
+          저작권 보호를 위해 <strong>도안 업로드 칸은 두지 않습니다.</strong> 숫자만 채워 본인 ChatGPT·Claude에 붙여넣어 주세요 (개인 제작 참고용, 변형 도안 재배포·판매 금지).
         </p>
         <div class="grid2">
           <div>
             <label for="spItem">작품 이름</label>
-            <input id="spItem" value="펠팅 호보백" />
+            <input id="spItem" placeholder="예: 펠팅 호보백" />
           </div>
           <div>
             <label for="spRepeat">무늬 반복 단위 (없으면 '없음')</label>
-            <input id="spRepeat" value="없음" />
+            <input id="spRepeat" placeholder="예: 없음" />
           </div>
         </div>
         <div class="grid2" style="margin-top:10px;">
           <div>
             <label for="spSize1">기존 사이즈 1 (가로/세로/시작코)</label>
-            <input id="spSize1" value="S 가로 22cm 세로 26cm, 시작코 48코" />
+            <input id="spSize1" placeholder="예: S 가로 22cm 세로 26cm, 시작코 48코" />
           </div>
           <div>
             <label for="spSize2">기존 사이즈 2 (가로/세로/시작코)</label>
-            <input id="spSize2" value="L 가로 34cm 세로 38cm, 시작코 72코" />
+            <input id="spSize2" placeholder="예: L 가로 34cm 세로 38cm, 시작코 72코" />
           </div>
         </div>
         <div class="grid2" style="margin-top:10px;">
           <div>
             <label for="spTarget">만들고 싶은 목표 사이즈</label>
-            <input id="spTarget" value="M 가로 28cm 세로 32cm" />
+            <input id="spTarget" placeholder="예: M 가로 28cm 세로 32cm" />
           </div>
           <div>
             <label for="spGauge">내 게이지 (10cm 코수/단수)</label>
-            <input id="spGauge" value="18코 24단" />
+            <input id="spGauge" placeholder="예: 18코 24단" />
           </div>
         </div>
         <div class="grid2" style="margin-top:10px;">
           <div>
             <label for="spYarn">사용할 실 (1볼 g / m)</label>
-            <input id="spYarn" value="100% 울 50g 100m" />
+            <input id="spYarn" placeholder="예: 100% 울 50g 100m" />
           </div>
           <div>
             <label for="spFelt">펠팅 수축률 % (펠팅 없으면 빈칸)</label>
-            <input id="spFelt" type="number" inputmode="numeric" min="0" max="60" value="20" placeholder="예: 20" />
+            <input id="spFelt" type="number" inputmode="numeric" min="0" max="60" placeholder="예: 20" />
           </div>
         </div>
         <div class="prompt-out" id="promptOut"></div>
@@ -535,7 +536,7 @@
     </div>
 
     <footer>
-      데이터 기준: 제조사·판매처 공개 라벨 (2026-12-23 확인). 정보가 없는 값은 추정하지 않으며, 가격은 일치도 점수에서 제외하고 절약액·100m당 가격으로 따로 보여드려요.
+      데이터 기준: 제조사·판매처 공개 라벨 (2026-12-23 확인). 정보가 없는 값은 추정하지 않으며, 가격은 실이 얼마나 비슷한지 점수에서 제외하고 절약액·100m당 가격으로 따로 보여드려요.
     </footer>
   </div>
 
