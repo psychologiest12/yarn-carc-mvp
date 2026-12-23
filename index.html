@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>원작실, 꼭 그걸로 떠야 할까요? · 대체실·사이즈 계산기 v4</title>
+  <title>원작실, 꼭 그걸로 떠야 할까요? · 대체실 계산기</title>
   <style>
     :root {
       --bg: #faf7f2;
@@ -304,14 +304,14 @@
 <body>
   <div class="wrap">
     <header>
-      <div class="badge">v4 · 검색 먼저 · 캡처 인식 상태표시 · 100점 일치도 · 사이즈 프롬프트</div>
+      <div class="badge">원작실 · 국내 가성비 · 다이소 비교 계산</div>
       <h1>원작실, 꼭 그걸로 떠야 할까요?</h1>
       <p class="sub">도안 실을 검색하거나 소요량 캡처를 올리면 국내 가성비·다이소 실로 몇 볼, 얼마인지 계산해 드려요.</p>
     </header>
 
     <div class="tabs">
       <button class="tab-btn active" data-tab="yarn">🧶 대체실·절약 계산</button>
-      <button class="tab-btn" data-tab="size">📐 사이즈 프롬프트</button>
+      <button class="tab-btn" data-tab="size">📐 사이즈 계산</button>
     </div>
 
     <!-- TAB 1: YARN SUBSTITUTE -->
@@ -404,7 +404,7 @@
         </details>
 
         <div class="db-search" id="dbSearch">
-          <label for="yarnSearch" class="db-label">🔍 또는 DB에서 고르기 <span class="db-count">내장 22종</span></label>
+          <label for="yarnSearch" class="db-label">🔍 또는 실 목록에서 고르기 <span class="db-count">22종</span></label>
           <div class="search-wrap">
             <input id="yarnSearch" type="search" inputmode="search" placeholder="브랜드·실 이름 검색 (예: Sandnes, 선데이, 다이소)" autocomplete="off" aria-label="원작실 검색" />
             <div id="searchResults" class="search-results hidden" role="listbox"></div>
@@ -458,7 +458,7 @@
 
       <h2 class="result-h2" id="resultAnchor">3. 한눈에 절약 비교</h2>
       <div class="empty-state" id="compareEmpty">
-        <p>아직 원작실을 고르지 않았어요.<br>위에서 <strong>📷 사진으로 채우기</strong> · <strong>✍ 직접 입력</strong> · <strong>🔍 DB에서 고르기</strong> 중 하나를 쓰면<br>원작 그대로 · 국내 가성비 · 다이소 3가지를 비교해 드려요.</p>
+        <p>아직 원작실을 고르지 않았어요.<br>위에서 <strong>📷 사진으로 채우기</strong> · <strong>✍ 직접 입력</strong> · <strong>🔍 실 목록에서 고르기</strong> 중 하나를 쓰면<br>원작 그대로 · 국내 가성비 · 다이소 3가지를 비교해 드려요.</p>
         <button type="button" class="btn-ghost" id="sampleBtn">예시로 먼저 둘러보기 (Sandnes Sunday 8볼)</button>
       </div>
       <div class="empty-state hidden" id="compareIncomplete">
@@ -484,7 +484,7 @@
     <!-- TAB 2: SIZE PROMPT GENERATOR -->
     <div id="tab-size" class="hidden">
       <section class="panel">
-        <h2>도안에 없는 사이즈, AI 계산 프롬프트 생성기</h2>
+        <h2>도안에 없는 사이즈 계산 질문 만들기</h2>
         <p class="sub" style="margin-bottom:12px;">
           저작권 보호를 위해 <strong>도안 업로드 칸은 두지 않습니다.</strong> 숫자만 채워 본인 ChatGPT·Claude에 복붙하세요 (개인 제작 참고용, 변형 도안 재배포·판매 금지).
         </p>
@@ -529,13 +529,13 @@
           </div>
         </div>
         <div class="prompt-out" id="promptOut"></div>
-        <button class="btn-primary" id="copyPromptBtn">📋 프롬프트 복사하기</button>
+        <button class="btn-primary" id="copyPromptBtn">📋 질문 복사하기</button>
         <div id="copyMsg" style="font-size:12px;color:var(--green);margin-top:6px;text-align:center;"></div>
       </section>
     </div>
 
     <footer>
-      데이터 기준: yarns.json (제조사·판매처 공개 라벨 · 2026-12-23 확인). 정보가 없는 값은 추정하지 않으며, 가격은 일치도 점수에서 제외하고 절약액·100m당 가격으로 따로 보여드려요.
+      데이터 기준: 제조사·판매처 공개 라벨 (2026-12-23 확인). 정보가 없는 값은 추정하지 않으며, 가격은 일치도 점수에서 제외하고 절약액·100m당 가격으로 따로 보여드려요.
     </footer>
   </div>
 
@@ -1133,7 +1133,7 @@
           await terminateOcrWorker();
           showOcrFailure("인식 시간이 너무 오래 걸려 중단했어요. 다시 올리거나 ‘직접 입력’으로 계속해 주세요.");
         } else if (!window.Tesseract) {
-          showOcrFailure("인식 엔진을 불러오지 못했어요(인터넷 연결 확인). ‘직접 입력’으로 계속할 수 있어요.");
+          showOcrFailure("사진 읽기를 시작하지 못했어요(인터넷 연결 확인). ‘직접 입력’으로 계속할 수 있어요.");
         } else {
           await terminateOcrWorker();
           showOcrFailure("글자를 읽는 중 문제가 생겼어요. ‘다시 올리기’를 눌러보거나 ‘직접 입력’을 이용해 주세요.");
