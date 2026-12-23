@@ -162,6 +162,11 @@
     .kr-fields { display: grid; grid-template-columns: 1fr 1fr 1.2fr 0.9fr; gap: 6px; }
     .kr-fields label { font-size: 11px; margin-bottom: 3px; }
     @media (max-width: 600px) { .kr-fields { grid-template-columns: 1fr 1fr; } }
+    .gauge-row { display: flex; gap: 6px; align-items: center; }
+    .gauge-row > input { flex: 1; }
+    .gauge-basis { display: flex; align-items: center; gap: 4px; flex: 0 0 auto; }
+    .gauge-basis input { width: 64px; text-align: center; }
+    .gauge-basis span { font-size: 12px; color: var(--muted); white-space: nowrap; }
 
     .seg { display: flex; gap: 6px; flex-wrap: wrap; }
     .seg button {
@@ -331,8 +336,15 @@
           </div>
           <div class="grid2" style="margin-top:10px;">
             <div>
-              <label for="origGauge">도안 게이지 (10cm 코수)</label>
-              <input id="origGauge" type="number" inputmode="decimal" min="1" step="0.5" value="28" />
+              <label for="origGauge">도안 게이지 코수 (사진에 적힌 숫자 그대로)</label>
+              <div class="gauge-row">
+                <input id="origGauge" type="number" inputmode="decimal" min="1" step="0.5" value="28" aria-label="도안 게이지 코수" />
+                <div class="gauge-basis">
+                  <input id="origGaugeBasis" type="number" inputmode="decimal" min="1" max="30" step="1" value="10" list="gaugeBasisList" aria-label="게이지 기준 cm" />
+                  <span>cm 기준</span>
+                </div>
+              </div>
+              <datalist id="gaugeBasisList"><option value="10"></option><option value="5"></option></datalist>
             </div>
             <div>
               <label>여유율</label>
@@ -690,16 +702,11 @@
         if (gr) gaugeRows = Number(gr[1]);
       }
 
-      // 5-b. 5×5cm(5cm) 기준 게이지는 10×10cm 기준으로 ×2 환산
+      // 5-b. 게이지 기준 폭 감지 (5×5cm / 5cm) — 숫자는 환산하지 않고 사진 그대로 보존
       const isFiveBasis = /(?<![\d.])5\s*[x×X]\s*5\s*(?:cm|센)/i.test(cleanRaw)
         || /(?<![\d.])5\s*cm\s*(?:기준|사각|스와치|×|x)/i.test(cleanRaw)
         || /게\s*이\s*지[^\n]{0,16}(?<![\d.])5\s*(?:cm|×|x)/i.test(cleanRaw);
-      let gaugeBasis = "10x10";
-      if (isFiveBasis && (gaugeSts != null || gaugeRows != null)) {
-        if (gaugeSts != null) gaugeSts = Math.round(gaugeSts * 2 * 10) / 10;
-        if (gaugeRows != null) gaugeRows = Math.round(gaugeRows * 2 * 10) / 10;
-        gaugeBasis = "5x5";
-      }
+      const gaugeBasisCm = isFiveBasis ? 5 : 10;
 
       // 6. strands(합) & needle(mm)
       const strandMatch = gaugeScope.match(/(\d)\s*합/);
@@ -713,7 +720,7 @@
         balls: ballsMatch ? Number(ballsMatch[1]) : null,
         gaugeSts,
         gaugeRows,
-        gaugeBasis,
+        gaugeBasisCm,
         strands: strandMatch ? Number(strandMatch[1]) : null,
         needleMm: needleMatch ? needleMatch[1] + "mm" : null,
       };
@@ -825,12 +832,15 @@
       if (parsed.lengthM) items.push({ label: `길이 ${parsed.lengthM}m`, fields: ["origM"], apply: () => { document.getElementById("origM").value = parsed.lengthM; } });
       if (parsed.gaugeSts || parsed.gaugeRows) {
         const txt = [parsed.gaugeSts ? `${parsed.gaugeSts}코` : null, parsed.gaugeRows ? `${parsed.gaugeRows}단` : null].filter(Boolean).join(" × ");
-        const basisNote = parsed.gaugeBasis === "5x5" ? " (5×5cm → 10×10cm 환산)" : "";
+        const basisNote = parsed.gaugeBasisCm === 5 ? " · 5cm 기준 (사진 원문 그대로)" : "";
         items.push({
           label: `게이지 ${txt}${basisNote}`,
-          fields: parsed.gaugeSts ? ["origGauge"] : [],
+          fields: parsed.gaugeSts ? ["origGauge", "origGaugeBasis"] : [],
           apply: () => {
-            if (parsed.gaugeSts) document.getElementById("origGauge").value = parsed.gaugeSts;
+            if (parsed.gaugeSts) {
+              document.getElementById("origGauge").value = parsed.gaugeSts;
+              document.getElementById("origGaugeBasis").value = parsed.gaugeBasisCm;
+            }
             if (parsed.gaugeRows) selectedOrig = { ...selectedOrig, gaugeRows10cm: parsed.gaugeRows };
           },
         });
@@ -943,6 +953,7 @@
       if (y.lengthM) document.getElementById("origM").value = y.lengthM;
       if (y.weightG) document.getElementById("origG").value = y.weightG;
       if (y.gaugeSts10cm) document.getElementById("origGauge").value = y.gaugeSts10cm;
+      if (y.gaugeSts10cm) document.getElementById("origGaugeBasis").value = 10;
       if (y.priceKrw) document.getElementById("origPrice").value = y.priceKrw;
     }
 
@@ -952,7 +963,7 @@
       document.getElementById("searchResults").classList.add("hidden");
       document.getElementById("yarnSearch").value = "";
       document.getElementById("origDetails").open = true;
-      flashFields(["origName", "origPrice", "origM", "origG", "origGauge"]);
+      flashFields(["origName", "origPrice", "origM", "origG", "origGauge", "origGaugeBasis"]);
       render();
       scrollToResults();
     }
@@ -1053,7 +1064,7 @@
       document.getElementById("origBalls").value = 8;
       hasSelection = true;
       document.getElementById("origDetails").open = true;
-      flashFields(["origName", "origPrice", "origM", "origG", "origGauge"]);
+      flashFields(["origName", "origPrice", "origM", "origG", "origGauge", "origGaugeBasis"]);
       render();
       scrollToResults();
     });
@@ -1068,9 +1079,12 @@
       const m = document.getElementById("origM").value;
       const g = document.getElementById("origG").value;
       const gauge = document.getElementById("origGauge").value;
+      const basisRaw = parseFloat(document.getElementById("origGaugeBasis").value);
+      const basis = basisRaw > 0 ? basisRaw : 10;
       const balls = document.getElementById("origBalls").value;
       const needle = selectedOrig.needleMm ? ` · 바늘 ${selectedOrig.needleMm}mm` : "";
-      s.textContent = `${name} · ${m}m · ${g}g · ${gauge}코${needle} · ${balls}볼 필요 (눌러서 수정)`;
+      const basisTxt = basis !== 10 ? ` (${basis}cm 기준)` : "";
+      s.textContent = `${name} · ${m}m · ${g}g · ${gauge}코${basisTxt}${needle} · ${balls}볼 필요 (눌러서 수정)`;
     }
 
     function updateAltSummary() {
@@ -1183,8 +1197,16 @@
       const origM = parseFloat(document.getElementById("origM").value) || 0;
       const origG = parseFloat(document.getElementById("origG").value) || 0;
       const origGauge = parseFloat(document.getElementById("origGauge").value) || null;
+      const origGaugeBasisRaw = parseFloat(document.getElementById("origGaugeBasis").value);
+      const origGaugeBasis = origGaugeBasisRaw > 0 ? origGaugeBasisRaw : 10;
+      const basisFactor = 10 / origGaugeBasis;
+      const origGauge10 = origGauge ? Math.round(origGauge * basisFactor * 10) / 10 : null;
+      const origRows10 = selectedOrig.gaugeRows10cm ? Math.round(selectedOrig.gaugeRows10cm * basisFactor * 10) / 10 : null;
       const origPrice = parseFloat(document.getElementById("origPrice").value);
-      const origSpec = { ...selectedOrig, lengthM: origM, weightG: origG, gaugeSts10cm: origGauge };
+      const origSpec = { ...selectedOrig, lengthM: origM, weightG: origG, gaugeSts10cm: origGauge10, gaugeRows10cm: origRows10 };
+      const origGaugeNote = origGaugeBasis !== 10
+        ? `${origGaugeBasis}cm 기준 ${origGauge ?? "-"}코${selectedOrig.gaugeRows10cm ? " × " + selectedOrig.gaugeRows10cm + "단" : ""} (사진 원문 그대로)`
+        : "";
 
       const baseLen = origBalls * origM;
       const needLen = baseLen * (1 + bufferRate);
@@ -1208,8 +1230,8 @@
       const daisoScore = calcMatchScore(origSpec, { ...daisoSel, lengthM: !isNaN(daisoM) && daisoM > 0 ? daisoM : null });
 
       let widthWarn = "";
-      if (origGauge && daisoSel.gaugeSts10cm) {
-        const diffPct = Math.round(((origGauge / daisoSel.gaugeSts10cm) - 1) * 100);
+      if (origGauge10 && daisoSel.gaugeSts10cm) {
+        const diffPct = Math.round(((origGauge10 / daisoSel.gaugeSts10cm) - 1) * 100);
         if (Math.abs(diffPct) >= 10) widthWarn = `같은 코수로 뜨면 폭이 약 ${diffPct > 0 ? "+" : ""}${diffPct}% 달라져요`;
       }
       const fiberWarn = selectedOrig.fiberGroup && daisoSel.fiberGroup && selectedOrig.fiberGroup !== daisoSel.fiberGroup
@@ -1232,9 +1254,10 @@
 
       cards.innerHTML += `
         <article class="cmp">
-          <div class="cmp-top"><span class="tier-tag">원작 그대로</span><span>${origGauge ? origGauge + "코" : "-"}</span></div>
+          <div class="cmp-top"><span class="tier-tag">원작 그대로</span><span>${origGauge ? origGauge + "코" + (origGaugeBasis !== 10 ? ` (${origGaugeBasis}cm)` : "") : "-"}</span></div>
           <div class="price">${origCalc?.totalCost != null ? fmt(origCalc.totalCost) + "원" : "가격 입력"}</div>
           <div class="unit100">100m당 ${origCalc?.per100m != null ? fmt(origCalc.per100m) + "원" : "-"}</div>
+          ${origGaugeNote ? `<div class="unit100">게이지 ${origGaugeNote}</div><div class="warn-box">일치도·폭 차이 비교만 10cm 기준 ${origGauge10}코로 환산해 계산했어요.</div>` : ""}
           <span class="score-pill score-hi">100점 · 기준 실</span>
           <div class="pros">${fiberPros(selectedOrig.fiberGroup, false, origG)}</div>
           <div class="kpi">필요 볼 수: <strong>${origCalc?.balls ?? "-"}볼</strong><br>총 무게: <strong>${origCalc?.totalG ? fmt(origCalc.totalG) + "g" : "-"}</strong></div>
