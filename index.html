@@ -1449,13 +1449,13 @@
 
     // Per-card source footer: link + domain/label + checked date, or '출처 정보 없음'
     function sourceUrlOf(y) {
-      const u = y && (y.sourceUrl || y.officialUrl || y.source);
+      const u = y && (y.source_url || y.sourceUrl || y.officialUrl || y.source);
       return typeof u === "string" && /^https?:\/\//i.test(u) ? u : "";
     }
     function sourceBlock(y) {
       const url = sourceUrlOf(y);
-      const label = (y && (y.sourceLabel || y.retailer || y.officialLabel)) || "";
-      const date = (y && (y.updatedAt || y.checkedAt)) || "";
+      const label = (y && (y.sourceLabel || y.source_type || y.retailer || y.officialLabel)) || "";
+      const date = (y && (y.updated_at || y.updatedAt || y.checkedAt)) || "";
       if (!url && !label && !date) return `<div class="src-line">출처 정보 없음</div>`;
       let host = "";
       if (url) { try { host = new URL(url).hostname.replace(/^www\./, ""); } catch (e) { host = ""; } }
