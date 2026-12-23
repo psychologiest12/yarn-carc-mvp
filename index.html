@@ -429,22 +429,76 @@
       return { balls, totalG, totalCost, per100m, leftoverM, effLen };
     }
 
-    // OCR local extraction
+    // OCR local extraction (real Korean knitting shop table parser)
     function parseOcrText(raw) {
-      const m = raw.match(/(\d{2,4})\s*m\b/i);
-      const g = raw.match(/(\d{2,4})\s*g\b/i);
-      const balls = raw.match(/(\d{1,2})\s*(?:볼|타래|balls?)/i);
-      const sts = raw.match(/(\d{1,2}(?:\.\d+)?)\s*코/);
+      const cleanRaw = raw.replace(/\u00a0/g, " ");
+      const lines = cleanRaw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+
+      // 1. 사용실 / 원작실 line
+      const yarnLine = lines.find(l => /(?:사용\s*실|원작\s*실|실\s*정보)/.test(l)) || "";
+      const yarnTarget = yarnLine || cleanRaw;
+
+      let yarnName = null;
+      if (yarnLine) {
+        let namePart = yarnLine.replace(/^.*?(?:사용\s*실|원작\s*실|실\s*정보)\s*[:\-|]?\s*/i, "");
+        namePart = namePart.replace(/[(\[（].*?[)\]）]/g, " ");
+        namePart = namePart.replace(/[=≒≈~]\s*\d+(?:\.\d+)?\s*[gm]\b.*$/i, " ");
+        namePart = namePart.replace(/\d+(?:\.\d+)?\s*(?:g|m|볼|타래|합)\b.*$/i, " ");
+        namePart = namePart.replace(/[,|/·]+$/g, "").replace(/\s+/g, " ").trim();
+        if (namePart.length >= 2) yarnName = namePart;
+      }
+
       const matchedYarn = yarns.find(y =>
-        raw.toLowerCase().includes(y.name.toLowerCase()) ||
-        (y.nameKo && raw.includes(y.nameKo))
+        cleanRaw.toLowerCase().includes(y.name.toLowerCase()) ||
+        (y.nameKo && cleanRaw.includes(y.nameKo)) ||
+        (yarnName && y.nameKo && (yarnName.includes(y.nameKo) || y.nameKo.includes(yarnName)))
       );
+
+      // 2. weight(g) / length(m) — prefer 사용실 line, ignore ±3g
+      const gMatch = yarnTarget.replace(/±\s*\d+(?:\.\d+)?\s*g/gi, "")
+        .match(/(?:[=≒≈]\s*)?(\d{2,4}(?:\.\d+)?)\s*g(?![a-zA-Z])/i)
+        || cleanRaw.replace(/±\s*\d+(?:\.\d+)?\s*g/gi, "")
+        .match(/(\d{2,4}(?:\.\d+)?)\s*g(?![a-zA-Z])/i);
+      const mMatch = yarnTarget.match(/(\d{2,4}(?:\.\d+)?)\s*m(?![a-zA-Z])/i)
+        || cleanRaw.match(/(\d{2,4}(?:\.\d+)?)\s*m(?![a-zA-Z])/i);
+
+      // 3. balls
+      const ballsMatch = yarnTarget.match(/(\d{1,2})\s*(?:볼|타래|balls?)/i)
+        || cleanRaw.match(/(\d{1,2})\s*(?:볼|타래|balls?)/i);
+
+      // 4. gauge sts x rows — prioritize '코 x 단' and 게이지 line; NEVER match '2코 고무뜨기'
+      const gaugeLine = lines.find(l => /게\s*이\s*지/.test(l)) || "";
+      let gaugeSts = null, gaugeRows = null;
+      const combo = (gaugeLine + "\n" + cleanRaw).match(/(\d{1,2}(?:\.\d+)?)\s*코\s*[×xX*·,/\s]+\s*(\d{1,2}(?:\.\d+)?)\s*단/);
+      if (combo) {
+        gaugeSts = Number(combo[1]);
+        gaugeRows = Number(combo[2]);
+      } else if (gaugeLine) {
+        const gs = gaugeLine.match(/(\d{1,2}(?:\.\d+)?)\s*코(?!\s*(?:고무|잡기|늘림|줄임|막음))/);
+        const gr = gaugeLine.match(/(\d{1,2}(?:\.\d+)?)\s*단/);
+        if (gs) gaugeSts = Number(gs[1]);
+        if (gr) gaugeRows = Number(gr[1]);
+      } else {
+        const gs = cleanRaw.match(/(\d{1,2}(?:\.\d+)?)\s*코(?!\s*(?:고무|잡기|늘림|줄임|막음))/);
+        const gr = cleanRaw.match(/(\d{1,2}(?:\.\d+)?)\s*단(?!\s*수)/);
+        if (gs) gaugeSts = Number(gs[1]);
+        if (gr) gaugeRows = Number(gr[1]);
+      }
+
+      // 5. strands(합) & needle(mm)
+      const strandMatch = (gaugeLine || cleanRaw).match(/(\d)\s*합/);
+      const needleMatch = (gaugeLine + "\n" + cleanRaw).match(/(\d(?:\.\d+)?)\s*mm/i);
+
       return {
         yarn: matchedYarn || null,
-        lengthM: m ? Number(m[1]) : null,
-        weightG: g ? Number(g[1]) : null,
-        balls: balls ? Number(balls[1]) : null,
-        gaugeSts: sts ? Number(sts[1]) : null,
+        yarnName,
+        lengthM: mMatch ? Number(mMatch[1]) : null,
+        weightG: gMatch ? Number(gMatch[1]) : null,
+        balls: ballsMatch ? Number(ballsMatch[1]) : null,
+        gaugeSts,
+        gaugeRows,
+        strands: strandMatch ? Number(strandMatch[1]) : null,
+        needleMm: needleMatch ? needleMatch[1] + "mm" : null,
       };
     }
 
@@ -460,11 +514,24 @@
         const res = await window.Tesseract.recognize(file, "kor+eng");
         const parsed = parseOcrText(res.data.text || "");
         const items = [];
-        if (parsed.yarn) items.push({ label: `실 이름: ${parsed.yarn.brand} ${parsed.yarn.name}`, apply: () => applyOrigYarn(parsed.yarn) });
+        if (parsed.yarn) {
+          items.push({ label: `실 이름: ${parsed.yarn.brand} ${parsed.yarn.name}`, apply: () => applyOrigYarn(parsed.yarn) });
+        } else if (parsed.yarnName) {
+          items.push({
+            label: `실 이름: ${parsed.yarnName}`,
+            apply: () => {
+              selectedOrig = { name: parsed.yarnName, needleMm: parsed.needleMm || null, gaugeRows10cm: parsed.gaugeRows || null };
+              document.getElementById("origName").value = parsed.yarnName;
+              render();
+            }
+          });
+        }
         if (parsed.balls) items.push({ label: `볼 수: ${parsed.balls}볼`, apply: () => { document.getElementById("origBalls").value = parsed.balls; render(); } });
-        if (parsed.lengthM) items.push({ label: `길이(m): ${parsed.lengthM}m`, apply: () => { document.getElementById("origM").value = parsed.lengthM; render(); } });
         if (parsed.weightG) items.push({ label: `무게(g): ${parsed.weightG}g`, apply: () => { document.getElementById("origG").value = parsed.weightG; render(); } });
-        if (parsed.gaugeSts) items.push({ label: `게이지: ${parsed.gaugeSts}코`, apply: () => { document.getElementById("origGauge").value = parsed.gaugeSts; render(); } });
+        if (parsed.lengthM) items.push({ label: `길이(m): ${parsed.lengthM}m`, apply: () => { document.getElementById("origM").value = parsed.lengthM; render(); } });
+        if (parsed.gaugeSts) items.push({ label: `게이지 코수: ${parsed.gaugeSts}코`, apply: () => { document.getElementById("origGauge").value = parsed.gaugeSts; render(); } });
+        if (parsed.gaugeRows) items.push({ label: `게이지 단수: ${parsed.gaugeRows}단`, apply: () => { selectedOrig = { ...selectedOrig, gaugeRows10cm: parsed.gaugeRows }; render(); } });
+        if (parsed.needleMm) items.push({ label: `바늘: ${parsed.needleMm}`, apply: () => { selectedOrig = { ...selectedOrig, needleMm: parsed.needleMm }; render(); } });
 
         if (!items.length) {
           status.textContent = "숫자를 또렷하게 읽지 못했어요. 표 부분만 다시 잘라 올리거나, 검색으로 골라주세요.";
@@ -491,6 +558,10 @@
         searchLink.textContent = "직접 검색해서 고를게요";
         searchLink.addEventListener("click", () => { document.getElementById("yarnSearch").focus(); });
         chips.appendChild(searchLink);
+        const dbg = document.createElement("details");
+        dbg.style.cssText = "width:100%;margin-top:6px;font-size:11px;color:var(--muted);";
+        dbg.innerHTML = `<summary>읽은 원문 확인</summary><pre style="white-space:pre-wrap;margin:4px 0 0;font-family:inherit;">${(res.data.text || "").slice(0, 600).replace(/</g, "&lt;")}</pre>`;
+        chips.appendChild(dbg);
       } catch (err) {
         status.textContent = "숫자를 또렷하게 읽지 못했어요. 표 부분만 다시 잘라 올리거나, 검색으로 골라주세요.";
       }
