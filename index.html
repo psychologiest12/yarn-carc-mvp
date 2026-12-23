@@ -441,7 +441,7 @@
       let yarnName = null;
       if (yarnLine) {
         let namePart = yarnLine.replace(/^.*?(?:사용\s*실|원작\s*실|실\s*정보)\s*[:\-|]?\s*/i, "");
-        namePart = namePart.replace(/[(\[（].*?[)\]）]/g, " ");
+        namePart = namePart.replace(/[(\[（].*$/g, " ");
         namePart = namePart.replace(/[=≒≈~]\s*\d+(?:\.\d+)?\s*[gm]\b.*$/i, " ");
         namePart = namePart.replace(/\d+(?:\.\d+)?\s*(?:g|m|볼|타래|합)\b.*$/i, " ");
         namePart = namePart.replace(/[,|/·]+$/g, "").replace(/\s+/g, " ").trim();
