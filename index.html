@@ -562,6 +562,7 @@
         <div class="ocr-box hidden" id="ocrBox">
           <div id="ocrIdle" class="ocr-hint">
             판매 페이지에서 <strong>사용 실·소요량 표 부분만</strong> 잘라 올려주세요. 사진은 <strong>이 기기 안에서만 읽고, 서버로 보내거나 저장하지 않아요.</strong>
+            <button type="button" class="btn-capture" id="ocrBoxUploadBtn" style="margin-top:10px;width:100%;min-height:44px;">📷 캡처 사진 선택하기</button>
           </div>
           <div id="ocrState" class="hidden">
             <div class="ocr-preview">
@@ -1976,6 +1977,8 @@
       });
 
       document.getElementById("ocrPickBtn").addEventListener("click", () => openPhotoInput());
+      const ocrBoxUploadBtn = document.getElementById("ocrBoxUploadBtn");
+      if (ocrBoxUploadBtn) ocrBoxUploadBtn.addEventListener("click", () => document.getElementById("ocrInput").click());
       document.getElementById("ocrReplaceBtn").addEventListener("click", () => openPhotoInput());
       document.getElementById("ocrResetBtn").addEventListener("click", resetOcrUi);
       document.getElementById("ocrManualBtn").addEventListener("click", openDirectInput);
