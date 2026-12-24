@@ -292,6 +292,7 @@
     .alt-find-row .btn-find-small { min-height: 44px; padding: 8px 6px; font-size: 13px; border-radius: 11px; white-space: nowrap; }
     .alt-find-row .btn-find-small.btn-capture { border: 1.5px solid var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 800; }
     .alt-find-row .btn-find-small.btn-direct { border: 1.5px solid var(--line); background: #fff; color: var(--ink); font-weight: 700; }
+    .alt-find-row .btn-find-small.btn-direct.is-open { background: var(--ink); border-color: var(--ink); color: #fff; }
     .alt-find-note { margin: 6px 2px 0; font-size: 11.5px; color: var(--muted); line-height: 1.45; }
 
     /* Keep anchor jumps clear of the sticky tab bar (and mobile bottom bar) */
@@ -441,6 +442,19 @@
     .orig-card-actions .chip { flex: 1 1 0; min-height: 44px; padding: 6px 8px; font-size: 12.5px; white-space: nowrap; }
     .orig-details-foot { margin-top: 10px; display: flex; }
     .orig-details-foot .chip { width: 100%; }
+    .orig-panel-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-top: 12px; padding: 8px 10px 8px 12px;
+      border-radius: 12px 12px 0 0; background: #fff8f6; border: 1.5px solid #efc8ba; border-bottom: 0;
+    }
+    .orig-panel-top strong { font-size: 13.5px; font-weight: 800; color: var(--ink); }
+    .orig-close-btn {
+      min-height: 44px; min-width: 44px; border: 1px solid var(--accent); background: var(--accent); color: #fff;
+      border-radius: 10px; padding: 6px 14px; font-size: 13px; font-weight: 800; cursor: pointer; font-family: inherit;
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap;
+    }
+    #origDetails.follows-top { margin-top: 0; border-radius: 0 0 12px 12px; }
+    .alt-find-row .btn-find-small.is-open { background: var(--ink); border-color: var(--ink); color: #fff; }
 
     /* 기본 추천 뱃지·사진 안내 */
     .tier-tag.rec { background: var(--ink); color: #fff; }
@@ -538,8 +552,12 @@
     .s-topbar .s-remove { position: absolute; top: -8px; right: -6px; margin: 0; }
     .s-reason { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: #fff8f0; border: 1px solid #f1dfc8; font-size: 13px; font-weight: 700; line-height: 1.5; overflow-wrap: anywhere; }
     .s-reason b { display: block; font-size: 10.5px; font-weight: 800; color: var(--accent); letter-spacing: .02em; margin-bottom: 2px; }
-    .s-top { display: flex; align-items: flex-start; gap: 10px; }
-    .s-photo { flex: 0 0 56px; }
+    .s-top { display: flex; flex-direction: column; align-items: stretch; gap: 10px; }
+    .s-photo { flex: 0 0 auto; width: 100%; max-width: 356px; margin: 0 auto; }
+    .s-photo .photo-slot { width: 100%; height: auto; aspect-ratio: 1 / 1; flex: 0 0 auto; border-radius: 16px; }
+    .s-photo .photo-slot > svg { width: 72px; height: 72px; }
+    .s-photo .photo-slot > img { object-fit: contain; }
+    .s-photo .photo-link-badge { width: 24px; height: 24px; line-height: 24px; font-size: 13px; right: 8px; bottom: 8px; }
     .s-tit { min-width: 0; flex: 1; }
     .s-tags { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 3px; }
     .s-tags .tier-tag { font-size: 11px; padding: 2px 8px; line-height: 1.35; }
@@ -571,7 +589,7 @@
     .s-spec-line { display: flex; gap: 8px; font-size: 12.5px; line-height: 1.4; }
     .s-spec-line b { flex: 0 0 46px; font-size: 11.5px; font-weight: 700; color: var(--muted); }
     .s-spec-line span { min-width: 0; font-weight: 700; overflow-wrap: anywhere; }
-    .s-orig .s-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); } .s-actions { display: flex; gap: 8px; margin-top: 10px; }
+    .s-actions { display: flex; gap: 8px; margin-top: 10px; }
     .s-btn { flex: 1 1 0; min-height: 44px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--ink); font-size: 13px; font-weight: 800; cursor: pointer; padding: 6px 8px; display: inline-flex; align-items: center; justify-content: center; text-align: center; line-height: 1.25; font-family: inherit; text-decoration: none; min-width: 0; }
     .s-btn-link { border-color: var(--accent); background: var(--accent); color: #fff; }
     .s-btn-link.disabled { background: #f1ece4; border-color: var(--line); color: var(--muted); }
@@ -624,15 +642,35 @@ body[data-screen=compare] .wrap{padding-bottom:24px}
 #hero .chip,#finder .chip{margin:3px}
 #hero .chip[aria-pressed=true],#finder .chip[aria-pressed=true]{background:#443329;color:white}
 #hero #directHome,#finder #manualEntry{display:block;text-align:center;font-size:14px;padding:12px;background:none;border:0;box-shadow:none;margin:0 auto;width:100%}
+#finder #manualEntryRequest{display:block;margin:0 auto 8px;min-height:46px;padding:10px 14px;border:1px dashed #d6cbbd;border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;width:100%}
 @media(min-width:601px){
 .matrix-track>.mcol{min-width:300px;padding:16px}
-.mcol-head{display:grid;grid-template-columns:88px 1fr;grid-template-rows:32px 56px auto auto;height:170px;column-gap:12px;align-content:start}
-.mcol-head .m-photo-row{grid-row:1/3;justify-content:start;height:88px;padding:0}
-.m-photo-row .photo-slot{width:88px;height:88px;flex-basis:88px}
-.mcol-head .m-name{font-size:20px;line-height:1.35;height:56px;-webkit-line-clamp:2;padding:0;text-align:left}
-.mcol-head .m-tag-row{white-space:normal;flex-wrap:wrap}
-.mcol-head .m-reason,.mcol-head .m-status{grid-column:1/-1}
+.mcol-head{display:flex;flex-direction:column;align-items:stretch;height:auto;padding:2px 2px 4px;gap:0}
+.mcol-head .m-photo-row{width:100%;height:auto;padding:0;justify-content:center}
+.m-photo-row .photo-slot{width:100%;max-width:356px;height:auto;aspect-ratio:1 / 1;flex:0 0 auto;border-radius:16px}
+.m-photo-row .photo-slot>svg{width:72px;height:72px}
+.m-photo-row .photo-slot>img{object-fit:contain}
+.m-photo-row .photo-link-badge{width:24px;height:24px;line-height:24px;font-size:13px;right:8px;bottom:8px}
+.m-head-meta{display:grid;grid-template-rows:20px 56px 52px 18px;row-gap:4px;margin-top:10px}
+.mcol-head .m-tag-row{grid-row:1;white-space:normal;flex-wrap:wrap;padding-right:30px}
+.mcol-head .m-name{grid-row:2;font-size:18px;line-height:1.35;height:56px;-webkit-line-clamp:2;padding:0;text-align:left}
+.mcol-head .m-reason{grid-row:3;margin-top:0;height:52px;-webkit-line-clamp:4}
+.mcol-head .m-status{grid-row:4;height:18px}
 }
+
+/* 원작실 등록 요청 팝업 */
+.request-row { margin-top: 10px; display: flex; justify-content: center; }
+.request-link { width: 100%; min-height: 46px; border: 1px dashed #d6cbbd; background: #fff; color: var(--ink); border-radius: 12px; padding: 8px 12px; font-size: 13px; font-weight: 800; cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.request-link b { color: var(--accent); }
+.request-link:hover { border-color: var(--accent); }
+.request-lead { margin: 0 0 10px; font-size: 13.5px; color: var(--ink); font-weight: 700; line-height: 1.5; }
+.request-notice { margin: 0 0 10px; padding: 10px 12px; border-radius: 10px; background: var(--warn-soft); border: 1px solid #f5d8a8; color: var(--warn); font-size: 12.5px; font-weight: 700; line-height: 1.5; }
+.request-soon { margin: 0 0 10px; padding: 12px; border-radius: 10px; background: #faf7f3; border: 1px dashed #d6cbbd; color: var(--muted); font-size: 13px; font-weight: 700; text-align: center; }
+.request-help { margin: 8px 0 0; font-size: 11.5px; color: var(--muted); line-height: 1.45; text-align: center; }
+.request-modal-actions { display: flex; flex-direction: column; gap: 8px; }
+.request-modal-actions .btn-primary { margin-top: 0; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+.request-popup-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 14px 4px; }
+.request-popup-head h3 { margin: 0; font-size: 16px; }
 </style>
 </head>
 <body>
@@ -643,7 +681,7 @@ body[data-screen=compare] .wrap{padding-bottom:24px}
 <h2>빠른 비교</h2><div id="fast"></div>
 <h2>도구</h2><a class="portal" href="#tools">사이즈 조정 프롬프트 생성 <b>→</b></a>
 <h2>최근 추가된 실</h2><div id="recent"></div></main>
-<main id="finder"><h2>실 찾기</h2><div class="modes"><button class="chip" data-mode="y">실 이름으로 찾기</button><button class="chip" data-mode="p">도안으로 찾기</button></div><input id="query" type="search" aria-label="실 이름이나 브랜드 검색" placeholder="실 이름이나 브랜드 검색"><button id="manualEntry"></button><div id="filters"></div><div id="patternForm" hidden></div><div id="matches"></div></main>
+<main id="finder"><h2>실 찾기</h2><div class="modes"><button class="chip" data-mode="y">실 이름으로 찾기</button><button class="chip" data-mode="p">도안으로 찾기</button></div><input id="query" type="search" aria-label="실 이름이나 브랜드 검색" placeholder="실 이름이나 브랜드 검색"><button id="manualEntry"></button><button type="button" id="manualEntryRequest">찾는 실/도안이 없으신가요? 등록 요청 →</button><div id="filters"></div><div id="patternForm" hidden></div><div id="matches"></div></main>
 <header>
       <div class="brand-row">
         <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.1"/><path d="M4.9 8.9c3.6 1.4 7.6 4.9 9.7 10.4"/><path d="M8.9 4.6c2.6 2.7 5.8 6.9 7.3 12.4"/><path d="M18.3 7.1c-3.1 1.7-7 5.1-9.1 11.2"/><path d="M4.1 13.6c3.2.2 7.2-.8 10.4-3"/><path d="M19.6 13.1c-2.3 1.1-5.1 2.6-8.3 5.6"/></svg></span>
@@ -686,10 +724,13 @@ body[data-screen=compare] .wrap{padding-bottom:24px}
 
         <!-- 2순위: 직접 입력 · 사진으로 채우기 (작은 2열) -->
         <div class="alt-find-row">
-          <button type="button" class="btn-direct btn-find-small" id="directInputBtn">✍ 직접 입력</button>
-          <button type="button" class="btn-capture btn-find-small" id="ocrPickBtn">📷 사진으로 채우기</button>
+          <button type="button" class="btn-direct btn-find-small" id="directInputBtn" aria-expanded="false" aria-controls="origDetails">✍ 직접 입력</button>
+          <button type="button" class="btn-capture btn-find-small" id="ocrPickBtn" aria-expanded="false" aria-controls="origDetails">📷 사진으로 채우기</button>
         </div>
         <p class="alt-find-note">찾는 실이 없거나 소요량 캡처가 있으면 위 버튼을 눌러 입력칸을 펼쳐 주세요.</p>
+        <div class="request-row">
+          <button type="button" class="request-link" id="requestOpenBtn">찾는 실/도안이 없으신가요? <b>등록 요청 →</b></button>
+        </div>
         <input id="ocrInput" type="file" accept="image/*" class="hidden" />
 
         <div class="ocr-box hidden" id="ocrBox">
@@ -729,13 +770,13 @@ body[data-screen=compare] .wrap{padding-bottom:24px}
               <div class="orig-card-meta" id="origCardMeta"></div>
             </div>
           </div>
-          <div class="orig-card-actions">
-            <button type="button" class="chip" id="origCardEditBtn">✍ 수정·직접 입력</button>
-            <button type="button" class="chip" id="origCardOtherBtn">🔍 다른 실 찾기</button>
-          </div>
         </div>
 
-        <details class="more hidden" id="origDetails">
+        <div class="orig-panel-top hidden" id="origPanelTop">
+          <strong id="origPanelTitle">✍ 직접 입력</strong>
+          <button type="button" class="orig-close-btn" id="origCloseTopBtn" aria-label="입력칸 닫기">닫기 ✕</button>
+        </div>
+        <details class="more hidden follows-top" id="origDetails">
           <summary id="origSummary">원작실 상세 입력 (6칸) — 캡처나 직접 입력 후 자동으로 채워져요</summary>
           <div class="grid2" style="margin-top:8px;">
             <div>
@@ -1035,9 +1076,30 @@ body[data-screen=compare] .wrap{padding-bottom:24px}
     </div>
   </div>
 
+  <!-- 원작실 등록 요청 팝업 -->
+  <div class="modal-backdrop hidden" id="requestModal">
+    <div class="modal-sheet request-sheet" role="dialog" aria-modal="true" aria-labelledby="requestModalTitle">
+      <div class="request-popup-head">
+        <h3 id="requestModalTitle">원작실 등록 요청</h3>
+        <button type="button" class="modal-close" id="requestModalClose" aria-label="닫기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+      </div>
+      <div class="modal-body">
+        <p class="request-lead">찾는 실·도안이 없나요? 아래에서 원작실 등록을 요청해 주세요.</p>
+        <div class="request-notice" id="requestNotice">입력해 주신 실·도안은 확인 후 DB에 반영됩니다. 승인 전에는 목록에 바로 추가되지 않아요.</div>
+        <div class="request-modal-actions">
+          <div id="requestFormSlot"></div>
+          <button type="button" class="btn-ghost" id="requestDirectBtn">✍ 직접 입력으로 바로 비교하기</button>
+        </div>
+        <p class="request-help">직접 입력으로 바로 비교하기는 이 기기에서만 비교해 볼 수 있어요. 저장·전송되지 않아요.</p>
+      </div>
+    </div>
+  </div>
+
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
   <script>
     let yarns = [];
+    // 외부 등록 요청 폼(Google Forms / Tally) 링크. 값을 채우면 팝업에 ‘등록 요청 폼 열기 ↗’ 버튼이 활성화된다.
+    const REQUEST_FORM_URL = "";
     let searchIndex = [];
     let selectedOrig = {};
     let hasSelection = false;
@@ -1363,6 +1425,15 @@ body[data-screen=compare] .wrap{padding-bottom:24px}
       const matchConn = matchReasonText(items, false);
       const matchTerm = matchReasonText(items, true);
       if (singleLbl) return items[0].level === "good" ? `${subjJosa(items[0].label)} 일치해 참고 후보로 골랐어요.` : `${items[0].label}만 비교할 수 있어 참고 후보로 표시해요.`;
+      // 게이지가 원작·후보 중 하나라도 미확인이면 ‘잘 맞아’라고 단정하지 않고 기준 후보 톤으로 낮춘다
+      const gaugeCompared = (Number.isFinite(o.gaugeSts10cm) && o.gaugeSts10cm > 0) && (Number.isFinite(a.gaugeSts10cm) && a.gaugeSts10cm > 0);
+      if (!gaugeCompared) {
+        const posLabels = items.filter((it) => it.level === "good" || it.level === "near").map((it) => it.label);
+        const lbl = posLabels.join("·");
+        return lbl
+          ? `${lbl} 기준 후보예요 · 게이지는 스와치로 확인해 주세요`
+          : "게이지 미확인 후보예요 · 스와치로 확인해 주세요";
+      }
       const op = (o.priceKrw != null && o.priceKrw >= 0) ? o.priceKrw : null;
       const ap = (a.priceKrw != null && a.priceKrw >= 0) ? a.priceKrw : null;
       const pc = priceCompareInfo({origPrice: op, origM: o.lengthM, origG: o.weightG}, a);
@@ -2130,10 +2201,42 @@ body[data-screen=compare] .wrap{padding-bottom:24px}
         det.classList.toggle("hidden", !showDet);
         det.open = showDet;
       }
+      const panelTop = document.getElementById("origPanelTop");
+      if (panelTop) panelTop.classList.toggle("hidden", !showDet);
+      const panelTitle = document.getElementById("origPanelTitle");
+      if (panelTitle) panelTitle.textContent = origSource === "ocr" ? "📷 사진으로 채우기" : (origSource === "manual" ? "✍ 직접 입력" : "원작실 스펙");
+      // 트리거 버튼: 펼친 동안에는 ‘닫기’로 바뀌고 다시 누르면 접힌다
+      const directBtn = document.getElementById("directInputBtn");
+      if (directBtn) {
+        const on = showDet && origSource === "manual";
+        directBtn.textContent = on ? "✍ 직접 입력 닫기" : "✍ 직접 입력";
+        directBtn.classList.toggle("is-open", on);
+        directBtn.setAttribute("aria-expanded", on ? "true" : "false");
+      }
+      const photoBtn = document.getElementById("ocrPickBtn");
+      if (photoBtn) {
+        const on = showDet && origSource === "ocr";
+        photoBtn.textContent = on ? "📷 사진 입력 닫기" : "📷 사진으로 채우기";
+        photoBtn.classList.toggle("is-open", on);
+        photoBtn.setAttribute("aria-expanded", on ? "true" : "false");
+      }
       const doneRow = document.getElementById("origDoneRow");
-      if (doneRow) doneRow.classList.toggle("hidden", !(showDet && hasSelection));
+      if (doneRow) doneRow.classList.toggle("hidden", !showDet);
+      const doneBtn = document.getElementById("origDoneBtn");
+      if (doneBtn) doneBtn.textContent = hasSelection ? "✓ 입력 완료 · 요약으로 접기" : "✕ 입력칸 닫기";
       const ocrBox = document.getElementById("ocrBox");
       if (ocrBox) ocrBox.classList.toggle("hidden", !(showDet && origSource === "ocr"));
+    }
+
+    // 펼쳐 둔 직접 입력·사진 입력칸을 접는다(상단 닫기·하단 닫기·트리거 버튼 공통)
+    function collapseOrigView(opts) {
+      cancelActiveOcr();
+      origView = "collapsed";
+      render();
+      if (opts && opts.focusTrigger) {
+        const b = origSource === "ocr" ? document.getElementById("ocrPickBtn") : document.getElementById("directInputBtn");
+        if (b) b.focus({ preventScroll: false });
+      }
     }
 
     async function init() {
@@ -2193,30 +2296,26 @@ body[data-screen=compare] .wrap{padding-bottom:24px}
         });
       });
 
-      document.getElementById("ocrPickBtn").addEventListener("click", () => openPhotoInput());
+      document.getElementById("ocrPickBtn").addEventListener("click", () => {
+        // 펼친 상태에서 같은 버튼을 다시 누르면 확실히 접는다
+        if (origView === "expanded" && origSource === "ocr") { collapseOrigView(); return; }
+        openPhotoInput();
+      });
       const ocrBoxUploadBtn = document.getElementById("ocrBoxUploadBtn");
       if (ocrBoxUploadBtn) ocrBoxUploadBtn.addEventListener("click", () => document.getElementById("ocrInput").click());
       document.getElementById("ocrReplaceBtn").addEventListener("click", () => openPhotoInput());
       document.getElementById("ocrResetBtn").addEventListener("click", resetOcrUi);
       document.getElementById("ocrManualBtn").addEventListener("click", openDirectInput);
-      document.getElementById("directInputBtn").addEventListener("click", openDirectInput);
-      document.getElementById("origCardEditBtn").addEventListener("click", openDirectInput);
-      document.getElementById("origCardOtherBtn").addEventListener("click", () => {
-        document.querySelector('.ftab[data-ftab="search"]').click();
-        const s = document.getElementById("yarnSearch");
-        document.getElementById("dbSearch").scrollIntoView({ behavior: "smooth", block: "center" });
-        s.focus();
+      document.getElementById("directInputBtn").addEventListener("click", () => {
+        if (origView === "expanded" && origSource === "manual") { collapseOrigView(); return; }
+        openDirectInput();
       });
-      document.getElementById("origDoneBtn").addEventListener("click", () => {
-        origView = "collapsed";
-        render();
-        const b = document.getElementById("origCardEditBtn");
-        if (b && !b.closest(".hidden")) b.focus({ preventScroll: true });
-      });
+      document.getElementById("origCloseTopBtn").addEventListener("click", () => collapseOrigView({ focusTrigger: true }));
+      document.getElementById("origDoneBtn").addEventListener("click", () => collapseOrigView({ focusTrigger: true }));
       document.getElementById("origDetails").addEventListener("toggle", (e) => {
         // 펼쳐진 입력칸을 사용자가 직접 접으면 스펙 값을 유지한 요약 카드로 돌아간다
         const det = e.currentTarget;
-        if (!det.open && origView === "expanded" && hasSelection) {
+        if (!det.open && origView === "expanded") {
           origView = "collapsed";
           updateOrigViewUi();
         }
@@ -2256,10 +2355,7 @@ body[data-screen=compare] .wrap{padding-bottom:24px}
           return;
         }
         if (e.target.closest('[data-act="orig-edit"]')) {
-          origSource = "manual";
-          origView = "expanded";
-          render();
-          document.getElementById("origDetails").scrollIntoView({ behavior: "smooth", block: "start" });
+          openDirectInput();
           return;
         }
         const gh = e.target.closest('[data-act="ghost-add"]');
@@ -2281,20 +2377,6 @@ body[data-screen=compare] .wrap{padding-bottom:24px}
           if (rm) { e.stopPropagation(); removeAlt(rm.dataset.key); return; }
           const dt = e.target.closest('[data-act="detail"]');
           if (dt) { e.stopPropagation(); openDetailModal(dt.dataset.key, dt); return; }
-          if (e.target.closest('[data-act="orig-edit"]')) {
-            origSource = "manual";
-            origView = "expanded";
-            render();
-            document.getElementById("origDetails").scrollIntoView({ behavior: "smooth", block: "start" });
-            return;
-          }
-          if (e.target.closest('[data-act="orig-other"]')) {
-            document.querySelector('.ftab[data-ftab="search"]').click();
-            const s = document.getElementById("yarnSearch");
-            document.getElementById("dbSearch").scrollIntoView({ behavior: "smooth", block: "center" });
-            s.focus();
-            return;
-          }
           const add = e.target.closest('[data-act="stack-add"]');
           if (add) { openAltModal(add); return; }
         });
@@ -2333,16 +2415,35 @@ body[data-screen=compare] .wrap{padding-bottom:24px}
         const f = e.target.files && e.target.files[0];
         if (f) handleAltOcrFile(f);
       });
+      // 원작실 등록 요청 팝업(찾는 실/도안이 없을 때)
+      document.getElementById("requestOpenBtn").addEventListener("click", (e) => openRequestModal(e.currentTarget));
+      document.getElementById("requestModalClose").addEventListener("click", closeRequestModal);
+      document.getElementById("requestModal").addEventListener("click", (e) => {
+        if (e.target.id === "requestModal") closeRequestModal();
+      });
+      document.getElementById("requestDirectBtn").addEventListener("click", () => {
+        closeRequestModal();
+        location.hash = "compare";
+        setTimeout(() => {
+          document.getElementById("patternNote").textContent = "";
+          clearOrigFieldsForOcr();
+          openDirectInput();
+        }, 60);
+      });
       document.addEventListener("keydown", (e) => {
         const am = document.getElementById("altModal");
         const altOpen = !!(am && !am.classList.contains("hidden"));
+        const rm = document.getElementById("requestModal");
+        const requestOpen = !!(rm && !rm.classList.contains("hidden"));
         if (e.key === "Escape") {
+          if (requestOpen) { closeRequestModal(); return; }
           if (altOpen) { closeAltModal(); return; }
           if (detailModalOpen) closeDetailModal();
           return;
         }
         if (e.key === "Tab") {
-          if (altOpen) modalKeydownTrap(e, "altModal");
+          if (requestOpen) modalKeydownTrap(e, "requestModal");
+          else if (altOpen) modalKeydownTrap(e, "altModal");
           else if (detailModalOpen) modalKeydownTrap(e, "detailModal");
         }
       });
@@ -2731,18 +2832,19 @@ body[data-screen=compare] .wrap{padding-bottom:24px}
         <div class="mcol mcol-orig" aria-label="원작실 기준 열">
           <div class="mcol-head">
             <div class="m-photo-row">${photoSlotHtml(ctx.origName, ctx.origFiberGroup, { local: ctx.origPhotoLocal, remote: yarnImageUrl(ctx.origYarn), href: safeExternalUrl(ctx.origYarn) })}</div>
-            <div class="m-tag-row"><span class="tier-tag m-tag">원작실</span></div>
-            <div class="m-name">${esc(ctx.origName)}</div>
+            <div class="m-head-meta">
+              <div class="m-tag-row"><span class="tier-tag m-tag">원작실</span></div>
+              <div class="m-name">${esc(ctx.origName)}</div>
+            </div>
           </div>
-          <div class="m-cell r-amount"><span class="m-cell-label">총 금액</span><span class="m-cell-val">${amountMain}</span><span class="m-cell-sub">${esc(amountSub)}</span></div>
-          <div class="m-cell r-need"><span class="m-cell-label">원작 소요량</span><span class="m-cell-val">${esc(needMain)}</span><span class="m-cell-sub">${esc(needSub)}</span></div>
+          ${ctx.hasBalls ? `<div class="m-cell r-amount"><span class="m-cell-label">총 금액</span><span class="m-cell-val">${amountMain}</span><span class="m-cell-sub">${esc(amountSub)}</span></div>
+          <div class="m-cell r-need"><span class="m-cell-label">원작 소요량</span><span class="m-cell-val">${esc(needMain)}</span><span class="m-cell-sub">${esc(needSub)}</span></div>` : ""}
           <div class="m-cell r-score"><span class="m-cell-label">스펙 일치도</span><span><span class="score-pill score-hi">100점</span></span><span class="m-cell-sub">기준 실</span></div>
           ${matrixPrices(ctx.origPrice, ctx.origG)}
           <div class="m-cell r-gauge"><span class="m-cell-label">게이지</span><span class="m-cell-val">${esc(gMain)}</span><span class="m-cell-sub">${esc(gSub)}</span></div>
           <div class="m-cell r-fiber"><span class="m-cell-label">소재 · 혼용률</span><span class="m-cell-val">${esc(ctx.origFiber)}</span></div>
           <div class="m-actions">
             ${originalActions(ctx)}
-            <button type="button" class="m-btn" data-act="orig-edit">원작 정보 수정</button>
           </div>
         </div>`;
     }
@@ -2786,26 +2888,26 @@ body[data-screen=compare] .wrap{padding-bottom:24px}
       const recWarn = a.kind === "rec" && (a.recTentative || a.recFallback);
       const statusTxt = sel ? "✓ 선택됨" : (recWarn ? "⚠ 참고 추천" : "");
       const reasonHtml = v.reason ? `<div class="m-reason" title="${esc(v.reason)}">${esc(v.reason)}</div>` : "";
-      const linkHtml = sel
-        ? (v.url
-            ? `<a class="m-btn-link" href="${esc(v.url)}" target="_blank" rel="noopener noreferrer">판매처 바로가기 ↗</a>`
-            : `<span class="m-btn-link disabled" aria-disabled="true">링크 미확인</span>`)
-        : "";
+      const linkHtml = v.url
+        ? `<a class="m-btn-link" href="${esc(v.url)}" target="_blank" rel="noopener noreferrer">판매처 바로가기 ↗</a>`
+        : `<span class="m-btn-link disabled" aria-disabled="true">링크 미확인</span>`;
       return `
         <div class="mcol mcol-alt${sel ? " selected" : ""}" data-key="${esc(a.key)}" tabindex="0" role="group" aria-label="${esc(a.name)} 비교 열${sel ? " (선택됨)" : ""} — 탭해서 선택">
           <div class="mcol-head">
             <div class="m-photo-row">${photoSlotHtml(a.name, a.fiberGroup, { local: localPhotoUrl(a), remote: yarnImageUrl(a), href: v.url || safeExternalUrl(a) })}</div>
-            <div class="m-tag-row">
-              <span class="tier-tag m-tag ${tag.cls}">${esc(tag.label)}</span>
-              ${showPart ? `<span class="badge-note m-part">${esc(v.comp.missing.join(", ")||"일부 스펙")} 미확인</span>` : ""}
+            <div class="m-head-meta">
+              <div class="m-tag-row">
+                <span class="tier-tag m-tag ${tag.cls}">${esc(tag.label)}</span>
+                ${showPart ? `<span class="badge-note m-part">${esc(v.comp.missing.join(", ")||"일부 스펙")} 미확인</span>` : ""}
+              </div>
+              <div class="m-name">${esc(a.name)}</div>
+              ${reasonHtml}
+              <div class="m-status${(!sel && recWarn) ? " rec-warn" : ""}">${statusTxt}</div>
             </div>
-            <div class="m-name">${esc(a.name)}</div>
-            ${reasonHtml}
-            <div class="m-status${(!sel && recWarn) ? " rec-warn" : ""}">${statusTxt}</div>
             <button type="button" class="m-remove" data-act="remove" data-key="${esc(a.key)}" aria-label="${esc(a.name)} 비교에서 빼기"><span aria-hidden="true">×</span></button>
           </div>
-          <div class="m-cell r-amount"><span class="m-cell-label">총 금액</span><span class="m-cell-val">${amountMain}</span><span class="m-cell-sub">${esc(amountSub)}</span></div>
-          <div class="m-cell r-need"><span class="m-cell-label">필요 볼 수 역산</span><span class="m-cell-val">${esc(needMain)}</span><span class="m-cell-sub">${esc(needSub)}</span></div>
+          ${ctx.hasBalls ? `<div class="m-cell r-amount"><span class="m-cell-label">총 금액</span><span class="m-cell-val">${amountMain}</span><span class="m-cell-sub">${esc(amountSub)}</span></div>
+          <div class="m-cell r-need"><span class="m-cell-label">필요 볼 수 역산</span><span class="m-cell-val">${esc(needMain)}</span><span class="m-cell-sub">${esc(needSub)}</span></div>` : ""}
           <div class="m-cell r-score"><span class="m-cell-label">스펙 일치도</span><span>${scoreHtml}</span><span class="m-cell-sub">${esc(scoreSub)}</span></div>
           ${matrixPrices(a.priceKrw, a.weightG)}
           <div class="m-cell r-gauge"><span class="m-cell-label">게이지</span><span class="m-cell-val">${esc(g.main)}</span><span class="m-cell-sub">${esc(g.sub)}</span></div>
@@ -2893,8 +2995,6 @@ body[data-screen=compare] .wrap{padding-bottom:24px}
         ${ctx.hasBalls ? `<div class="s-calc-line">도안 ${ctx.origBallsEff != null ? ctx.origBallsEff + "볼" : "볼 수 정보 없음"} 기준 · 원작 총액 <strong>${ctx.origCost != null ? fmt(ctx.origCost) + "원" : "정보 없음"}</strong>${ctx.hasPatternTotalM && ctx.baseLen != null ? ` (도안 기준 ${fmt(Math.round(ctx.baseLen))}m)` : ""}</div>` : ""}
         <div class="s-actions">
           ${originalActions(ctx,true)}
-          <button type="button" class="s-btn" data-act="orig-edit">✍ 수정·직접 입력</button>
-          <button type="button" class="s-btn" data-act="orig-other">🔍 다른 실</button>
         </div>
       </article>`;
     }
@@ -3363,6 +3463,37 @@ body[data-screen=compare] .wrap{padding-bottom:24px}
       if (!dm || dm.classList.contains("hidden")) document.body.style.overflow = "";
       restoreModalOpener("altModal");
     }
+
+    // ---------- 원작실 등록 요청 팝업 (외부 폼 링크 슬롯) ----------
+    function renderRequestPopup() {
+      const slot = document.getElementById("requestFormSlot");
+      if (!slot) return;
+      const url = typeof REQUEST_FORM_URL === "string" ? REQUEST_FORM_URL.trim() : "";
+      if (/^https?:\/\//i.test(url)) {
+        slot.innerHTML = `<a class="btn-primary" id="requestFormLink" href="${esc(url)}" target="_blank" rel="noopener noreferrer">등록 요청 폼 열기 ↗</a>`;
+      } else {
+        slot.innerHTML = `<div class="request-soon" id="requestSoon">외부 등록 요청 폼 링크 연결 예정</div>`;
+      }
+    }
+    function openRequestModal(trigger) {
+      const m = document.getElementById("requestModal");
+      if (!m) return;
+      rememberModalOpener("requestModal", trigger);
+      renderRequestPopup();
+      m.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+      focusFirstInModal("requestModal", "#requestModalClose");
+    }
+    function closeRequestModal() {
+      const m = document.getElementById("requestModal");
+      if (!m || m.classList.contains("hidden")) return;
+      m.classList.add("hidden");
+      const am = document.getElementById("altModal");
+      const dm = document.getElementById("detailModal");
+      const otherOpen = (am && !am.classList.contains("hidden")) || (dm && !dm.classList.contains("hidden"));
+      if (!otherOpen) document.body.style.overflow = "";
+      restoreModalOpener("requestModal");
+    }
     function addDbAlt(yarnId) {
       if (altList.length >= ALT_MAX) return;
       if (altList.some((e) => (e.kind === "db" || e.kind === "rec") && e.yarnId === yarnId)) return;
@@ -3764,6 +3895,7 @@ body[data-screen=compare] .wrap{padding-bottom:24px}
         };el('pn').focus()
       }
       el('directHome').onclick=el('manualEntry').onclick=()=>manual();
+      el('manualEntryRequest').onclick=(e)=>openRequestModal(e.currentTarget);
       function list(){
         if(pat){
           el('matches').innerHTML=patterns?patterns.map((x,i)=>norm(x.name).includes(norm(el('query').value))?`<button class="pickrow" data-pattern="${i}">${esc(x.nameClean||x.name)} · 정보 보완 필요</button>`:'').join('')||'도안을 찾지 못했습니다.':'도안 목록을 불러오지 못했습니다.';return
