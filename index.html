@@ -1927,18 +1927,7 @@
 
     function shortFiber(a) {
       if (a.fiber) {
-        const f = String(a.fiber).trim();
-        if (f.length <= 16) return f;
-        const parts = f.split(/\s*·\s*/).filter(Boolean);
-        if (parts.length > 1) {
-          let out = parts[0];
-          for (let i = 1; i < parts.length; i++) {
-            if ((out.length + parts[i].length + 3) > 18) break;
-            out += " · " + parts[i];
-          }
-          return out.length < f.length ? out + "…" : f;
-        }
-        return f.slice(0, 15) + "…";
+        return String(a.fiber).trim();
       }
       if (a.fiberGroup) return FIBER_LABEL[a.fiberGroup] || "정보 없음";
       return "정보 없음";
@@ -2027,7 +2016,7 @@
           <div class="m-cell r-score"><span class="m-cell-label">일치도</span><span><span class="score-pill score-hi">100점</span></span><span class="m-cell-sub">기준 실</span></div>
           <div class="m-cell r-per100"><span class="m-cell-label">100m당 가격</span><span class="m-cell-val">${per100}</span></div>
           <div class="m-cell r-gauge"><span class="m-cell-label">게이지</span><span class="m-cell-val">${esc(gMain)}</span><span class="m-cell-sub">${esc(gSub)}</span></div>
-          <div class="m-cell r-fiber"><span class="m-cell-label">소재 · 혼용률</span><span class="m-cell-val" style="font-size:12px;font-weight:700;">${esc(ctx.origFiber)}</span></div>
+          <div class="m-cell r-fiber"><span class="m-cell-label">소재 · 혼용률</span><span class="m-cell-val">${esc(ctx.origFiber)}</span></div>
           <div class="m-actions">
             <button type="button" class="m-btn" data-act="orig-edit">원작 정보 수정</button>
           </div>
@@ -2080,7 +2069,7 @@
           <div class="m-cell r-score"><span class="m-cell-label">일치도</span><span>${scoreHtml}</span><span class="m-cell-sub">${esc(scoreSub)}</span></div>
           <div class="m-cell r-per100"><span class="m-cell-label">100m당 가격</span><span class="m-cell-val">${per100}</span></div>
           <div class="m-cell r-gauge"><span class="m-cell-label">게이지</span><span class="m-cell-val">${esc(g.main)}</span><span class="m-cell-sub">${esc(g.sub)}</span></div>
-          <div class="m-cell r-fiber"><span class="m-cell-label">소재 · 혼용률</span><span class="m-cell-val" style="font-size:12px;font-weight:700;">${esc(fiber)}</span></div>
+          <div class="m-cell r-fiber"><span class="m-cell-label">소재 · 혼용률</span><span class="m-cell-val">${esc(fiber)}</span></div>
           <div class="m-actions">
             <button type="button" class="m-btn${open ? " detail-active" : ""}" data-act="detail" data-key="${esc(a.key)}" aria-expanded="${open}">${open ? "자세히 닫기" : "자세히 보기"}</button>
             ${linkHtml}
