@@ -3,7 +3,15 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>원작실, 꼭 그걸로 떠야 할까요? · 대체실 계산기</title>
+  <meta name="description" content="실타기 — 도안 원작실 대신 국내 가성비·다이소 실로 바꿨을 때 필요한 볼 수·예상 비용·절약액·일치도를 한눈에 비교하는 뜨개 대체실 비교 서비스." />
+  <meta property="og:title" content="실타기 — 원작실 대체실·절약 비교" />
+  <meta property="og:description" content="원작실을 국내 가성비·다이소 실로 바꿨을 때 필요한 볼 수와 절약액, 일치도(100점)를 한눈에 비교해요." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://psychologiest12.github.io/yarn-carc-mvp/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="실타기 — 원작실 대체실·절약 비교" />
+  <meta name="twitter:description" content="원작실을 국내 가성비·다이소 실로 바꿨을 때 필요한 볼 수와 절약액, 일치도(100점)를 한눈에 비교해요." />
+  <title>실타기 — 원작실 대체실·절약 비교</title>
   <style>
     :root {
       --bg: #faf7f2;
@@ -40,6 +48,16 @@
     }
     h1 { font-size: 24px; line-height: 1.25; margin: 0 0 6px; letter-spacing: -0.02em; }
     .sub { color: var(--muted); font-size: 14px; margin: 0; }
+    .brand-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+    .brand-mark {
+      width: 36px; height: 36px; flex: 0 0 36px; border-radius: 11px;
+      background: var(--accent-soft); color: var(--accent); border: 1px solid #f3cdc0;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .brand-mark svg { width: 23px; height: 23px; display: block; }
+    .brand-row h1 { margin: 0; font-size: 25px; line-height: 1.15; letter-spacing: -0.02em; }
+    .brand-chip { font-size: 11.5px; font-weight: 800; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 4px 10px; white-space: nowrap; }
+    .foot-brand { color: var(--ink); font-weight: 800; }
 
     .tabs {
       display: flex; gap: 8px; margin: 10px 0 14px;
@@ -332,7 +350,17 @@
       border-color: #efc8ba; cursor: default;
       box-shadow: 6px 0 10px -6px rgba(31,27,24,0.22);
     }
-    .mcol-head { height: 96px; padding: 2px 2px 4px; display: flex; flex-direction: column; gap: 2px; overflow: hidden; }
+    .mcol-head { height: 156px; padding: 2px 2px 4px; display: flex; flex-direction: column; gap: 2px; overflow: hidden; }
+    .m-photo-row { height: 58px; display: flex; align-items: center; justify-content: center; }
+    .mcol-alt .m-photo-row { padding-right: 22px; }
+    .photo-slot {
+      position: relative; width: 56px; height: 56px; flex: 0 0 56px;
+      border-radius: 12px; overflow: hidden; display: inline-flex; align-items: center; justify-content: center;
+      border: 1px solid rgba(31,27,24,0.08); background: #f1eee9; color: #8f857a;
+    }
+    .photo-slot > svg { width: 34px; height: 34px; display: block; }
+    .photo-slot > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; background: #fff; }
+    .photo-slot.is-photo { border-color: rgba(31,27,24,0.12); }
     .m-tag-row { min-height: 18px; display: flex; align-items: center; gap: 4px; padding-right: 30px; white-space: nowrap; overflow: hidden; }
     .tier-tag.m-tag { font-size: 10px; padding: 2px 6px; line-height: 1.3; }
     .badge-note.m-part { font-size: 9.5px; padding: 1px 4px; }
@@ -359,7 +387,7 @@
     .m-btn.detail-active { border-color: var(--ink); background: var(--ink); color: #fff; }
     .m-btn-link { min-height: 44px; border-radius: 10px; background: var(--accent); color: #fff; font-size: 12.5px; font-weight: 800; text-decoration: none; display: flex; align-items: center; justify-content: center; padding: 6px 4px; text-align: center; line-height: 1.25; }
     .m-btn-link.disabled { background: #f1ece4; color: var(--muted); cursor: default; }
-    .mcol-ghost { flex: 0 0 var(--alt-w); width: var(--alt-w); scroll-snap-align: start; border: 1.5px dashed #cfc2b1; border-radius: 14px; background: #fbf8f4; color: var(--muted); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 12px; font-size: 12.5px; font-weight: 800; font-family: inherit; cursor: pointer; min-height: 300px; }
+    .mcol-ghost { flex: 0 0 var(--alt-w); width: var(--alt-w); scroll-snap-align: start; border: 1.5px dashed #cfc2b1; border-radius: 14px; background: #fbf8f4; color: var(--muted); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 12px; font-size: 12.5px; font-weight: 800; font-family: inherit; cursor: pointer; min-height: 380px; }
     .mcol-ghost .plus { width: 40px; height: 40px; border-radius: 50%; background: #fff; border: 1px dashed #c9bcab; color: var(--accent); font-size: 22px; display: flex; align-items: center; justify-content: center; }
     .matrix-hint { text-align: center; font-size: 11.5px; color: var(--muted); font-weight: 600; margin: 2px 0 0; }
     .matrix-empty { background: #fff; border: 1.5px dashed var(--line); border-radius: 16px; padding: 20px 14px; text-align: center; font-size: 13.5px; color: var(--muted); }
@@ -372,6 +400,11 @@
     /* 상세 패널 */
     .alt-detail { margin-top: 12px; background: #fff; border: 1.5px solid var(--ink); border-radius: 16px; padding: 14px; }
     .detail-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .detail-head-main { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .detail-head-main > div { min-width: 0; }
+    .detail-sheet { max-width: 520px; }
+    .detail-sheet .modal-body { padding-top: 14px; }
+    .detail-photo-cap { font-size: 10.5px; font-weight: 700; color: var(--muted); margin-top: 5px; }
     .detail-title { font-size: 15px; font-weight: 800; line-height: 1.3; overflow-wrap: anywhere; }
     .detail-sub { font-size: 12px; color: var(--muted); margin-top: 3px; overflow-wrap: anywhere; }
     .detail-close { flex: 0 0 auto; min-width: 44px; min-height: 44px; border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0; }
@@ -428,9 +461,12 @@
 <body>
   <div class="wrap">
     <header>
-      <div class="badge">원작실 · 국내 가성비 · 다이소 비교 계산</div>
-      <h1>원작실, 꼭 그걸로 떠야 할까요?</h1>
-      <p class="sub">도안 실을 검색하거나 소요량 캡처를 올리면 국내 가성비·다이소 실로 몇 볼, 얼마인지 계산해 드려요.</p>
+      <div class="brand-row">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.1"/><path d="M4.9 8.9c3.6 1.4 7.6 4.9 9.7 10.4"/><path d="M8.9 4.6c2.6 2.7 5.8 6.9 7.3 12.4"/><path d="M18.3 7.1c-3.1 1.7-7 5.1-9.1 11.2"/><path d="M4.1 13.6c3.2.2 7.2-.8 10.4-3"/><path d="M19.6 13.1c-2.3 1.1-5.1 2.6-8.3 5.6"/></svg></span>
+        <h1>실타기</h1>
+        <span class="brand-chip">대체실 · 절약 계산</span>
+      </div>
+      <p class="sub">원작실, 꼭 그걸로 떠야 할까요? 도안 실을 검색하거나 소요량 캡처를 올리면 국내 가성비·다이소 실로 몇 볼, 얼마인지 계산해 드려요.</p>
     </header>
 
     <div class="tabs">
@@ -607,7 +643,6 @@
             <button type="button" class="btn-ghost" id="matrixEmptyAddBtn">＋ 대체실 추가</button>
           </div>
         </div>
-        <div class="alt-detail hidden" id="altDetail" aria-live="polite"></div>
         <div class="add-row hidden" id="addRow">
           <button type="button" class="btn-add-alt" id="addAltBtn">＋ 대체실 추가 (0/4)</button>
           <div class="add-cap" id="addCap"></div>
@@ -678,13 +713,20 @@
     </div>
 
     <footer>
-      데이터 기준: 제조사·판매처 공개 라벨 (2026-12-23 확인). 정보가 없는 값은 추정하지 않으며, 가격은 일치도 점수에 포함하지 않아요. 절약액과 100m당 가격은 따로 보여드려요.
+      <span class="foot-brand">실타기</span> · 데이터 기준: 제조사·판매처 공개 라벨 (2026-12-23 확인). 정보가 없는 값은 추정하지 않으며, 가격은 일치도 점수에 포함하지 않아요. 절약액과 100m당 가격은 따로 보여드려요.
     </footer>
   </div>
 
   <div class="mobile-bar" id="mobileBar">
     <div class="mb-text" id="mobileBarText">실을 고르거나 캡처를 올리면 절약액을 계산해 드려요</div>
     <button type="button" class="mb-btn" id="mobileBarBtn">원작실 찾기 ↑</button>
+  </div>
+
+  <!-- 대체실 상세 팝업 -->
+  <div class="modal-backdrop hidden" id="detailModal">
+    <div class="modal-sheet detail-sheet" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+      <div class="modal-body" id="detailModalBody"></div>
+    </div>
   </div>
 
   <!-- 대체실 추가 모달 -->
@@ -1063,6 +1105,7 @@
     let ocrActiveRunId = 0;
     let ocrInFlight = false;
     let ocrObjectUrl = null;
+    let origOcrPhotoBound = false; // 업로드한 OCR 사진이 현재 원작실 정보의 출처인지
     // Worker record kept in the cache: { token, gen, dead, rawPromise, ready, boundRunId }
     //   token = worker instance id, bound into its logger closure at creation time
     //   gen   = generation number; only the current generation may clear the cache or survive a timeout
@@ -1194,6 +1237,7 @@
       // Detach a worker that was mid-recognition so it cannot leak progress into the next upload.
       if (wasActive && ocrWorkerRec) terminateOcrWorker();
       if (ocrObjectUrl) { URL.revokeObjectURL(ocrObjectUrl); ocrObjectUrl = null; }
+      origOcrPhotoBound = false;
       document.getElementById("ocrInput").value = "";
       document.getElementById("ocrState").classList.add("hidden");
       document.getElementById("ocrIdle").classList.remove("hidden");
@@ -1309,6 +1353,7 @@
       if (runId !== ocrRunId) return;
       clearOrigFieldsForOcr();
       items.forEach((it) => it.apply());
+      origOcrPhotoBound = true; // 지금 올린 사진을 원작실 썸네일로
       const fieldIds = [...new Set(items.flatMap((it) => it.fields || []))];
       hasSelection = true;
       document.getElementById("origDetails").open = true;
@@ -1335,6 +1380,7 @@
       // Stage 1: uploaded preview
       if (ocrObjectUrl) URL.revokeObjectURL(ocrObjectUrl);
       ocrObjectUrl = URL.createObjectURL(file);
+      origOcrPhotoBound = false; // 인식이 성공해야 원작실 사진으로 연결
       document.getElementById("ocrThumb").src = ocrObjectUrl;
       document.getElementById("ocrFilename").textContent = file.name || "캡처 이미지";
       document.getElementById("ocrFileMeta").textContent = `${Math.max(1, Math.round(file.size / 1024))}KB · 해상도 확인 중…`;
@@ -1437,6 +1483,7 @@
     }
 
     function applyOrigYarn(y) {
+      origOcrPhotoBound = false;
       fillFromYarn(y);
       hasSelection = true;
       document.getElementById("searchResults").classList.add("hidden");
@@ -1464,6 +1511,7 @@
       if (!hits.length) {
         box.innerHTML = `<div class="search-item si-empty"><div><div class="si-main">검색 결과가 없어요</div><div class="si-sub">이름 일부를 다시 확인하거나, 직접 입력해 주세요.</div></div><button type="button" class="chip" id="searchDirectBtn">‘${esc(raw)}’ 직접 입력</button></div>`;
         box.querySelector("#searchDirectBtn").addEventListener("click", () => {
+          origOcrPhotoBound = false;
           selectedOrig = { name: raw };
           hasSelection = true;
           document.getElementById("origName").value = raw;
@@ -1705,14 +1753,7 @@
         const dt = e.target.closest('[data-act="detail"]');
         if (dt) {
           e.stopPropagation();
-          const key = dt.dataset.key;
-          const wasOpen = detailAltKey;
-          detailAltKey = (detailAltKey === key) ? null : key;
-          render();
-          if (detailAltKey && detailAltKey !== wasOpen) {
-            const p = document.getElementById("altDetail");
-            if (p) p.scrollIntoView({ behavior: "smooth", block: "nearest" });
-          }
+          openDetailModal(dt.dataset.key, dt);
           return;
         }
         if (e.target.closest('[data-act="orig-edit"]')) {
@@ -1720,7 +1761,8 @@
           document.getElementById("origDetails").scrollIntoView({ behavior: "smooth", block: "start" });
           return;
         }
-        if (e.target.closest('[data-act="ghost-add"]')) { openAltModal(); return; }
+        const gh = e.target.closest('[data-act="ghost-add"]');
+        if (gh) { openAltModal(gh); return; }
         if (e.target.closest("a, button")) return;
         const col = e.target.closest(".mcol-alt");
         if (col && col.dataset.key) toggleSelectAlt(col.dataset.key);
@@ -1730,14 +1772,13 @@
         const col = e.target.closest(".mcol-alt");
         if (col && e.target === col) { e.preventDefault(); toggleSelectAlt(col.dataset.key); }
       });
-      document.getElementById("altDetail").addEventListener("click", (e) => {
-        if (e.target.closest('[data-act="detail-close"]')) {
-          detailAltKey = null;
-          render();
-        }
+      const detailModalEl = document.getElementById("detailModal");
+      detailModalEl.addEventListener("click", (e) => {
+        if (e.target.closest('[data-act="detail-close"]')) { closeDetailModal(); return; }
+        if (e.target === detailModalEl) closeDetailModal();
       });
-      document.getElementById("addAltBtn").addEventListener("click", openAltModal);
-      document.getElementById("matrixEmptyAddBtn").addEventListener("click", openAltModal);
+      document.getElementById("addAltBtn").addEventListener("click", (e) => openAltModal(e.currentTarget));
+      document.getElementById("matrixEmptyAddBtn").addEventListener("click", (e) => openAltModal(e.currentTarget));
       document.getElementById("altModalClose").addEventListener("click", closeAltModal);
       document.getElementById("altModal").addEventListener("click", (e) => {
         if (e.target.id === "altModal") closeAltModal();
@@ -1767,7 +1808,17 @@
         if (f) handleAltOcrFile(f);
       });
       document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") closeAltModal();
+        const am = document.getElementById("altModal");
+        const altOpen = !!(am && !am.classList.contains("hidden"));
+        if (e.key === "Escape") {
+          if (altOpen) { closeAltModal(); return; }
+          if (detailModalOpen) closeDetailModal();
+          return;
+        }
+        if (e.key === "Tab") {
+          if (altOpen) modalKeydownTrap(e, "altModal");
+          else if (detailModalOpen) modalKeydownTrap(e, "detailModal");
+        }
       });
       window.addEventListener("resize", () => {
         clearTimeout(resizeTimer);
@@ -1807,7 +1858,73 @@
     let altSeq = 0;
     let selectedAltKey = null;
     let detailAltKey = null;
+    let detailModalOpen = false;
     let resizeTimer = null;
+
+    // ---- 공통 모달 포커스 관리: 열 때 호출 버튼 기억 → 첫 요소로 이동 → Tab 트랩 → 닫을 때 복귀 ----
+    const FOCUSABLE_SEL = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex]:not([tabindex="-1"])';
+    const modalFocusState = new Map();
+
+    function modalRoot(backdropId) {
+      const b = document.getElementById(backdropId);
+      return b ? (b.querySelector(".modal-sheet") || b) : null;
+    }
+    function visibleFocusables(root) {
+      if (!root) return [];
+      return Array.from(root.querySelectorAll(FOCUSABLE_SEL)).filter((el) => {
+        if (el.closest(".hidden")) return false;
+        if (el.hasAttribute("disabled") || el.getAttribute("aria-hidden") === "true") return false;
+        const r = el.getBoundingClientRect();
+        if (r.width === 0 && r.height === 0) return false;
+        const cs = window.getComputedStyle(el);
+        return cs.visibility !== "hidden" && cs.display !== "none";
+      });
+    }
+    function rememberModalOpener(backdropId, trigger, meta) {
+      const active = (trigger && trigger.nodeType === 1) ? trigger : document.activeElement;
+      const usable = active && active !== document.body && typeof active.focus === "function" && !active.closest(".modal-backdrop");
+      modalFocusState.set(backdropId, Object.assign({ returnEl: usable ? active : null }, meta || {}));
+    }
+    function focusFirstInModal(backdropId, preferredSelector) {
+      const root = modalRoot(backdropId);
+      if (!root) return;
+      let target = preferredSelector ? root.querySelector(preferredSelector) : null;
+      if (target && (target.closest(".hidden") || target.getClientRects().length === 0)) target = null;
+      if (!target) target = visibleFocusables(root)[0] || null;
+      if (target) target.focus({ preventScroll: true });
+    }
+    function modalKeydownTrap(e, backdropId) {
+      if (e.key !== "Tab") return;
+      const root = modalRoot(backdropId);
+      if (!root) return;
+      const items = visibleFocusables(root);
+      if (!items.length) { e.preventDefault(); return; }
+      const first = items[0], last = items[items.length - 1];
+      const active = document.activeElement;
+      const inside = root.contains(active);
+      if (e.shiftKey) {
+        if (!inside || active === first || active === root) { e.preventDefault(); last.focus(); }
+      } else if (!inside || active === last) {
+        e.preventDefault(); first.focus();
+      }
+    }
+    function isUsableFocusEl(el) {
+      return !!el && document.contains(el) && el.getClientRects().length > 0 && !el.closest(".hidden");
+    }
+    function restoreModalOpener(backdropId) {
+      const st = modalFocusState.get(backdropId);
+      modalFocusState.delete(backdropId);
+      let target = st ? st.returnEl : null;
+      if (!isUsableFocusEl(target) && st && st.returnKey) {
+        // 목록이 다시 그려져 호출 버튼이 새 DOM으로 바뀌었으면 같은 data-act·data-key 버튼을 찾는다
+        const alt = Array.from(document.querySelectorAll('[data-act="' + (st.returnAct || "detail") + '"]')).find((el) => el.dataset.key === st.returnKey);
+        if (isUsableFocusEl(alt)) target = alt;
+      }
+      if (!isUsableFocusEl(target)) {
+        target = document.getElementById("addAltBtn") || document.getElementById("ocrPickBtn") || document.body;
+      }
+      if (target && typeof target.focus === "function") target.focus({ preventScroll: true });
+    }
 
     const TIER_TAG = {
       value_kr: { label: "국내 가성비", cls: "kr" },
@@ -1843,6 +1960,49 @@
     }
     function checkedDateOf(y) {
       return (y && (y.updated_at || y.updatedAt || y.checkedAt || y.checked_at)) || "";
+    }
+
+    // ---- 실 사진 슬롯: (1) 업로드 OCR 사진 → (2) yarns.json https imageUrl → (3) 실타래 라인 SVG 플레이스홀더 ----
+    const PHOTO_TONE = {
+      wool: ["#fbeadf", "#c47a58"], wool_blend: ["#f7eee2", "#ad865b"],
+      mohair: ["#f2ecfa", "#8f79bd"], alpaca: ["#f8f0df", "#b08b5a"],
+      cotton: ["#e9f3fa", "#5f95bb"], cotton_blend: ["#eef4f5", "#6e9aa0"],
+      acrylic: ["#e8f5ef", "#5d9f88"], acrylic_blend: ["#edf4ec", "#6c9a72"],
+      poly: ["#eef0f4", "#7c88a0"], other: ["#f1eee9", "#8f857a"],
+    };
+    const YARN_BALL_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.1"/><path d="M4.9 8.9c3.6 1.4 7.6 4.9 9.7 10.4"/><path d="M8.9 4.6c2.6 2.7 5.8 6.9 7.3 12.4"/><path d="M18.3 7.1c-3.1 1.7-7 5.1-9.1 11.2"/><path d="M4.1 13.6c3.2.2 7.2-.8 10.4-3"/><path d="M19.6 13.1c-2.3 1.1-5.1 2.6-8.3 5.6"/><path d="M20.1 10.1c-3.4 2.4-7.6 5.9-9.8 9.9"/><path d="M13.4 3.9c1.3 2.3 2.9 5.2 4 8.5"/></svg>';
+    // 업로드 사진은 이 브라우저 세션의 blob:/data: URL만 허용
+    function localPhotoUrl(y) {
+      const raw = y && y.photoUrl;
+      if (typeof raw !== "string") return "";
+      const s = raw.trim();
+      if (!s) return "";
+      if (s.startsWith("blob:") || /^data:image\//i.test(s)) return s;
+      return "";
+    }
+    // yarns.json의 imageUrl / image_url — https 유효 URL만 허용
+    function yarnImageUrl(y) {
+      const raw = y && (y.imageUrl || y.image_url);
+      if (typeof raw !== "string") return "";
+      const s = raw.trim();
+      if (!s) return "";
+      try {
+        const u = new URL(s);
+        if (u.protocol !== "https:") return "";
+        return u.href;
+      } catch (e) {
+        return "";
+      }
+    }
+    function photoSlotHtml(name, fiberGroup, opts) {
+      const tone = PHOTO_TONE[fiberGroup] || PHOTO_TONE.other;
+      const local = opts && opts.local ? opts.local : "";
+      const remote = !local && opts && opts.remote ? opts.remote : "";
+      const src = local || remote || "";
+      const img = src
+        ? `<img src="${esc(src)}" alt="${esc(name || "실")} 사진" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.parentNode.classList.remove('is-photo');this.remove();">`
+        : "";
+      return `<span class="photo-slot${src ? " is-photo" : ""}" style="background:${tone[0]};color:${tone[1]};" data-photo-slot>${YARN_BALL_SVG}${img}</span>`;
     }
 
     function resolveAlt(entry) {
@@ -2009,6 +2169,7 @@
       return `
         <div class="mcol mcol-orig" aria-label="원작실 기준 열">
           <div class="mcol-head">
+            <div class="m-photo-row">${photoSlotHtml(ctx.origName, ctx.origFiberGroup, { local: ctx.origPhotoLocal, remote: yarnImageUrl(ctx.origYarn) })}</div>
             <div class="m-tag-row"><span class="tier-tag m-tag">원작실</span></div>
             <div class="m-name">${esc(ctx.origName)}</div>
           </div>
@@ -2057,6 +2218,7 @@
       return `
         <div class="mcol mcol-alt${sel ? " selected" : ""}" data-key="${esc(a.key)}" tabindex="0" role="group" aria-label="${esc(a.name)} 비교 열${sel ? " (선택됨)" : ""} — 탭해서 선택">
           <div class="mcol-head">
+            <div class="m-photo-row">${photoSlotHtml(a.name, a.fiberGroup, { local: localPhotoUrl(a), remote: yarnImageUrl(a) })}</div>
             <div class="m-tag-row">
               <span class="tier-tag m-tag ${tag.cls}">${esc(tag.label)}</span>
               ${showPart ? `<span class="badge-note m-part">미확인</span>` : ""}
@@ -2071,7 +2233,7 @@
           <div class="m-cell r-gauge"><span class="m-cell-label">게이지</span><span class="m-cell-val">${esc(g.main)}</span><span class="m-cell-sub">${esc(g.sub)}</span></div>
           <div class="m-cell r-fiber"><span class="m-cell-label">소재 · 혼용률</span><span class="m-cell-val">${esc(fiber)}</span></div>
           <div class="m-actions">
-            <button type="button" class="m-btn${open ? " detail-active" : ""}" data-act="detail" data-key="${esc(a.key)}" aria-expanded="${open}">${open ? "자세히 닫기" : "자세히 보기"}</button>
+            <button type="button" class="m-btn${open ? " detail-active" : ""}" data-act="detail" data-key="${esc(a.key)}" aria-haspopup="dialog" aria-expanded="${open}">자세히 보기</button>
             ${linkHtml}
           </div>
         </div>`;
@@ -2122,12 +2284,12 @@
     }
 
     function renderAltDetail(views, ctx) {
-      const panel = document.getElementById("altDetail");
+      const modal = document.getElementById("detailModal");
+      const panel = document.getElementById("detailModalBody");
       const v = views.find((x) => x.a.key === detailAltKey);
       if (!v) {
-        panel.classList.add("hidden");
-        panel.innerHTML = "";
-        panel.dataset.key = "";
+        detailAltKey = null;
+        hideDetailModal();
         return;
       }
       const a = v.a;
@@ -2188,12 +2350,16 @@
         ? `필요 ${fmt(Math.round(ctx.needLen))}m × ${strands}가닥 ÷ ${a.lengthM}m 올림 = ${c.balls}볼 (남는 양 ${fmt(Math.round(c.leftoverM))}m)`
         : "1볼 길이(m) 정보가 없어 필요 볼 수를 계산하지 않았어요.";
 
+      const photoHtml = photoSlotHtml(a.name, a.fiberGroup, { local: localPhotoUrl(a), remote: yarnImageUrl(a) });
       panel.dataset.key = a.key;
       panel.innerHTML = `
         <div class="detail-head">
-          <div>
-            <div class="detail-title">${esc(a.name)} <span class="tier-tag m-tag ${tag.cls}">${esc(tag.label)}</span>${missingBadge}</div>
-            <div class="detail-sub">${a.brand ? esc(a.brand) + " · " : ""}자세히 보기</div>
+          <div class="detail-head-main">
+            ${photoHtml}
+            <div>
+              <div class="detail-title" id="detailModalTitle">${esc(a.name)} <span class="tier-tag m-tag ${tag.cls}">${esc(tag.label)}</span>${missingBadge}</div>
+              <div class="detail-sub">${a.brand ? esc(a.brand) + " · " : ""}상세 정보 <span class="detail-photo-cap">· 실 사진</span></div>
+            </div>
           </div>
           <button type="button" class="detail-close" data-act="detail-close" aria-label="상세 닫기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
         </div>
@@ -2222,7 +2388,33 @@
           : `<span class="m-btn-link disabled" aria-disabled="true">링크 미확인</span>`}</div>
         <details class="detail-rationale"><summary>계산 근거 보기</summary>${esc(rationale)}</details>
       `;
-      panel.classList.remove("hidden");
+      modal.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+      detailModalOpen = true;
+    }
+
+    function openDetailModal(key, trigger) {
+      const modal = document.getElementById("detailModal");
+      if (modal && !modal.classList.contains("hidden")) return;
+      rememberModalOpener("detailModal", trigger, { returnAct: "detail", returnKey: key, returnEl: null });
+      detailAltKey = key;
+      render();
+      if (detailModalOpen) focusFirstInModal("detailModal", ".detail-close");
+    }
+    function hideDetailModal() {
+      const m = document.getElementById("detailModal");
+      detailModalOpen = false;
+      if (!m || m.classList.contains("hidden")) return;
+      m.classList.add("hidden");
+      document.getElementById("detailModalBody").innerHTML = "";
+      const am = document.getElementById("altModal");
+      if (!am || am.classList.contains("hidden")) document.body.style.overflow = "";
+    }
+    function closeDetailModal() {
+      if (!detailModalOpen) return;
+      detailAltKey = null;
+      render();
+      restoreModalOpener("detailModal");
     }
 
     function renderAddRow() {
@@ -2299,6 +2491,8 @@
       const ctx = {
         baseLen, needLen, origCalc, origSpec, origBalls, origGauge, origGauge10, origRowsRaw,
         basis, basisKnown, basisIs10, origGaugeNote, gaugeExcludeMsg, origName,
+        origYarn: selectedOrig, origFiberGroup: selectedOrig.fiberGroup || null,
+        origPhotoLocal: (origOcrPhotoBound && ocrObjectUrl) ? ocrObjectUrl : "",
         origCost: origCalc && origCalc.totalCost != null ? origCalc.totalCost : null,
         origPer100: origCalc && origCalc.per100m != null ? origCalc.per100m : null,
         origFiber: selectedOrig.fiber || (selectedOrig.fiberGroup ? (FIBER_LABEL[selectedOrig.fiberGroup] || selectedOrig.fiberGroup) : "") || "정보 없음",
@@ -2354,8 +2548,11 @@
         if (el) el.classList.toggle("hidden", t !== tab);
       });
     }
-    function openAltModal() {
+    function openAltModal(trigger) {
       if (altList.length >= ALT_MAX) return;
+      const m = document.getElementById("altModal");
+      if (m && !m.classList.contains("hidden")) return;
+      rememberModalOpener("altModal", trigger);
       cancelActiveOcr();
       resetAltOcrUi();
       resetManualForm();
@@ -2363,8 +2560,9 @@
       document.getElementById("altSearch").value = "";
       renderAltPickList("");
       switchAltTab("list");
-      document.getElementById("altModal").classList.remove("hidden");
+      m.classList.remove("hidden");
       document.body.style.overflow = "hidden";
+      focusFirstInModal("altModal", "#altSearch");
     }
     function closeAltModal() {
       const m = document.getElementById("altModal");
@@ -2372,7 +2570,9 @@
       cancelAltOcr();
       resetAltOcrUi();
       m.classList.add("hidden");
-      document.body.style.overflow = "";
+      const dm = document.getElementById("detailModal");
+      if (!dm || dm.classList.contains("hidden")) document.body.style.overflow = "";
+      restoreModalOpener("altModal");
     }
     function addDbAlt(yarnId) {
       if (altList.length >= ALT_MAX) return;
@@ -2448,7 +2648,12 @@
       }
       const num = (id) => { const v = parseFloat(document.getElementById(id).value); return isNaN(v) ? null : v; };
       const needleRaw = document.getElementById("amNeedle").value.trim();
+      // 사진으로 채우기에서 ‘직접 입력에서 고치기’로 넘어온 경우 업로드 사진을 이 열에 붙임
+      let photo = null;
+      if (altManualPhotoPending && altOcrObjectUrl) { photo = altOcrObjectUrl; altOcrObjectUrl = null; }
+      altManualPhotoPending = false;
       const data = {
+        photoUrl: photo,
         name,
         weightG: num("amG") > 0 ? num("amG") : null,
         lengthM: num("amM") > 0 ? num("amM") : null,
@@ -2474,6 +2679,7 @@
     let altOcrWorkerRec = null;
     let altOcrObjectUrl = null;
     let altOcrDraft = null;
+    let altManualPhotoPending = false;
     let altOcrTokenSeq = 0;
 
     function showAltOcrProgress(label, pct) {
@@ -2508,6 +2714,7 @@
       cancelAltOcr();
       if (altOcrObjectUrl) { URL.revokeObjectURL(altOcrObjectUrl); altOcrObjectUrl = null; }
       altOcrDraft = null;
+      altManualPhotoPending = false;
       const inp = document.getElementById("altOcrInput");
       if (inp) inp.value = "";
       ["altOcrState", "altOcrProgressWrap", "altOcrError", "altOcrResultHead", "altOcrChips", "altOcrRaw", "altOcrDraft"].forEach((id) => {
@@ -2612,7 +2819,12 @@
           document.getElementById("altOcrToManualBtn").click();
           return;
         }
+        // 사진 소유권을 추가되는 대체실 열로 넘김(초기화 시 revoke하지 않음)
+        const photo = altOcrObjectUrl || null;
+        if (photo) altOcrObjectUrl = null;
+        altManualPhotoPending = false;
         const data = {
+          photoUrl: photo,
           name: d.name,
           weightG: d.weightG, lengthM: d.lengthM, priceKrw: d.priceKrw,
           gaugeSts10cm: d.gaugeSts10cm, gaugeRows10cm: d.gaugeRows10cm,
@@ -2626,6 +2838,7 @@
         afterAltAdded(key);
       });
       document.getElementById("altOcrToManualBtn").addEventListener("click", () => {
+        altManualPhotoPending = true;
         document.getElementById("amName").value = d.name || "";
         document.getElementById("amG").value = d.weightG != null ? d.weightG : "";
         document.getElementById("amM").value = d.lengthM != null ? d.lengthM : "";
