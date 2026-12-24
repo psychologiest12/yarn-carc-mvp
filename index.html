@@ -658,19 +658,107 @@ body[data-screen=compare] .wrap{padding-bottom:24px}
 .mcol-head .m-status{grid-row:4;height:18px}
 }
 
-/* 원작실 등록 요청 팝업 */
+/* 실·도안 등록 요청(직접 입력) 진입 버튼 */
 .request-row { margin-top: 10px; display: flex; justify-content: center; }
 .request-link { width: 100%; min-height: 46px; border: 1px dashed #d6cbbd; background: #fff; color: var(--ink); border-radius: 12px; padding: 8px 12px; font-size: 13px; font-weight: 800; cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
 .request-link b { color: var(--accent); }
 .request-link:hover { border-color: var(--accent); }
-.request-lead { margin: 0 0 10px; font-size: 13.5px; color: var(--ink); font-weight: 700; line-height: 1.5; }
-.request-notice { margin: 0 0 10px; padding: 10px 12px; border-radius: 10px; background: var(--warn-soft); border: 1px solid #f5d8a8; color: var(--warn); font-size: 12.5px; font-weight: 700; line-height: 1.5; }
-.request-soon { margin: 0 0 10px; padding: 12px; border-radius: 10px; background: #faf7f3; border: 1px dashed #d6cbbd; color: var(--muted); font-size: 13px; font-weight: 700; text-align: center; }
-.request-help { margin: 8px 0 0; font-size: 11.5px; color: var(--muted); line-height: 1.45; text-align: center; }
-.request-modal-actions { display: flex; flex-direction: column; gap: 8px; }
-.request-modal-actions .btn-primary { margin-top: 0; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
-.request-popup-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 14px 4px; }
-.request-popup-head h3 { margin: 0; font-size: 16px; }
+
+/* ===== 직접 입력 모달 (입력 완료 → 로컬 비교 + 실·도안 등록 요청 자동 전송) ===== */
+.modal-sheet.direct-sheet { max-width: 560px; }
+.direct-sheet .modal-head { padding: 14px 16px 6px; }
+.direct-lead { margin: 0 0 var(--space-3, 12px); font-size: 12.5px; line-height: 1.45; color: #6b6258; }
+.direct-lead strong { color: var(--ink); }
+.di-kind { display: flex; gap: 8px; margin: 0 0 12px; }
+.di-kind button { flex: 1 1 0; min-height: 44px; border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 999px; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.di-kind button.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+.direct-form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.direct-form .full { grid-column: 1 / -1; }
+.direct-form label { font-size: 11.5px; font-weight: 600; color: #6b6258; margin-bottom: 4px; }
+.direct-form .req { color: var(--accent); }
+.direct-form input, .direct-form select { min-height: 44px; }
+.di-gauge-row { display: flex; align-items: center; gap: 8px; }
+.di-gauge-row > input { flex: 1 1 auto; min-width: 0; }
+.di-basis { display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; color: #6b6258; white-space: nowrap; }
+.di-basis input { width: 54px; text-align: center; padding-left: 4px; padding-right: 4px; }
+.di-error { margin-top: 4px; font-size: 12.5px; font-weight: 600; color: #b91c1c; line-height: 1.45; }
+.di-send-row { margin-top: 14px; padding: 12px; border-radius: 12px; background: #faf7f3; border: 1px solid var(--line); }
+.di-send-row label { display: flex; align-items: flex-start; gap: 10px; margin: 0; font-size: 14px; font-weight: 700; color: var(--ink); cursor: pointer; }
+.di-send-row input[type="checkbox"] { width: 20px; height: 20px; min-height: 0; margin: 1px 0 0; flex: 0 0 20px; padding: 0; accent-color: var(--accent); }
+.di-send-row small { display: block; margin-top: 3px; font-size: 12.5px; font-weight: 400; color: #6b6258; line-height: 1.45; }
+.direct-foot { display: flex; gap: 8px; padding: 10px 16px calc(12px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); background: #fff; }
+.direct-foot .btn-ghost { flex: 0 0 96px; margin: 0; }
+.direct-foot .btn-primary { flex: 1 1 auto; margin: 0; }
+
+/* 결과 안내 토스트 */
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: 24px; z-index: 90; width: max-content; max-width: min(540px, calc(100vw - 24px)); background: var(--ink); color: #fff; border-radius: 14px; padding: 13px 18px; font-size: 14px; font-weight: 700; line-height: 1.45; text-align: center; box-shadow: 0 10px 30px rgba(31,27,24,0.3); }
+.toast.warn { background: #8a4b08; }
+
+/* ============================================================
+   STYLE GUIDE (STYLE_GUIDE.md) — 실키키식 타이포·여백 토큰
+   모바일 390 기준, 768px 이상에서 PC 1280 값으로 전환
+   ============================================================ */
+:root {
+  --fs-h1: 30px; --fw-h1: 800; --lh-h1: 1.2; --ls-h1: -0.02em;
+  --fs-h2: 20px; --fw-h2: 700; --lh-h2: 1.3;
+  --fs-h3: 17px; --fw-h3: 700; --lh-h3: 1.35;
+  --fs-body: 15px; --fw-body: 400; --lh-body: 1.55;
+  --fs-caption: 12.5px; --fw-caption: 400; --lh-caption: 1.45;
+  --fs-badge: 11.5px; --fw-badge: 600;
+  --c-body: #2c2620;
+  --c-caption: #6b6258;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-7: 40px; --space-8: 48px;
+  --section-gap: var(--space-6);
+  --h2-gap: var(--space-4);
+  --card-pad: var(--space-4);
+  --btn-primary-h: 48px; --btn-secondary-h: 44px; --btn-radius: 12px;
+  --muted: var(--c-caption);
+}
+@media (min-width: 768px) {
+  :root {
+    --fs-h1: 40px; --fs-h2: 24px; --fs-h3: 18px;
+    --section-gap: var(--space-7);
+    --card-pad: var(--space-5);
+  }
+}
+body { color: var(--c-body); }
+/* H1 · 배너 대타이틀 */
+#hero { padding: var(--space-7) var(--space-4); }
+#hero h1 { font-size: var(--fs-h1); font-weight: var(--fw-h1); line-height: var(--lh-h1); letter-spacing: var(--ls-h1); }
+#hero p { font-size: var(--fs-body); font-weight: var(--fw-body); line-height: var(--lh-body); }
+/* H2 · 섹션 제목 (상단 여백 32 모바일 / 40 PC, 제목-콘텐츠 16) */
+#landing h2, #finder h2, .result-h2, .panel > h2, #tab-size h2 {
+  font-size: var(--fs-h2); font-weight: var(--fw-h2); line-height: var(--lh-h2);
+  letter-spacing: -0.01em; color: var(--ink);
+}
+#landing h2, .result-h2 { margin: var(--section-gap) 0 var(--h2-gap); }
+#finder h2, .panel > h2, #tab-size h2 { margin: 0 0 var(--h2-gap); }
+/* H3 · 카드 타이틀 */
+.s-name, .orig-card-name, .detail-title, .modal-head h3 {
+  font-size: var(--fs-h3); font-weight: var(--fw-h3); line-height: var(--lh-h3); letter-spacing: -0.01em;
+}
+.pickrow > span:nth-child(2) { font-size: var(--fs-body); font-weight: 700; line-height: var(--lh-h3); }
+/* Body · 본문 */
+.empty-state { font-size: var(--fs-body); line-height: var(--lh-body); }
+.headline { font-size: var(--fs-body); line-height: var(--lh-body); }
+/* Caption · 보조 설명 */
+.alt-find-note, .photo-note, .matrix-hint, .ball-details-note, .pickrow small, .si-sub,
+.alt-pick-sub, .orig-card-meta, .detail-sub, .m-hint, .score-note, .kpi, .pros, footer {
+  font-size: var(--fs-caption); font-weight: var(--fw-caption); line-height: var(--lh-caption); color: var(--c-caption);
+}
+/* Badge · 라벨 */
+label { font-size: var(--fs-badge); font-weight: var(--fw-badge); color: var(--c-caption); }
+.tier-tag, .score-pill, .brand-chip { font-size: var(--fs-badge); font-weight: var(--fw-badge); }
+/* Spacing · 카드 패딩 (모바일 16 / PC 20) */
+.panel { padding: var(--card-pad); }
+.stack-wrap .s-card { padding: var(--card-pad); }
+@media (min-width: 601px) { .matrix-track > .mcol { padding: var(--card-pad); } }
+/* Buttons & Touch (주요 48 / 보조 44 / 모서리 12) */
+.btn-primary, .btn-capture, .btn-direct, .btn-add-alt, .request-link, #finder #manualEntryRequest { min-height: var(--btn-primary-h); }
+.btn-ghost, .tab-btn, .chip, .ftab { min-height: var(--btn-secondary-h); }
+.btn-primary, .btn-ghost, .btn-direct, .btn-capture, .btn-add-alt, .request-link, #finder #manualEntryRequest { border-radius: var(--btn-radius); }
+.btn-primary { font-size: var(--fs-body); font-weight: 700; }
 </style>
 </head>
 <body>
@@ -727,7 +815,7 @@ body[data-screen=compare] .wrap{padding-bottom:24px}
           <button type="button" class="btn-direct btn-find-small" id="directInputBtn" aria-expanded="false" aria-controls="origDetails">✍ 직접 입력</button>
           <button type="button" class="btn-capture btn-find-small" id="ocrPickBtn" aria-expanded="false" aria-controls="origDetails">📷 사진으로 채우기</button>
         </div>
-        <p class="alt-find-note">찾는 실이 없거나 소요량 캡처가 있으면 위 버튼을 눌러 입력칸을 펼쳐 주세요.</p>
+        <p class="alt-find-note">찾는 실·도안이 없거나 소요량 캡처가 있으면 위 버튼을 눌러 입력창을 열어 주세요.</p>
         <div class="request-row">
           <button type="button" class="request-link" id="requestOpenBtn">찾는 실/도안이 없으신가요? <b>등록 요청 →</b></button>
         </div>
@@ -1076,30 +1164,104 @@ body[data-screen=compare] .wrap{padding-bottom:24px}
     </div>
   </div>
 
-  <!-- 원작실 등록 요청 팝업 -->
-  <div class="modal-backdrop hidden" id="requestModal">
-    <div class="modal-sheet request-sheet" role="dialog" aria-modal="true" aria-labelledby="requestModalTitle">
-      <div class="request-popup-head">
-        <h3 id="requestModalTitle">원작실 등록 요청</h3>
-        <button type="button" class="modal-close" id="requestModalClose" aria-label="닫기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+  <!-- 직접 입력 모달: 입력 완료 → 즉시 로컬 비교 + 실·도안 등록 요청(Google Form) 자동 전송 -->
+  <div class="modal-backdrop hidden" id="directModal">
+    <div class="modal-sheet direct-sheet" role="dialog" aria-modal="true" aria-labelledby="directModalTitle">
+      <div class="modal-head">
+        <h3 id="directModalTitle">직접 입력</h3>
+        <button type="button" class="modal-close" id="directModalClose" aria-label="닫기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
       </div>
       <div class="modal-body">
-        <p class="request-lead">찾는 실·도안이 없나요? 아래에서 원작실 등록을 요청해 주세요.</p>
-        <div class="request-notice" id="requestNotice">입력해 주신 실·도안은 확인 후 DB에 반영됩니다. 승인 전에는 목록에 바로 추가되지 않아요.</div>
-        <div class="request-modal-actions">
-          <div id="requestFormSlot"></div>
-          <button type="button" class="btn-ghost" id="requestDirectBtn">✍ 직접 입력으로 바로 비교하기</button>
+        <p class="direct-lead">찾는 실·도안의 스펙을 아는 만큼만 적어 주세요. <strong>입력 완료</strong>를 누르면 바로 대체실을 비교하고, 같은 내용을 <strong>실·도안 등록 요청</strong>으로도 보내요.</p>
+        <div class="di-kind" role="group" aria-label="등록 요청 구분">
+          <button type="button" class="active" data-dikind="실" aria-pressed="true">🧶 실</button>
+          <button type="button" data-dikind="도안" aria-pressed="false">📐 도안</button>
         </div>
-        <p class="request-help">직접 입력으로 바로 비교하기는 이 기기에서만 비교해 볼 수 있어요. 저장·전송되지 않아요.</p>
+        <div class="direct-form">
+          <div class="full">
+            <label for="diName">실 또는 도안 이름 (브랜드 포함) <span class="req">*</span></label>
+            <input id="diName" placeholder="예: 쎄비 하비울 / 바늘이야기 연희 목도리" autocomplete="off" />
+            <div class="di-error hidden" id="diNameErr">실 또는 도안 이름을 입력해 주세요.</div>
+          </div>
+          <div class="full">
+            <label for="diUrl">판매처 · 참고 URL (선택)</label>
+            <input id="diUrl" type="url" inputmode="url" placeholder="https://… 상품·도안 페이지 주소" autocomplete="off" />
+          </div>
+          <div>
+            <label for="diG">1볼 중량 (g)</label>
+            <input id="diG" type="number" inputmode="numeric" min="1" step="1" placeholder="예: 50" />
+          </div>
+          <div>
+            <label for="diM">1볼 길이 (m)</label>
+            <input id="diM" type="number" inputmode="numeric" min="1" step="1" placeholder="예: 235" />
+          </div>
+          <div class="full">
+            <label for="diGauge">게이지 코수 (라벨에 적힌 숫자 그대로)</label>
+            <div class="di-gauge-row">
+              <input id="diGauge" type="number" inputmode="decimal" min="1" step="0.5" placeholder="코수 (예: 28)" aria-label="게이지 코수" />
+              <span class="di-basis">기준 <input id="diBasisW" type="number" inputmode="decimal" min="1" max="30" step="1" placeholder="예: 10" aria-label="게이지 기준 가로 cm" /> × <input id="diBasisH" type="number" inputmode="decimal" min="1" max="30" step="1" placeholder="예: 10" aria-label="게이지 기준 세로 cm" /> cm</span>
+            </div>
+          </div>
+          <div>
+            <label for="diFiber">소재 · 혼용률</label>
+            <input id="diFiber" placeholder="예: 메리노울 100%" />
+          </div>
+          <div>
+            <label for="diFiberGroup">소재 종류</label>
+            <select id="diFiberGroup">
+              <option value="">선택 안 함</option>
+              <option value="wool">울</option>
+              <option value="wool_blend">울혼방</option>
+              <option value="acrylic">아크릴</option>
+              <option value="acrylic_blend">아크릴혼방</option>
+              <option value="mohair">모헤어</option>
+              <option value="alpaca">알파카</option>
+              <option value="cotton">면</option>
+              <option value="cotton_blend">면혼방</option>
+              <option value="poly">폴리</option>
+              <option value="other">기타</option>
+            </select>
+          </div>
+          <div>
+            <label for="diNeedle">바늘 (mm)</label>
+            <input id="diNeedle" inputmode="decimal" placeholder="예: 3" />
+          </div>
+          <div>
+            <label for="diPrice">1볼 가격 (원)</label>
+            <input id="diPrice" type="number" inputmode="numeric" min="0" step="100" placeholder="예: 12000" />
+          </div>
+          <div>
+            <label for="diBalls">도안 소요 볼 수</label>
+            <input id="diBalls" type="number" inputmode="numeric" min="1" step="1" placeholder="예: 8" />
+          </div>
+        </div>
+        <div class="di-send-row">
+          <label for="diSend">
+            <input type="checkbox" id="diSend" checked />
+            <span>DB 등록 요청 보내기 (기본 켜짐)
+              <small>끄면 이 기기에서 비교만 해요. 켜면 입력한 내용이 <strong>실·도안 등록 요청</strong>으로 접수되고, 검토 후 DB에 반영돼요.</small>
+            </span>
+          </label>
+        </div>
+      </div>
+      <div class="direct-foot">
+        <button type="button" class="btn-ghost" id="directCancelBtn">취소</button>
+        <button type="button" class="btn-primary" id="directSubmitBtn">입력 완료</button>
       </div>
     </div>
   </div>
 
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
   <script>
     let yarns = [];
-    // 외부 등록 요청 폼(Google Forms / Tally) 링크. 값을 채우면 팝업에 ‘등록 요청 폼 열기 ↗’ 버튼이 활성화된다.
-    const REQUEST_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSe0n_TwWV61riNel9xP6n3C49niAs-hNGuDxewgRdbe_I-YvQ/viewform";
+    // 실·도안 등록 요청 Google Form — ‘입력 완료’ 시 백그라운드 formResponse 자동 전송에 쓴다.
+    const REGISTER_FORM = {
+      action: "https://docs.google.com/forms/d/e/1FAIpQLSe0n_TwWV61riNel9xP6n3C49niAs-hNGuDxewgRdbe_I-YvQ/formResponse",
+      viewUrl: "https://docs.google.com/forms/d/e/1FAIpQLSe0n_TwWV61riNel9xP6n3C49niAs-hNGuDxewgRdbe_I-YvQ/viewform",
+      entry: { kind: "entry.1452027550", name: "entry.633150208", url: "entry.2052374140", memo: "entry.921325531" },
+    };
     let searchIndex = [];
     let selectedOrig = {};
     let hasSelection = false;
@@ -2015,15 +2177,8 @@ body[data-screen=compare] .wrap{padding-bottom:24px}
       if (!hits.length) {
         box.innerHTML = `<div class="search-item si-empty"><div><div class="si-main">검색 결과가 없어요</div><div class="si-sub">이름 일부를 다시 확인하거나, 직접 입력할 수 있어요.</div></div><button type="button" class="chip" id="searchDirectBtn">‘${esc(raw)}’ 직접 입력</button></div>`;
         box.querySelector("#searchDirectBtn").addEventListener("click", () => {
-          origOcrPhotoBound = false;
-          selectedOrig = { name: raw };
-          hasSelection = true;
-          origSource = "manual";
-          origView = "expanded";
-          recState.enabled = true;
-          document.getElementById("origName").value = raw;
           box.classList.add("hidden");
-          render();
+          openDirectModal({ kind: "실", name: raw, trigger: document.getElementById("directInputBtn") });
         });
         box.classList.remove("hidden");
         return;
@@ -2099,15 +2254,176 @@ body[data-screen=compare] .wrap{padding-bottom:24px}
       }
     });
 
-    function openDirectInput() {
+    // ---------- 직접 입력 모달: 입력 완료 → 로컬 비교 + 실·도안 등록 요청(Google Form) 백그라운드 전송 ----------
+    let directKind = "실";
+    let toastTimer = null;
+
+    function setDirectKind(kind) {
+      directKind = kind === "도안" ? "도안" : "실";
+      document.querySelectorAll(".di-kind button").forEach((b) => {
+        const on = b.dataset.dikind === directKind;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    }
+
+    function setInputVal(id, v) {
+      const el = document.getElementById(id);
+      if (el) el.value = (v === null || v === undefined) ? "" : v;
+    }
+
+    function openDirectModal(opts) {
+      const o = opts || {};
+      const m = document.getElementById("directModal");
+      if (!m) return;
+      if (!m.classList.contains("hidden")) { focusFirstInModal("directModal", "#diName"); return; }
+      rememberModalOpener("directModal", o.trigger || document.activeElement);
+      setDirectKind(o.kind || "실");
+      setInputVal("diName", o.name || "");
+      setInputVal("diUrl", o.url || "");
+      setInputVal("diG", o.g);
+      setInputVal("diM", o.m);
+      setInputVal("diGauge", o.gauge);
+      setInputVal("diBasisW", o.basisW);
+      setInputVal("diBasisH", o.basisH);
+      setInputVal("diFiber", o.fiberText || "");
+      setInputVal("diFiberGroup", o.fiberGroup || "");
+      setInputVal("diNeedle", o.needle || "");
+      setInputVal("diPrice", o.price);
+      setInputVal("diBalls", o.balls);
+      const send = document.getElementById("diSend");
+      if (send) send.checked = o.send === false ? false : true;
+      document.getElementById("diNameErr").classList.add("hidden");
+      document.getElementById("diName").classList.remove("flash");
+      m.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+      focusFirstInModal("directModal", "#diName");
+    }
+
+    function closeDirectModal() {
+      const m = document.getElementById("directModal");
+      if (!m || m.classList.contains("hidden")) return;
+      m.classList.add("hidden");
+      const am = document.getElementById("altModal");
+      const dm = document.getElementById("detailModal");
+      const otherOpen = (am && !am.classList.contains("hidden")) || (dm && !dm.classList.contains("hidden"));
+      if (!otherOpen) document.body.style.overflow = "";
+      restoreModalOpener("directModal");
+    }
+
+    function directFormValues() {
+      const num = (id) => {
+        const v = document.getElementById(id).value.trim();
+        if (v === "") return null;
+        const n = parseFloat(v);
+        return isFinite(n) ? n : null;
+      };
+      const txt = (id) => document.getElementById(id).value.trim();
+      return {
+        kind: directKind,
+        name: txt("diName"),
+        url: txt("diUrl"),
+        g: num("diG"), m: num("diM"),
+        gauge: num("diGauge"), basisW: num("diBasisW"), basisH: num("diBasisH"),
+        fiberText: txt("diFiber"), fiberGroup: txt("diFiberGroup"), needle: txt("diNeedle"),
+        price: num("diPrice"), balls: num("diBalls"),
+        send: !!document.getElementById("diSend").checked,
+      };
+    }
+
+    // 규격 · 메모 문항(entry.921325531)에 보낼 문자열 자동 조합
+    function buildDirectMemo(d) {
+      const parts = [];
+      if (d.g != null || d.m != null) {
+        parts.push(`1볼 ${[d.g != null ? d.g + "g" : null, d.m != null ? d.m + "m" : null].filter(Boolean).join(" / ")}`);
+      }
+      if (d.gauge != null) {
+        const basis = (d.basisW != null && d.basisH != null) ? ` (${d.basisW}×${d.basisH}cm 기준)` : "";
+        parts.push(`게이지 ${d.gauge}코${basis}`);
+      }
+      if (d.fiberText) parts.push(`소재 ${d.fiberText}`);
+      else if (d.fiberGroup) parts.push(`소재 ${fiberLabel(d.fiberGroup)}`);
+      if (d.needle) parts.push(`바늘 ${/mm/i.test(d.needle) ? d.needle : d.needle + "mm"}`);
+      if (d.price != null) parts.push(`1볼 가격 ${fmt(d.price)}원`);
+      if (d.balls != null) parts.push(`도안 소요 ${d.balls}볼`);
+      return parts.join(" · ");
+    }
+
+    function showToast(message, tone) {
+      const t = document.getElementById("toast");
+      if (!t) return;
+      t.textContent = message;
+      t.classList.toggle("warn", tone === "warn");
+      t.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add("hidden"), 6500);
+    }
+
+    // Google Form formResponse로 백그라운드 POST — mode "no-cors" + URLSearchParams라 CORS 오류 없이 화면 이탈 없음
+    function sendRegisterRequest(d) {
+      const body = new URLSearchParams();
+      body.set(REGISTER_FORM.entry.kind, d.kind);
+      body.set(REGISTER_FORM.entry.name, d.name);
+      if (d.url) body.set(REGISTER_FORM.entry.url, d.url);
+      const memo = buildDirectMemo(d);
+      if (memo) body.set(REGISTER_FORM.entry.memo, memo);
+      return fetch(REGISTER_FORM.action, { method: "POST", mode: "no-cors", body });
+    }
+
+    // 직접 입력값을 원작실 비교 입력칸에 반영하고 즉시 비교 실행 (yarns.json은 절대 수정하지 않음)
+    function applyDirectToOrig(d) {
       cancelActiveOcr();
+      origOcrPhotoBound = false;
+      clearOrigFieldsForOcr();
+      document.getElementById("origName").value = d.name;
+      setInputVal("origPrice", d.price);
+      setInputVal("origBalls", d.balls);
+      setInputVal("origM", d.m);
+      setInputVal("origG", d.g);
+      setInputVal("origGauge", d.gauge);
+      setInputVal("origGaugeBasisW", d.basisW);
+      setInputVal("origGaugeBasisH", d.basisH);
+      origBasisAssumed = false;
+      selectedOrig = { name: d.name, kind: d.kind };
+      if (d.fiberText) selectedOrig.fiber = d.fiberText;
+      if (d.fiberGroup) selectedOrig.fiberGroup = d.fiberGroup;
+      if (d.needle) selectedOrig.needleMm = /mm/i.test(d.needle) ? d.needle : d.needle + "mm";
+      const qb = document.getElementById("quickBalls"); if (qb) qb.value = "";
+      const ql = document.getElementById("quickLen"); if (ql) ql.value = "";
+      hasSelection = true;
       origSource = "manual";
-      origView = "expanded";
+      origView = "collapsed";
+      recState.enabled = true;
+      const bd = document.getElementById("ballDetails"); if (bd) bd.open = false;
+      if (location.hash !== "#compare") location.hash = "compare";
       render();
-      document.getElementById("origDetails").open = true;
-      const n = document.getElementById("origName");
-      n.scrollIntoView({ behavior: "smooth", block: "center" });
-      n.focus();
+      scrollToResults();
+    }
+
+    async function submitDirectInput() {
+      const d = directFormValues();
+      const nameEl = document.getElementById("diName");
+      const errEl = document.getElementById("diNameErr");
+      if (!d.name) {
+        errEl.classList.remove("hidden");
+        nameEl.classList.remove("flash");
+        void nameEl.offsetWidth;
+        nameEl.classList.add("flash");
+        nameEl.focus();
+        return;
+      }
+      errEl.classList.add("hidden");
+      // 1) 백그라운드 전송 시작  2) 동시에 로컬 비교 실행  3) 결과 토스트
+      const sendPromise = d.send ? sendRegisterRequest(d).then(() => true).catch(() => false) : Promise.resolve(null);
+      closeDirectModal();
+      applyDirectToOrig(d);
+      if (!d.send) {
+        showToast("입력 완료! 비교 결과를 띄웠어요. (DB 등록 요청은 보내지 않았어요)");
+        return;
+      }
+      const ok = await sendPromise;
+      if (ok) showToast("입력 완료! 비교 결과를 띄웠고, DB 등록 요청도 함께 접수됐어요 (검토 후 반영)");
+      else showToast("비교 결과를 띄웠어요. 다만 DB 등록 요청 전송은 실패했어요 — 인터넷 연결을 확인한 뒤 다시 시도해 주세요.", "warn");
     }
 
     function openPhotoInput() {
@@ -2305,10 +2621,26 @@ body[data-screen=compare] .wrap{padding-bottom:24px}
       if (ocrBoxUploadBtn) ocrBoxUploadBtn.addEventListener("click", () => document.getElementById("ocrInput").click());
       document.getElementById("ocrReplaceBtn").addEventListener("click", () => openPhotoInput());
       document.getElementById("ocrResetBtn").addEventListener("click", resetOcrUi);
-      document.getElementById("ocrManualBtn").addEventListener("click", openDirectInput);
-      document.getElementById("directInputBtn").addEventListener("click", () => {
-        if (origView === "expanded" && origSource === "manual") { collapseOrigView(); return; }
-        openDirectInput();
+      document.getElementById("ocrManualBtn").addEventListener("click", () => {
+        // 사진으로 채운 값을 직접 입력 모달에 이어서 보여 준다
+        openDirectModal({
+          kind: "실",
+          name: document.getElementById("origName").value.trim(),
+          price: parseFloat(document.getElementById("origPrice").value) || null,
+          m: parseFloat(document.getElementById("origM").value) || null,
+          g: parseFloat(document.getElementById("origG").value) || null,
+          gauge: parseFloat(document.getElementById("origGauge").value) || null,
+          basisW: parseFloat(document.getElementById("origGaugeBasisW").value) || null,
+          basisH: parseFloat(document.getElementById("origGaugeBasisH").value) || null,
+          balls: parseFloat(document.getElementById("origBalls").value) || null,
+          fiberText: selectedOrig.fiber || "",
+          fiberGroup: selectedOrig.fiberGroup || "",
+          needle: selectedOrig.needleMm || "",
+        });
+      });
+      document.getElementById("directInputBtn").addEventListener("click", (e) => {
+        document.getElementById("patternNote").textContent = "";
+        openDirectModal({ kind: "실", trigger: e.currentTarget });
       });
       document.getElementById("origCloseTopBtn").addEventListener("click", () => collapseOrigView({ focusTrigger: true }));
       document.getElementById("origDoneBtn").addEventListener("click", () => collapseOrigView({ focusTrigger: true }));
@@ -2352,10 +2684,6 @@ body[data-screen=compare] .wrap{padding-bottom:24px}
         if (dt) {
           e.stopPropagation();
           openDetailModal(dt.dataset.key, dt);
-          return;
-        }
-        if (e.target.closest('[data-act="orig-edit"]')) {
-          openDirectInput();
           return;
         }
         const gh = e.target.closest('[data-act="ghost-add"]');
@@ -2415,34 +2743,32 @@ body[data-screen=compare] .wrap{padding-bottom:24px}
         const f = e.target.files && e.target.files[0];
         if (f) handleAltOcrFile(f);
       });
-      // 원작실 등록 요청 팝업(찾는 실/도안이 없을 때)
-      document.getElementById("requestOpenBtn").addEventListener("click", (e) => openRequestModal(e.currentTarget));
-      document.getElementById("requestModalClose").addEventListener("click", closeRequestModal);
-      document.getElementById("requestModal").addEventListener("click", (e) => {
-        if (e.target.id === "requestModal") closeRequestModal();
+      // 직접 입력 모달(찾는 실/도안이 없을 때 · 직접 입력 버튼 공통 진입)
+      document.getElementById("requestOpenBtn").addEventListener("click", (e) => {
+        document.getElementById("patternNote").textContent = "";
+        openDirectModal({ kind: "실", trigger: e.currentTarget });
       });
-      document.getElementById("requestDirectBtn").addEventListener("click", () => {
-        closeRequestModal();
-        location.hash = "compare";
-        setTimeout(() => {
-          document.getElementById("patternNote").textContent = "";
-          clearOrigFieldsForOcr();
-          openDirectInput();
-        }, 60);
+      document.getElementById("directModalClose").addEventListener("click", closeDirectModal);
+      document.getElementById("directModal").addEventListener("click", (e) => {
+        if (e.target.id === "directModal") closeDirectModal();
       });
+      document.getElementById("directCancelBtn").addEventListener("click", closeDirectModal);
+      document.getElementById("directSubmitBtn").addEventListener("click", submitDirectInput);
+      document.querySelectorAll(".di-kind button").forEach((b) => b.addEventListener("click", () => setDirectKind(b.dataset.dikind)));
+      document.getElementById("diName").addEventListener("input", () => document.getElementById("diNameErr").classList.add("hidden"));
       document.addEventListener("keydown", (e) => {
         const am = document.getElementById("altModal");
         const altOpen = !!(am && !am.classList.contains("hidden"));
-        const rm = document.getElementById("requestModal");
-        const requestOpen = !!(rm && !rm.classList.contains("hidden"));
+        const dm = document.getElementById("directModal");
+        const directOpen = !!(dm && !dm.classList.contains("hidden"));
         if (e.key === "Escape") {
-          if (requestOpen) { closeRequestModal(); return; }
+          if (directOpen) { closeDirectModal(); return; }
           if (altOpen) { closeAltModal(); return; }
           if (detailModalOpen) closeDetailModal();
           return;
         }
         if (e.key === "Tab") {
-          if (requestOpen) modalKeydownTrap(e, "requestModal");
+          if (directOpen) modalKeydownTrap(e, "directModal");
           else if (altOpen) modalKeydownTrap(e, "altModal");
           else if (detailModalOpen) modalKeydownTrap(e, "detailModal");
         }
@@ -3464,36 +3790,6 @@ body[data-screen=compare] .wrap{padding-bottom:24px}
       restoreModalOpener("altModal");
     }
 
-    // ---------- 원작실 등록 요청 팝업 (외부 폼 링크 슬롯) ----------
-    function renderRequestPopup() {
-      const slot = document.getElementById("requestFormSlot");
-      if (!slot) return;
-      const url = typeof REQUEST_FORM_URL === "string" ? REQUEST_FORM_URL.trim() : "";
-      if (/^https?:\/\//i.test(url)) {
-        slot.innerHTML = `<a class="btn-primary" id="requestFormLink" href="${esc(url)}" target="_blank" rel="noopener noreferrer">등록 요청 폼 열기 ↗</a>`;
-      } else {
-        slot.innerHTML = `<div class="request-soon" id="requestSoon">외부 등록 요청 폼 링크 연결 예정</div>`;
-      }
-    }
-    function openRequestModal(trigger) {
-      const m = document.getElementById("requestModal");
-      if (!m) return;
-      rememberModalOpener("requestModal", trigger);
-      renderRequestPopup();
-      m.classList.remove("hidden");
-      document.body.style.overflow = "hidden";
-      focusFirstInModal("requestModal", "#requestModalClose");
-    }
-    function closeRequestModal() {
-      const m = document.getElementById("requestModal");
-      if (!m || m.classList.contains("hidden")) return;
-      m.classList.add("hidden");
-      const am = document.getElementById("altModal");
-      const dm = document.getElementById("detailModal");
-      const otherOpen = (am && !am.classList.contains("hidden")) || (dm && !dm.classList.contains("hidden"));
-      if (!otherOpen) document.body.style.overflow = "";
-      restoreModalOpener("requestModal");
-    }
     function addDbAlt(yarnId) {
       if (altList.length >= ALT_MAX) return;
       if (altList.some((e) => (e.kind === "db" || e.kind === "rec") && e.yarnId === yarnId)) return;
@@ -3880,7 +4176,7 @@ body[data-screen=compare] .wrap{padding-bottom:24px}
       document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>mode(b.dataset.mode==='p'));
       fetch('./patterns.json').then(r=>r.json()).then(d=>{patterns=d.patterns;if(pat&&location.hash==='#search')list()}).catch(()=>{patterns=null;if(pat)list()});
       function manual(x){
-        if(!pat){location.hash='compare';setTimeout(()=>{el('patternNote').textContent='';clearOrigFieldsForOcr();openDirectInput()},50);return}
+        if(!pat){openDirectModal({kind:'실'});return}
         location.hash='search';
         const f=el('patternForm');f.hidden=false;
         f.innerHTML='<h3>도안 정보</h3><label>도안 이름<input id="pn"></label><label>선택 사이즈<input id="ps"></label><label>원작실 이름<input id="py"></label><label>소요 볼 수<input type="number" min="1" id="pb"></label><label>10cm 코수<input type="number" id="pg"></label><button class="chip" id="continuePattern">원작실 정보 보완하기</button>';
@@ -3888,14 +4184,13 @@ body[data-screen=compare] .wrap{padding-bottom:24px}
         if(x?.gaugeSts10cm){el('pg').value=x.gaugeSts10cm;el('pg').readOnly=true}
         if(x?.ballsPerSize?.length&&new Set(x.ballsPerSize).size===1&&x.ballUnit==='볼')el('pb').value=x.ballsPerSize[0];
         el('continuePattern').onclick=()=>{
-          location.hash='compare';setTimeout(()=>{clearOrigFieldsForOcr();openDirectInput();
-          for(const [a,b] of [['origName','py'],['origBalls','pb'],['origGauge','pg']]){el(a).value=el(b).value;el(a).dispatchEvent(new Event('input'))}
-          if(el('pg').value)el('origGaugeBasisW').value=el('origGaugeBasisH').value=10;
-          el('patternNote').textContent=[el('pn').value,el('ps').value].filter(Boolean).join(' · ');render()},50)
+          const py=el('py').value.trim(), pb=parseFloat(el('pb').value)||null, pg=parseFloat(el('pg').value)||null;
+          el('patternNote').textContent=[el('pn').value,el('ps').value].filter(Boolean).join(' · ');
+          openDirectModal({kind:'도안', name:py, balls:pb, gauge:pg, basisW:pg?10:null, basisH:pg?10:null});
         };el('pn').focus()
       }
       el('directHome').onclick=el('manualEntry').onclick=()=>manual();
-      el('manualEntryRequest').onclick=(e)=>openRequestModal(e.currentTarget);
+      el('manualEntryRequest').onclick=(e)=>openDirectModal({kind: pat ? '도안' : '실', trigger: e.currentTarget});
       function list(){
         if(pat){
           el('matches').innerHTML=patterns?patterns.map((x,i)=>norm(x.name).includes(norm(el('query').value))?`<button class="pickrow" data-pattern="${i}">${esc(x.nameClean||x.name)} · 정보 보완 필요</button>`:'').join('')||'도안을 찾지 못했습니다.':'도안 목록을 불러오지 못했습니다.';return
