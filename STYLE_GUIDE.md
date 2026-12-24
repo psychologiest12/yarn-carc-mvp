@@ -26,6 +26,7 @@
 - **Caption**은 설명·보조 정보. 컬러 `#6b6258`로 본문(`#2c2620`)과 명도 차이를 분명히 둬 위계를 분리한다.
 - **Badge/라벨**은 배지(`.tier-tag`, `.score-pill`, `.brand-chip`)와 폼 라벨(`label`).
 - 11.5px 미만 글씨는 비교 매트릭스 셀 내부 메타(10~10.5px)처럼 공간이 정해진 곳에만 허용한다.
+- 한글 줄바꿈은 어절 단위(`word-break: keep-all`)로, 긴 영문·URL은 `overflow-wrap: anywhere`로 넘침을 막는다(비교 헤드라인 `.headline`).
 
 ## 2. Spacing Scale
 
