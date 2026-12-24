@@ -295,7 +295,7 @@
     .alt-find-note { margin: 6px 2px 0; font-size: 11.5px; color: var(--muted); line-height: 1.45; }
 
     /* Keep anchor jumps clear of the sticky tab bar (and mobile bottom bar) */
-    #searchPanel, #origDetails, #dbSearch, #altPanel, #resultAnchor, #compareEmpty,
+    #searchPanel, #origDetails, #dbSearch, #resultAnchor, #compareEmpty,
     #quickBalls, #ballDetails, #cards, .result-h2 { scroll-margin-top: 84px; }
     .result-h2 { font-size: 16px; margin: 16px 0 6px; }
 
@@ -357,7 +357,7 @@
     }
     .matrix-scroll::-webkit-scrollbar { display: none; }
     @media (min-width: 601px) { .matrix-scroll { --orig-w: 116px; --alt-w: 156px; } }
-    .matrix-track { display: flex; align-items: stretch; gap: var(--col-gap); width: max-content; }
+    .matrix-track { display: flex; align-items: stretch; gap: var(--col-gap); width: max-content; margin: 0 auto; }
     .m-spacer { flex: 0 0 auto; height: 1px; }
     .mcol {
       background: #fff; border: 1.5px solid var(--line); border-radius: 14px;
@@ -373,7 +373,8 @@
       border-color: #efc8ba; cursor: default;
       box-shadow: 6px 0 10px -6px rgba(31,27,24,0.22);
     }
-    .mcol-head { height: 156px; padding: 2px 2px 4px; display: flex; flex-direction: column; gap: 2px; overflow: hidden; }
+    .mcol-head { height: 212px; padding: 2px 2px 4px; display: flex; flex-direction: column; gap: 2px; overflow: hidden; }
+    .m-reason { margin-top: 3px; font-size: 10px; line-height: 1.32; font-weight: 700; color: #7a4a20; background: #fff6ec; border: 1px solid #f1dfc8; border-radius: 7px; padding: 4px 5px; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
     .m-photo-row { height: 58px; display: flex; align-items: center; justify-content: center; }
     .mcol-alt .m-photo-row { padding-right: 22px; }
     .photo-slot {
@@ -523,6 +524,16 @@
       box-shadow: 0 2px 8px rgba(31,27,24,0.04);
     }
     .s-card.s-orig { background: linear-gradient(180deg, #fff8f6 0%, #fff 78%); border-color: #efc8ba; }
+    .s-topbar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; padding-right: 40px; position: relative; }
+    .s-match-badge { display: inline-flex; align-items: center; font-size: 12.5px; font-weight: 900; line-height: 1.2; padding: 4px 10px; border-radius: 999px; background: #f7f5f0; color: var(--ink); letter-spacing: -0.01em; }
+    .s-match-badge.score-hi { background: #e8f5ee; color: var(--score-hi); }
+    .s-match-badge.score-mid { background: #fff3df; color: var(--score-mid); }
+    .s-match-badge.score-lo { background: #fde8e2; color: var(--score-lo); }
+    .s-match-badge.muted { color: var(--muted); }
+    .s-topbar .s-price-chip { margin-top: 0; font-size: 11.5px; padding: 3px 9px; }
+    .s-topbar .s-remove { position: absolute; top: -8px; right: -6px; margin: 0; }
+    .s-reason { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: #fff8f0; border: 1px solid #f1dfc8; font-size: 13px; font-weight: 700; line-height: 1.5; overflow-wrap: anywhere; }
+    .s-reason b { display: block; font-size: 10.5px; font-weight: 800; color: var(--accent); letter-spacing: .02em; margin-bottom: 2px; }
     .s-top { display: flex; align-items: flex-start; gap: 10px; }
     .s-photo { flex: 0 0 56px; }
     .s-tit { min-width: 0; flex: 1; }
@@ -734,52 +745,7 @@
 
       </section>
 
-      <details class="panel alt-panel" id="altPanel">
-        <summary>
-          <span class="sum-title">2. 비교할 대체실 설정</span>
-          <span class="sum-sub" id="altSummary"></span>
-        </summary>
-        <div class="alt-body">
-          <p class="m-hint">비교표의 <strong>기본 추천 1건</strong>은 원작실에 맞춰 자동으로 골라요. 국내 가성비·다이소 설정값을 바꿔 추가하려면 비교표 아래 <strong>＋ 대체실 추가</strong>에서 ‘국내 가성비 실(설정값)’·‘다이소 실(설정값)’을 고르면 돼요. 다른 실은 최대 4개까지 나란히 넣을 수 있어요.</p>
-          <div class="grid2">
-            <div>
-              <label for="krName">국내 가성비 실 (청송·쎄비·리네아 등)</label>
-              <input id="krName" value="국내 가성비 울 혼방" />
-            </div>
-            <div>
-              <div class="kr-fields">
-                <div><label for="krM">1볼 m</label><input id="krM" type="number" inputmode="numeric" min="1" value="200" /></div>
-                <div><label for="krG">1볼 g</label><input id="krG" type="number" inputmode="numeric" min="1" value="50" /></div>
-                <div><label for="krPrice">가격(원)</label><input id="krPrice" type="number" inputmode="numeric" min="0" step="100" value="5500" /></div>
-                <div><label for="krGauge">10cm 코수</label><input id="krGauge" type="number" inputmode="decimal" min="1" step="0.5" value="26" /></div>
-              </div>
-            </div>
-          </div>
-          <div class="grid2" style="margin-top:10px;">
-            <div>
-              <label for="daisoSelect">다이소 실 선택 (m 표기 없으면 라벨 값 입력)</label>
-              <select id="daisoSelect"></select>
-            </div>
-            <div>
-              <label for="daisoM">다이소 1볼 길이 (m) · 가격(원)</label>
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
-                <input id="daisoM" type="number" inputmode="numeric" min="1" placeholder="라벨 m 입력" aria-label="다이소 1볼 길이 m" />
-                <input id="daisoPrice" type="number" inputmode="numeric" min="0" step="100" value="1000" aria-label="다이소 가격" />
-              </div>
-            </div>
-          </div>
-          <div style="margin-top:10px;">
-            <label>합사 옵션 (각 가닥이 전체 길이를 사용)</label>
-            <div class="seg" id="strandSeg">
-              <button type="button" data-val="1" class="active">1가닥</button>
-              <button type="button" data-val="2">2합</button>
-              <button type="button" data-val="3">3합</button>
-            </div>
-          </div>
-        </div>
-      </details>
-
-      <h2 class="result-h2" id="resultAnchor">3. 한눈에 절약 비교</h2>
+      <h2 class="result-h2" id="resultAnchor">2. 한눈에 절약 비교</h2>
       <p class="score-note">※ <strong>일치도 점수(실과의 일치도)</strong>: 원작실과 게이지·두께·소재·바늘을 비교했어요. 100점 만점이며 가격은 점수에 포함하지 않아요.</p>
       <div class="empty-state" id="compareEmpty">
         <p>아직 원작실을 고르지 않았어요.<br>위에서 <strong>🔍 실 검색</strong> · <strong>✍ 직접 입력</strong> · <strong>📷 사진으로 채우기</strong> 중 하나를 쓰면<br>원작에 맞는 <strong>기본 추천 대체실 1건</strong>을 골라 나란히 비교해 드려요.</p>
@@ -804,7 +770,7 @@
         </div>
         <p class="photo-note">실 사진은 판매처 저작권 보호를 위해 현재 기본 아이콘으로 표시해요. 직접 올린 캡처 사진은 바로 보입니다.</p>
         <div class="add-row hidden" id="addRow">
-          <button type="button" class="btn-add-alt" id="addAltBtn">＋ 다른 대체실 추가 비교 (0/4)</button>
+          <button type="button" class="btn-add-alt" id="addAltBtn">＋ 다른 대체실 추가 비교 (0/3)</button>
           <div class="add-cap" id="addCap"></div>
         </div>
         <details class="ball-details" id="ballDetails">
@@ -824,7 +790,7 @@
       </div>
 
       <section class="panel" style="margin-top:14px;">
-        <h2>4. 구매 전 체크리스트 &amp; 한계 안내</h2>
+        <h2>3. 구매 전 체크리스트 &amp; 한계 안내</h2>
         <ul class="checklist">
           <li><strong>같은 탕(염색 번호)인지 확인</strong>하고, <strong>여유로 1볼 더</strong> 챙겨두는 게 안전해요.</li>
           <li><strong>스와치 먼저!</strong> 소재가 달라 완성 느낌(드레이프·신축·세탁 후 변화)은 다를 수 있어요.</li>
@@ -1144,9 +1110,9 @@
       if (!possible) return null;
       let score = Math.round((earned / possible) * 100);
       if (cap70) score = Math.min(score, 70);
-      let label = "사이즈 조정 각오하세요", cls = "score-lo";
-      if (score >= 85) { label = "거의 그대로 떠도 돼요"; cls = "score-hi"; }
-      else if (score >= 70) { label = "스와치 꼭 떠보세요"; cls = "score-mid"; }
+      let label = "사이즈 조정이 필요할 수 있어요", cls = "score-lo";
+      if (score >= 85) { label = "스펙이 잘 맞아요"; cls = "score-hi"; }
+      else if (score >= 70) { label = "스와치를 떠보고 결정하세요"; cls = "score-mid"; }
       return { score, label, cls, cap70 };
     }
     function calcNeed(totalLenM, ballM, ballG, unitPrice, strandCount) {
@@ -1162,8 +1128,34 @@
 
     // ================= 기본 추천 1건 (소요 볼 수 없이 원작실 스펙만으로 선정) =================
     // 원작실·이미 추가한 실 제외, 게이지 차이 10%·g당 길이 차이 30% 이내 후보를 우선한다.
+    // 정렬: 1순위 매칭 점수, 2순위 최고 점수에서 8점 이내 근접 구간이면 가격 있는 실(동점·근접 우선).
+    const REC_NEAR_GAP = 8;
     function yarnDensity(y) {
       return (y && y.lengthM > 0 && y.weightG > 0) ? y.lengthM / y.weightG : null;
+    }
+    function hasCommonUnitPrice(orig, alt) {
+      const op = orig && orig.priceKrw != null && orig.priceKrw >= 0 ? orig.priceKrw : null;
+      const ap = alt && alt.priceKrw != null && alt.priceKrw >= 0 ? alt.priceKrw : null;
+      if (op == null || ap == null) return false;
+      if (orig.lengthM > 0 && alt.lengthM > 0) return true;
+      if (orig.weightG > 0 && alt.weightG > 0) return true;
+      return false;
+    }
+    function pickBestCandidate(orig, list) {
+      if (!list || !list.length) return null;
+      const byScore = list.slice().sort((a, b) => b.score - a.score ||
+        (a.densityGap ?? 9) - (b.densityGap ?? 9) ||
+        (a.gaugeGap ?? 9) - (b.gaugeGap ?? 9) ||
+        a.yarn.id.localeCompare(b.yarn.id));
+      const topScore = byScore[0].score;
+      const near = byScore.filter((c) => c.score >= topScore - REC_NEAR_GAP);
+      const priced = near.filter((c) => c.yarn.priceKrw != null && c.yarn.priceKrw >= 0);
+      if (!priced.length) return near[0];
+      // 근접 구간에 가격 있는 실이 있으면 그중 100m당·100g당 공통 단가 비교가 가능한 실을 먼저,
+      // 그다음 매칭 점수가 높은 순으로 고른다.
+      const comparable = priced.filter((c) => hasCommonUnitPrice(orig, c.yarn));
+      const pool = comparable.length ? comparable : priced;
+      return pool[0];
     }
     function suggestOne(orig, excludedIds) {
       const positive = (n) => Number.isFinite(n) && n > 0;
@@ -1189,14 +1181,14 @@
         if (score.score < 75) reasons.push(`일치도 ${score.score}점`);
         options.push({ yarn: y, tentative: reasons.length > 0, reasons, score: score.score, gaugeGap: gap, densityGap: ratio });
       }
-      options.sort((a, b) => Number(a.tentative) - Number(b.tentative) || b.score - a.score ||
-        (a.densityGap ?? 1) - (b.densityGap ?? 1) || a.yarn.id.localeCompare(b.yarn.id));
-      return options[0] || null;
+      if (!options.length) return null;
+      const bestTent = Math.min(...options.map((o) => Number(o.tentative)));
+      return pickBestCandidate(orig, options.filter((o) => Number(o.tentative) === bestTent));
     }
     function nearestCandidate(orig, excludedIds) {
       const blocked = new Set([orig && orig.id, ...(excludedIds || [])].filter(Boolean));
       const od = yarnDensity(orig);
-      let best = null;
+      const cands = [];
       for (const y of yarns) {
         if (!y.id || blocked.has(y.id)) continue;
         const m = calcMatchScore(orig, y);
@@ -1204,16 +1196,9 @@
         const yd = yarnDensity(y);
         const gaugeGap = (orig.gaugeSts10cm > 0 && y.gaugeSts10cm > 0) ? Math.abs(y.gaugeSts10cm / orig.gaugeSts10cm - 1) : null;
         const densityGap = (od && yd) ? Math.abs(yd / od - 1) : null;
-        const cand = { yarn: y, score: m.score, gaugeGap, densityGap };
-        if (!best) { best = cand; continue; }
-        if (cand.score !== best.score) { if (cand.score > best.score) best = cand; continue; }
-        const cg = cand.gaugeGap ?? 9, bg = best.gaugeGap ?? 9;
-        if (cg !== bg) { if (cg < bg) best = cand; continue; }
-        const cd = cand.densityGap ?? 9, bd = best.densityGap ?? 9;
-        if (cd !== bd) { if (cd < bd) best = cand; continue; }
-        if (cand.yarn.id.localeCompare(best.yarn.id) < 0) best = cand;
+        cands.push({ yarn: y, score: m.score, gaugeGap, densityGap });
       }
-      return best;
+      return pickBestCandidate(orig, cands);
     }
     function computeSuggestion(orig, excludedIds) {
       const strict = suggestOne(orig, excludedIds);
@@ -1243,6 +1228,108 @@
       } else if (idx >= 0) {
         altList.splice(idx, 1);
       }
+    }
+
+    // ================= 추천 이유 1문장 (실제 점수에 쓴 항목만 + 금액 근거 구분) =================
+    function subjJosa(label) {
+      const code = String(label || "").charCodeAt(String(label).length - 1);
+      if (code < 0xac00 || code > 0xd7a3) return label + "가";
+      return label + (((code - 0xac00) % 28) ? "이" : "가");
+    }
+    function topicJosa(label) {
+      const code = String(label || "").charCodeAt(String(label).length - 1);
+      if (code < 0xac00 || code > 0xd7a3) return label + "는";
+      return label + (((code - 0xac00) % 28) ? "은" : "는");
+    }
+    function usedScoreItems(orig, alt) {
+      const pos = (n) => Number.isFinite(n) && n > 0;
+      const items = [];
+      const gs = pos(orig.gaugeSts10cm) && pos(alt.gaugeSts10cm);
+      const gr = pos(orig.gaugeRows10cm) && pos(alt.gaugeRows10cm);
+      if (gs || gr) {
+        let earned = 0, possible = 0;
+        if (gs) {
+          possible += 40;
+          const d = Math.abs(orig.gaugeSts10cm - alt.gaugeSts10cm) / orig.gaugeSts10cm;
+          earned += d <= 0.05 ? 40 : (d <= 0.10 ? 20 : 0);
+        }
+        if (gr) {
+          possible += 10;
+          const d = Math.abs(orig.gaugeRows10cm - alt.gaugeRows10cm) / orig.gaugeRows10cm;
+          earned += d <= 0.10 ? 10 : Math.max(0, Math.round(10 * (1 - (d - 0.10) / 0.20)));
+        }
+        const r = possible ? earned / possible : 0;
+        items.push({ label: gs ? "게이지" : "단수", level: r >= 0.9 ? "good" : (r >= 0.5 ? "near" : "off") });
+      }
+      const om = pos(orig.lengthM) && pos(orig.weightG) ? orig.lengthM / orig.weightG : null;
+      const am = (pos(alt.lengthM) && pos(alt.weightG)) ? alt.lengthM / alt.weightG : (pos(alt.mPerG) ? alt.mPerG : null);
+      if (om && am) {
+        const d = Math.abs(om - am) / om;
+        items.push({ label: "굵기", level: d <= 0.10 ? "good" : (d < 0.30 ? "near" : "off") });
+      }
+      if (orig.fiberGroup && alt.fiberGroup) {
+        const fs = fiberScore(orig.fiberGroup, alt.fiberGroup);
+        items.push({ label: "소재", level: fs.score >= 15 ? "good" : (fs.score > 0 ? "near" : "off") });
+      }
+      if (orig.needleMm && alt.needleMm) {
+        const ns = needleScore(orig.needleMm, alt.needleMm);
+        items.push({ label: "바늘", level: ns.max ? (ns.score >= 10 ? "good" : (ns.score > 0 ? "near" : "off")) : "off" });
+      }
+      return items;
+    }
+    function matchReasonText(items, terminal) {
+      const pick = (lv) => items.filter((i) => i.level === lv).map((i) => i.label);
+      const good = pick("good"), near = pick("near"), off = pick("off");
+      const posParts = [];
+      if (good.length) {
+        const lbl = good.join("·");
+        posParts.push({ conn: `${subjJosa(lbl)} 잘 맞고`, term: `${subjJosa(lbl)} 잘 맞아` });
+      }
+      if (near.length) {
+        const lbl = near.join("·");
+        posParts.push({ conn: `${subjJosa(lbl)} 가깝고`, term: `${subjJosa(lbl)} 가까워` });
+      }
+      const offPart = off.length ? `${topicJosa(off.join("·"))} 다르지만` : "";
+      const parts = posParts.map((p, i) => (terminal && !offPart && i === posParts.length - 1) ? p.term : p.conn);
+      let s = parts.join(" ");
+      if (offPart) s = s ? `${s}, ${offPart}` : offPart;
+      return s;
+    }
+    function buildRecReason(orig, alt, score, opts) {
+      const o = orig || {}, a = alt || {}, opt = opts || {};
+      const items = usedScoreItems(o, a);
+      const matchConn = matchReasonText(items, false);
+      const matchTerm = matchReasonText(items, true);
+      const scorePart = (score != null) ? `(매칭 ${score}점)` : "";
+      const op = (o.priceKrw != null && o.priceKrw >= 0) ? o.priceKrw : null;
+      const ap = (a.priceKrw != null && a.priceKrw >= 0) ? a.priceKrw : null;
+      let priceKnown = false, compareClause = "";
+      if (ap != null) {
+        priceKnown = true;
+        const om = o.lengthM > 0 ? o.lengthM : null, og = o.weightG > 0 ? o.weightG : null;
+        const am = a.lengthM > 0 ? a.lengthM : null, ag = a.weightG > 0 ? a.weightG : null;
+        let unit = null, oPer = null, aPer = null;
+        if (op != null && om && am) { unit = "100m당"; oPer = Math.round((op / om) * 100); aPer = Math.round((ap / am) * 100); }
+        else if (op != null && og && ag) { unit = "100g당"; oPer = Math.round((op / og) * 100); aPer = Math.round((ap / ag) * 100); }
+        if (unit && oPer > 0) {
+          const raw = ((aPer - oPer) / oPer) * 100;
+          const pct = Math.round(Math.abs(raw));
+          if (pct === 0) compareClause = `${unit} 가격은 원작과 같아요.`;
+          else if (raw < 0) compareClause = `${unit} 가격도 원작보다 ${pct}% 저렴해요.`;
+          else compareClause = `${unit} 가격은 원작보다 ${pct}% 비싸요.`;
+        } else {
+          compareClause = `1볼 가격은 ${fmt(ap)}원이에요.`;
+        }
+      }
+      const prefix = opt.fallback ? "조건에 딱 맞는 실은 없지만 " : ((opt.tentative && opt.missing) ? "일부 스펙 정보가 부족하지만 " : "");
+      const base = matchTerm || "비교할 스펙이 아직 부족하지만";
+      if (!priceKnown) {
+        if (opt.tentative) return `${prefix}${base}${scorePart} 참고용으로 추천했고, 가격 정보는 아직 미확인이에요.`;
+        return `${prefix}${base}${scorePart} 추천했지만, 가격 정보는 아직 미확인이에요.`;
+      }
+      if (opt.tentative) return `${prefix}${base}${scorePart} 참고용으로 추천했고, ${compareClause}`;
+      const conn = matchConn || "비교할 스펙이 아직 부족하고";
+      return `${prefix}${conn}${scorePart}, ${compareClause}`;
     }
 
     // ---------- OCR text parser (Korean knitting shop label/spec tables) ----------
@@ -1788,7 +1875,7 @@
       const hits = searchIndex.filter((it) => it.text.includes(term));
       hits.sort((a, b) => (b.text.startsWith(term) ? 1 : 0) - (a.text.startsWith(term) ? 1 : 0));
       if (!hits.length) {
-        box.innerHTML = `<div class="search-item si-empty"><div><div class="si-main">검색 결과가 없어요</div><div class="si-sub">이름 일부를 다시 확인하거나, 직접 입력해 주세요.</div></div><button type="button" class="chip" id="searchDirectBtn">‘${esc(raw)}’ 직접 입력</button></div>`;
+        box.innerHTML = `<div class="search-item si-empty"><div><div class="si-main">검색 결과가 없어요</div><div class="si-sub">이름 일부를 다시 확인하거나, 직접 입력할 수 있어요.</div></div><button type="button" class="chip" id="searchDirectBtn">‘${esc(raw)}’ 직접 입력</button></div>`;
         box.querySelector("#searchDirectBtn").addEventListener("click", () => {
           origOcrPhotoBound = false;
           selectedOrig = { name: raw };
@@ -1980,14 +2067,6 @@
       if (ocrBox) ocrBox.classList.toggle("hidden", !(showDet && origSource === "ocr"));
     }
 
-    function updateAltSummary() {
-      const krPrice = parseFloat(document.getElementById("krPrice").value);
-      const daisoPrice = parseFloat(document.getElementById("daisoPrice").value);
-      const daisoM = parseFloat(document.getElementById("daisoM").value);
-      const el = document.getElementById("altSummary");
-      el.textContent = `국내 ${isNaN(krPrice) ? "가격 정보 없음" : fmt(krPrice) + "원"} · 다이소 ${isNaN(daisoPrice) ? "가격 정보 없음" : fmt(daisoPrice) + "원"}${daisoM ? "" : " (m 입력 필요)"}`;
-    }
-
     async function init() {
       const res = await fetch("./yarns.json");
       const data = await res.json();
@@ -1999,14 +2078,6 @@
       buildSearchIndex();
       selectedOrig = {};
       hasSelection = false;
-
-      const daisoSel = document.getElementById("daisoSelect");
-      yarns.filter(y => y.isDaiso).forEach(y => {
-        const opt = document.createElement("option");
-        opt.value = y.id;
-        opt.textContent = `${y.name} (${y.weightG ?? "중량 정보 없음"}${y.weightG != null ? "g" : ""} · ${y.gaugeSts10cm != null ? y.gaugeSts10cm + "코" : "게이지 정보 없음"} · ${y.daisoCode})`;
-        daisoSel.appendChild(opt);
-      });
 
       // 1순위: 실 검색 · 도안으로 찾기 탭
       const switchFindTab = (t) => {
@@ -2028,14 +2099,6 @@
       document.getElementById("yarnSearch").addEventListener("input", e => updateSearch(e.target.value));
       document.addEventListener("click", e => {
         if (!e.target.closest(".search-wrap")) document.getElementById("searchResults").classList.add("hidden");
-      });
-
-      daisoSel.addEventListener("change", () => {
-        const y = yarns.find(x => x.id === daisoSel.value);
-        if (!y) return;
-        document.getElementById("daisoM").value = y.lengthM ?? "";
-        if (y.priceKrw) document.getElementById("daisoPrice").value = y.priceKrw;
-        render();
       });
 
       document.querySelectorAll("#tab-yarn input").forEach(el => {
@@ -2112,8 +2175,6 @@
         });
       });
 
-      if (window.matchMedia("(min-width: 601px)").matches) document.getElementById("altPanel").open = true;
-
       // ---- A안 가로 비교 매트릭스 / 대체실 추가 이벤트 ----
       const trackEl = document.getElementById("matrixTrack");
       trackEl.addEventListener("click", (e) => {
@@ -2186,7 +2247,6 @@
         const b = e.target.closest("button");
         if (!b || b.disabled) return;
         if (b.dataset.pick) addDbAlt(b.dataset.pick);
-        else if (b.dataset.special) addSpecialAlt(b.dataset.special);
       });
       document.getElementById("amAddBtn").addEventListener("click", addManualAlt);
       document.getElementById("altOcrPickBtn").addEventListener("click", () => {
@@ -2250,7 +2310,7 @@
     }
 
     // ================= A안 가로 비교 매트릭스 =================
-    const ALT_MAX = 4;
+    const ALT_MAX = 3;
     // 기본 비교 열은 '기본 추천 1건'만 자동으로 들어가고, 사용자가 더 추가·삭제할 수 있다.
     let altList = [];
     let altSeq = 0;
@@ -2406,44 +2466,6 @@
 
     function resolveAlt(entry) {
       if (!entry) return null;
-      if (entry.kind === "kr") {
-        const name = document.getElementById("krName").value.trim() || "국내 가성비 실";
-        const m = parseFloat(document.getElementById("krM").value);
-        const g = parseFloat(document.getElementById("krG").value);
-        const p = parseFloat(document.getElementById("krPrice").value);
-        const gauge = parseFloat(document.getElementById("krGauge").value);
-        const hasGauge = !isNaN(gauge) && gauge > 0;
-        return {
-          key: entry.key, kind: "kr", name,
-          lengthM: !isNaN(m) && m > 0 ? m : null,
-          weightG: !isNaN(g) && g > 0 ? g : null,
-          priceKrw: !isNaN(p) && p >= 0 ? p : null,
-          gaugeSts10cm: hasGauge ? gauge : null,
-          gaugeRows10cm: null,
-          gaugeBasisW: hasGauge ? 10 : null,
-          gaugeBasisH: hasGauge ? 10 : null,
-          basisAssumed: false,
-          needleMm: null, fiber: null, fiberGroup: "wool_blend", mPerG: null,
-          source: null, checkedAt: null, partial: false,
-        };
-      }
-      if (entry.kind === "daiso") {
-        const sel = document.getElementById("daisoSelect");
-        const y = yarns.find((x) => x.id === sel.value) || {};
-        const dm = parseFloat(document.getElementById("daisoM").value);
-        const dp = parseFloat(document.getElementById("daisoPrice").value);
-        return {
-          ...y,
-          key: entry.key, kind: "daiso",
-          name: y.name || "다이소 실",
-          brand: y.brand || "다이소",
-          lengthM: !isNaN(dm) && dm > 0 ? dm : (y.lengthM ?? null),
-          priceKrw: !isNaN(dp) && dp >= 0 ? dp : (y.priceKrw ?? null),
-          gaugeBasisW: y.gaugeSts10cm ? 10 : null,
-          gaugeBasisH: y.gaugeSts10cm ? 10 : null,
-          basisAssumed: !!y.gaugeSts10cm,
-        };
-      }
       if (entry.kind === "db" || entry.kind === "rec") {
         const y = yarns.find((x) => x.id === entry.yarnId);
         if (!y) return null;
@@ -2520,8 +2542,16 @@
       }
       const fiberWarn = ctx.origSpec.fiberGroup && a.fiberGroup && ctx.origSpec.fiberGroup !== a.fiberGroup
         ? "소재가 달라 완성 느낌은 다를 수 있어요" : "";
+      let reason = "";
+      if (a.kind === "rec") {
+        const rs = a.recReasons || [];
+        const missing = rs.some((r) => /미확인|부족/.test(r));
+        reason = buildRecReason(ctx.origSpec, a, score ? score.score : null, {
+          tentative: !!(a.recTentative || a.recFallback), fallback: !!a.recFallback, missing,
+        });
+      }
       return {
-        a, calc, per100, score, widthWarn, fiberWarn,
+        a, calc, per100, score, widthWarn, fiberWarn, reason,
         url: safeExternalUrl(a),
         comp: altCompleteness(a),
         missingReason: missingReasonFor(a),
@@ -2537,9 +2567,9 @@
         if (!res.yarn) {
           bits.push(`<div class="warn-box rec-warn-box" style="margin-bottom:6px;">기본 추천 근거가 부족해요 — 원작실의 게이지·1볼 중량·소재 정보가 없어 추천을 계산하지 못했어요. ‘✍ 직접 입력’에서 스펙을 채우거나 ‘＋ 대체실 추가’로 직접 골라 보세요.</div>`);
         } else if (res.fallback) {
-          bits.push(`<div class="warn-box rec-warn-box" style="margin-bottom:6px;">조건 확인 필요 — 게이지 차이 10%·g당 길이 차이 30% 이내 조건에 맞는 실이 없어 가장 가까운 후보 1건을 보여드려요. (${esc((res.reasons || []).join(", "))})</div>`);
+          bits.push(`<div class="warn-box rec-warn-box" style="margin-bottom:6px;">참고 추천 — 게이지 차이 10%·g당 길이 차이 30% 이내 조건에 맞는 실이 없어 가장 가까운 후보 1건을 보여드려요. (${esc((res.reasons || []).join(", "))})</div>`);
         } else if (res.tentative) {
-          bits.push(`<div class="warn-box rec-warn-box" style="margin-bottom:6px;">조건 확인 필요 — 기본 추천은 일부 스펙이 미확인이라 조건을 확인한 뒤 사용해 주세요. (${esc((res.reasons || []).join(", "))})</div>`);
+          bits.push(`<div class="warn-box rec-warn-box" style="margin-bottom:6px;">참고 추천 — 기본 추천은 일부 스펙이 미확인이라 참고용이에요. (${esc((res.reasons || []).join(", "))})</div>`);
         }
       }
       if (ctx.gaugeExcludeMsg) bits.push(`<div class="warn-box" style="margin-bottom:6px;">${esc(ctx.gaugeExcludeMsg)}</div>`);
@@ -2671,7 +2701,8 @@
       const scoreSub = v.score ? (basisNote || v.score.label) : "일치도 계산 불가";
       const showPart = !!(v.comp.partial || v.comp.missing.length);
       const recWarn = a.kind === "rec" && (a.recTentative || a.recFallback);
-      const statusTxt = sel ? "✓ 선택됨" : (recWarn ? "⚠ 조건 확인 필요" : "");
+      const statusTxt = sel ? "✓ 선택됨" : (recWarn ? "⚠ 참고 추천" : "");
+      const reasonHtml = v.reason ? `<div class="m-reason" title="${esc(v.reason)}">${esc(v.reason)}</div>` : "";
       const linkHtml = sel
         ? (v.url
             ? `<a class="m-btn-link" href="${esc(v.url)}" target="_blank" rel="noopener noreferrer">판매처 바로가기 ↗</a>`
@@ -2686,6 +2717,7 @@
               ${showPart ? `<span class="badge-note m-part">미확인</span>` : ""}
             </div>
             <div class="m-name">${esc(a.name)}</div>
+            ${reasonHtml}
             <div class="m-status${(!sel && recWarn) ? " rec-warn" : ""}">${statusTxt}</div>
             <button type="button" class="m-remove" data-act="remove" data-key="${esc(a.key)}" aria-label="${esc(a.name)} 비교에서 빼기"><span aria-hidden="true">×</span></button>
           </div>
@@ -2810,10 +2842,22 @@
       const fiber = shortFiber(a);
       const pc = priceCompareInfo(ctx, a);
       const basisNote = scoreBasisNote(ctx, a);
-      const scoreHtml = v.score
-        ? `<div class="s-score-num ${v.score.cls}">${v.score.score}점</div>`
-        : `<div class="s-score-num muted">정보 없음</div>`;
-      const scoreSub = v.score ? v.score.label : "일치도 계산 불가";
+      const matchBadge = v.score
+        ? `<span class="s-match-badge ${v.score.cls}">매칭 ${v.score.score}점</span>`
+        : `<span class="s-match-badge muted">매칭 정보 없음</span>`;
+      // 맨 위에는 매칭 배지와 가격 차이(1볼 원화 가격 포함)를 먼저 보여준다.
+      let topPrice;
+      if (pc.mode === "unknown") {
+        topPrice = { cls: "unknown", text: "가격 미확인" };
+      } else {
+        const base = `1볼 ${fmt(pc.altPrice)}원`;
+        if (pc.chip) topPrice = { cls: pc.chip.cls, text: `${base} · ${pc.chip.text}` };
+        else if (pc.altPer != null) topPrice = { cls: "unknown", text: `${base} · ${pc.unit} ${fmt(pc.altPer)}원` };
+        else topPrice = { cls: "unknown", text: base };
+      }
+      let unitLabel = "가격", unitVal = "정보 없음";
+      if (pc.mode === "100m" || pc.mode === "100g") { unitLabel = `${pc.unit} 가격`; unitVal = `${fmt(pc.altPer)}원`; }
+      else if (pc.altPrice != null) { unitLabel = "1볼 가격"; unitVal = `${fmt(pc.altPrice)}원`; }
       const url = v.url;
       const linkHtml = url
         ? `<a class="s-btn s-btn-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">판매처 바로가기 ↗</a>`
@@ -2834,34 +2878,33 @@
         calcHtml = `<div class="s-calc-box">1볼 길이 정보가 없어 필요 볼 수·총액은 계산하지 않았어요</div>`;
       }
       return `<article class="s-card s-alt" data-key="${esc(a.key)}" aria-label="${esc(a.name)} 비교 카드">
+        <div class="s-topbar">
+          ${matchBadge}
+          <span class="s-price-chip ${topPrice.cls}">${esc(topPrice.text)}</span>
+          <button type="button" class="s-remove" data-act="remove" data-key="${esc(a.key)}" aria-label="${esc(a.name)} 비교에서 빼기"><span aria-hidden="true">×</span></button>
+        </div>
         <div class="s-top">
           <div class="s-photo">${photoSlotHtml(a.name, a.fiberGroup, { local: localPhotoUrl(a), remote: yarnImageUrl(a) })}</div>
           <div class="s-tit">
             <div class="s-tags">
               <span class="tier-tag ${tag.cls}">${esc(tag.label)}</span>
               ${(v.comp.partial || v.comp.missing.length) ? `<span class="badge-note">미확인</span>` : ""}
-              ${recWarn ? `<span class="badge-note">⚠ 조건 확인 필요</span>` : ""}
+              ${recWarn ? `<span class="badge-note">⚠ 참고 추천</span>` : ""}
             </div>
             <div class="s-name">${esc(a.name)}</div>
             <div class="s-sub">${a.brand ? esc(a.brand) : ""}</div>
           </div>
-          <button type="button" class="s-remove" data-act="remove" data-key="${esc(a.key)}" aria-label="${esc(a.name)} 비교에서 빼기"><span aria-hidden="true">×</span></button>
         </div>
-        <div class="s-score-row">
-          ${scoreHtml}
-          <div class="s-score-meta">
-            <span class="s-score-label">매칭률</span>
-            <span class="s-score-sub">${esc(scoreSub)}</span>
-            ${basisNote ? `<span class="s-score-basis">${esc(basisNote)}</span>` : ""}
-          </div>
+        ${v.reason ? `<div class="s-reason"><b>추천 이유</b>${esc(v.reason)}</div>` : ""}
+        ${basisNote ? `<div class="s-score-basis" style="margin-top:6px;">${esc(basisNote)}</div>` : ""}
+        <div class="s-spec-grid">
+          <div class="s-spec-cell"><span>게이지</span><strong>${esc(g.main === "미확인" ? "정보 없음" : g.main)}</strong>${g.sub ? `<small>${esc(g.sub)}</small>` : ""}</div>
+          <div class="s-spec-cell"><span>바늘</span><strong>${esc(needle)}</strong></div>
+          <div class="s-spec-cell"><span>소재</span><strong>${esc(fiber)}</strong></div>
+          <div class="s-spec-cell"><span>${esc(unitLabel)}</span><strong>${esc(unitVal)}</strong></div>
         </div>
         ${stackPriceHtml(pc)}
         ${calcHtml}
-        <div class="s-specs">
-          <div class="s-spec-line"><b>게이지</b><span>${esc(g.main === "미확인" ? "정보 없음" : g.main)}${g.sub ? ` · ${esc(g.sub)}` : ""}</span></div>
-          <div class="s-spec-line"><b>바늘</b><span>${esc(needle)}</span></div>
-          <div class="s-spec-line"><b>소재</b><span>${esc(fiber)}</span></div>
-        </div>
         <div class="s-actions">
           <button type="button" class="s-btn" data-act="detail" data-key="${esc(a.key)}" aria-haspopup="dialog" aria-expanded="${detailAltKey === a.key}">자세히 보기</button>
           ${linkHtml}
@@ -2898,21 +2941,11 @@
 
       const cols = [origColumnHtml(ctx)];
       views.forEach((v) => cols.push(altColumnHtml(v, ctx)));
-      if (views.length < ALT_MAX) cols.push(ghostColumnHtml());
-      track.innerHTML = cols.join("") + `<div class="m-spacer" id="matrixSpacer" aria-hidden="true"></div>`;
+      track.innerHTML = cols.join("");
       scroll.classList.remove("hidden");
-      hint.classList.remove("hidden");
       hint.textContent = "← 옆으로 넘겨 다른 대체실과 비교해 보세요 →";
-
-      const origEl = track.querySelector(".mcol-orig");
-      const altEl = track.querySelector(".mcol-alt, .mcol-ghost");
-      const cs = window.getComputedStyle(track);
-      const gap = parseFloat(cs.columnGap || cs.gap || "") || 8;
-      const origW = origEl ? origEl.getBoundingClientRect().width : 96;
-      const altW = altEl ? altEl.getBoundingClientRect().width : 148;
-      const spacerW = Math.max(0, scroll.clientWidth - origW - gap - altW - gap);
-      const spacer = document.getElementById("matrixSpacer");
-      if (spacer) spacer.style.width = spacerW + "px";
+      const scrollable = scroll.scrollWidth > scroll.clientWidth + 2;
+      hint.classList.toggle("hidden", !scrollable);
       scroll.scrollLeft = prevScroll;
     }
 
@@ -2938,7 +2971,7 @@
       let per100Label = "100m당 가격";
       let per100Txt = v.per100 != null ? `${fmt(v.per100)}원` : "정보 없음";
       if (v.per100 == null && a.priceKrw != null && a.weightG > 0 && !(a.lengthM > 0)) { per100Label = "100g당 가격"; per100Txt = `${fmt(Math.round((a.priceKrw / a.weightG) * 100))}원`; }
-      const recBadge = a.kind === "rec" && (a.recTentative || a.recFallback) ? ` <span class="badge-note m-part">조건 확인 필요</span>` : "";
+      const recBadge = a.kind === "rec" && (a.recTentative || a.recFallback) ? ` <span class="badge-note m-part">참고 추천</span>` : "";
       const missingBadge = ((v.comp.partial || v.comp.missing.length) ? ` <span class="badge-note m-part">미확인</span>` : "") + recBadge;
       const inverseHtml = c
         ? `<div class="detail-inverse"><strong>${esc(needInverseText(ctx, c.balls))}</strong><span>원작 소요량 ${ctx.hasPatternTotalM ? "(도안 기준)" : `${ctx.origBalls}볼 × ${ctx.origM}m`}에 여유 ${Math.round(bufferRate * 100)}%를 더한 총 ${fmt(Math.round(ctx.needLen))}m를 이 실 ${a.lengthM}m로 나눈 올림 값이에요.</span></div>`
@@ -2976,9 +3009,9 @@
         else if (c.per100m > ctx.origPer100) cons.push(`100m당 ${fmt(c.per100m - ctx.origPer100)}원 더 비싸요`);
       }
       if (v.score) {
-        if (v.score.score >= 85) pros.push(`실과의 일치도 ${v.score.score}점 — 거의 그대로 떠도 돼요`);
-        else if (v.score.score >= 70) pros.push(`실과의 일치도 ${v.score.score}점 — 스와치를 꼭 떠보세요`);
-        else cons.push(`실과의 일치도 ${v.score.score}점 — 사이즈 조정을 각오하세요`);
+        if (v.score.score >= 85) pros.push(`실과의 일치도 ${v.score.score}점 — ${v.score.label}`);
+        else if (v.score.score >= 70) pros.push(`실과의 일치도 ${v.score.score}점 — ${v.score.label}`);
+        else cons.push(`실과의 일치도 ${v.score.score}점 — ${v.score.label}`);
       } else {
         cons.push("일치도 계산에 필요한 정보가 부족해요");
       }
@@ -3010,6 +3043,7 @@
           </div>
           <button type="button" class="detail-close" data-act="detail-close" aria-label="상세 닫기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
         </div>
+        ${v.reason ? `<div class="s-reason"><b>추천 이유</b>${esc(v.reason)}</div>` : ""}
         <div class="detail-grid">
           <div><span>바늘</span><strong>${needle ? esc(needle) : "미확인"}</strong></div>
           <div><span>1볼 길이</span><strong>${a.lengthM ? esc(a.lengthM) + "m" : "미확인"}</strong></div>
@@ -3074,12 +3108,11 @@
       addRow.classList.toggle("hidden", n === 0);
       btn.disabled = full;
       btn.textContent = `＋ 다른 대체실 추가 비교 (${n}/${ALT_MAX})`;
-      cap.textContent = full ? "최대 4개까지 비교할 수 있어요" : "";
+      cap.textContent = full ? `최대 ${ALT_MAX}개까지 비교할 수 있어요` : "";
     }
 
     function render() {
       updateOrigSummary();
-      updateAltSummary();
       updateOrigViewUi();
 
       const compareArea = document.getElementById("compareArea");
@@ -3106,19 +3139,19 @@
       const origRows10 = (selectedOrig.gaugeRows10cm && basisIs10) ? selectedOrig.gaugeRows10cm : null;
       const origPrice = parseFloat(document.getElementById("origPrice").value);
       const origPriceVal = (!isNaN(origPrice) && origPrice >= 0) ? origPrice : null;
-      const origSpec = { ...selectedOrig, lengthM: origM, weightG: origG, gaugeSts10cm: origGauge10, gaugeRows10cm: origRows10 };
+      const origSpec = { ...selectedOrig, lengthM: origM, weightG: origG, gaugeSts10cm: origGauge10, gaugeRows10cm: origRows10, priceKrw: origPriceVal };
       const origRowsRaw = selectedOrig.gaugeRows10cm || null;
       let origGaugeNote = "";
       let gaugeExcludeMsg = "";
       if (origGauge) {
         if (basisIs10) {
-          origGaugeNote = origBasisAssumed ? "게이지 기준 10×10cm는 라벨에서 확인되지 않아 기본값으로 채운 값이에요. 라벨을 보고 ‘원작실 상세 입력’에서 수정해 주세요." : "";
+          origGaugeNote = origBasisAssumed ? "게이지 기준 10×10cm는 라벨에서 확인되지 않아 기본값으로 채운 값이에요." : "";
         } else if (basisKnown) {
           origGaugeNote = `게이지 ${basis.w}×${basis.h}cm 기준 ${origGauge}코${origRowsRaw ? " × " + origRowsRaw + "단" : ""} (사진 원문 그대로)`;
           gaugeExcludeMsg = `게이지 기준이 ${basis.w}×${basis.h}cm라 10cm 기준 일치도 비교에서 게이지를 제외했어요.`;
         } else {
           origGaugeNote = `게이지 ${origGauge}코${origRowsRaw ? " × " + origRowsRaw + "단" : ""} · 기준 cm 정보 없음 (사진 원문 그대로)`;
-          gaugeExcludeMsg = "게이지 기준 가로·세로(cm) 정보가 없어 일치도 비교에서 게이지를 제외했어요. ‘원작실 상세 입력’에서 기준 cm를 직접 선택해 주세요.";
+          gaugeExcludeMsg = "게이지 기준 가로·세로(cm) 정보가 없어 일치도 비교에서 게이지를 제외했어요.";
         }
       }
 
@@ -3251,12 +3284,6 @@
       altList.push({ key, kind: "db", yarnId });
       afterAltAdded(key);
     }
-    function addSpecialAlt(kind) {
-      if (altList.length >= ALT_MAX) return;
-      if (altList.some((a) => a.key === kind)) return;
-      altList.push({ key: kind, kind });
-      afterAltAdded(kind);
-    }
     function renderAltPickList(q) {
       const box = document.getElementById("altPickList");
       const raw = String(q || "").trim();
@@ -3264,21 +3291,13 @@
       const order = { value_kr: 0, daiso: 1, original: 2 };
       const recEntry = altList.find((e) => e.key === "rec");
       const inDb = new Set(altList.filter((e) => (e.kind === "db" || e.kind === "rec") && e.yarnId).map((e) => e.yarnId));
-      const specials = [];
-      if (!term) {
-        if (!altList.some((a) => a.key === "kr")) specials.push({ kind: "kr", label: "국내 가성비 실 (설정값)", sub: "‘2. 비교할 대체실 설정’의 국내 가성비 입력값으로 비교해요" });
-        if (!altList.some((a) => a.key === "daiso")) specials.push({ kind: "daiso", label: "다이소 실 (설정값)", sub: "설정에서 고른 다이소 실과 길이·가격 입력값으로 비교해요" });
-      }
       const hits = yarns
         .map((y) => ({ y, text: yarnSearchText(y) }))
         .filter((it) => !term || it.text.includes(term))
         .sort((a, b) => (order[a.y.tier] ?? 9) - (order[b.y.tier] ?? 9));
-      let html = specials.map((s) => `<button type="button" class="alt-pick-item" data-special="${s.kind}">
-          <span class="alt-pick-main"><span class="alt-pick-name">${esc(s.label)}</span><span class="alt-pick-sub">${esc(s.sub)}</span></span>
-          <span class="alt-pick-act">＋ 추가</span>
-        </button>`).join("");
+      let html = "";
       if (term && !hits.length) {
-        html += `<div class="alt-pick-empty">찾는 실이 없어요. ‘직접 입력’에서 이름과 스펙을 넣어 추가해 주세요.</div>`;
+        html += `<div class="alt-pick-empty">찾는 실이 없어요. ‘직접 입력’ 탭에서 이름과 스펙을 넣어 추가할 수 있어요.</div>`;
       } else {
         const full = altList.length >= ALT_MAX;
         html += hits.map(({ y }) => {
