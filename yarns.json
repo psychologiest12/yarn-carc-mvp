@@ -21,7 +21,8 @@
       "source": "https://kobyko.studio/ko/tools/yarnduo/yarn/sandnes-sunday",
       "checkedAt": "2026-12-23",
       "isDaiso": false,
-      "daisoCode": null
+      "daisoCode": null,
+      "imageUrl": "https://www.sandnes-garn.com/media/catalog/product/1/1/11134332_stovet-rose_300dpi_noste_1.jpg?quality=90&bg-color=255,255,255&fit=bounds&height=265&width=265"
     },
     {
       "id": "sandnes-peer-gynt",
@@ -41,7 +42,8 @@
       "source": "https://oonique.com/en/blogs/blog/alternativgarne-finden-fur-dein-projekt",
       "checkedAt": "2026-12-23",
       "isDaiso": false,
-      "daisoCode": null
+      "daisoCode": null,
+      "imageUrl": "https://www.sandnes-garn.com/media/catalog/product/1/1/11012641_naturmelert_300dpi_noste_1.jpg?quality=90&bg-color=255,255,255&fit=bounds&height=265&width=265"
     },
     {
       "id": "sandnes-tynn-peer-gynt",
@@ -61,7 +63,8 @@
       "source": "https://oonique.com/en/blogs/blog/alternativgarne-finden-fur-dein-projekt",
       "checkedAt": "2026-12-23",
       "isDaiso": false,
-      "daisoCode": null
+      "daisoCode": null,
+      "imageUrl": "https://www.sandnes-garn.com/media/catalog/product/1/1/11003161_eikenott_300dpi_noste_2.jpg?quality=90&bg-color=255,255,255&fit=bounds&height=265&width=265"
     },
     {
       "id": "sandnes-tynn-silk-mohair",
@@ -81,7 +84,8 @@
       "source": "https://silkiki.co.kr/yarns/48ddef08-9b17-5141-bbdb-a6ec5b5f1e26",
       "checkedAt": "2026-12-23",
       "isDaiso": false,
-      "daisoCode": null
+      "daisoCode": null,
+      "imageUrl": "https://www.sandnes-garn.com/media/catalog/product/1/1/11933041_lys-eikenott_300dpi_noste_2.jpg?quality=90&bg-color=255,255,255&fit=bounds&height=265&width=265"
     },
     {
       "id": "kfo-merino",
@@ -101,7 +105,8 @@
       "source": "https://kobyko.studio/ko/tools/yarnduo/yarn/kfo-merino",
       "checkedAt": "2026-12-23",
       "isDaiso": false,
-      "daisoCode": null
+      "daisoCode": null,
+      "imageUrl": "https://knittingforolive.com/cdn/shop/files/Knitting_for_olive_marts_2024_merino_flode_0767.jpg?v=1713337628&width=2048"
     },
     {
       "id": "kfo-soft-silk-mohair",
@@ -121,7 +126,8 @@
       "source": "https://kobyko.studio/ko/posts/nordic-yarn-swap",
       "checkedAt": "2026-12-23",
       "isDaiso": false,
-      "daisoCode": null
+      "daisoCode": null,
+      "imageUrl": "https://knittingforolive.com/cdn/shop/files/Knitting_for_olive_marts_2024_softsilkmohair_flode_0842.jpg?v=1713428642&width=2048"
     },
     {
       "id": "drops-air",
@@ -141,7 +147,8 @@
       "source": "https://lucelainetricot.fr/en/10-drops-yarns",
       "checkedAt": "2026-12-23",
       "isDaiso": false,
-      "daisoCode": null
+      "daisoCode": null,
+      "imageUrl": "https://lucelainetricot.fr/c/11-category_default/drops-air.jpg"
     },
     {
       "id": "drops-merino-extra-fine",
@@ -161,7 +168,8 @@
       "source": "https://lucelainetricot.fr/en/10-drops-yarns",
       "checkedAt": "2026-12-23",
       "isDaiso": false,
-      "daisoCode": null
+      "daisoCode": null,
+      "imageUrl": "https://lucelainetricot.fr/c/41-category_default/drops-merino-extra-fine.jpg"
     },
     {
       "id": "drops-baby-merino",
@@ -181,7 +189,8 @@
       "source": "https://lucelainetricot.fr/en/10-drops-yarns",
       "checkedAt": "2026-12-23",
       "isDaiso": false,
-      "daisoCode": null
+      "daisoCode": null,
+      "imageUrl": "https://lucelainetricot.fr/c/24-category_default/drops-baby-merino.jpg"
     },
     {
       "id": "drops-nepal",
@@ -201,7 +210,8 @@
       "source": "https://lucelainetricot.fr/en/10-drops-yarns",
       "checkedAt": "2026-12-23",
       "isDaiso": false,
-      "daisoCode": null
+      "daisoCode": null,
+      "imageUrl": "https://lucelainetricot.fr/c/43-category_default/drops-nepal.jpg"
     },
     {
       "id": "drops-big-merino",
@@ -221,7 +231,8 @@
       "source": "https://lucelainetricot.fr/en/10-drops-yarns",
       "checkedAt": "2026-12-23",
       "isDaiso": false,
-      "daisoCode": null
+      "daisoCode": null,
+      "imageUrl": "https://lucelainetricot.fr/c/26-category_default/drops-big-merino.jpg"
     },
     {
       "id": "drops-kid-silk",
@@ -241,7 +252,8 @@
       "source": "https://lucelainetricot.fr/en/10-drops-yarns",
       "checkedAt": "2026-12-23",
       "isDaiso": false,
-      "daisoCode": null
+      "daisoCode": null,
+      "imageUrl": "https://lucelainetricot.fr/c/36-category_default/drops-kid-silk.jpg"
     },
     {
       "id": "drops-brushed-alpaca-silk",
@@ -261,7 +273,8 @@
       "source": "https://lucelainetricot.fr/en/10-drops-yarns",
       "checkedAt": "2026-12-23",
       "isDaiso": false,
-      "daisoCode": null
+      "daisoCode": null,
+      "imageUrl": "https://lucelainetricot.fr/c/28-category_default/drops-brushed-alpaca-silk.jpg"
     },
     {
       "id": "rowan-kidsilk-haze",
@@ -281,7 +294,8 @@
       "source": "https://kobyko.studio/ko/posts/nordic-yarn-swap",
       "checkedAt": "2026-12-23",
       "isDaiso": false,
-      "daisoCode": null
+      "daisoCode": null,
+      "imageUrl": "https://d1wtanddiqif0k.cloudfront.net/spree/images/attachments/000/010/181/product/Z012000-00716_B.jpg?1662023123"
     },
     {
       "id": "sevy-hobby-wool",
@@ -302,7 +316,8 @@
       "source": "https://sevy.co.kr/product/detail.html?product_no=2929&cate_no=42&display_group=1",
       "checkedAt": "2026-12-24",
       "isDaiso": false,
-      "daisoCode": null
+      "daisoCode": null,
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/615184789e426316026cddc19334f95a.jpg"
     },
     {
       "id": "ancalls-argo-3ply",
@@ -323,7 +338,8 @@
       "source": "https://kobyko.studio/ko/tools/yarnduo/yarn/sandnes-sunday",
       "checkedAt": "2026-12-23",
       "isDaiso": false,
-      "daisoCode": null
+      "daisoCode": null,
+      "imageUrl": "https://www.ancalls.com/web/product/big/202202/eaa81678d7aff5d99d0dd04947328cde.jpg"
     },
     {
       "id": "linea-breeze-posil",
@@ -344,7 +360,8 @@
       "source": "https://kobyko.studio/ko/tools/yarnduo/yarn/sandnes-sunday",
       "checkedAt": "2026-12-23",
       "isDaiso": false,
-      "daisoCode": null
+      "daisoCode": null,
+      "imageUrl": "https://linea.kr/web/product/big/202510/31c7f7ec44a8f804b31f83da4a75a8f4.jpg"
     },
     {
       "id": "daiso-thick-wool-mix",
@@ -364,7 +381,8 @@
       "source": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1080750",
       "checkedAt": "2026-12-24",
       "isDaiso": true,
-      "daisoCode": "1080750"
+      "daisoCode": "1080750",
+      "imageUrl": "https://cdn.daisomall.co.kr/file/PD/20260929/Y6fLuy3NRC5P3wLdQjhG1080750_00_00Y6fLuy3NRC5P3wLdQjhG.jpg"
     },
     {
       "id": "daiso-thick-acrylic",
@@ -384,7 +402,8 @@
       "source": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1065620",
       "checkedAt": "2026-12-24",
       "isDaiso": true,
-      "daisoCode": "1065620"
+      "daisoCode": "1065620",
+      "imageUrl": "https://cdn.daisomall.co.kr/file/PD/20251024/fypp79dBUwAoYXna2c1S1065620_00_00fypp79dBUwAoYXna2c1S.jpg"
     },
     {
       "id": "daiso-soft-acrylic",
@@ -404,7 +423,8 @@
       "source": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1047870",
       "checkedAt": "2026-12-24",
       "isDaiso": true,
-      "daisoCode": "1047870"
+      "daisoCode": "1047870",
+      "imageUrl": "https://cdn.daisomall.co.kr/file/PD/20240422/FeocD24nUBDAl00v8A9N1047870_00_00FeocD24nUBDAl00v8A9N.jpg"
     },
     {
       "id": "daiso-wool-100",
@@ -424,7 +444,8 @@
       "source": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1081428",
       "checkedAt": "2026-12-24",
       "isDaiso": true,
-      "daisoCode": "1081428"
+      "daisoCode": "1081428",
+      "imageUrl": "https://cdn.daisomall.co.kr/file/CMS/20261002/1081428_00_00y2OgG10bzGQqjZilgwtn.jpg"
     },
     {
       "id": "daiso-soft-poly",
@@ -444,7 +465,8 @@
       "source": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1080779",
       "checkedAt": "2026-12-24",
       "isDaiso": true,
-      "daisoCode": "1080779"
+      "daisoCode": "1080779",
+      "imageUrl": "https://cdn.daisomall.co.kr/file/PM/20260929/ZsNLGZp4G7RqtvgMbeHO1080779_00_00ZsNLGZp4G7RqtvgMbeHO.jpg"
     },
     {
       "id": "sandnes-alpakka-ull",
@@ -468,7 +490,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "note": "공식 페이지 본문 '65% alpaca and 35% wool'이나 같은 사이트 Yarn 목록에는 '60% Alpaca wool, 40% Wool'로 상충 표기. 게이지 '22-19 sts = 10 cm'(코수 범위), 단수 미표기.",
-      "partial": true
+      "partial": true,
+      "imageUrl": "https://www.sandnes-garn.com/media/catalog/product/1/1/11712650_beigemelert_300dpi_noste.jpg?quality=90&bg-color=255,255,255&fit=bounds&height=265&width=265"
     },
     {
       "id": "sandnes-double-sunday",
@@ -492,7 +515,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "note": "단수 미표기.",
-      "partial": true
+      "partial": true,
+      "imageUrl": "https://www.sandnes-garn.com/media/catalog/product/1/1/11153161_eikenott_300dpi_noste.jpg?quality=90&bg-color=255,255,255&fit=bounds&height=265&width=265"
     },
     {
       "id": "sandnes-mini-alpakka",
@@ -516,7 +540,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "note": "단수 미표기.",
-      "partial": false
+      "partial": false,
+      "imageUrl": "https://www.sandnes-garn.com/media/catalog/product/1/1/11542321_marsipan_300dpi_noste.jpg?quality=90&bg-color=255,255,255&fit=bounds&height=265&width=265"
     },
     {
       "id": "kfo-heavy-merino",
@@ -540,7 +565,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "note": null,
-      "partial": false
+      "partial": false,
+      "imageUrl": "https://knittingforolive.com/cdn/shop/files/HeavyMerino_Flode_ba0ae720-2f1e-4456-82e7-d9e603dfaa4c.jpg?v=1787139761&width=2048"
     },
     {
       "id": "kfo-pure-silk",
@@ -564,7 +590,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "note": null,
-      "partial": false
+      "partial": false,
+      "imageUrl": "https://knittingforolive.com/cdn/shop/products/Knitting_for_olive_puresilk_flode_5178.jpg?v=1606999237&width=2048"
     },
     {
       "id": "drops-alpaca",
@@ -588,7 +615,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "note": null,
-      "partial": false
+      "partial": false,
+      "imageUrl": "https://images.garnstudio.com/img/shademap/alpaca/preview_2.jpg"
     },
     {
       "id": "drops-karisma",
@@ -612,7 +640,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "note": null,
-      "partial": false
+      "partial": false,
+      "imageUrl": "https://images.garnstudio.com/img/shademap/karisma/preview_2.jpg"
     },
     {
       "id": "drops-cotton-merino",
@@ -636,7 +665,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "note": null,
-      "partial": false
+      "partial": false,
+      "imageUrl": "https://images.garnstudio.com/img/shademap/cottonmerino/preview_2.jpg"
     },
     {
       "id": "rowan-felted-tweed",
@@ -660,7 +690,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "note": "공식 페이지 게이지 숫자 옆에 단위(cm) 표기는 없음 — 3¾-4mm 바늘 권장과 함께 22-24 sts / 30-32 rows로 표기(10cm 표준).",
-      "partial": true
+      "partial": true,
+      "imageUrl": "https://d1wtanddiqif0k.cloudfront.net/spree/images/attachments/000/014/661/product/Z036000_00228_B.jpg?1725165675"
     },
     {
       "id": "isager-alpaca-1",
@@ -684,7 +715,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "note": "1가닥·3mm 기준 게이지(28코/34단). 합사 게이지도 공식 페이지에 별도 표기.",
-      "partial": false
+      "partial": false,
+      "imageUrl": "https://isagerstrik.dk/wp-content/uploads/Alpaca-1-E0.jpg"
     },
     {
       "id": "malabrigo-rios",
@@ -708,7 +740,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "note": "단수 미표기.",
-      "partial": true
+      "partial": true,
+      "imageUrl": "https://images.prismic.io/malabrigo-website-prod/b3a5b833-99e7-4eec-ace0-414d71a0aff5_5.Rios+-+inicio.jpg?auto=compress,format"
     },
     {
       "id": "filcolana-arwetta-classic",
@@ -732,7 +765,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "note": null,
-      "partial": true
+      "partial": true,
+      "imageUrl": "https://en.filcolana.dk/media/catalog/category/filcolana_arwetta.JPG.webp"
     },
     {
       "id": "sevy-origin-wool",
@@ -756,7 +790,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "note": "게이지 18코×26단은 대바늘 5.0mm 기준(공식 표기). 중량 ≒50g(±2g).",
-      "partial": false
+      "partial": false,
+      "imageUrl": "https://sevy.co.kr/web/product/big/202510/b0bf9ef43e16f38bd5596d22b3d88f62.jpg"
     },
     {
       "id": "sevy-fluffy-alpaca",
@@ -780,7 +815,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "note": "게이지 14코×21단은 대바늘 6.0mm 기준(공식 표기). 중량 ≒50g(±2g).",
-      "partial": false
+      "partial": false,
+      "imageUrl": "https://sevy.co.kr/web/product/big/202509/8af412902a0a4c0f0050237d69308007.jpg"
     },
     {
       "id": "ancalls-tongtong-cotton",
@@ -804,7 +840,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "note": "상품 페이지 표기: 중량 70g±5g, 길이 80m±5m, 대바늘 4.0~6.0mm / 모사용 코바늘 6/0~8/0호. 게이지 미표기. 소재는 상품 설명 '프리미엄 코마면' 문구 기준, 상세 이미지 라벨 'Cotton 100%'.",
-      "partial": true
+      "partial": true,
+      "imageUrl": "https://www.ancalls.com/web/product/big/202312/bdcdab32492480f95f88cf0b70acc811.jpg"
     },
     {
       "id": "ancalls-ribbon-cotton",
@@ -828,7 +865,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "note": "중량 45g±5g, 길이 110m±5m. 추천 바늘은 모사용 코바늘 3/0~5/0호만 표기(대바늘 미표기), 게이지 미표기. 카테고리 '코튼 100% 순면', 라벨 'Cotton 100%'.",
-      "partial": true
+      "partial": true,
+      "imageUrl": "https://www.ancalls.com/web/product/big/202505/950e86673fa6be7d7361cb78c7791a5e.jpg"
     },
     {
       "id": "ancalls-mochila-cotton",
@@ -852,7 +890,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "note": "중량 50g 표기, 길이·게이지 미표기. 추천 바늘 대바늘 3.0~4.0mm·코바늘 4/0호. 소재는 카테고리('코튼 100% 순면') 및 설명('코튼 얀') 근거.",
-      "partial": true
+      "partial": true,
+      "imageUrl": "https://www.ancalls.com/web/product/big/202103/8632c9d3161aa6da10daaee374f704c8.jpg"
     },
     {
       "id": "ancalls-oat-cotton",
@@ -876,7 +915,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "note": "중량 50g±5g, 길이 160m±10m, 대바늘 3.5~4.0mm·모사용 코바늘 4/0호. 게이지 미표기. 상품 설명 '코마 코튼 100%'.",
-      "partial": true
+      "partial": true,
+      "imageUrl": "https://www.ancalls.com/web/product/big/202603/3caead3cb63506182835445989223115.jpg"
     },
     {
       "id": "banul-eunhasu-merino",
@@ -900,7 +940,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "note": "게이지 23코 34단은 대바늘 4mm·2겹 기준(공식 표기). 1볼당 50g±5g / 370m±37m.",
-      "partial": true
+      "partial": true,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000004103.jpg?r=20260312160446"
     },
     {
       "id": "banul-vegetable",
@@ -924,7 +965,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "note": "공식 페이지에 '띠지 표시 길이는 인쇄 오류이며 실제 길이는 320m'라고 안내. 게이지 4mm 기준 23~24코 34~37단.",
-      "partial": true
+      "partial": true,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000003023.jpg?r=20260609154519"
     },
     {
       "id": "banul-creme-cashmere-wool",
@@ -948,7 +990,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "note": "1콘 약 260g±10g(지관 제외/40g), 100g당 약 250m, 1콘 약 650m. 게이지 4.5mm 20코×32단 / 5mm 18코×26단.",
-      "partial": false
+      "partial": false,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000003453.jpg?r=20240118114112"
     },
     {
       "id": "linea-the-wool",
@@ -972,7 +1015,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "note": "공식 페이지에 게이지 미표기. 중량 50g / 길이 90m(±5%), 대바늘 4.0-5.0mm·모사용 코바늘 6/0-7/0호.",
-      "partial": true
+      "partial": true,
+      "imageUrl": "https://linea.kr/web/product/big/202608/728c6b82727a3d642f36ca501da17141.jpg"
     },
     {
       "id": "daiso-cotton-25g",
@@ -996,7 +1040,8 @@
       "isDaiso": true,
       "daisoCode": "1028756",
       "note": "품번 1028756(화이트 25g). 색상별 품번 상이(예: 레드핑크 1028757).",
-      "partial": false
+      "partial": false,
+      "imageUrl": "https://cdn.daisomall.co.kr/file/PD/20231213/EYDTxMX8Y1YHMsJTRepz1028756_00_00EYDTxMX8Y1YHMsJTRepz.jpg"
     },
     {
       "id": "daiso-cotton-35g",
@@ -1020,7 +1065,8 @@
       "isDaiso": true,
       "daisoCode": "1047855",
       "note": "품번 1047855(라일락 35g). 길이(m) 표기 없음.",
-      "partial": true
+      "partial": true,
+      "imageUrl": "https://cdn.daisomall.co.kr/file/PD/20240415/0Yc3QuCka6yzlUbzZlzj1047855_00_000Yc3QuCka6yzlUbzZlzj.jpg"
     },
     {
       "id": "daiso-crepe-40g",
@@ -1044,7 +1090,8 @@
       "isDaiso": true,
       "daisoCode": "1034178",
       "note": "품번 1034178. 길이 약 52m·중량 40g(약).",
-      "partial": false
+      "partial": false,
+      "imageUrl": "https://cdn.daisomall.co.kr/file/PD/20231128/sQHRcgsJ03Gh0jY2kDqB1034178_00_00sQHRcgsJ03Gh0jY2kDqB.jpg"
     },
     {
       "id": "daiso-cotton-cake-40g",
@@ -1068,7 +1115,8 @@
       "isDaiso": true,
       "daisoCode": "1034181",
       "note": "품번 1034181. 권장 사용 바늘 '8번 4mm~5mm'. 길이 약 80m.",
-      "partial": false
+      "partial": false,
+      "imageUrl": "https://cdn.daisomall.co.kr/file/PD/20231128/MTNoTmGLG0JFJj60ujB41034181_00_00MTNoTmGLG0JFJj60ujB4.jpg"
     },
     {
       "id": "daiso-mix-color-acrylic-50g",
@@ -1092,7 +1140,8 @@
       "isDaiso": true,
       "daisoCode": "1063924",
       "note": "품번 1063924. 상품 상세에 '길이: 약 500m'로 표기되어 있으나 50g 아크릴 실의 통상 범위를 크게 벗어나 표기 오류 가능성 있음 — 그대로 기록, 실물 라벨 재확인 필요.",
-      "partial": true
+      "partial": true,
+      "imageUrl": "https://cdn.daisomall.co.kr/file/PD/20251230/RqoiLAM7QoxYlhyHteON1063924_00_00RqoiLAM7QoxYlhyHteON.jpg"
     },
     {
       "id": "daiso-sparkle-pearl-40g",
@@ -1116,7 +1165,8 @@
       "isDaiso": true,
       "daisoCode": "1052199",
       "note": "품번 1052199. 길이(m) 표기 없음.",
-      "partial": true
+      "partial": true,
+      "imageUrl": "https://cdn.daisomall.co.kr/file/PD/20251208/2xQ1EB4D0VHoZJcgxvwV1052199_00_012xQ1EB4D0VHoZJcgxvwV.jpg"
     },
     {
       "id": "daiso-mix-color-50g",
@@ -1140,7 +1190,8 @@
       "isDaiso": true,
       "daisoCode": "1064395",
       "note": "품번 1064395. 상품 설명 본문에는 '폴리에스터 100%'로 적혀 있으나 표시사항 품질표시는 '폴리에스터 70%, 나일론 30%'로 상충 — 표시사항 기준으로 기록.",
-      "partial": true
+      "partial": true,
+      "imageUrl": "https://cdn.daisomall.co.kr/file/PD/20251218/3HO6ChUGoloAolc5FhAv1064395_00_003HO6ChUGoloAolc5FhAv.jpg"
     },
     {
       "id": "daiso-rainbow-40g",
@@ -1164,7 +1215,8 @@
       "isDaiso": true,
       "daisoCode": "1032145",
       "note": "품번 1032145. 길이 125m·중량 약 40g.",
-      "partial": false
+      "partial": false,
+      "imageUrl": "https://cdn.daisomall.co.kr/file/PD/20231128/ZyHzN47mKm0DHcjfPZKN1032145_00_00ZyHzN47mKm0DHcjfPZKN.jpg"
     },
     {
       "id": "banul_3462165",
@@ -1184,7 +1236,8 @@
       "source": "https://www.banul.co.kr/shop/shopdetail.html?branduid=3462165",
       "checkedAt": "2026-12-24",
       "isDaiso": false,
-      "daisoCode": null
+      "daisoCode": null,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000002333.jpg?r=20221102142229"
     },
     {
       "id": "banul_2263437",
@@ -1204,7 +1257,8 @@
       "source": "https://www.banul.co.kr/shop/shopdetail.html?branduid=2263437",
       "checkedAt": "2026-12-24",
       "isDaiso": false,
-      "daisoCode": null
+      "daisoCode": null,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000001753.jpg?r=20250730155400"
     },
     {
       "id": "banul_10701428",
@@ -1226,7 +1280,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000004273.jpg?r=20261202142539"
     },
     {
       "id": "banul_10701379",
@@ -1248,7 +1303,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000004253.jpg?r=20261029095340"
     },
     {
       "id": "banul_10701360",
@@ -1270,7 +1326,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000004243.jpg?r=20260923142228"
     },
     {
       "id": "banul_10701359",
@@ -1292,7 +1349,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000004233.jpg?r=20260923144841"
     },
     {
       "id": "banul_10701356",
@@ -1312,7 +1370,8 @@
       "source": "https://www.banul.co.kr/shop/shopdetail.html?branduid=10701356",
       "checkedAt": "2026-12-24",
       "isDaiso": false,
-      "daisoCode": null
+      "daisoCode": null,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1240010001153.jpg?r=20260918150013"
     },
     {
       "id": "banul_10701337",
@@ -1332,7 +1391,8 @@
       "source": "https://www.banul.co.kr/shop/shopdetail.html?branduid=10701337",
       "checkedAt": "2026-12-24",
       "isDaiso": false,
-      "daisoCode": null
+      "daisoCode": null,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000004223.jpg?r=20260911112852"
     },
     {
       "id": "banul_10701336",
@@ -1354,7 +1414,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000004213.jpg?r=20260911110116"
     },
     {
       "id": "banul_10701335",
@@ -1376,7 +1437,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000004203.jpg?r=20260910090359"
     },
     {
       "id": "banul_10701312",
@@ -1398,7 +1460,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000004183.jpg?r=20260908164013"
     },
     {
       "id": "banul_10701257",
@@ -1420,7 +1483,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000004163.jpg?r=20260617162130"
     },
     {
       "id": "banul_10701247",
@@ -1442,7 +1506,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1240010001013.jpg?r=20260625130713"
     },
     {
       "id": "banul_10701218",
@@ -1464,7 +1529,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000004133.jpg?r=20260513152001"
     },
     {
       "id": "banul_10700876",
@@ -1484,7 +1550,8 @@
       "source": "https://www.banul.co.kr/shop/shopdetail.html?branduid=10700876",
       "checkedAt": "2026-12-24",
       "isDaiso": false,
-      "daisoCode": null
+      "daisoCode": null,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000003873.jpg?r=20250409154957"
     },
     {
       "id": "banul_10701166",
@@ -1506,7 +1573,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000004093.jpg?r=20260317152208"
     },
     {
       "id": "banul_10701194",
@@ -1526,7 +1594,8 @@
       "source": "https://www.banul.co.kr/shop/shopdetail.html?branduid=10701194",
       "checkedAt": "2026-12-24",
       "isDaiso": false,
-      "daisoCode": null
+      "daisoCode": null,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000004123.jpg?r=20260403132010"
     },
     {
       "id": "banul_10700593",
@@ -1548,7 +1617,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000003583.jpg?r=20240425154334"
     },
     {
       "id": "banul_10341289",
@@ -1568,7 +1638,8 @@
       "source": "https://www.banul.co.kr/shop/shopdetail.html?branduid=10341289",
       "checkedAt": "2026-12-24",
       "isDaiso": false,
-      "daisoCode": null
+      "daisoCode": null,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000003003.jpg?r=20230324164113"
     },
     {
       "id": "banul_10341244",
@@ -1588,7 +1659,8 @@
       "source": "https://www.banul.co.kr/shop/shopdetail.html?branduid=10341244",
       "checkedAt": "2026-12-24",
       "isDaiso": false,
-      "daisoCode": null
+      "daisoCode": null,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000003013.jpg?r=20250404135517"
     },
     {
       "id": "banul_10700573",
@@ -1610,7 +1682,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000003573.jpg?r=20240405155113"
     },
     {
       "id": "banul_10338279",
@@ -1632,7 +1705,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000002663.jpg?r=20220707153832"
     },
     {
       "id": "banul_10700870",
@@ -1652,7 +1726,8 @@
       "source": "https://www.banul.co.kr/shop/shopdetail.html?branduid=10700870",
       "checkedAt": "2026-12-24",
       "isDaiso": false,
-      "daisoCode": null
+      "daisoCode": null,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/0490010014483.jpg?r=20260806115314"
     },
     {
       "id": "banul_10701063",
@@ -1674,7 +1749,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000003973.jpg?r=20251001151313"
     },
     {
       "id": "banul_10701075",
@@ -1696,7 +1772,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000003993.jpg?r=20251117082412"
     },
     {
       "id": "banul_10341242",
@@ -1718,7 +1795,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000002973.jpg?r=20230404105857"
     },
     {
       "id": "banul_3462164",
@@ -1738,7 +1816,8 @@
       "source": "https://www.banul.co.kr/shop/shopdetail.html?branduid=3462164",
       "checkedAt": "2026-12-24",
       "isDaiso": false,
-      "daisoCode": null
+      "daisoCode": null,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000002323.jpg?r=20250730155732"
     },
     {
       "id": "banul_10700533",
@@ -1760,7 +1839,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000003553.jpg?r=20240401152156"
     },
     {
       "id": "banul_10700532",
@@ -1782,7 +1862,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000003543.jpg?r=20240401094728"
     },
     {
       "id": "banul_10338104",
@@ -1802,7 +1883,8 @@
       "source": "https://www.banul.co.kr/shop/shopdetail.html?branduid=10338104",
       "checkedAt": "2026-12-24",
       "isDaiso": false,
-      "daisoCode": null
+      "daisoCode": null,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000002653.jpg?r=20220711134353"
     },
     {
       "id": "banul_3490916",
@@ -1822,7 +1904,8 @@
       "source": "https://www.banul.co.kr/shop/shopdetail.html?branduid=3490916",
       "checkedAt": "2026-12-24",
       "isDaiso": false,
-      "daisoCode": null
+      "daisoCode": null,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000003653.jpg?r=20250930145908"
     },
     {
       "id": "banul_3491059",
@@ -1842,7 +1925,8 @@
       "source": "https://www.banul.co.kr/shop/shopdetail.html?branduid=3491059",
       "checkedAt": "2026-12-24",
       "isDaiso": false,
-      "daisoCode": null
+      "daisoCode": null,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000002613.jpg?r=20220308172956"
     },
     {
       "id": "banul_10701019",
@@ -1862,7 +1946,8 @@
       "source": "https://www.banul.co.kr/shop/shopdetail.html?branduid=10701019",
       "checkedAt": "2026-12-24",
       "isDaiso": false,
-      "daisoCode": null
+      "daisoCode": null,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1240010001063.jpg?r=20260709081508"
     },
     {
       "id": "banul_10700641",
@@ -1882,7 +1967,8 @@
       "source": "https://www.banul.co.kr/shop/shopdetail.html?branduid=10700641",
       "checkedAt": "2026-12-24",
       "isDaiso": false,
-      "daisoCode": null
+      "daisoCode": null,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000003603.jpg?r=20240605113052"
     },
     {
       "id": "banul_10701148",
@@ -1902,7 +1988,8 @@
       "source": "https://www.banul.co.kr/shop/shopdetail.html?branduid=10701148",
       "checkedAt": "2026-12-24",
       "isDaiso": false,
-      "daisoCode": null
+      "daisoCode": null,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000004073.jpg?r=20260212155142"
     },
     {
       "id": "banul_10701104",
@@ -1924,7 +2011,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000004063.jpg?r=20251219081203"
     },
     {
       "id": "banul_10701082",
@@ -1944,7 +2032,8 @@
       "source": "https://www.banul.co.kr/shop/shopdetail.html?branduid=10701082",
       "checkedAt": "2026-12-24",
       "isDaiso": false,
-      "daisoCode": null
+      "daisoCode": null,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000004013.jpg?r=20251204142917"
     },
     {
       "id": "banul_10701088",
@@ -1966,7 +2055,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000004023.jpg?r=20251117084945"
     },
     {
       "id": "banul_10700744",
@@ -1988,7 +2078,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000003693.jpg?r=20261119160932"
     },
     {
       "id": "banul_10700780",
@@ -2008,7 +2099,8 @@
       "source": "https://www.banul.co.kr/shop/shopdetail.html?branduid=10700780",
       "checkedAt": "2026-12-24",
       "isDaiso": false,
-      "daisoCode": null
+      "daisoCode": null,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000003813.jpg?r=20241125135518"
     },
     {
       "id": "banul_10701090",
@@ -2030,7 +2122,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000004043.jpg?r=20261224082122"
     },
     {
       "id": "banul_10701089",
@@ -2052,7 +2145,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000004033.jpg?r=20251117094146"
     },
     {
       "id": "banul_10701081",
@@ -2074,7 +2168,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000004003.jpg?r=20251114084612"
     },
     {
       "id": "banul_10700984",
@@ -2096,7 +2191,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000003903.jpg?r=20250826145015"
     },
     {
       "id": "banul_10701069",
@@ -2118,7 +2214,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000003983.jpg?r=20251027105440"
     },
     {
       "id": "banul_10701017",
@@ -2140,7 +2237,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000003943.jpg?r=20251014113705"
     },
     {
       "id": "banul_10700993",
@@ -2162,7 +2260,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000003913.jpg?r=20250716150407"
     },
     {
       "id": "banul_10700735",
@@ -2184,7 +2283,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000003683.jpg?r=20241021132415"
     },
     {
       "id": "banul_10700595",
@@ -2206,7 +2306,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000003593.jpg?r=20250220112033"
     },
     {
       "id": "banul_3461234",
@@ -2228,7 +2329,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000002233.jpg?r=20210914114805"
     },
     {
       "id": "banul_10700430",
@@ -2250,7 +2352,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000003273.jpg?r=20231116110401"
     },
     {
       "id": "banul_10612624",
@@ -2272,7 +2375,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000003113.jpg?r=20230831141355"
     },
     {
       "id": "banul_3377995",
@@ -2294,7 +2398,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000001793.jpg?r=20240125164520"
     },
     {
       "id": "banul_10700850",
@@ -2316,7 +2421,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000003843.jpg?r=20250321085320"
     },
     {
       "id": "banul_10700646",
@@ -2336,7 +2442,8 @@
       "source": "https://www.banul.co.kr/shop/shopdetail.html?branduid=10700646",
       "checkedAt": "2026-12-24",
       "isDaiso": false,
-      "daisoCode": null
+      "daisoCode": null,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000003613.jpg?r=20240612165915"
     },
     {
       "id": "banul_10338920",
@@ -2356,7 +2463,8 @@
       "source": "https://www.banul.co.kr/shop/shopdetail.html?branduid=10338920",
       "checkedAt": "2026-12-24",
       "isDaiso": false,
-      "daisoCode": null
+      "daisoCode": null,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000002673.jpg?r=20220825090702"
     },
     {
       "id": "banul_3486046",
@@ -2376,7 +2484,8 @@
       "source": "https://www.banul.co.kr/shop/shopdetail.html?branduid=3486046",
       "checkedAt": "2026-12-24",
       "isDaiso": false,
-      "daisoCode": null
+      "daisoCode": null,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1240010000843.jpg?r=20260129085337"
     },
     {
       "id": "banul_3486047",
@@ -2396,7 +2505,8 @@
       "source": "https://www.banul.co.kr/shop/shopdetail.html?branduid=3486047",
       "checkedAt": "2026-12-24",
       "isDaiso": false,
-      "daisoCode": null
+      "daisoCode": null,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000002563.jpg?r=20211127111143"
     },
     {
       "id": "banul_3469103",
@@ -2418,7 +2528,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000002503.jpg?r=20210825165211"
     },
     {
       "id": "banul_3462141",
@@ -2440,7 +2551,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000002283.jpg?r=20250730155524"
     },
     {
       "id": "banul_3482619",
@@ -2462,7 +2574,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000002533.jpg?r=20211001152840"
     },
     {
       "id": "banul_10612634",
@@ -2484,7 +2597,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000003123.jpg?r=20230926170532"
     },
     {
       "id": "banul_10700769",
@@ -2506,7 +2620,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000003783.jpg?r=20241121110247"
     },
     {
       "id": "banul_10700880",
@@ -2528,7 +2643,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000003863.jpg?r=20250404105110"
     },
     {
       "id": "banul_10700804",
@@ -2550,7 +2666,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000003833.jpg?r=20250102110858"
     },
     {
       "id": "banul_2250730",
@@ -2572,7 +2689,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/0550000000083.jpg?r=20250103092137"
     },
     {
       "id": "banul_10700762",
@@ -2594,7 +2712,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000003793.jpg?r=20241108111601"
     },
     {
       "id": "banul_10700751",
@@ -2614,7 +2733,8 @@
       "source": "https://www.banul.co.kr/shop/shopdetail.html?branduid=10700751",
       "checkedAt": "2026-12-24",
       "isDaiso": false,
-      "daisoCode": null
+      "daisoCode": null,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000003733.jpg?r=20241104130529"
     },
     {
       "id": "banul_10700755",
@@ -2636,7 +2756,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000003753.jpg?r=20241018135932"
     },
     {
       "id": "banul_10700754",
@@ -2658,7 +2779,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000003743.jpg?r=20241018135140"
     },
     {
       "id": "banul_10700748",
@@ -2680,7 +2802,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1240010001283.jpg?r=20261126091914"
     },
     {
       "id": "banul_10700747",
@@ -2702,7 +2825,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1240010001253.jpg?r=20261126091314"
     },
     {
       "id": "banul_10700746",
@@ -2724,7 +2848,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1240010001273.jpg?r=20261126091727"
     },
     {
       "id": "banul_10700741",
@@ -2746,7 +2871,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000003673.jpg?r=20261224082025"
     },
     {
       "id": "banul_10700740",
@@ -2768,7 +2894,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000003663.jpg?r=20240930115033"
     },
     {
       "id": "banul_10700448",
@@ -2790,7 +2917,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000003293.jpg?r=20231204150435"
     },
     {
       "id": "banul_10341052",
@@ -2810,7 +2938,8 @@
       "source": "https://www.banul.co.kr/shop/shopdetail.html?branduid=10341052",
       "checkedAt": "2026-12-24",
       "isDaiso": false,
-      "daisoCode": null
+      "daisoCode": null,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000003173.jpg?r=20230915112528"
     },
     {
       "id": "banul_3444672",
@@ -2832,7 +2961,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000002173.jpg?r=20240823161619"
     },
     {
       "id": "banul_2145287",
@@ -2854,7 +2984,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000001403.jpg?r=20240823163653"
     },
     {
       "id": "banul_10612658",
@@ -2876,7 +3007,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000003153.jpg?r=20250521161428"
     },
     {
       "id": "banul_10612623",
@@ -2898,7 +3030,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000003103.jpg?r=20250521160032"
     },
     {
       "id": "banul_10612659",
@@ -2920,7 +3053,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000003163.jpg?r=20231016135026"
     },
     {
       "id": "banul_10340464",
@@ -2942,7 +3076,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1240010001263.jpg?r=20261126091536"
     },
     {
       "id": "banul_10339916",
@@ -2964,7 +3099,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000002793.jpg?r=20221021151458"
     },
     {
       "id": "banul_10339580",
@@ -2986,7 +3122,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000002783.jpg?r=20250521161207"
     },
     {
       "id": "banul_10339493",
@@ -3008,7 +3145,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000002733.jpg?r=20220923154118"
     },
     {
       "id": "banul_8928",
@@ -3031,7 +3169,8 @@
       "daisoCode": null,
       "gaugeBasisW": 10,
       "gaugeBasisH": 10,
-      "note": "missing: weightG"
+      "note": "missing: weightG",
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000001043.jpg?r=20261112111627"
     },
     {
       "id": "banul_3377994",
@@ -3053,7 +3192,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000001783.jpg?r=20250730155446"
     },
     {
       "id": "banul_3396031",
@@ -3075,7 +3215,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000001983.jpg?r=20250521155500"
     },
     {
       "id": "banul_3415214",
@@ -3095,7 +3236,8 @@
       "source": "https://www.banul.co.kr/shop/shopdetail.html?branduid=3415214",
       "checkedAt": "2026-12-24",
       "isDaiso": false,
-      "daisoCode": null
+      "daisoCode": null,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000002013.jpg?r=20250730155608"
     },
     {
       "id": "banul_10526",
@@ -3116,7 +3258,8 @@
       "checkedAt": "2026-12-24",
       "isDaiso": false,
       "daisoCode": null,
-      "note": "missing: weightG"
+      "note": "missing: weightG",
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000000013.jpg?r=20150527083548"
     },
     {
       "id": "banul_1189580",
@@ -3139,7 +3282,8 @@
       "daisoCode": null,
       "gaugeBasisW": 10,
       "gaugeBasisH": 10,
-      "note": "missing: weightG"
+      "note": "missing: weightG",
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000000833.jpg?r=20250730155649"
     },
     {
       "id": "banul_10529",
@@ -3160,7 +3304,8 @@
       "checkedAt": "2026-12-24",
       "isDaiso": false,
       "daisoCode": null,
-      "note": "missing: weightG"
+      "note": "missing: weightG",
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000000823.jpg?r=20150527083549"
     },
     {
       "id": "banul_10527",
@@ -3181,7 +3326,8 @@
       "checkedAt": "2026-12-24",
       "isDaiso": false,
       "daisoCode": null,
-      "note": "missing: weightG"
+      "note": "missing: weightG",
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000000803.jpg?r=20150527083548"
     },
     {
       "id": "banul_10528",
@@ -3202,7 +3348,8 @@
       "checkedAt": "2026-12-24",
       "isDaiso": false,
       "daisoCode": null,
-      "note": "missing: weightG"
+      "note": "missing: weightG",
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000000813.jpg?r=20150527083549"
     },
     {
       "id": "banul_10700766",
@@ -3224,7 +3371,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1170000003773.jpg?r=20241202112403"
     },
     {
       "id": "banul_10700451",
@@ -3246,7 +3394,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1240010000693.jpg?r=20260813084833"
     },
     {
       "id": "banul_10701433",
@@ -3268,7 +3417,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1240010001343.jpg?r=20261203103700"
     },
     {
       "id": "banul_10701431",
@@ -3290,7 +3440,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1240010001323.jpg?r=20261207150831"
     },
     {
       "id": "banul_10701430",
@@ -3312,7 +3463,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1240010001313.jpg?r=20261203103207"
     },
     {
       "id": "banul_10701429",
@@ -3332,7 +3484,8 @@
       "source": "https://www.banul.co.kr/shop/shopdetail.html?branduid=10701429",
       "checkedAt": "2026-12-24",
       "isDaiso": false,
-      "daisoCode": null
+      "daisoCode": null,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1240010001303.jpg?r=20261203103554"
     },
     {
       "id": "banul_10701405",
@@ -3354,7 +3507,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1240010001243.jpg?r=20261124163945"
     },
     {
       "id": "banul_10701403",
@@ -3376,7 +3530,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1240010001233.jpg?r=20261124164013"
     },
     {
       "id": "banul_10701402",
@@ -3398,7 +3553,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1240010001223.jpg?r=20261124164044"
     },
     {
       "id": "banul_10701401",
@@ -3420,7 +3576,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1240010001213.jpg?r=20261124164110"
     },
     {
       "id": "banul_10612574",
@@ -3441,7 +3598,8 @@
       "checkedAt": "2026-12-24",
       "isDaiso": false,
       "daisoCode": null,
-      "note": "missing: weightG"
+      "note": "missing: weightG",
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1510000000033.jpg?r=20241210110313"
     },
     {
       "id": "banul_10612573",
@@ -3462,7 +3620,8 @@
       "checkedAt": "2026-12-24",
       "isDaiso": false,
       "daisoCode": null,
-      "note": "missing: weightG"
+      "note": "missing: weightG",
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1510000000043.jpg?r=20241210112614"
     },
     {
       "id": "banul_1189670",
@@ -3483,7 +3642,8 @@
       "checkedAt": "2026-12-24",
       "isDaiso": false,
       "daisoCode": null,
-      "note": "missing: weightG"
+      "note": "missing: weightG",
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010011753.jpg?r=20241210113848"
     },
     {
       "id": "banul_10701441",
@@ -3505,7 +3665,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1240010001363.jpg?r=20261217083647"
     },
     {
       "id": "banul_10701435",
@@ -3527,7 +3688,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1240010001353.jpg?r=20261210115749"
     },
     {
       "id": "banul_10701424",
@@ -3549,7 +3711,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1240010001293.jpg?r=20261203102309"
     },
     {
       "id": "banul_10701389",
@@ -3571,7 +3734,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1240010001203.jpg?r=20261105181324"
     },
     {
       "id": "banul_10701388",
@@ -3593,7 +3757,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1240010001193.jpg?r=20261105181407"
     },
     {
       "id": "banul_10701387",
@@ -3615,7 +3780,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1240010001183.jpg?r=20261105181528"
     },
     {
       "id": "banul_10701369",
@@ -3637,7 +3803,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1240010001173.jpg?r=20261008084237"
     },
     {
       "id": "banul_10701311",
@@ -3659,7 +3826,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1240010001113.jpg?r=20260917104135"
     },
     {
       "id": "banul_10701307",
@@ -3681,7 +3849,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1240010001103.jpg?r=20260910082629"
     },
     {
       "id": "banul_10701305",
@@ -3703,7 +3872,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1240010001083.jpg?r=20261029103817"
     },
     {
       "id": "banul_10701272",
@@ -3725,7 +3895,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1240010001023.jpg?r=20260730081959"
     },
     {
       "id": "banul_10701248",
@@ -3745,7 +3916,8 @@
       "source": "https://www.banul.co.kr/shop/shopdetail.html?branduid=10701248",
       "checkedAt": "2026-12-24",
       "isDaiso": false,
-      "daisoCode": null
+      "daisoCode": null,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1240010000973.jpg?r=20260528101736"
     },
     {
       "id": "banul_10701244",
@@ -3767,7 +3939,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/0490050002133.jpg?r=20260528101933"
     },
     {
       "id": "banul_10701219",
@@ -3787,7 +3960,8 @@
       "source": "https://www.banul.co.kr/shop/shopdetail.html?branduid=10701219",
       "checkedAt": "2026-12-24",
       "isDaiso": false,
-      "daisoCode": null
+      "daisoCode": null,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1240010000933.jpg?r=20260813085016"
     },
     {
       "id": "banul_10701171",
@@ -3807,7 +3981,8 @@
       "source": "https://www.banul.co.kr/shop/shopdetail.html?branduid=10701171",
       "checkedAt": "2026-12-24",
       "isDaiso": false,
-      "daisoCode": null
+      "daisoCode": null,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1240010000883.jpg?r=20260312091158"
     },
     {
       "id": "banul_10701170",
@@ -3827,7 +4002,8 @@
       "source": "https://www.banul.co.kr/shop/shopdetail.html?branduid=10701170",
       "checkedAt": "2026-12-24",
       "isDaiso": false,
-      "daisoCode": null
+      "daisoCode": null,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1240010000873.jpg?r=20260312091302"
     },
     {
       "id": "banul_10701164",
@@ -3847,7 +4023,8 @@
       "source": "https://www.banul.co.kr/shop/shopdetail.html?branduid=10701164",
       "checkedAt": "2026-12-24",
       "isDaiso": false,
-      "daisoCode": null
+      "daisoCode": null,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1240010000863.jpg?r=20261015021701"
     },
     {
       "id": "banul_10701136",
@@ -3867,7 +4044,8 @@
       "source": "https://www.banul.co.kr/shop/shopdetail.html?branduid=10701136",
       "checkedAt": "2026-12-24",
       "isDaiso": false,
-      "daisoCode": null
+      "daisoCode": null,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1240010000823.jpg?r=20260122082006"
     },
     {
       "id": "banul_10700774",
@@ -3888,7 +4066,8 @@
       "checkedAt": "2026-12-24",
       "isDaiso": false,
       "daisoCode": null,
-      "note": "missing: weightG"
+      "note": "missing: weightG",
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010011843.jpg?r=20251218105718"
     },
     {
       "id": "banul_10701098",
@@ -3910,7 +4089,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/0490050002123.jpg?r=20260115080756"
     },
     {
       "id": "banul_10701074",
@@ -3930,7 +4110,8 @@
       "source": "https://www.banul.co.kr/shop/shopdetail.html?branduid=10701074",
       "checkedAt": "2026-12-24",
       "isDaiso": false,
-      "daisoCode": null
+      "daisoCode": null,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1240010001073.jpg?r=20260813084647"
     },
     {
       "id": "banul_10700852",
@@ -3951,7 +4132,8 @@
       "checkedAt": "2026-12-24",
       "isDaiso": false,
       "daisoCode": null,
-      "note": "missing: weightG"
+      "note": "missing: weightG",
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/0490050002033.jpg?r=20251106080913"
     },
     {
       "id": "banul_10700868",
@@ -3971,7 +4153,8 @@
       "source": "https://www.banul.co.kr/shop/shopdetail.html?branduid=10700868",
       "checkedAt": "2026-12-24",
       "isDaiso": false,
-      "daisoCode": null
+      "daisoCode": null,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/0490050002073.jpg?r=20261022082639"
     },
     {
       "id": "banul_1157854",
@@ -3992,7 +4175,8 @@
       "checkedAt": "2026-12-24",
       "isDaiso": false,
       "daisoCode": null,
-      "note": "missing: weightG"
+      "note": "missing: weightG",
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010011743.jpg?r=20241210114303"
     },
     {
       "id": "banul_10700963",
@@ -4012,7 +4196,8 @@
       "source": "https://www.banul.co.kr/shop/shopdetail.html?branduid=10700963",
       "checkedAt": "2026-12-24",
       "isDaiso": false,
-      "daisoCode": null
+      "daisoCode": null,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/0490050002103.jpg?r=20260423081253"
     },
     {
       "id": "banul_10700933",
@@ -4032,7 +4217,8 @@
       "source": "https://www.banul.co.kr/shop/shopdetail.html?branduid=10700933",
       "checkedAt": "2026-12-24",
       "isDaiso": false,
-      "daisoCode": null
+      "daisoCode": null,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/0490050002093.jpg?r=20260423081519"
     },
     {
       "id": "banul_10700894",
@@ -4054,7 +4240,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/0490010014473.jpg?r=20250424084127"
     },
     {
       "id": "banul_10700846",
@@ -4074,7 +4261,8 @@
       "source": "https://www.banul.co.kr/shop/shopdetail.html?branduid=10700846",
       "checkedAt": "2026-12-24",
       "isDaiso": false,
-      "daisoCode": null
+      "daisoCode": null,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/0490050001983.jpg?r=20260423082141"
     },
     {
       "id": "banul_10612654",
@@ -4094,7 +4282,8 @@
       "source": "https://www.banul.co.kr/shop/shopdetail.html?branduid=10612654",
       "checkedAt": "2026-12-24",
       "isDaiso": false,
-      "daisoCode": null
+      "daisoCode": null,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/0490050001423.jpg?r=20250724081431"
     },
     {
       "id": "banul_10340154",
@@ -4114,7 +4303,8 @@
       "source": "https://www.banul.co.kr/shop/shopdetail.html?branduid=10340154",
       "checkedAt": "2026-12-24",
       "isDaiso": false,
-      "daisoCode": null
+      "daisoCode": null,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/0490050000723.jpg?r=20231228090345"
     },
     {
       "id": "banul_10139",
@@ -4135,7 +4325,8 @@
       "checkedAt": "2026-12-24",
       "isDaiso": false,
       "daisoCode": null,
-      "note": "missing: weightG,fiber,priceKrw,name"
+      "note": "missing: weightG,fiber,priceKrw,name",
+      "imageUrl": null
     },
     {
       "id": "banul_5453",
@@ -4156,7 +4347,8 @@
       "checkedAt": "2026-12-24",
       "isDaiso": false,
       "daisoCode": null,
-      "note": "missing: weightG"
+      "note": "missing: weightG",
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1190000002933.jpg?r=20150527083330"
     },
     {
       "id": "banul_5459",
@@ -4177,7 +4369,8 @@
       "checkedAt": "2026-12-24",
       "isDaiso": false,
       "daisoCode": null,
-      "note": "missing: weightG"
+      "note": "missing: weightG",
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1190000002903.jpg?r=20150527083330"
     },
     {
       "id": "banul_10701317",
@@ -4199,7 +4392,8 @@
       "isDaiso": false,
       "daisoCode": null,
       "gaugeBasisW": 10,
-      "gaugeBasisH": 10
+      "gaugeBasisH": 10,
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1240010001123.jpg?r=20261008084448"
     },
     {
       "id": "sevy-26-파빠르",
@@ -4227,7 +4421,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒500g, 95m, 패브릭얀"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/shop1_39082d78479b1c9b96e69857f4163c6b.jpg"
     },
     {
       "id": "sevy-27-올림푸스-라페스타",
@@ -4255,7 +4450,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒25g/75m, 울혼방"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/a25e7e3f693b18581d1e4297bb07399b.jpg"
     },
     {
       "id": "sevy-30-올림푸스-밀키키즈",
@@ -4283,7 +4479,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒40g/112m, 울혼방"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/dd0b0f3834d4694942d6875703ea2c59.jpg"
     },
     {
       "id": "sevy-31-보리얼-럭스",
@@ -4311,7 +4508,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒ 50g/55m"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/1e7b9dbf911e0ae303a8a63de28e3fc9.jpg"
     },
     {
       "id": "sevy-37-다올한지",
@@ -4339,7 +4537,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒50g, 면혼방"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/cf521450344d5e8c9fcbe72153426de0.jpg"
     },
     {
       "id": "sevy-40-코튼큐오레",
@@ -4367,7 +4566,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒40g/170m, 이집트면100%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/239779f5681c4b654282e8e2c372e88a.jpg"
     },
     {
       "id": "sevy-41-코튼큐오레-나염",
@@ -4395,7 +4595,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "±30g, 125m, 6가지색, 이집트면100%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/f5ce10fc4344ce92e16f22878c1e2d63.jpg"
     },
     {
       "id": "sevy-70-올림푸스-메이크메이크-삭스",
@@ -4423,7 +4624,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒25g, 98m, 울혼방"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/e20cd61610181863fad6ff8a39158c53.jpg"
     },
     {
       "id": "sevy-73-올림푸스-트리하우스-베리즈",
@@ -4451,7 +4653,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒40g, 울혼방"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/aa3fa6b8de604ca3b5f0db1dae2275f4.jpg"
     },
     {
       "id": "sevy-86-샤보뜨",
@@ -4479,7 +4682,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒35g, 77m, 면100%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/76228d2f4ac067e3888229a222e5dfa7.jpg"
     },
     {
       "id": "sevy-87-촉촉-수세미-9-1",
@@ -4507,7 +4711,8 @@
           "수량 (1볼)"
         ],
         "firstVariantDescription": "≒80g(±3g), 폴리100%9볼 구매 시, 1볼 랜덤발송"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202412/e9246d0d13edbe2d1b4ce6fd9f7ac25d.jpg"
     },
     {
       "id": "sevy-93-로미오-9-1",
@@ -4535,7 +4740,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒50g (±2g) /120m, 면 60%, 아크릴 40%9볼 구매 시, 1볼 랜덤발송"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202510/e3e0354ccdda62a01afe84ca28a93e72.jpg"
     },
     {
       "id": "sevy-95-올림푸스-금표40수-믹스-태팅레이스실-10g-1볼",
@@ -4563,7 +4769,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒10g/89m, 이집트면100%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/6dab875f912ea8aebbc3f55b60d42f21.jpg"
     },
     {
       "id": "sevy-96-올림푸스-금표40수-쉐이드-태팅레이스실-10g-1볼",
@@ -4591,7 +4798,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒10g/89m, 이집트면100%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/9757df8ba834c0034285f949fc3924b6.jpg"
     },
     {
       "id": "sevy-97-실크인견사",
@@ -4619,7 +4827,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒65g/325m, 레이온 50%, 실크 아크릴 50%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202510/e67e5099ee877ba076811bb5bcd9a2a0.jpg"
     },
     {
       "id": "sevy-98-올림푸스-금표40수-단색-태팅레이스실-10g-1볼",
@@ -4647,7 +4856,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒10g, 89m, 이집트면100%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/shop1_7cf5e605932e4d891c5cc75397265cde.jpg"
     },
     {
       "id": "sevy-100-줄리엣-9-1",
@@ -4675,7 +4885,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒30g/120m,면혼방9볼 구매 시, 1볼 랜덤발송"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202510/c48541ae41f0bb8f8d65ba369788fb85.jpg"
     },
     {
       "id": "sevy-118-키스",
@@ -4703,7 +4914,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒80g, 날개사"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202412/08485f68094fe117643cf207fa37ee8b.jpg"
     },
     {
       "id": "sevy-120-프리덤-울",
@@ -4731,7 +4943,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒80g/150m, 아크릴혼방"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202609/b42355ceff8dc7ab3f891ee0fc7e2645.jpg"
     },
     {
       "id": "sevy-125-블룸즈버리-알파카",
@@ -4759,7 +4972,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒100g/100m, 아크릴혼방"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202609/93fb198a50f47d727b515dec9e1e31e9.jpg"
     },
     {
       "id": "sevy-135-프리미어울",
@@ -4787,7 +5001,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒80g/78m, 울혼방"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202612/68f88af0f376d6c09cb2ae48f22a5dd3.jpg"
     },
     {
       "id": "sevy-167-코튼-누들",
@@ -4815,7 +5030,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒50g/160m, 코마면100%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202609/c653de9b2b16ab1d9cce25d3ab9ab46e.jpg"
     },
     {
       "id": "sevy-175-코튼-클래식",
@@ -4843,7 +5059,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒50g/190m, 코마 면100%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202510/80a19e3b322b168480116a58571c2874.jpg"
     },
     {
       "id": "sevy-182-코튼-필",
@@ -4871,7 +5088,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒50g/230m, 코마면100%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202609/f363e18d5bc80c313c3d08688733bcff.jpg"
     },
     {
       "id": "sevy-189-루피-luffy",
@@ -4899,7 +5117,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒40g, 100m, 종이실"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/88683e6592b6bc97082ccca36367c475.jpg"
     },
     {
       "id": "sevy-190-파피루스",
@@ -4927,7 +5146,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒40g/100m, 종이실"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/48958fb3c24d5fb0896986ec8c6e9936.jpg"
     },
     {
       "id": "sevy-206-메리노-실크",
@@ -4955,7 +5175,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒50g/300m, 울혼방"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/03c6122137ec5b0f05cef9654b2895c8.jpg"
     },
     {
       "id": "sevy-210-은하수",
@@ -4983,7 +5204,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒80g, 수면사"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202412/fb56a3902ce370784d217a1e7ceea298.jpg"
     },
     {
       "id": "sevy-211-딸리아",
@@ -5011,7 +5233,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒220g/100m, 폴리 65%, 레이욘 35%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202412/c2dbfa91da4cef9d5d5897ab1e396437.jpg"
     },
     {
       "id": "sevy-232-린넨-vip",
@@ -5039,7 +5262,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒65g/105m, 프리미엄린넨 80% 함유"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202510/eee59109b8a2d9826327d284eaf875b6.jpg"
     },
     {
       "id": "sevy-233-올림푸스-금표40수-믹스-50g-1볼",
@@ -5067,7 +5291,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒50g/445m, 이집트면100%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/fcfa7198c72aba028e9976d9fe6bfe00.jpg"
     },
     {
       "id": "sevy-234-올림푸스-금표40수-쉐이드-50g-1볼",
@@ -5095,7 +5320,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒50g/445m, 이집트면100%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/9d795403e8d1e68153f851448d4c39b1.jpg"
     },
     {
       "id": "sevy-236-올림푸스-금표40수-단색-50g",
@@ -5123,7 +5349,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒50g, 445m, 이집트면100%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/b4faaea97ef0b20e030c61b6fa9d5a0b.jpg"
     },
     {
       "id": "sevy-238-매직-행주실",
@@ -5151,7 +5378,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒80g/92m, 초극세사100%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202412/cde4010ec52815b2a69445272e65ee04.jpg"
     },
     {
       "id": "sevy-239-젤라또",
@@ -5179,7 +5407,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒100g/230m, 면100%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/10c1945ac2971c8e9f26b538267e18b8.jpg"
     },
     {
       "id": "sevy-283-보니보니",
@@ -5207,7 +5436,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒80g, 수면사"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/ab0a781db878278bbd7495c546795668.jpg"
     },
     {
       "id": "sevy-284-로니로니",
@@ -5235,7 +5465,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒80g, 수면사"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202412/a5020fc82b352b4f3893173cf47588f7.jpg"
     },
     {
       "id": "sevy-288-메리노카인드",
@@ -5263,7 +5494,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒40g/100m, 메리노울100%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202609/0473f1df26f79b70d6afcbd412beb79b.jpg"
     },
     {
       "id": "sevy-290-올림푸스-트리하우스-팔래스-트위드",
@@ -5291,7 +5523,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒40g/82m, 메리노울100%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/0b584a7b9e880d5bef402cfbde664477.jpg"
     },
     {
       "id": "sevy-291-울-매니아",
@@ -5319,7 +5552,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒80g/106m, 아크릴100%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202609/a41cd7c8f5d4a293d174f5251b39b1b3.jpg"
     },
     {
       "id": "sevy-292-올림푸스-트리하우스-팔래스",
@@ -5347,7 +5581,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒40g/104m, 메리노울100%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/8b9d227024c5577bca2961bf7eb0a257.jpg"
     },
     {
       "id": "sevy-294-팔레트-울-7ply-9-1",
@@ -5375,7 +5610,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒50g, 울혼방, 7ply9볼 구매 시, 1볼 랜덤발송"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202412/b968683409b05a47815b1b50a01aac05.jpg"
     },
     {
       "id": "sevy-295-올림푸스-트리하우스-그라운드",
@@ -5403,7 +5639,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒40g/71m, 울혼방"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/9c8b49d8a056d88779b6fed6be3d1284.jpg"
     },
     {
       "id": "sevy-297-올림푸스-트리하우스-포레스트",
@@ -5431,7 +5668,8 @@
           "색상(1볼)"
         ],
         "firstVariantDescription": "≒40g/90m, 울혼방"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/c5d8c3f419c2074dc06d3be13090960a.jpg"
     },
     {
       "id": "sevy-301-몬디알-키드-모헤어",
@@ -5459,7 +5697,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒20g/196m, 슈퍼키드모헤어 80%함유"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202412/fa3937da6a168bb89a2c71a228e94549.jpg"
     },
     {
       "id": "sevy-308-노빌-캐시미어-밀라노",
@@ -5487,7 +5726,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒50g, 175m, 울혼방"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/b9ee9240471f83c45d414187498e493c.jpg"
     },
     {
       "id": "sevy-329-디스코-수세미-9-1",
@@ -5515,7 +5755,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒60g, 메탈컬러, 폴리100%9볼 구매 시, 1볼 랜덤발송"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/shop1_3875316f3e7535281280bf751b2ea817.jpg"
     },
     {
       "id": "sevy-367-네오",
@@ -5543,7 +5784,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒65g/441m"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202609/f530ad9cdc113926f0a1f8d13d19c516.jpg"
     },
     {
       "id": "sevy-373-스플레",
@@ -5571,7 +5813,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒25g/123m, 면100%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/3931c9195b6f956b1a80eadb2cd6a5f0.jpg"
     },
     {
       "id": "sevy-377-오메가",
@@ -5599,7 +5842,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒ 75g (±2g) / 235m, Mercerized Cotton 100%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/7ce6475e1a7eb7a21e592fa093410929.jpg"
     },
     {
       "id": "sevy-379-필-트위스트-마크라메",
@@ -5627,7 +5871,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒250g/250m, 면혼방"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202503/1955150a25fe59879f2a74d4a59195f6.jpg"
     },
     {
       "id": "sevy-380-필-트위스트-마크라메-케이크",
@@ -5655,7 +5900,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒250g/250m, 면혼방"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/55fd3932273ebbe077465fc3b3672acc.jpg"
     },
     {
       "id": "sevy-389-알로하-aloha",
@@ -5683,7 +5929,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒40g/80m, Polynosic Rayon 100%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202412/0205f7db35fc177784c1741be3adaeeb.jpg"
     },
     {
       "id": "sevy-410-티아라",
@@ -5711,7 +5958,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒25g/102m"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/ba008bd59eace1d375e4035f0c9c2768.jpg"
     },
     {
       "id": "sevy-425-에미그란데-쉐이드-믹스",
@@ -5739,7 +5987,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒25g/109m, 이집트면100%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/16cefb319ec772f0ac5fc591910955f9.jpg"
     },
     {
       "id": "sevy-453-에미그란데-컬러풀",
@@ -5767,7 +6016,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒25g/110m, 이집트면100%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/88efe622025b24e94ccf5b78b050b856.jpg"
     },
     {
       "id": "sevy-454-코튼큐오레-라메",
@@ -5795,7 +6045,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒30g/118m, 면혼방"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/715c3b1bc76e1339b7a6716e60a4da61.jpg"
     },
     {
       "id": "sevy-462-솜이-8-1",
@@ -5823,7 +6074,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒65g/75m, 패브릭얀8볼 구매 시, 1볼 랜덤발송"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202412/166303126b18a00ca001f620d8d64976.jpg"
     },
     {
       "id": "sevy-467-트위드-에코",
@@ -5851,7 +6103,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒40g/90m, Extra Fine Wool 80%, Poly 20%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202412/29015b6c5accca10b920e49b7989f4d5.jpg"
     },
     {
       "id": "sevy-469-몬디알-폴로",
@@ -5879,7 +6132,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒40g/112m, 울혼방"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/1d10106499e38cbbe3a42443631cb5c5.jpg"
     },
     {
       "id": "sevy-480-만다라-케이크",
@@ -5907,7 +6161,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒100g/245m, 아크릴100%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202609/1270d10901580904a07f5388acbca967.jpg"
     },
     {
       "id": "sevy-481-밍크-캐시미어",
@@ -5935,7 +6190,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒50g/330m"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/fa68bf45d0bb1997e4a7bae4869a5543.jpg"
     },
     {
       "id": "sevy-484-핸드다이드-헤븐",
@@ -5963,7 +6219,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒70g/160m, 나일론100%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/2dae3aebd61cd57ac636155ad77f8da8.jpg"
     },
     {
       "id": "sevy-516-코튼-퀸",
@@ -5991,7 +6248,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒50g(±2g) / 125m, Mercerized Cotton 100%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202412/b48f0a53c423efdfc79b5e11411c0ac1.jpg"
     },
     {
       "id": "sevy-520-루피-내츄럴",
@@ -6019,7 +6277,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒40g/85m, 종이실, 손염색"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/0f7356400cee75e2751e751e1604e0fa.jpg"
     },
     {
       "id": "sevy-555-알로하-대용량-200g",
@@ -6047,7 +6306,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒200g (±6g)/400m, 폴리레이욘100%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/420a0672ada78e750b1fa806fa512e19.jpg"
     },
     {
       "id": "sevy-563-유기농면",
@@ -6075,7 +6335,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒50g/320m,, 유기농면 100%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/f3040af5330227bd75d4c9b80464f186.jpg"
     },
     {
       "id": "sevy-577-오가닉코튼",
@@ -6103,7 +6364,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒40g/265m, 유기농면 100%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/aeeb122a3c68d2ecb6a827bb14e3a5df.jpg"
     },
     {
       "id": "sevy-579-촉촉-수세미-미니-10볼-세트-3종",
@@ -6131,7 +6393,8 @@
           "색상(1팩 10볼)"
         ],
         "firstVariantDescription": "30g(±2g),폴리100%,1팩 (10볼), 세트종류 4가지"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/shop1_512785c5c4c28a020e024c5f1c0fe672.jpg"
     },
     {
       "id": "sevy-605-메리노-코튼",
@@ -6159,7 +6422,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒50g(±2g) / 105m, 메리노울 30%, 면 70%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202611/288a8a0d7dfb0353798c618444646b99.jpg"
     },
     {
       "id": "sevy-625-보타니울-파인",
@@ -6187,7 +6451,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒50g/125m, 6ply, 메리노울100%, 캐시미어터치"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/10dbd2a9629ee72d96ffffba260ac33f.jpg"
     },
     {
       "id": "sevy-639-보타니울",
@@ -6215,7 +6480,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒50g/90m, 8ply, 엑스트라 파인 메리노울100%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/f1bd01f3083d77ef9dada8e4cede675b.jpg"
     },
     {
       "id": "sevy-694-쎄비-마크라메-로프",
@@ -6243,7 +6509,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒450g/100m, Cotton 100%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/33b2e97a5155ca8500042b148df27d7d.jpg"
     },
     {
       "id": "sevy-695-쎄비-마크라메-코드",
@@ -6271,7 +6538,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒330g/100m, Cotton 100%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/d971ccb8d47c0601a90880af111cdca8.jpg"
     },
     {
       "id": "sevy-732-브릭얀-2종-50g-300g-모음",
@@ -6300,7 +6568,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "패브릭얀, Polyester 65%, Rayon 35%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202404/6351d8362f3b4268c6fc50d555478e89.jpg"
     },
     {
       "id": "sevy-733-브릭얀-50g",
@@ -6328,7 +6597,8 @@
           "색상 (1볼/50g)"
         ],
         "firstVariantDescription": "≒50g, 16m, 패브릭얀, Polyester 65%, Rayon 35%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202412/9ae47b28a6191f36ce4cd07db152ee6c.jpg"
     },
     {
       "id": "sevy-735-브릭얀-300g",
@@ -6356,7 +6626,8 @@
           "색상 (1볼/300g)"
         ],
         "firstVariantDescription": "≒300g/100m, 패브릭얀, Polyester 65%, Rayon 35%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202412/f9dccdea8dafa97dff5c25a189d420c9.jpg"
     },
     {
       "id": "sevy-739-루피-대용량-200g",
@@ -6384,7 +6655,8 @@
           "색상 (1볼/200g)"
         ],
         "firstVariantDescription": "≒200g/500m, 종이실"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/cb8d110ca5b5a7c80adec9cba02f9a8d.jpg"
     },
     {
       "id": "sevy-749-쎄비-헴프코드-0-7mm",
@@ -6412,7 +6684,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒18g/50m, 대마 100%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/48653de2a88f991addc474664f1109bf.jpg"
     },
     {
       "id": "sevy-753-쎄비-폴리-왁스실",
@@ -6440,7 +6713,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒9g/22m, 왁스실, 초실"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/817e2f08dbb99c11d1bfe79d3afdd92e.jpg"
     },
     {
       "id": "sevy-763-인견튜브사",
@@ -6468,7 +6742,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒65g (*지관무게 제외), 80m, 폴리에스테르 100%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202510/1e84da0de88e227b1f17eefef26c1fb3.jpg"
     },
     {
       "id": "sevy-825-피마-메란지-룩스",
@@ -6496,7 +6771,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒40g/160m, 피마코튼 100%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/0417c1985d7fe89f90be3db6b562a4c3.jpg"
     },
     {
       "id": "sevy-854-베이비-알파카-코튼",
@@ -6524,7 +6800,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒50g/215m, 베이비알파카 11%, 울 17%, 코튼 72%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202412/966587ff563124bffd7eb06d70795dbe.jpg"
     },
     {
       "id": "sevy-861-메리노-코튼-핸드다이드",
@@ -6552,7 +6829,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒50g/110m, 메리노울 30%, 면70%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/6cfdf302a9480687954e8bd48ba19c5a.jpg"
     },
     {
       "id": "sevy-901-씨씨-바이오",
@@ -6580,7 +6858,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒100g/256m, 항균 99.99%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202610/52e6b6dda2dcf1b3f81d0cbb94d8c661.jpg"
     },
     {
       "id": "sevy-902-필-트위스트-청키-마크라메",
@@ -6608,7 +6887,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒250g/65m, 면70%, 폴리에스터 30%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202402/fb235d4b3b41819ca9e87e5c6be04723.jpg"
     },
     {
       "id": "sevy-1028-루피-마카롱-대용량-200g",
@@ -6636,7 +6916,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒200g, 500m, 종이실"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/91f583061a4f3bd921aa3ddb22207317.jpg"
     },
     {
       "id": "sevy-1054-에미그란데",
@@ -6664,7 +6945,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒50g, 218m, 이집트면100%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/a1feb4a4107a13586e0cada90773eac2.jpg"
     },
     {
       "id": "sevy-1101-에미그란데-비쥬-라메",
@@ -6692,7 +6974,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒25g/106m, 이집트면97%, 폴리에스테르 3%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/8c17b94806a040ba071d7935c770f8f8.jpg"
     },
     {
       "id": "sevy-1123-캔디",
@@ -6720,7 +7003,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒47g/390m, 면100%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/18434e7c821770a7ea72c622dc0e6a8c.jpg"
     },
     {
       "id": "sevy-1155-필-트위스트-마크라메-코튼",
@@ -6748,7 +7032,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒250g, 100m, 면 100%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202402/0a28100311d1926f2cfd7681501afa2f.jpg"
     },
     {
       "id": "sevy-1212-올림푸스-태팅레이스-얀-lame-40m",
@@ -6776,7 +7061,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒40m, 폴리에스테르 100%*태팅레이스"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/cfa3f3d7c14b50776d8bca3d7b47146c.jpg"
     },
     {
       "id": "sevy-1213-올림푸스-태팅레이스-얀-thin-단색-나염-40m",
@@ -6804,7 +7090,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒40m, 면 100%*태팅레이스"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/13fff67ebb297c82935dc55079c38823.jpg"
     },
     {
       "id": "sevy-1223-코튼-헬릭스-n4",
@@ -6832,7 +7119,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒100g, 면 100%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202510/bffbb97d1f575eea4308c7acdde58ea3.jpg"
     },
     {
       "id": "sevy-1224-코튼-헬릭스-n6",
@@ -6860,7 +7148,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒150g (±5g) / 180m, 면 100%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202510/1be1574878deadc0831df0ffabb37a2f.jpg"
     },
     {
       "id": "sevy-1225-코튼-헬릭스-n9",
@@ -6888,7 +7177,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒250g, 면 100%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202510/367fd17d6f784c8d9ef9a18972e932a2.jpg"
     },
     {
       "id": "sevy-1226-코튼-헬릭스-n4-n6-n9-모음",
@@ -6917,7 +7207,8 @@
           "color"
         ],
         "firstVariantDescription": "3가지 종류, 면 100%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202510/26d0ce5df4df4abdbf73e98cf2fca68f.jpg"
     },
     {
       "id": "sevy-1265-울-플러스",
@@ -6945,7 +7236,8 @@
           "색상(1볼)"
         ],
         "firstVariantDescription": "≒100g/100m, 아크릴 70%, 울 30%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202412/e556e1355d6d14611a774f008510e328.jpg"
     },
     {
       "id": "sevy-1267-빅울",
@@ -6973,7 +7265,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒100g/80m, 슈퍼워시 메리노울 100%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/e7e9c8639dbd3194b32ad0833c327c01.jpg"
     },
     {
       "id": "sevy-1268-베이비-알파카-실크모헤어",
@@ -7001,7 +7294,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒25g/207m, 베이비알파카 혼방"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202510/d5532c0e02b45e38ff95bee2844030a7.jpg"
     },
     {
       "id": "sevy-1297-셔닐벨벳",
@@ -7029,7 +7323,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒100g/160m, Polyester 100%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202412/c55bb5b8eff10588b40128372a8523d8.jpg"
     },
     {
       "id": "sevy-1735-코튼노비아-베리에",
@@ -7057,7 +7352,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒30g/97m, 이집트면100%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/3e0193184bfed7e3662cd7e9f32b8e08.jpg"
     },
     {
       "id": "sevy-1774-촉촉-수세미-나염",
@@ -7085,7 +7381,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒80g/polyester 100%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202307/bb4a09b4162e361ddcc64f36c6ccc288.jpg"
     },
     {
       "id": "sevy-1890-피렌체",
@@ -7113,7 +7410,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒50g/190m, Cotton 70%, Polyamidic 30%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202510/06fe0004a508354891ce3e3bf16eadad.jpg"
     },
     {
       "id": "sevy-1891-컬리-알파카",
@@ -7141,7 +7439,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒50g/85m, 알파카/울 혼방"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202601/dece53ef850bbc4c09942112d455df24.jpg"
     },
     {
       "id": "sevy-1892-프리티울",
@@ -7169,7 +7468,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒70g (±2g) / 215m, 메리노울 100%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202510/ea3d6fe008b71fd3087296cb883de3d6.jpg"
     },
     {
       "id": "sevy-1897-셜리",
@@ -7197,7 +7497,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒ 100g/100m, Micro Polyester 100%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202412/68a87c99b038347960a2a4a819fc3952.jpg"
     },
     {
       "id": "sevy-1905-버니",
@@ -7225,7 +7526,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒100g/100m, Micro Polyester 100%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202412/1ea3c2431e94d888fcad0c6660cf31f3.jpg"
     },
     {
       "id": "sevy-1913-실크-키드-모헤어",
@@ -7253,7 +7555,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒25g/200m, 모헤어 66% 함유"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202510/b5025def2010fb937735e738eb773df0.jpg"
     },
     {
       "id": "sevy-1918-밀라노-키드-모헤어",
@@ -7281,7 +7584,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒20g/200m, 모헤어 54% 함유"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202510/4a1a11225f3cb319c81c291561d3a778.jpg"
     },
     {
       "id": "sevy-1947-몬디알-엑스트라-파인",
@@ -7309,7 +7613,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒50g/175m, 울 100 %"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/de935460a5c6b318a75159df71327b1f.jpg"
     },
     {
       "id": "sevy-1949-몬디알-슈퍼-트위드",
@@ -7337,7 +7642,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒50g/175m, 울 혼방"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/4eb29e265631a9bfe0966f99b8bc92e3.jpg"
     },
     {
       "id": "sevy-1950-몬디알-수아브-멜란지",
@@ -7365,7 +7671,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒50/240m, 울혼방"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202311/d7d64cb4008d8acaf737513d5f511865.jpg"
     },
     {
       "id": "sevy-1953-몬디알-캐시미어-100",
@@ -7393,7 +7700,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒25g/115m, Cashmere 100%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/167e397ce6809b80243b40ece5c8b97d.jpg"
     },
     {
       "id": "sevy-1958-몬디알-몰토베네",
@@ -7421,7 +7729,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒100g/50m, 울혼방"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/182832c8ce7997270fb73666fd9f7bfd.jpg"
     },
     {
       "id": "sevy-1963-필-트위스트-마크라메-리본코튼",
@@ -7449,7 +7758,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒250g/130m, Cotton 80%, Polyester 20%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/4dd267e97a460cdd1845dc09f8f107aa.jpg"
     },
     {
       "id": "sevy-1970-슬림코튼-100g",
@@ -7477,7 +7787,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒100g/150m, Cotton 70%, Polyester 30%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202602/c38654084ebb9f11e6114f31708f8fed.jpg"
     },
     {
       "id": "sevy-2034-글로우-레더",
@@ -7505,7 +7816,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒100g(±3g)/37m, Polyester 100%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202412/5389b8d0efede8aaeb609643b20bacea.jpg"
     },
     {
       "id": "sevy-2158-바캉스-얀",
@@ -7533,7 +7845,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒150g(±5g)/250m, 종이실"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/687802447a65c5fcc3e54f07ffe13403.jpg"
     },
     {
       "id": "sevy-2316-라이티얀",
@@ -7561,7 +7874,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒80g, 72m, Poly 100%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202412/4d243fc192a8091165f851c18d0ff759.jpg"
     },
     {
       "id": "sevy-2348-쎄비-메탈실-메탈얀",
@@ -7589,7 +7903,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒100g(±3g) / 340m, Poly 100%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/103a4cf0d0832961997b38f5f710150a.jpg"
     },
     {
       "id": "sevy-2405-올림푸스-금표70수-단색-태팅레이스실-5g-1볼",
@@ -7617,7 +7932,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒5g/70m, 이집트 면 100%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/88235968acc081cb41238a2ad43fd07f.jpg"
     },
     {
       "id": "sevy-2588-보들얀",
@@ -7645,7 +7961,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒300g, 패브릭얀, Polyester 65%, Rayon 35%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202412/8bc3105c85b88a0b84547a2d452cc276.jpg"
     },
     {
       "id": "sevy-2722-올림푸스-모후",
@@ -7673,7 +7990,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒30g/96m, 수피마 코튼 50%, 메리노 울 30%, 키드 모헤어 12%, 나일론 8%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202412/01f0cc637b2c9d5186c422e5ba187e47.jpg"
     },
     {
       "id": "sevy-3306-넥스트-레더",
@@ -7701,7 +8019,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒130g (±4g) / 70m, Polyester 100%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202603/327c523a761b9c86490e8d40f04b25f2.jpg"
     },
     {
       "id": "sevy-3607-미스티",
@@ -7729,7 +8048,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒50g/100m, 메리노 울 33%, 폴리아마이드 67%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202510/5e87cfffc5969954fa65c254dad1ab55.jpg"
     },
     {
       "id": "sevy-3902-수아베-콘사",
@@ -7757,7 +8077,8 @@
           "색상 (1콘)"
         ],
         "firstVariantDescription": "≒200g(±6g) /860m, 미쉘 베이비 알파카 30%, 파인 울 30%, 캐시 나일론 40%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202601/d7cfdaf2254daa7e028b8db4aa77d68c.jpg"
     },
     {
       "id": "sevy-3949-소피아레",
@@ -7785,7 +8106,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒100g(±3g) / 260m, 아크릴 100%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202601/22683266a5c4e2c8b76979d0217b3116.jpg"
     },
     {
       "id": "sevy-3989-돌리",
@@ -7813,7 +8135,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒25g/50m, 폴리에스테르 100%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202601/12224f15df879d9532c196470bf922af.jpg"
     },
     {
       "id": "sevy-4204-쿨-브리즈-콘사",
@@ -7841,7 +8164,8 @@
           "색상 (1콘)"
         ],
         "firstVariantDescription": "≒200g/660m, 아크릴 100%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202604/6d5db3ddb054f8483c703b169d983753.jpg"
     },
     {
       "id": "sevy-4289-린넨-로프트",
@@ -7869,7 +8193,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒50g/120m, 린넨 혼방"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202605/7b1084a1e40981173891a7a7668736fc.jpg"
     },
     {
       "id": "sevy-4426-이지피피",
@@ -7897,7 +8222,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒140g(±4g) / 240m, 폴리프로필렌 100%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202608/a1da5105d8c9c60d73e1ba1cb9cf6089.jpg"
     },
     {
       "id": "sevy-4501-글로우-레더-단면",
@@ -7925,7 +8251,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒100g(±3g)/30m, Polyester 100%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202608/88fd96f33a4e94662ef6d25d204ddb39.jpg"
     },
     {
       "id": "sevy-4573-메리노-코튼-유니",
@@ -7953,7 +8280,8 @@
           "색상 (1볼)"
         ],
         "firstVariantDescription": "≒50g(±2g)/105m, 메리노 울 30%, 코튼 70%"
-      }
+      },
+      "imageUrl": "https://sevy.co.kr/web/product/big/202610/af6440e49070083318fdd523e217e138.jpg"
     }
   ]
 }

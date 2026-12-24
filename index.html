@@ -386,6 +386,9 @@
     .photo-slot > svg { width: 34px; height: 34px; display: block; }
     .photo-slot > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; background: #fff; }
     .photo-slot.is-photo { border-color: rgba(31,27,24,0.12); }
+    .photo-link { cursor: pointer; text-decoration: none; }
+    .photo-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .photo-link-badge { position: absolute; right: 2px; bottom: 2px; width: 16px; height: 16px; border-radius: 50%; background: rgba(31,27,24,0.72); color: #fff; font-size: 10px; font-weight: 800; line-height: 16px; text-align: center; pointer-events: none; box-shadow: 0 1px 2px rgba(0,0,0,0.25); }
     .m-tag-row { min-height: 18px; display: flex; align-items: center; gap: 4px; padding-right: 30px; white-space: nowrap; overflow: hidden; }
     .tier-tag.m-tag { font-size: 10px; padding: 2px 6px; line-height: 1.3; }
     .badge-note.m-part { font-size: 9.5px; padding: 1px 4px; }
@@ -2475,9 +2478,15 @@
       const local = opts && opts.local ? opts.local : "";
       const remote = !local && opts && opts.remote ? opts.remote : "";
       const src = local || remote || "";
+      // 썸네일 바로가기: 사용자 업로드 사진(local)은 그대로 표시하고, 외부 http(s) URL이 있을 때만 링크로 감싼다.
+      const href = !local && opts && typeof opts.href === "string" && /^https?:\/\//i.test(opts.href.trim()) ? opts.href.trim() : "";
       const img = src
         ? `<img src="${esc(src)}" alt="${esc(name || "실")} 사진" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.parentNode.classList.remove('is-photo');this.remove();">`
         : "";
+      if (href) {
+        const label = `${name || "실"} 판매처 바로가기`;
+        return `<a class="photo-slot photo-link${src ? " is-photo" : ""}" style="background:${tone[0]};color:${tone[1]};" data-photo-slot href="${esc(href)}" target="_blank" rel="noopener noreferrer" title="${esc(label)}(새 탭)" aria-label="${esc(label)}(새 탭)" onclick="event.stopPropagation()">${YARN_BALL_SVG}${img}<span class="photo-link-badge" aria-hidden="true">↗</span></a>`;
+      }
       return `<span class="photo-slot${src ? " is-photo" : ""}" style="background:${tone[0]};color:${tone[1]};" data-photo-slot>${YARN_BALL_SVG}${img}</span>`;
     }
 
@@ -2673,7 +2682,7 @@
       return `
         <div class="mcol mcol-orig" aria-label="원작실 기준 열">
           <div class="mcol-head">
-            <div class="m-photo-row">${photoSlotHtml(ctx.origName, ctx.origFiberGroup, { local: ctx.origPhotoLocal, remote: yarnImageUrl(ctx.origYarn) })}</div>
+            <div class="m-photo-row">${photoSlotHtml(ctx.origName, ctx.origFiberGroup, { local: ctx.origPhotoLocal, remote: yarnImageUrl(ctx.origYarn), href: safeExternalUrl(ctx.origYarn) })}</div>
             <div class="m-tag-row"><span class="tier-tag m-tag">원작실</span></div>
             <div class="m-name">${esc(ctx.origName)}</div>
           </div>
@@ -2737,7 +2746,7 @@
       return `
         <div class="mcol mcol-alt${sel ? " selected" : ""}" data-key="${esc(a.key)}" tabindex="0" role="group" aria-label="${esc(a.name)} 비교 열${sel ? " (선택됨)" : ""} — 탭해서 선택">
           <div class="mcol-head">
-            <div class="m-photo-row">${photoSlotHtml(a.name, a.fiberGroup, { local: localPhotoUrl(a), remote: yarnImageUrl(a) })}</div>
+            <div class="m-photo-row">${photoSlotHtml(a.name, a.fiberGroup, { local: localPhotoUrl(a), remote: yarnImageUrl(a), href: v.url || safeExternalUrl(a) })}</div>
             <div class="m-tag-row">
               <span class="tier-tag m-tag ${tag.cls}">${esc(tag.label)}</span>
               ${showPart ? `<span class="badge-note m-part">미확인</span>` : ""}
@@ -2825,7 +2834,7 @@
       const g = origGaugeObj ? gaugeParts(origGaugeObj) : { main: "정보 없음", sub: "" };
       return `<article class="s-card s-orig" aria-label="원작실 요약 카드">
         <div class="s-top">
-          <div class="s-photo">${photoSlotHtml(ctx.origName, ctx.origFiberGroup, { local: ctx.origPhotoLocal, remote: yarnImageUrl(ctx.origYarn) })}</div>
+          <div class="s-photo">${photoSlotHtml(ctx.origName, ctx.origFiberGroup, { local: ctx.origPhotoLocal, remote: yarnImageUrl(ctx.origYarn), href: safeExternalUrl(ctx.origYarn) })}</div>
           <div class="s-tit">
             <div class="s-tags"><span class="tier-tag orig-tag">원작실</span></div>
             <div class="s-name">${esc(ctx.origName)}</div>
@@ -2880,7 +2889,7 @@
           <button type="button" class="s-remove" data-act="remove" data-key="${esc(a.key)}" aria-label="${esc(a.name)} 비교에서 빼기"><span aria-hidden="true">×</span></button>
         </div>
         <div class="s-top">
-          <div class="s-photo">${photoSlotHtml(a.name, a.fiberGroup, { local: localPhotoUrl(a), remote: yarnImageUrl(a) })}</div>
+          <div class="s-photo">${photoSlotHtml(a.name, a.fiberGroup, { local: localPhotoUrl(a), remote: yarnImageUrl(a), href: url })}</div>
           <div class="s-tit">
             <div class="s-tags">
               <span class="tier-tag ${tag.cls}">${esc(tag.label)}</span>
@@ -3054,7 +3063,7 @@
         ? `${origBasisLabel(ctx, true)} × ${strands}가닥 ÷ ${a.lengthM}m 올림 = ${c.balls}볼 (남는 양 ${fmt(Math.round(c.leftoverM))}m)`
         : (ctx.hasBalls ? "1볼 길이(m) 정보가 없어 필요 볼 수를 계산하지 않았어요." : "도안 볼 수 정보가 없어 필요 볼 수는 계산하지 않았어요.");
 
-      const photoHtml = photoSlotHtml(a.name, a.fiberGroup, { local: localPhotoUrl(a), remote: yarnImageUrl(a) });
+      const photoHtml = photoSlotHtml(a.name, a.fiberGroup, { local: localPhotoUrl(a), remote: yarnImageUrl(a), href: safeExternalUrl(a) });
       panel.dataset.key = a.key;
       panel.innerHTML = `
         <div class="detail-head">
