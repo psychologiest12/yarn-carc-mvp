@@ -746,7 +746,6 @@
       </section>
 
       <h2 class="result-h2" id="resultAnchor">2. 한눈에 절약 비교</h2>
-      <p class="score-note">※ <strong>일치도 점수(실과의 일치도)</strong>: 원작실과 게이지·두께·소재·바늘을 비교했어요. 100점 만점이며 가격은 점수에 포함하지 않아요.</p>
       <div class="empty-state" id="compareEmpty">
         <p>아직 원작실을 고르지 않았어요.<br>위에서 <strong>🔍 실 검색</strong> · <strong>✍ 직접 입력</strong> · <strong>📷 사진으로 채우기</strong> 중 하나를 쓰면<br>원작에 맞는 <strong>기본 추천 대체실 1건</strong>을 골라 나란히 비교해 드려요.</p>
         <button type="button" class="btn-ghost" id="sampleBtn">예시로 먼저 둘러보기 (Sandnes Sunday 8볼)</button>
@@ -789,14 +788,18 @@
         </details>
       </div>
 
-      <section class="panel" style="margin-top:14px;">
-        <h2>3. 구매 전 체크리스트 &amp; 한계 안내</h2>
-        <ul class="checklist">
-          <li><strong>같은 탕(염색 번호)인지 확인</strong>하고, <strong>여유로 1볼 더</strong> 챙겨두는 게 안전해요.</li>
-          <li><strong>스와치 먼저!</strong> 소재가 달라 완성 느낌(드레이프·신축·세탁 후 변화)은 다를 수 있어요.</li>
-          <li>배색 도안은 전체 합산이 아니라 색상별로 따로 올림해 주세요.</li>
-        </ul>
-      </section>
+      <details class="ball-details" id="notesDetails" style="margin-top:14px;">
+        <summary>자세히 보기 · 유의사항 · 점수 기준 · 데이터 안내</summary>
+        <div class="ball-details-body">
+          <p class="score-note" style="margin:0 0 10px;"><strong>일치도 점수(실과의 일치도)</strong>: 원작실과 게이지·두께·소재·바늘을 비교했어요. 100점 만점이며 가격은 점수에 포함하지 않아요.</p>
+          <ul class="checklist" style="margin:0 0 10px;">
+            <li><strong>같은 탕(염색 번호)인지 확인</strong>하고, <strong>여유로 1볼 더</strong> 챙겨두는 게 안전해요.</li>
+            <li><strong>스와치 먼저!</strong> 소재가 달라 완성 느낌(드레이프·신축·세탁 후 변화)은 다를 수 있어요.</li>
+            <li>배색 도안은 전체 합산이 아니라 색상별로 따로 올림해 주세요.</li>
+          </ul>
+          <p class="score-note" style="margin:0;"><strong>데이터 기준</strong>: 제조사·판매처 공개 라벨 기준이며 정보가 없는 값은 추정하지 않아요. 가격은 일치도 점수에 포함하지 않고, 절약액과 100m당 가격은 따로 보여드려요.</p>
+        </div>
+      </details>
     </div>
 
     <!-- TAB 2: SIZE PROMPT GENERATOR -->
@@ -853,7 +856,7 @@
     </div>
 
     <footer>
-      <span class="foot-brand">실타기</span> · 데이터 기준: 제조사·판매처 공개 라벨 (<span id="footerUpdatedAt">2026-12-24</span> 확인). 정보가 없는 값은 추정하지 않으며, 가격은 일치도 점수에 포함하지 않아요. 절약액과 100m당 가격은 따로 보여드려요.
+      <span class="foot-brand">실타기</span> · 공개 라벨 기준 (<span id="footerUpdatedAt">2026-12-24</span> 확인)
     </footer>
   </div>
 
