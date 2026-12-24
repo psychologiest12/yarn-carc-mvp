@@ -2622,7 +2622,8 @@
         const res = recState.result;
         const recName = (res && res.yarn) ? recDisplayName(res.yarn) : null;
         if (recName) {
-          const sc = (res.score != null) ? ` · 매칭률 ${res.score}점` : "";
+          const singleLbl = singleItemBasisLabel(ctx.origSpec, res.yarn);
+          const sc = singleLbl ? ` · ${singleLbl}` : ((res.score != null) ? ` · 매칭률 ${res.score}점` : "");
           text = `원작 ${ctx.origName} → 기본 추천 ${recName}${sc}`;
         } else {
           text = `원작 ${ctx.origName}의 대체실을 비교해 볼 수 있어요`;
@@ -2796,8 +2797,9 @@
       const origHasLen = ctx.origM > 0 && ctx.origG > 0;
       const altHasLen = a.lengthM > 0 && a.weightG > 0;
       const altHasDensity = altHasLen || (a.mPerG != null && a.mPerG > 0);
-      if (!origHasLen || !altHasDensity) return "길이 정보 부족 · 게이지·소재 기준";
-      if (!altHasLen) return "1볼 길이 정보 부족 · 게이지·소재·굵기(m/g) 기준";
+      const used = usedScoreItems(ctx.origSpec, a).map((it) => it.label).join("·");
+      if (!origHasLen || !altHasDensity) return used ? `길이 정보 부족 · ${used} 기준` : "길이 정보 부족";
+      if (!altHasLen) return used ? `1볼 길이 정보 부족 · ${used} 기준` : "1볼 길이 정보 부족";
       return "";
     }
     function stackPriceHtml(pc) {
