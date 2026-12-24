@@ -299,6 +299,124 @@
         background: var(--ink); color: #fff; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap;
       }
     }
+    /* ===== A안 가로 비교 매트릭스 ===== */
+    .score-note { font-size: 13px; color: var(--muted); margin: -6px 0 12px; line-height: 1.45; }
+    .headline { font-size: 15px; font-weight: 700; margin-bottom: 8px; line-height: 1.4; }
+    .matrix-wrap { margin-top: 4px; }
+    .matrix-scroll {
+      --orig-w: 96px; --alt-w: 148px; --col-gap: 8px;
+      overflow-x: auto; overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      scroll-snap-type: x mandatory;
+      scroll-padding-left: calc(var(--orig-w) + var(--col-gap));
+      padding: 6px 0 8px;
+      scrollbar-width: thin;
+    }
+    @media (min-width: 601px) { .matrix-scroll { --orig-w: 116px; --alt-w: 156px; } }
+    .matrix-track { display: flex; align-items: stretch; gap: var(--col-gap); width: max-content; }
+    .m-spacer { flex: 0 0 auto; height: 1px; }
+    .mcol {
+      background: #fff; border: 1.5px solid var(--line); border-radius: 14px;
+      padding: 8px; display: flex; flex-direction: column; position: relative; min-width: 0;
+    }
+    .mcol-alt { flex: 0 0 var(--alt-w); width: var(--alt-w); scroll-snap-align: start; cursor: pointer; }
+    .mcol-alt.selected { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+    .mcol-alt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .mcol-orig {
+      flex: 0 0 var(--orig-w); width: var(--orig-w);
+      position: sticky; left: 0; z-index: 3;
+      background: linear-gradient(180deg, #fff8f6 0%, #fff 72%);
+      border-color: #efc8ba; cursor: default;
+      box-shadow: 6px 0 10px -6px rgba(31,27,24,0.22);
+    }
+    .mcol-head { height: 84px; padding: 2px 2px 4px; display: flex; flex-direction: column; gap: 2px; overflow: hidden; }
+    .m-tag-row { min-height: 18px; display: flex; align-items: center; gap: 4px; padding-right: 30px; white-space: nowrap; overflow: hidden; }
+    .tier-tag.m-tag { font-size: 10px; padding: 2px 6px; line-height: 1.3; }
+    .badge-note.m-part { font-size: 9.5px; padding: 1px 4px; }
+    .m-name { font-size: 12.5px; font-weight: 800; line-height: 1.28; height: 32px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; letter-spacing: -0.01em; }
+    .mcol-alt .m-name { padding-right: 20px; }
+    .m-status { height: 18px; font-size: 10.5px; font-weight: 800; color: var(--accent); display: flex; align-items: center; }
+    .m-remove { position: absolute; top: 0; right: 0; width: 44px; height: 44px; border: none; background: transparent; cursor: pointer; display: flex; align-items: flex-start; justify-content: flex-end; padding: 7px 6px; z-index: 2; }
+    .m-remove span { width: 24px; height: 24px; border-radius: 50%; background: #f1ece4; color: var(--ink); font-size: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center; line-height: 1; }
+    .m-cell { padding: 5px 2px 3px; border-top: 1px dashed var(--line); display: flex; flex-direction: column; gap: 1px; overflow: hidden; }
+    .m-cell-label { font-size: 10px; font-weight: 700; color: var(--muted); line-height: 1.2; }
+    .m-cell-val { font-size: 13.5px; font-weight: 800; line-height: 1.25; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+    .m-cell-sub { font-size: 10.5px; color: var(--muted); font-weight: 600; line-height: 1.24; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+    .m-cell.r-amount { height: 70px; }
+    .m-cell.r-score { height: 62px; }
+    .m-cell.r-per100 { height: 54px; }
+    .m-cell.r-gauge { height: 70px; }
+    .m-cell.r-fiber { height: 60px; }
+    .m-cell .score-pill { font-size: 11.5px; padding: 2px 7px; }
+    .m-val-muted { color: var(--muted); font-weight: 700; font-size: 12.5px; }
+    .m-actions { margin-top: auto; padding-top: 8px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
+    .m-btn { min-height: 44px; width: 100%; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--ink); font-size: 12.5px; font-weight: 700; cursor: pointer; padding: 6px 4px; display: flex; align-items: center; justify-content: center; text-align: center; line-height: 1.25; font-family: inherit; }
+    .m-btn.detail-active { border-color: var(--ink); background: var(--ink); color: #fff; }
+    .m-btn-link { min-height: 44px; border-radius: 10px; background: var(--accent); color: #fff; font-size: 12.5px; font-weight: 800; text-decoration: none; display: flex; align-items: center; justify-content: center; padding: 6px 4px; text-align: center; line-height: 1.25; }
+    .m-btn-link.disabled { background: #f1ece4; color: var(--muted); cursor: default; }
+    .mcol-ghost { flex: 0 0 var(--alt-w); width: var(--alt-w); scroll-snap-align: start; border: 1.5px dashed #cfc2b1; border-radius: 14px; background: #fbf8f4; color: var(--muted); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 12px; font-size: 12.5px; font-weight: 800; font-family: inherit; cursor: pointer; min-height: 300px; }
+    .mcol-ghost .plus { width: 40px; height: 40px; border-radius: 50%; background: #fff; border: 1px dashed #c9bcab; color: var(--accent); font-size: 22px; display: flex; align-items: center; justify-content: center; }
+    .matrix-hint { text-align: center; font-size: 11.5px; color: var(--muted); font-weight: 600; margin: 2px 0 0; }
+    .matrix-empty { background: #fff; border: 1.5px dashed var(--line); border-radius: 16px; padding: 20px 14px; text-align: center; font-size: 13.5px; color: var(--muted); }
+    .matrix-empty p { margin: 0 0 12px; }
+    .add-row { margin: 14px 0 2px; }
+    .btn-add-alt { width: 100%; min-height: 48px; border: 1.5px dashed #c9bcab; background: #fff; color: var(--ink); border-radius: 12px; font-size: 14px; font-weight: 800; cursor: pointer; padding: 10px; font-family: inherit; }
+    .btn-add-alt:disabled { color: var(--muted); border-style: solid; border-color: var(--line); background: #f6f2ec; cursor: not-allowed; }
+    .add-cap { margin-top: 6px; text-align: center; font-size: 12px; font-weight: 700; color: var(--warn); min-height: 16px; }
+
+    /* 상세 패널 */
+    .alt-detail { margin-top: 12px; background: #fff; border: 1.5px solid var(--ink); border-radius: 16px; padding: 14px; }
+    .detail-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .detail-title { font-size: 15px; font-weight: 800; line-height: 1.3; overflow-wrap: anywhere; }
+    .detail-sub { font-size: 12px; color: var(--muted); margin-top: 3px; overflow-wrap: anywhere; }
+    .detail-close { flex: 0 0 auto; min-width: 44px; min-height: 44px; border: 1px solid var(--line); background: #fff; border-radius: 10px; font-size: 15px; cursor: pointer; }
+    .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    @media (min-width: 601px) { .detail-grid { grid-template-columns: repeat(4, 1fr); } }
+    .detail-grid > div { background: #faf7f3; border-radius: 10px; padding: 7px 9px; min-width: 0; }
+    .detail-grid span { display: block; font-size: 11px; font-weight: 700; color: var(--muted); }
+    .detail-grid strong { display: block; font-size: 13px; overflow-wrap: anywhere; line-height: 1.35; }
+    .detail-h { font-size: 13px; font-weight: 800; margin: 14px 0 6px; }
+    .detail-list { margin: 0; padding-left: 18px; font-size: 12.5px; color: var(--ink); line-height: 1.5; }
+    .detail-list li { margin: 2px 0; }
+    .pc-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    @media (min-width: 480px) { .pc-grid { grid-template-columns: 1fr 1fr; } }
+    .pc-box { border-radius: 10px; padding: 8px 10px; background: var(--green-soft); }
+    .pc-box.cons { background: var(--warn-soft); }
+    .pc-box h5 { margin: 0 0 4px; font-size: 12px; }
+    .pc-box ul { margin: 0; padding-left: 16px; font-size: 12.5px; line-height: 1.45; }
+    .detail-src { margin-top: 4px; padding-top: 4px; border-top: 1px dashed var(--line); font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; overflow-wrap: anywhere; }
+    .detail-link-row { margin-top: 10px; display: flex; }
+    .detail-link-row .m-btn-link { flex: 1; min-height: 48px; font-size: 14px; }
+    .detail-rationale { margin-top: 8px; font-size: 12px; color: var(--muted); }
+    .detail-rationale > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; color: var(--ink); list-style: none; }
+
+    /* 대체실 추가 모달 */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(31,27,24,0.48); z-index: 60; display: flex; align-items: flex-end; justify-content: center; }
+    @media (min-width: 601px) { .modal-backdrop { align-items: center; padding: 20px; } }
+    .modal-sheet { background: #fff; width: 100%; max-width: 560px; max-height: 90vh; max-height: 90dvh; border-radius: 18px 18px 0 0; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 -8px 30px rgba(0,0,0,0.22); }
+    @media (min-width: 601px) { .modal-sheet { border-radius: 18px; } }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 14px 4px; }
+    .modal-head h3 { margin: 0; font-size: 16px; }
+    .modal-head .count { font-size: 12px; font-weight: 700; color: var(--muted); margin-left: 4px; }
+    .modal-close { min-width: 44px; min-height: 44px; border: 1px solid var(--line); background: #fff; border-radius: 10px; font-size: 15px; cursor: pointer; }
+    .modal-tabs { display: flex; gap: 6px; padding: 4px 14px 10px; border-bottom: 1px solid var(--line); }
+    .mtab { flex: 1 1 0; min-height: 44px; border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 999px; font-size: 12.5px; font-weight: 700; padding: 6px 4px; cursor: pointer; font-family: inherit; white-space: nowrap; }
+    .mtab.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .modal-body { padding: 12px 14px calc(16px + env(safe-area-inset-bottom, 0px)); overflow-y: auto; -webkit-overflow-scrolling: touch; }
+    .m-hint { font-size: 12.5px; color: var(--muted); margin: 0 0 8px; line-height: 1.45; }
+    .alt-pick-list { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+    .alt-pick-item { width: 100%; min-height: 56px; border: 1px solid var(--line); border-radius: 12px; background: #fff; padding: 8px 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left; cursor: pointer; font-family: inherit; color: var(--ink); }
+    .alt-pick-item:disabled { opacity: 0.6; cursor: default; }
+    .alt-pick-main { min-width: 0; display: block; }
+    .alt-pick-name { display: block; font-size: 13px; font-weight: 800; line-height: 1.3; overflow-wrap: anywhere; }
+    .alt-pick-sub { display: block; font-size: 11.5px; color: var(--muted); line-height: 1.35; margin-top: 2px; overflow-wrap: anywhere; }
+    .alt-pick-act { flex: 0 0 auto; font-size: 12px; font-weight: 800; color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 5px 9px; background: var(--accent-soft); white-space: nowrap; }
+    .alt-pick-empty { padding: 14px 4px; font-size: 13px; color: var(--muted); text-align: center; }
+    .m-form { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .m-form .full { grid-column: 1 / -1; }
+    .m-form label { font-size: 11.5px; margin-bottom: 3px; }
+    .m-form .req { color: var(--accent); }
+
   </style>
 </head>
 <body>
@@ -418,10 +536,11 @@
           <span class="sum-sub" id="altSummary"></span>
         </summary>
         <div class="alt-body">
+          <p class="m-hint">여기서 바꾼 국내 가성비·다이소 값은 비교표의 기본 대체실에 바로 반영돼요. 다른 실은 비교표 아래 <strong>＋ 대체실 추가</strong>로 최대 4개까지 넣을 수 있어요.</p>
           <div class="grid2">
             <div>
               <label for="krName">국내 가성비 실 (청송·쎄비·리네아 등)</label>
-              <input id="krName" value="국내 가성비 울 혼방 (예시)" />
+              <input id="krName" value="국내 가성비 울 혼방" />
             </div>
             <div>
               <div class="kr-fields">
@@ -457,20 +576,37 @@
       </details>
 
       <h2 class="result-h2" id="resultAnchor">3. 한눈에 절약 비교</h2>
-      <p style="font-size:13px;color:var(--muted);margin:-6px 0 12px;">※ <strong>일치도 점수</strong>: 원작실과 게이지·두께(m/g)·소재·바늘이 얼마나 비슷한지 100점 만점으로 계산한 점수예요(가격 제외).</p>
+      <p class="score-note">※ <strong>일치도 점수(실과의 일치도)</strong>: 원작실과 게이지·두께·소재·바늘을 비교했어요. 100점 만점이며 가격은 점수에 포함하지 않아요.</p>
       <div class="empty-state" id="compareEmpty">
-        <p>아직 원작실을 고르지 않았어요.<br>위에서 <strong>📷 사진으로 채우기</strong> · <strong>✍ 직접 입력</strong> · <strong>🔍 실 목록에서 고르기</strong> 중 하나를 쓰면<br>원작 그대로 · 국내 가성비 · 다이소 3가지를 비교해 드려요.</p>
+        <p>아직 원작실을 고르지 않았어요.<br>위에서 <strong>📷 사진으로 채우기</strong> · <strong>✍ 직접 입력</strong> · <strong>🔍 실 목록에서 고르기</strong> 중 하나를 쓰면<br>원작 그대로 · 국내 가성비 · 다이소를 나란히 비교해 드려요.</p>
         <button type="button" class="btn-ghost" id="sampleBtn">예시로 먼저 둘러보기 (Sandnes Sunday 8볼)</button>
       </div>
       <div class="empty-state hidden" id="compareIncomplete">
-        <p><strong>볼 수만 넣으면 비교 카드가 나와요.</strong><br>사진에서 읽은 실 정보는 채워 뒀어요. 도안에 적힌 <strong>소요 볼 수</strong>를 넣어 주세요.</p>
+        <p><strong>볼 수만 넣으면 비교표가 나와요.</strong><br>사진에서 읽은 실 정보는 채워 뒀어요. 도안에 적힌 <strong>소요 볼 수</strong>를 넣어 주세요.</p>
         <div class="quick-balls">
           <input id="quickBalls" type="number" inputmode="numeric" min="1" placeholder="볼 수 (예: 8)" aria-label="도안 소요 볼 수" />
           <button type="button" class="btn-ghost" id="quickBallsBtn">적용</button>
         </div>
       </div>
-      <div id="headline" class="hidden" style="font-size:15px;font-weight:700;margin-bottom:6px;"></div>
-      <div class="cards hidden" id="cards"></div>
+      <div id="compareArea" class="hidden">
+        <div id="headline" class="headline"></div>
+        <div id="matrixNotices"></div>
+        <div class="matrix-wrap">
+          <div class="matrix-scroll" id="matrixScroll" role="region" aria-label="원작실과 대체실 비교표 — 옆으로 넘겨 보세요">
+            <div class="matrix-track" id="matrixTrack"></div>
+          </div>
+          <div class="matrix-hint hidden" id="matrixHint"></div>
+          <div class="matrix-empty hidden" id="matrixEmpty">
+            <p>대체실을 추가하면 원작실과 나란히 비교해 드려요.</p>
+            <button type="button" class="btn-ghost" id="matrixEmptyAddBtn">＋ 대체실 추가</button>
+          </div>
+        </div>
+        <div class="alt-detail hidden" id="altDetail" aria-live="polite"></div>
+        <div class="add-row hidden" id="addRow">
+          <button type="button" class="btn-add-alt" id="addAltBtn">＋ 대체실 추가 (0/4)</button>
+          <div class="add-cap" id="addCap"></div>
+        </div>
+      </div>
 
       <section class="panel" style="margin-top:14px;">
         <h2>4. 구매 전 체크리스트 &amp; 한계 안내</h2>
@@ -543,6 +679,122 @@
   <div class="mobile-bar" id="mobileBar">
     <div class="mb-text" id="mobileBarText">실을 고르거나 캡처를 올리면 절약액을 계산해 드려요</div>
     <button type="button" class="mb-btn" id="mobileBarBtn">원작실 찾기 ↑</button>
+  </div>
+
+  <!-- 대체실 추가 모달 -->
+  <div class="modal-backdrop hidden" id="altModal">
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="altModalTitle">
+      <div class="modal-head">
+        <h3 id="altModalTitle">대체실 추가 <span class="count" id="altModalCount"></span></h3>
+        <button type="button" class="modal-close" id="altModalClose" aria-label="닫기">✕</button>
+      </div>
+      <div class="modal-tabs" role="tablist" aria-label="대체실 추가 방법">
+        <button type="button" class="mtab active" data-atab="list" role="tab">목록에서 고르기</button>
+        <button type="button" class="mtab" data-atab="manual" role="tab">직접 입력</button>
+        <button type="button" class="mtab" data-atab="photo" role="tab">사진으로 채우기</button>
+      </div>
+      <div class="modal-body">
+        <section id="atab-list">
+          <p class="m-hint">목록에서 고르면 스펙과 출처가 함께 들어가요. 브랜드나 실 이름으로 찾아보세요.</p>
+          <input id="altSearch" type="search" inputmode="search" placeholder="브랜드·실 이름 검색 (예: 다이소, 쎄비, 선데이)" autocomplete="off" aria-label="추가할 실 검색" />
+          <div id="altPickList" class="alt-pick-list"></div>
+        </section>
+
+        <section id="atab-manual" class="hidden">
+          <p class="m-hint">모르는 칸은 비워 두셔도 돼요. 비운 값은 ‘미확인’으로 두고, 확인된 값만으로 일치도를 계산해요.</p>
+          <div class="m-form">
+            <div class="full">
+              <label for="amName">실 이름 <span class="req">(필수)</span></label>
+              <input id="amName" placeholder="예: 쎄비 하비울" />
+            </div>
+            <div>
+              <label for="amG">1볼 중량 (g)</label>
+              <input id="amG" type="number" inputmode="numeric" min="1" placeholder="예: 50" />
+            </div>
+            <div>
+              <label for="amM">1볼 길이 (m)</label>
+              <input id="amM" type="number" inputmode="numeric" min="1" placeholder="예: 200" />
+            </div>
+            <div>
+              <label for="amPrice">1볼 가격 (원)</label>
+              <input id="amPrice" type="number" inputmode="numeric" min="0" step="100" placeholder="예: 5500" />
+            </div>
+            <div>
+              <label for="amNeedle">바늘 (mm)</label>
+              <input id="amNeedle" inputmode="decimal" placeholder="예: 4.5" />
+            </div>
+            <div>
+              <label for="amSts">게이지 코수</label>
+              <input id="amSts" type="number" inputmode="decimal" min="1" step="0.5" placeholder="예: 17.5" />
+            </div>
+            <div>
+              <label for="amRows">게이지 단수</label>
+              <input id="amRows" type="number" inputmode="numeric" min="1" step="1" placeholder="예: 25" />
+            </div>
+            <div>
+              <label for="amBasisW">게이지 기준 가로 (cm)</label>
+              <input id="amBasisW" type="number" inputmode="decimal" min="1" max="30" placeholder="예: 10" />
+            </div>
+            <div>
+              <label for="amBasisH">게이지 기준 세로 (cm)</label>
+              <input id="amBasisH" type="number" inputmode="decimal" min="1" max="30" placeholder="예: 10" />
+            </div>
+            <div>
+              <label for="amFiber">소재 · 혼용률</label>
+              <input id="amFiber" placeholder="예: 울 80% 아크릴 20%" />
+            </div>
+            <div>
+              <label for="amFiberGroup">소재 종류</label>
+              <select id="amFiberGroup">
+                <option value="">선택 안 함</option>
+                <option value="wool">울</option>
+                <option value="wool_blend">울혼방</option>
+                <option value="acrylic">아크릴</option>
+                <option value="acrylic_blend">아크릴혼방</option>
+                <option value="mohair">모헤어</option>
+                <option value="alpaca">알파카</option>
+                <option value="cotton">면</option>
+                <option value="cotton_blend">면혼방</option>
+                <option value="poly">폴리</option>
+                <option value="other">기타</option>
+              </select>
+            </div>
+          </div>
+          <button type="button" class="btn-primary" id="amAddBtn">대체실로 추가</button>
+        </section>
+
+        <section id="atab-photo" class="hidden">
+          <p class="m-hint">판매 페이지에서 <strong>사용 실·소요량 표 부분만</strong> 잘라 올려주세요. 사진은 이 기기 안에서만 읽고 서버로 보내지 않아요.</p>
+          <button type="button" class="btn-capture" id="altOcrPickBtn">📷 사진으로 채우기 (소요량 캡처)</button>
+          <input id="altOcrInput" type="file" accept="image/*" class="hidden" />
+          <div class="ocr-box" id="altOcrBox">
+            <div id="altOcrIdle" class="ocr-hint">사진을 올리면 실 이름·중량·길이·게이지를 읽어 대체실 정보로 정리해 드려요.</div>
+            <div id="altOcrState" class="hidden">
+              <div class="ocr-preview">
+                <img id="altOcrThumb" alt="올린 캡처 미리보기" />
+                <div class="ocr-file">
+                  <div class="ocr-filename" id="altOcrFilename"></div>
+                  <div class="ocr-filemeta" id="altOcrFileMeta"></div>
+                </div>
+              </div>
+              <div class="ocr-progress hidden" id="altOcrProgressWrap">
+                <div class="ocr-stage"><span id="altOcrStage">글자 읽는 중…</span><span id="altOcrPct">0%</span></div>
+                <div class="bar"><div class="bar-fill" id="altOcrBarFill"></div></div>
+              </div>
+              <div class="ocr-error hidden" id="altOcrError"></div>
+              <div class="ocr-result-head hidden" id="altOcrResultHead"></div>
+              <div class="chips hidden" id="altOcrChips"></div>
+              <details class="ocr-raw hidden" id="altOcrRaw"><summary>읽은 원문 확인</summary><pre id="altOcrRawText"></pre></details>
+              <div class="ocr-actions">
+                <button type="button" class="chip" id="altOcrReplaceBtn">🔄 다시 올리기</button>
+                <button type="button" class="chip" id="altOcrResetBtn">✕ 초기화</button>
+              </div>
+            </div>
+          </div>
+          <div id="altOcrDraft" class="alt-ocr-draft hidden"></div>
+        </section>
+      </div>
+    </div>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
@@ -1270,7 +1522,7 @@
       document.getElementById("mobileBarText").textContent = text;
       const btn = document.getElementById("mobileBarBtn");
       btn.dataset.mode = mode;
-      btn.textContent = mode === "result" ? "비교 카드 보기 ↑" : mode === "balls" ? "볼 수 입력 ↑" : "원작실 찾기 ↑";
+      btn.textContent = mode === "result" ? "비교표 보기 ↑" : mode === "balls" ? "볼 수 입력 ↑" : "원작실 찾기 ↑";
     }
 
     document.getElementById("mobileBarBtn").addEventListener("click", () => {
@@ -1439,6 +1691,83 @@
 
       if (window.matchMedia("(min-width: 601px)").matches) document.getElementById("altPanel").open = true;
 
+      // ---- A안 가로 비교 매트릭스 / 대체실 추가 이벤트 ----
+      const trackEl = document.getElementById("matrixTrack");
+      trackEl.addEventListener("click", (e) => {
+        const rm = e.target.closest('[data-act="remove"]');
+        if (rm) { e.stopPropagation(); removeAlt(rm.dataset.key); return; }
+        const dt = e.target.closest('[data-act="detail"]');
+        if (dt) {
+          e.stopPropagation();
+          const key = dt.dataset.key;
+          const wasOpen = detailAltKey;
+          detailAltKey = (detailAltKey === key) ? null : key;
+          render();
+          if (detailAltKey && detailAltKey !== wasOpen) {
+            const p = document.getElementById("altDetail");
+            if (p) p.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }
+          return;
+        }
+        if (e.target.closest('[data-act="orig-edit"]')) {
+          document.getElementById("origDetails").open = true;
+          document.getElementById("origDetails").scrollIntoView({ behavior: "smooth", block: "start" });
+          return;
+        }
+        if (e.target.closest('[data-act="ghost-add"]')) { openAltModal(); return; }
+        if (e.target.closest("a, button")) return;
+        const col = e.target.closest(".mcol-alt");
+        if (col && col.dataset.key) toggleSelectAlt(col.dataset.key);
+      });
+      trackEl.addEventListener("keydown", (e) => {
+        if (e.key !== "Enter" && e.key !== " ") return;
+        const col = e.target.closest(".mcol-alt");
+        if (col && e.target === col) { e.preventDefault(); toggleSelectAlt(col.dataset.key); }
+      });
+      document.getElementById("altDetail").addEventListener("click", (e) => {
+        if (e.target.closest('[data-act="detail-close"]')) {
+          detailAltKey = null;
+          render();
+        }
+      });
+      document.getElementById("addAltBtn").addEventListener("click", openAltModal);
+      document.getElementById("matrixEmptyAddBtn").addEventListener("click", openAltModal);
+      document.getElementById("altModalClose").addEventListener("click", closeAltModal);
+      document.getElementById("altModal").addEventListener("click", (e) => {
+        if (e.target.id === "altModal") closeAltModal();
+      });
+      document.querySelectorAll(".mtab").forEach((b) => b.addEventListener("click", () => switchAltTab(b.dataset.atab)));
+      document.getElementById("altSearch").addEventListener("input", (e) => renderAltPickList(e.target.value));
+      document.getElementById("altPickList").addEventListener("click", (e) => {
+        const b = e.target.closest("button");
+        if (!b || b.disabled) return;
+        if (b.dataset.pick) addDbAlt(b.dataset.pick);
+        else if (b.dataset.special) addSpecialAlt(b.dataset.special);
+      });
+      document.getElementById("amAddBtn").addEventListener("click", addManualAlt);
+      document.getElementById("altOcrPickBtn").addEventListener("click", () => {
+        const i = document.getElementById("altOcrInput");
+        i.value = "";
+        i.click();
+      });
+      document.getElementById("altOcrReplaceBtn").addEventListener("click", () => {
+        const i = document.getElementById("altOcrInput");
+        i.value = "";
+        i.click();
+      });
+      document.getElementById("altOcrResetBtn").addEventListener("click", resetAltOcrUi);
+      document.getElementById("altOcrInput").addEventListener("change", (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (f) handleAltOcrFile(f);
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeAltModal();
+      });
+      window.addEventListener("resize", () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => { if (hasSelection) render(); }, 160);
+      });
+
       render();
       renderPrompt();
     }
@@ -1450,8 +1779,7 @@
 
     // Per-card source footer: link + domain/label + checked date, or '출처 정보 없음'
     function sourceUrlOf(y) {
-      const u = y && (y.source_url || y.sourceUrl || y.officialUrl || y.source);
-      return typeof u === "string" && /^https?:\/\//i.test(u) ? u : "";
+      return safeExternalUrl(y);
     }
     function sourceBlock(y) {
       const url = sourceUrlOf(y);
@@ -1467,26 +1795,469 @@
       return `<div class="src-line">${bits.join(`<span class="src-sep">·</span>`)}</div>`;
     }
 
+    // ================= A안 가로 비교 매트릭스 =================
+    const ALT_MAX = 4;
+    let altList = [{ key: "kr", kind: "kr" }, { key: "daiso", kind: "daiso" }];
+    let altSeq = 0;
+    let selectedAltKey = null;
+    let detailAltKey = null;
+    let resizeTimer = null;
+
+    const TIER_TAG = {
+      value_kr: { label: "국내 가성비", cls: "kr" },
+      daiso: { label: "다이소", cls: "daiso" },
+      original: { label: "원작", cls: "" },
+    };
+    function altTagInfo(a) {
+      if (a.kind === "kr") return { label: "국내 가성비", cls: "kr" };
+      if (a.kind === "manual") return { label: "직접 입력", cls: "" };
+      return TIER_TAG[a.tier] || { label: "대체실", cls: "" };
+    }
+
+    // 외부 링크 보안 가드: new URL()로 파싱해 http(s) 프로토콜만 허용
+    function safeExternalUrl(y) {
+      const raw = y && (y.source_url || y.sourceUrl || y.officialUrl || y.source);
+      if (typeof raw !== "string") return "";
+      const s = raw.trim();
+      if (!s) return "";
+      try {
+        const u = new URL(s);
+        if (u.protocol !== "https:" && u.protocol !== "http:") return "";
+        return u.href;
+      } catch (e) {
+        return "";
+      }
+    }
+    function hostOf(url) {
+      try { return new URL(url).hostname.replace(/^www\./, ""); } catch (e) { return ""; }
+    }
+    function sourceLabelOf(y) {
+      return (y && (y.sourceLabel || y.source_type || y.retailer || y.officialLabel)) || "";
+    }
+    function checkedDateOf(y) {
+      return (y && (y.updated_at || y.updatedAt || y.checkedAt || y.checked_at)) || "";
+    }
+
+    function resolveAlt(entry) {
+      if (!entry) return null;
+      if (entry.kind === "kr") {
+        const name = document.getElementById("krName").value.trim() || "국내 가성비 실";
+        const m = parseFloat(document.getElementById("krM").value);
+        const g = parseFloat(document.getElementById("krG").value);
+        const p = parseFloat(document.getElementById("krPrice").value);
+        const gauge = parseFloat(document.getElementById("krGauge").value);
+        const hasGauge = !isNaN(gauge) && gauge > 0;
+        return {
+          key: entry.key, kind: "kr", name,
+          lengthM: !isNaN(m) && m > 0 ? m : null,
+          weightG: !isNaN(g) && g > 0 ? g : null,
+          priceKrw: !isNaN(p) && p >= 0 ? p : null,
+          gaugeSts10cm: hasGauge ? gauge : null,
+          gaugeRows10cm: null,
+          gaugeBasisW: hasGauge ? 10 : null,
+          gaugeBasisH: hasGauge ? 10 : null,
+          basisAssumed: false,
+          needleMm: null, fiber: null, fiberGroup: "wool_blend", mPerG: null,
+          source: null, checkedAt: null, partial: false,
+        };
+      }
+      if (entry.kind === "daiso") {
+        const sel = document.getElementById("daisoSelect");
+        const y = yarns.find((x) => x.id === sel.value) || {};
+        const dm = parseFloat(document.getElementById("daisoM").value);
+        const dp = parseFloat(document.getElementById("daisoPrice").value);
+        return {
+          ...y,
+          key: entry.key, kind: "daiso",
+          name: y.name || "다이소 실",
+          brand: y.brand || "다이소",
+          lengthM: !isNaN(dm) && dm > 0 ? dm : (y.lengthM ?? null),
+          priceKrw: !isNaN(dp) && dp >= 0 ? dp : (y.priceKrw ?? null),
+          gaugeBasisW: y.gaugeSts10cm ? 10 : null,
+          gaugeBasisH: y.gaugeSts10cm ? 10 : null,
+          basisAssumed: !!y.gaugeSts10cm,
+        };
+      }
+      if (entry.kind === "db") {
+        const y = yarns.find((x) => x.id === entry.yarnId);
+        if (!y) return null;
+        return {
+          ...y,
+          key: entry.key, kind: "db",
+          gaugeBasisW: y.gaugeSts10cm ? 10 : null,
+          gaugeBasisH: y.gaugeSts10cm ? 10 : null,
+          basisAssumed: !!y.gaugeSts10cm,
+        };
+      }
+      if (entry.kind === "manual") {
+        return { ...(entry.data || {}), key: entry.key, kind: "manual", basisAssumed: false };
+      }
+      return null;
+    }
+
+    function altCompleteness(a) {
+      const missing = [];
+      if (a.lengthM == null) missing.push("1볼 길이(m)");
+      if (a.weightG == null) missing.push("1볼 중량(g)");
+      if (a.priceKrw == null) missing.push("가격");
+      if (a.gaugeSts10cm == null) missing.push("게이지");
+      if (!a.fiber && !a.fiberGroup) missing.push("소재");
+      if (!a.needleMm) missing.push("바늘");
+      const partial = !!(a.partial || a.status === "partial" || a.missing);
+      return { missing, partial };
+    }
+
+    function gaugeParts(a) {
+      const sts = a.gaugeSts10cm, rows = a.gaugeRows10cm;
+      if (!sts && !rows) return { main: "미확인", sub: "" };
+      const nums = [sts ? `${sts}코` : null, rows ? `${rows}단` : null].filter(Boolean).join("×");
+      let basis = null;
+      if (a.gaugeBasisW && a.gaugeBasisH) basis = `${a.gaugeBasisW}×${a.gaugeBasisH}cm`;
+      if (!basis) return { main: nums, sub: "기준 cm 미확인" };
+      return { main: nums, sub: `${basis} 기준${a.basisAssumed ? " (라벨 기준 미확인)" : ""}` };
+    }
+
+    function shortFiber(a) {
+      if (a.fiber) {
+        const f = String(a.fiber).trim();
+        if (f.length <= 16) return f;
+        const parts = f.split(/\s*·\s*/).filter(Boolean);
+        if (parts.length > 1) {
+          let out = parts[0];
+          for (let i = 1; i < parts.length; i++) {
+            if ((out.length + parts[i].length + 3) > 18) break;
+            out += " · " + parts[i];
+          }
+          return out.length < f.length ? out + "…" : f;
+        }
+        return f.slice(0, 15) + "…";
+      }
+      if (a.fiberGroup) return FIBER_LABEL[a.fiberGroup] || "정보 없음";
+      return "정보 없음";
+    }
+
+    function safeCalcNeed(a, needLen) {
+      if (!(a.lengthM > 0)) return null;
+      return calcNeed(needLen, a.lengthM, a.weightG ?? null, a.priceKrw ?? null, strands);
+    }
+    function missingReasonFor(a) {
+      if (!(a.lengthM > 0)) return a.kind === "daiso" ? "1볼 길이(m) 라벨 미확인" : "1볼 길이(m) 미확인";
+      if (a.priceKrw == null) return "가격 미확인";
+      return "정보 없음";
+    }
+
+    function computeAltView(a, ctx) {
+      const calc = safeCalcNeed(a, ctx.needLen);
+      const spec = {
+        lengthM: a.lengthM, weightG: a.weightG, gaugeSts10cm: a.gaugeSts10cm, gaugeRows10cm: a.gaugeRows10cm,
+        needleMm: a.needleMm, fiberGroup: a.fiberGroup, mPerG: a.mPerG,
+      };
+      const score = calcMatchScore(ctx.origSpec, spec);
+      let widthWarn = "";
+      if (ctx.origGauge10 && a.gaugeSts10cm) {
+        const diffPct = Math.round(((ctx.origGauge10 / a.gaugeSts10cm) - 1) * 100);
+        if (Math.abs(diffPct) >= 10) widthWarn = `같은 코수로 뜨면 폭이 약 ${diffPct > 0 ? "+" : ""}${diffPct}% 달라져요`;
+      }
+      const fiberWarn = ctx.origSpec.fiberGroup && a.fiberGroup && ctx.origSpec.fiberGroup !== a.fiberGroup
+        ? "소재가 달라 완성 느낌은 다를 수 있어요" : "";
+      return {
+        a, calc, score, widthWarn, fiberWarn,
+        url: safeExternalUrl(a),
+        comp: altCompleteness(a),
+        missingReason: missingReasonFor(a),
+        tag: altTagInfo(a),
+      };
+    }
+
+    function renderNotices(ctx) {
+      const box = document.getElementById("matrixNotices");
+      const bits = [];
+      if (ctx.gaugeExcludeMsg) bits.push(`<div class="warn-box" style="margin-bottom:6px;">${esc(ctx.gaugeExcludeMsg)}</div>`);
+      if (ctx.origGaugeNote) bits.push(`<div class="${ctx.gaugeExcludeMsg ? "mini-note" : "warn-box"}" style="margin-bottom:6px;font-size:12px;color:${ctx.gaugeExcludeMsg ? "var(--muted)" : "var(--warn)"};">${esc(ctx.origGaugeNote)}</div>`);
+      box.innerHTML = bits.join("");
+    }
+
+    function renderHeadline(views, ctx) {
+      const headline = document.getElementById("headline");
+      const priced = views.filter((v) => v.calc && v.calc.totalCost != null);
+      let text;
+      if (!priced.length) {
+        text = `필요 총 길이(여유 ${Math.round(bufferRate * 100)}% 포함): ${fmt(Math.round(ctx.needLen))}m`;
+      } else {
+        const best = priced.reduce((m, v) => (v.calc.totalCost < m.calc.totalCost ? v : m));
+        if (ctx.origCost != null) {
+          const save = ctx.origCost - best.calc.totalCost;
+          if (save > 0) text = `${fmt(save)}원 아껴요 (${Math.round((save / ctx.origCost) * 100)}% 절약) · 원작 ${fmt(ctx.origCost)}원 → ${best.a.name} ${fmt(best.calc.totalCost)}원`;
+          else if (save === 0) text = `원작과 ${best.a.name}의 총 금액이 같아요 · ${fmt(ctx.origCost)}원`;
+          else text = `원작이 가장 저렴해요 · 원작 ${fmt(ctx.origCost)}원 (가장 싼 대체실 ${fmt(best.calc.totalCost)}원)`;
+        } else {
+          text = `가장 저렴한 대체실: ${best.a.name} ${fmt(best.calc.totalCost)}원 (원작 가격을 넣으면 절약액을 계산해 드려요)`;
+        }
+      }
+      headline.textContent = text;
+      setMobileBar(text, "result");
+    }
+
+    function origColumnHtml(ctx) {
+      const c = ctx.origCalc;
+      const amountMain = c && c.totalCost != null ? `${fmt(c.totalCost)}원` : "정보 없음";
+      const amountSub = c ? `${c.balls}볼 · 기준 실` : "볼 수 정보 없음";
+      let gMain = "미확인", gSub = "";
+      if (ctx.origGauge) {
+        gMain = `${ctx.origGauge}코${ctx.origRowsRaw ? "×" + ctx.origRowsRaw + "단" : ""}`;
+        if (ctx.basisKnown) gSub = `${ctx.basis.w}×${ctx.basis.h}cm 기준${ctx.basisIs10 && origBasisAssumed ? " (라벨 미확인·기본값)" : ""}`;
+        else gSub = "기준 cm 미확인";
+      }
+      const per100 = c && c.per100m != null ? `${fmt(c.per100m)}원` : "정보 없음";
+      return `
+        <div class="mcol mcol-orig" aria-label="원작실 기준 열">
+          <div class="mcol-head">
+            <div class="m-tag-row"><span class="tier-tag m-tag">원작실</span></div>
+            <div class="m-name">${esc(ctx.origName)}</div>
+          </div>
+          <div class="m-cell r-amount"><span class="m-cell-label">총 금액</span><span class="m-cell-val">${amountMain}</span><span class="m-cell-sub">${esc(amountSub)}</span></div>
+          <div class="m-cell r-score"><span class="m-cell-label">일치도</span><span><span class="score-pill score-hi">100점</span></span><span class="m-cell-sub">기준 실</span></div>
+          <div class="m-cell r-per100"><span class="m-cell-label">100m당 가격</span><span class="m-cell-val">${per100}</span></div>
+          <div class="m-cell r-gauge"><span class="m-cell-label">게이지</span><span class="m-cell-val">${esc(gMain)}</span><span class="m-cell-sub">${esc(gSub)}</span></div>
+          <div class="m-cell r-fiber"><span class="m-cell-label">소재 · 혼용률</span><span class="m-cell-val" style="font-size:12px;font-weight:700;">${esc(ctx.origFiber)}</span></div>
+          <div class="m-actions">
+            <button type="button" class="m-btn" data-act="orig-edit">원작 정보 수정</button>
+          </div>
+        </div>`;
+    }
+
+    function altColumnHtml(v, ctx) {
+      const a = v.a;
+      const sel = selectedAltKey === a.key;
+      const open = detailAltKey === a.key;
+      const tag = v.tag;
+      const amountMain = v.calc && v.calc.totalCost != null ? `${fmt(v.calc.totalCost)}원` : "정보 없음";
+      let amountSub;
+      if (v.calc) {
+        amountSub = `${v.calc.balls}볼${v.calc.totalCost == null ? " · 가격 미확인" : ""}`;
+        if (v.calc.totalCost != null && ctx.origCost != null) {
+          const save = ctx.origCost - v.calc.totalCost;
+          if (save > 0) amountSub = `${v.calc.balls}볼 · ${fmt(save)}원 절약`;
+          else if (save < 0) amountSub = `${v.calc.balls}볼 · 원작보다 ${fmt(-save)}원 비쌈`;
+          else amountSub = `${v.calc.balls}볼 · 원작과 같은 금액`;
+        }
+      } else {
+        amountSub = v.missingReason || "정보 없음";
+      }
+      const per100 = v.calc && v.calc.per100m != null ? `${fmt(v.calc.per100m)}원` : "정보 없음";
+      const g = gaugeParts(a);
+      const fiber = shortFiber(a);
+      const scoreHtml = v.score
+        ? `<span class="score-pill ${v.score.cls}">${v.score.score}점</span>`
+        : `<span class="m-val-muted">정보 없음</span>`;
+      const scoreSub = v.score ? v.score.label : "일치도 계산 불가";
+      const showPart = !!(v.comp.partial || v.comp.missing.length);
+      const linkHtml = sel
+        ? (v.url
+            ? `<a class="m-btn-link" href="${esc(v.url)}" target="_blank" rel="noopener noreferrer">판매처 바로가기 ↗</a>`
+            : `<span class="m-btn-link disabled" aria-disabled="true">링크 미확인</span>`)
+        : "";
+      return `
+        <div class="mcol mcol-alt${sel ? " selected" : ""}" data-key="${esc(a.key)}" tabindex="0" role="group" aria-label="${esc(a.name)} 비교 열${sel ? " (선택됨)" : ""} — 탭해서 선택">
+          <div class="mcol-head">
+            <div class="m-tag-row">
+              <span class="tier-tag m-tag ${tag.cls}">${esc(tag.label)}</span>
+              ${showPart ? `<span class="badge-note m-part">미확인</span>` : ""}
+            </div>
+            <div class="m-name">${esc(a.name)}</div>
+            <div class="m-status">${sel ? "✓ 선택됨" : ""}</div>
+            <button type="button" class="m-remove" data-act="remove" data-key="${esc(a.key)}" aria-label="${esc(a.name)} 비교에서 빼기"><span aria-hidden="true">×</span></button>
+          </div>
+          <div class="m-cell r-amount"><span class="m-cell-label">총 금액</span><span class="m-cell-val">${amountMain}</span><span class="m-cell-sub">${esc(amountSub)}</span></div>
+          <div class="m-cell r-score"><span class="m-cell-label">일치도</span><span>${scoreHtml}</span><span class="m-cell-sub">${esc(scoreSub)}</span></div>
+          <div class="m-cell r-per100"><span class="m-cell-label">100m당 가격</span><span class="m-cell-val">${per100}</span></div>
+          <div class="m-cell r-gauge"><span class="m-cell-label">게이지</span><span class="m-cell-val">${esc(g.main)}</span><span class="m-cell-sub">${esc(g.sub)}</span></div>
+          <div class="m-cell r-fiber"><span class="m-cell-label">소재 · 혼용률</span><span class="m-cell-val" style="font-size:12px;font-weight:700;">${esc(fiber)}</span></div>
+          <div class="m-actions">
+            <button type="button" class="m-btn${open ? " detail-active" : ""}" data-act="detail" data-key="${esc(a.key)}" aria-expanded="${open}">${open ? "자세히 닫기" : "자세히 보기"}</button>
+            ${linkHtml}
+          </div>
+        </div>`;
+    }
+
+    function ghostColumnHtml() {
+      return `<button type="button" class="mcol-ghost" data-act="ghost-add" aria-label="대체실 추가">
+        <span class="plus" aria-hidden="true">＋</span>
+        <span>대체실 추가</span>
+        <span style="font-size:11px;font-weight:600;">최대 ${ALT_MAX}개까지</span>
+      </button>`;
+    }
+
+    function renderMatrix(views, ctx) {
+      const track = document.getElementById("matrixTrack");
+      const scroll = document.getElementById("matrixScroll");
+      const hint = document.getElementById("matrixHint");
+      const emptyBox = document.getElementById("matrixEmpty");
+      const prevScroll = scroll.scrollLeft;
+
+      if (!views.length) {
+        track.innerHTML = "";
+        scroll.classList.add("hidden");
+        hint.classList.add("hidden");
+        emptyBox.classList.remove("hidden");
+        return;
+      }
+      emptyBox.classList.add("hidden");
+
+      const cols = [origColumnHtml(ctx)];
+      views.forEach((v) => cols.push(altColumnHtml(v, ctx)));
+      if (views.length < ALT_MAX) cols.push(ghostColumnHtml());
+      track.innerHTML = cols.join("") + `<div class="m-spacer" id="matrixSpacer" aria-hidden="true"></div>`;
+      scroll.classList.remove("hidden");
+      hint.classList.remove("hidden");
+      hint.textContent = "← 옆으로 넘겨 다른 대체실과 비교해 보세요 →";
+
+      const origEl = track.querySelector(".mcol-orig");
+      const altEl = track.querySelector(".mcol-alt, .mcol-ghost");
+      const cs = window.getComputedStyle(track);
+      const gap = parseFloat(cs.columnGap || cs.gap || "") || 8;
+      const origW = origEl ? origEl.getBoundingClientRect().width : 96;
+      const altW = altEl ? altEl.getBoundingClientRect().width : 148;
+      const spacerW = Math.max(0, scroll.clientWidth - origW - gap - altW - gap);
+      const spacer = document.getElementById("matrixSpacer");
+      if (spacer) spacer.style.width = spacerW + "px";
+      scroll.scrollLeft = prevScroll;
+    }
+
+    function renderAltDetail(views, ctx) {
+      const panel = document.getElementById("altDetail");
+      const v = views.find((x) => x.a.key === detailAltKey);
+      if (!v) {
+        panel.classList.add("hidden");
+        panel.innerHTML = "";
+        panel.dataset.key = "";
+        return;
+      }
+      const a = v.a;
+      const tag = v.tag;
+      const c = v.calc;
+      const needle = a.needleMm ? (/mm/i.test(String(a.needleMm)) ? String(a.needleMm) : a.needleMm + "mm") : "";
+      const fiber = a.fiber || (a.fiberGroup ? (FIBER_LABEL[a.fiberGroup] || a.fiberGroup) : "");
+      const g = gaugeParts(a);
+      const gaugeTxt = g.main === "미확인" ? "미확인" : `${g.main}${g.sub ? ` (${g.sub})` : ""}`;
+      const amountTxt = c && c.totalCost != null ? `${fmt(c.totalCost)}원` : "정보 없음";
+      const ballsTxt = c && c.balls != null ? `${c.balls}볼` : "정보 없음";
+      const per100Txt = c && c.per100m != null ? `${fmt(c.per100m)}원` : "정보 없음";
+      const missingBadge = (v.comp.partial || v.comp.missing.length) ? ` <span class="badge-note m-part">미확인</span>` : "";
+
+      const cautions = [];
+      cautions.push(`합사 ${strands}가닥 기준으로 계산했어요.${strands > 1 ? " 각 가닥이 전체 길이를 사용해요." : ""}`);
+      const fp = fiberPros(a.fiberGroup, !!(a.isDaiso || a.kind === "daiso"), a.weightG);
+      if (fp && fp !== "스펙 입력값 기준 비교") cautions.push(fp);
+      if (v.widthWarn) cautions.push(v.widthWarn);
+      if (v.fiberWarn) cautions.push(v.fiberWarn);
+      if (!(a.lengthM > 0)) cautions.push(a.kind === "daiso" ? "다이소몰에 1볼 길이(m) 표기가 없어 추정하지 않았어요. 라벨에 적힌 길이를 넣으면 계산돼요." : "1볼 길이(m)가 확인되지 않아 필요 볼 수·금액을 계산하지 않았어요.");
+      else if (a.priceKrw == null) cautions.push("1볼 가격이 확인되지 않아 금액은 계산하지 않았어요.");
+      if (v.comp.partial || v.comp.missing.length) cautions.push(`미확인 항목: ${v.comp.missing.join(", ") || "일부 스펙"}`);
+      if (a.gaugeSts10cm && a.basisAssumed) cautions.push("게이지 기준 10×10cm는 라벨에서 확인되지 않아 기본값으로 표시했어요.");
+      if (a.priceNote) cautions.push(`가격 참고: ${a.priceNote}`);
+      if (a.isDaiso || a.kind === "daiso") cautions.push("매장 상황에 따라 품절·탕(염색 번호) 차이가 있을 수 있어요.");
+
+      const pros = [], cons = [];
+      if (c && c.totalCost != null && ctx.origCost != null) {
+        const save = ctx.origCost - c.totalCost;
+        if (save > 0) pros.push(`${fmt(save)}원 아껴요 (${Math.round((save / ctx.origCost) * 100)}% 절약)`);
+        else if (save < 0) cons.push(`원작보다 ${fmt(-save)}원 비싸요`);
+        else pros.push("원작과 총 금액이 같아요");
+      }
+      if (c && c.per100m != null && ctx.origPer100 != null) {
+        if (c.per100m < ctx.origPer100) pros.push(`100m당 ${fmt(ctx.origPer100 - c.per100m)}원 더 저렴해요`);
+        else if (c.per100m > ctx.origPer100) cons.push(`100m당 ${fmt(c.per100m - ctx.origPer100)}원 더 비싸요`);
+      }
+      if (v.score) {
+        if (v.score.score >= 85) pros.push(`실과의 일치도 ${v.score.score}점 — 거의 그대로 떠도 돼요`);
+        else if (v.score.score >= 70) pros.push(`실과의 일치도 ${v.score.score}점 — 스와치를 꼭 떠보세요`);
+        else cons.push(`실과의 일치도 ${v.score.score}점 — 사이즈 조정을 각오하세요`);
+      } else {
+        cons.push("일치도 계산에 필요한 정보가 부족해요");
+      }
+      if (!pros.length) pros.push("확인이 더 필요해 장점을 계산하지 못했어요");
+      if (!cons.length) cons.push("특별히 확인된 주의점은 없어요");
+
+      const url = v.url;
+      const date = checkedDateOf(a);
+      const srcItems = [];
+      if (url) srcItems.push(`<a class="src-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(hostOf(url) || "공식 페이지")} ↗</a>`);
+      if (sourceLabelOf(a)) srcItems.push(`<span>${esc(sourceLabelOf(a))}</span>`);
+      if (date) srcItems.push(`<span>확인일 ${esc(date)}</span>`);
+      if (!srcItems.length) srcItems.push(`<span>출처 정보 없음</span>`);
+
+      const rationale = c
+        ? `필요 ${fmt(Math.round(ctx.needLen))}m × ${strands}가닥 ÷ ${a.lengthM}m 올림 = ${c.balls}볼 (남는 양 ${fmt(Math.round(c.leftoverM))}m)`
+        : "1볼 길이(m) 정보가 없어 필요 볼 수를 계산하지 않았어요.";
+
+      panel.dataset.key = a.key;
+      panel.innerHTML = `
+        <div class="detail-head">
+          <div>
+            <div class="detail-title">${esc(a.name)} <span class="tier-tag m-tag ${tag.cls}">${esc(tag.label)}</span>${missingBadge}</div>
+            <div class="detail-sub">${a.brand ? esc(a.brand) + " · " : ""}자세히 보기</div>
+          </div>
+          <button type="button" class="detail-close" data-act="detail-close" aria-label="상세 닫기">✕</button>
+        </div>
+        <div class="detail-grid">
+          <div><span>바늘</span><strong>${needle ? esc(needle) : "미확인"}</strong></div>
+          <div><span>1볼 길이</span><strong>${a.lengthM ? esc(a.lengthM) + "m" : "미확인"}</strong></div>
+          <div><span>1볼 중량</span><strong>${a.weightG ? esc(a.weightG) + "g" : "미확인"}</strong></div>
+          <div><span>혼용률</span><strong>${fiber ? esc(fiber) : "정보 없음"}</strong></div>
+          <div><span>합사</span><strong>${strands}가닥 기준</strong></div>
+          <div><span>게이지</span><strong>${esc(gaugeTxt)}</strong></div>
+          <div><span>필요 볼 수</span><strong>${ballsTxt}</strong></div>
+          <div><span>총 금액</span><strong>${amountTxt}</strong></div>
+          <div><span>100m당 가격</span><strong>${per100Txt}</strong></div>
+        </div>
+        <h4 class="detail-h">합사 · 특이사항 주의</h4>
+        <ul class="detail-list">${cautions.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+        <h4 class="detail-h">원작 대비 장단점</h4>
+        <div class="pc-grid">
+          <div class="pc-box"><h5>👍 장점</h5><ul>${pros.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
+          <div class="pc-box cons"><h5>⚠ 주의</h5><ul>${cons.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
+        </div>
+        <h4 class="detail-h">출처 · 확인일</h4>
+        <div class="detail-src">${srcItems.join("")}</div>
+        <div class="detail-link-row">${url
+          ? `<a class="m-btn-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">판매처 바로가기 ↗</a>`
+          : `<span class="m-btn-link disabled" aria-disabled="true">링크 미확인</span>`}</div>
+        <details class="detail-rationale"><summary>계산 근거 보기</summary>${esc(rationale)}</details>
+      `;
+      panel.classList.remove("hidden");
+    }
+
+    function renderAddRow() {
+      const n = altList.length;
+      const full = n >= ALT_MAX;
+      const addRow = document.getElementById("addRow");
+      const btn = document.getElementById("addAltBtn");
+      const cap = document.getElementById("addCap");
+      addRow.classList.toggle("hidden", n === 0);
+      btn.disabled = full;
+      btn.textContent = `＋ 대체실 추가 (${n}/${ALT_MAX})`;
+      cap.textContent = full ? "최대 4개까지 비교할 수 있어요" : "";
+    }
+
     function render() {
       updateOrigSummary();
       updateAltSummary();
 
-      const cards = document.getElementById("cards");
-      const headline = document.getElementById("headline");
-      const empty = document.getElementById("compareEmpty");
+      const compareArea = document.getElementById("compareArea");
+      const compareEmpty = document.getElementById("compareEmpty");
       const incompleteEl = document.getElementById("compareIncomplete");
+      const headline = document.getElementById("headline");
 
       if (!hasSelection) {
-        cards.innerHTML = "";
-        cards.classList.add("hidden");
-        headline.classList.add("hidden");
-        headline.textContent = "";
+        compareArea.classList.add("hidden");
         incompleteEl.classList.add("hidden");
-        empty.classList.remove("hidden");
+        compareEmpty.classList.remove("hidden");
+        headline.textContent = "";
         setMobileBar("소요량 캡처를 올리거나 직접 입력하면 절약액을 계산해 드려요", "search");
         return;
       }
-      empty.classList.add("hidden");
+      compareEmpty.classList.add("hidden");
 
       const origBalls = parseFloat(document.getElementById("origBalls").value) || 0;
       const origM = parseFloat(document.getElementById("origM").value) || 0;
@@ -1495,7 +2266,6 @@
       const basis = getGaugeBasis();
       const basisKnown = basis.w != null && basis.h != null;
       const basisIs10 = basisKnown && basis.w === 10 && basis.h === 10;
-      // 기준이 10×10cm일 때만 게이지를 일치도 비교에 넣는다 (다르거나 미확인이면 제외).
       const origGauge10 = (origGauge && basisIs10) ? origGauge : null;
       const origRows10 = (selectedOrig.gaugeRows10cm && basisIs10) ? selectedOrig.gaugeRows10cm : null;
       const origPrice = parseFloat(document.getElementById("origPrice").value);
@@ -1514,113 +2284,455 @@
           gaugeExcludeMsg = "게이지 기준 가로·세로(cm) 정보가 없어 일치도 비교에서 게이지를 제외했어요. ‘원작실 상세 입력’에서 기준 cm를 직접 선택해 주세요.";
         }
       }
-      const origAssumedBadge = (origGauge && basisIs10 && origBasisAssumed) ? ` <span class="badge-note">(라벨 미확인·기본값)</span>` : "";
-      const origTopTxt = origGauge
-        ? origGauge + "코" + (basisKnown && !basisIs10 ? ` (${basis.w}×${basis.h}cm 기준)` : basisKnown ? "" : " (기준 cm 정보 없음)") + origAssumedBadge
-        : "게이지 정보 없음";
 
       const basicsOk = origBalls > 0 && origM > 0;
       if (!basicsOk) {
-        cards.innerHTML = "";
-        cards.classList.add("hidden");
-        headline.classList.add("hidden");
-        headline.textContent = "";
+        compareArea.classList.add("hidden");
         incompleteEl.classList.remove("hidden");
-        setMobileBar("볼 수만 넣으면 원작·국내 가성비·다이소 비교 카드가 나와요", "balls");
+        setMobileBar("볼 수만 넣으면 원작·국내 가성비·다이소 비교표가 나와요", "balls");
         return;
       }
       incompleteEl.classList.add("hidden");
-      cards.classList.remove("hidden");
-      headline.classList.remove("hidden");
+      compareArea.classList.remove("hidden");
 
       const baseLen = origBalls * origM;
       const needLen = baseLen * (1 + bufferRate);
       const origCalc = calcNeed(needLen, origM, origG, isNaN(origPrice) ? null : origPrice, 1);
+      const origName = document.getElementById("origName").value.trim() || "원작실";
+      const ctx = {
+        baseLen, needLen, origCalc, origSpec, origBalls, origGauge, origGauge10, origRowsRaw,
+        basis, basisKnown, basisIs10, origGaugeNote, gaugeExcludeMsg, origName,
+        origCost: origCalc && origCalc.totalCost != null ? origCalc.totalCost : null,
+        origPer100: origCalc && origCalc.per100m != null ? origCalc.per100m : null,
+        origFiber: selectedOrig.fiber || (selectedOrig.fiberGroup ? (FIBER_LABEL[selectedOrig.fiberGroup] || selectedOrig.fiberGroup) : "") || "정보 없음",
+      };
 
-      const krM = parseFloat(document.getElementById("krM").value) || 0;
-      const krG = parseFloat(document.getElementById("krG").value) || 0;
-      const krPrice = parseFloat(document.getElementById("krPrice").value);
-      const krGauge = parseFloat(document.getElementById("krGauge").value) || null;
-      const krCalc = calcNeed(needLen, krM, krG, isNaN(krPrice) ? null : krPrice, strands);
-      const krScore = calcMatchScore(origSpec, {
-        lengthM: krM, weightG: krG, gaugeSts10cm: krGauge, fiberGroup: "wool_blend", needleMm: selectedOrig.needleMm
+      const views = altList.map((entry) => {
+        const a = resolveAlt(entry);
+        return a ? computeAltView(a, ctx) : null;
+      }).filter(Boolean);
+
+      renderNotices(ctx);
+      renderHeadline(views, ctx);
+      renderMatrix(views, ctx);
+      renderAltDetail(views, ctx);
+      renderAddRow();
+    }
+
+    // ---------- 선택 / 제거 / 자세히 보기 (이벤트 위임) ----------
+    function toggleSelectAlt(key) {
+      selectedAltKey = (selectedAltKey === key) ? null : key;
+      render();
+    }
+    function removeAlt(key) {
+      altList = altList.filter((a) => a.key !== key);
+      if (selectedAltKey === key) selectedAltKey = null;
+      if (detailAltKey === key) detailAltKey = null;
+      render();
+    }
+    function afterAltAdded(key) {
+      closeAltModal();
+      render();
+      const sc = document.getElementById("matrixScroll");
+      const colEl = document.querySelector(`.mcol-alt[data-key="${key}"]`);
+      if (sc && colEl) {
+        const r = colEl.getBoundingClientRect();
+        const sr = sc.getBoundingClientRect();
+        const origEl = sc.querySelector(".mcol-orig");
+        const origW = origEl ? origEl.getBoundingClientRect().width : 96;
+        const target = sc.scrollLeft + (r.left - sr.left) - (origW + 8);
+        sc.scrollTo({ left: Math.max(0, target), behavior: "smooth" });
+      }
+    }
+
+    // ---------- 대체실 추가 모달 ----------
+    function switchAltTab(tab) {
+      document.querySelectorAll(".mtab").forEach((b) => {
+        const on = b.dataset.atab === tab;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
       });
-
-      const daisoSel = yarns.find(x => x.id === document.getElementById("daisoSelect").value) || {};
-      const daisoM = parseFloat(document.getElementById("daisoM").value);
-      const daisoPrice = parseFloat(document.getElementById("daisoPrice").value);
-      const daisoCalc = !isNaN(daisoM) && daisoM > 0
-        ? calcNeed(needLen, daisoM, daisoSel.weightG ?? null, isNaN(daisoPrice) ? null : daisoPrice, strands)
-        : null;
-      const daisoScore = calcMatchScore(origSpec, { ...daisoSel, lengthM: !isNaN(daisoM) && daisoM > 0 ? daisoM : null });
-
-      let widthWarn = "";
-      if (origGauge10 && daisoSel.gaugeSts10cm) {
-        const diffPct = Math.round(((origGauge10 / daisoSel.gaugeSts10cm) - 1) * 100);
-        if (Math.abs(diffPct) >= 10) widthWarn = `같은 코수로 뜨면 폭이 약 ${diffPct > 0 ? "+" : ""}${diffPct}% 달라져요`;
+      ["list", "manual", "photo"].forEach((t) => {
+        const el = document.getElementById("atab-" + t);
+        if (el) el.classList.toggle("hidden", t !== tab);
+      });
+    }
+    function openAltModal() {
+      if (altList.length >= ALT_MAX) return;
+      cancelActiveOcr();
+      resetAltOcrUi();
+      resetManualForm();
+      document.getElementById("altModalCount").textContent = `${altList.length}/${ALT_MAX}`;
+      document.getElementById("altSearch").value = "";
+      renderAltPickList("");
+      switchAltTab("list");
+      document.getElementById("altModal").classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+    function closeAltModal() {
+      const m = document.getElementById("altModal");
+      if (!m || m.classList.contains("hidden")) return;
+      cancelAltOcr();
+      resetAltOcrUi();
+      m.classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+    function addDbAlt(yarnId) {
+      if (altList.length >= ALT_MAX) return;
+      if (altList.some((e) => e.kind === "db" && e.yarnId === yarnId)) return;
+      const key = "db:" + yarnId;
+      altList.push({ key, kind: "db", yarnId });
+      afterAltAdded(key);
+    }
+    function addSpecialAlt(kind) {
+      if (altList.length >= ALT_MAX) return;
+      if (altList.some((a) => a.key === kind)) return;
+      altList.push({ key: kind, kind });
+      afterAltAdded(kind);
+    }
+    function renderAltPickList(q) {
+      const box = document.getElementById("altPickList");
+      const raw = String(q || "").trim();
+      const term = softKo(raw);
+      const order = { value_kr: 0, daiso: 1, original: 2 };
+      const inDb = new Set(altList.filter((e) => e.kind === "db").map((e) => e.yarnId));
+      const specials = [];
+      if (!term) {
+        if (!altList.some((a) => a.key === "kr")) specials.push({ kind: "kr", label: "국내 가성비 실 (설정값)", sub: "‘2. 비교할 대체실 설정’의 국내 가성비 입력값으로 비교해요" });
+        if (!altList.some((a) => a.key === "daiso")) specials.push({ kind: "daiso", label: "다이소 실 (설정값)", sub: "설정에서 고른 다이소 실과 길이·가격 입력값으로 비교해요" });
       }
-      const fiberWarn = selectedOrig.fiberGroup && daisoSel.fiberGroup && selectedOrig.fiberGroup !== daisoSel.fiberGroup
-        ? "소재가 달라 완성 느낌은 다를 수 있어요" : "";
-
-      let headlineText;
-      if (origCalc?.totalCost && daisoCalc?.totalCost) {
-        const save = origCalc.totalCost - daisoCalc.totalCost;
-        headlineText = `${fmt(save)}원 아껴요 (${Math.round((save / origCalc.totalCost) * 100)}% 절약) · 원작 ${fmt(origCalc.totalCost)}원 → 다이소 ${fmt(daisoCalc.totalCost)}원`;
-      } else if (origCalc?.totalCost && krCalc?.totalCost) {
-        const save = origCalc.totalCost - krCalc.totalCost;
-        headlineText = `${fmt(save)}원 아껴요 (${Math.round((save / origCalc.totalCost) * 100)}% 절약) · 원작 ${fmt(origCalc.totalCost)}원 → 국내 가성비 ${fmt(krCalc.totalCost)}원`;
+      const hits = yarns
+        .map((y) => ({ y, text: yarnSearchText(y) }))
+        .filter((it) => !term || it.text.includes(term))
+        .sort((a, b) => (order[a.y.tier] ?? 9) - (order[b.y.tier] ?? 9));
+      let html = specials.map((s) => `<button type="button" class="alt-pick-item" data-special="${s.kind}">
+          <span class="alt-pick-main"><span class="alt-pick-name">${esc(s.label)}</span><span class="alt-pick-sub">${esc(s.sub)}</span></span>
+          <span class="alt-pick-act">＋ 추가</span>
+        </button>`).join("");
+      if (term && !hits.length) {
+        html += `<div class="alt-pick-empty">찾는 실이 없어요. ‘직접 입력’에서 이름과 스펙을 넣어 추가해 주세요.</div>`;
       } else {
-        headlineText = `필요 총 길이(여유 ${Math.round(bufferRate * 100)}% 포함): ${fmt(Math.round(needLen))}m`;
+        const full = altList.length >= ALT_MAX;
+        html += hits.map(({ y }) => {
+          const already = inDb.has(y.id);
+          const tag = TIER_TAG[y.tier] || { label: "실", cls: "" };
+          const w = y.weightG != null ? `${y.weightG}g` : "중량 미확인";
+          const l = y.lengthM != null ? `${y.lengthM}m` : "길이 미확인";
+          const gt = y.gaugeSts10cm != null ? `${y.gaugeSts10cm}코` : "게이지 미확인";
+          return `<button type="button" class="alt-pick-item" data-pick="${esc(y.id)}" ${already || full ? "disabled" : ""}>
+            <span class="alt-pick-main">
+              <span class="alt-pick-name">${esc(y.brand)} · ${esc(y.name)}</span>
+              <span class="alt-pick-sub"><span class="tier-tag m-tag ${tag.cls}">${esc(tag.label)}</span> ${esc(w)} · ${esc(l)} · ${esc(gt)} · ${esc(fiberLabel(y.fiberGroup))}</span>
+            </span>
+            <span class="alt-pick-act">${already ? "비교 중" : "＋ 추가"}</span>
+          </button>`;
+        }).join("");
       }
-      headline.textContent = headlineText;
-      setMobileBar(headlineText, "result");
+      box.innerHTML = html;
+    }
+    function resetManualForm() {
+      ["amName", "amG", "amM", "amPrice", "amSts", "amRows", "amBasisW", "amBasisH", "amNeedle", "amFiber"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.value = "";
+      });
+      const sel = document.getElementById("amFiberGroup");
+      if (sel) sel.value = "";
+    }
+    function addManualAlt() {
+      if (altList.length >= ALT_MAX) return;
+      const nameEl = document.getElementById("amName");
+      const name = nameEl.value.trim();
+      if (!name) {
+        nameEl.focus();
+        nameEl.classList.remove("flash");
+        void nameEl.offsetWidth;
+        nameEl.classList.add("flash");
+        return;
+      }
+      const num = (id) => { const v = parseFloat(document.getElementById(id).value); return isNaN(v) ? null : v; };
+      const needleRaw = document.getElementById("amNeedle").value.trim();
+      const data = {
+        name,
+        weightG: num("amG") > 0 ? num("amG") : null,
+        lengthM: num("amM") > 0 ? num("amM") : null,
+        priceKrw: (num("amPrice") != null && num("amPrice") >= 0) ? num("amPrice") : null,
+        gaugeSts10cm: num("amSts") > 0 ? num("amSts") : null,
+        gaugeRows10cm: num("amRows") > 0 ? num("amRows") : null,
+        gaugeBasisW: num("amBasisW") > 0 ? num("amBasisW") : null,
+        gaugeBasisH: num("amBasisH") > 0 ? num("amBasisH") : null,
+        needleMm: needleRaw ? (/mm/i.test(needleRaw) ? needleRaw : needleRaw + "mm") : null,
+        fiber: document.getElementById("amFiber").value.trim() || null,
+        fiberGroup: document.getElementById("amFiberGroup").value || null,
+        priceNote: null, source: null, checkedAt: null, partial: false,
+      };
+      const key = "manual:" + (++altSeq);
+      altList.push({ key, kind: "manual", data });
+      resetManualForm();
+      afterAltAdded(key);
+    }
 
-      cards.innerHTML = "";
+    // ---------- 대체실 추가: 사진으로 채우기 (로컬 OCR, 원작실 OCR과 분리된 상태) ----------
+    let altOcrRunId = 0;
+    let altOcrInFlight = false;
+    let altOcrWorkerRec = null;
+    let altOcrObjectUrl = null;
+    let altOcrDraft = null;
+    let altOcrTokenSeq = 0;
 
-      cards.innerHTML += `
-        <article class="cmp">
-          <div class="cmp-top"><span class="tier-tag">원작 그대로</span><span>${origTopTxt}</span></div>
-          <div class="price">${origCalc?.totalCost != null ? fmt(origCalc.totalCost) + "원" : "가격 정보 없음"}</div>
-          <div class="unit100">100m당 ${origCalc?.per100m != null ? fmt(origCalc.per100m) + "원" : "정보 없음"}</div>
-          ${origGaugeNote ? `<div class="unit100">${origGaugeNote}</div>` : ""}
-          ${gaugeExcludeMsg ? `<div class="warn-box">${gaugeExcludeMsg}</div>` : ""}
-          <span class="score-pill score-hi">100점 · 기준 실</span>
-          <div class="pros">${fiberPros(selectedOrig.fiberGroup, false, origG)}</div>
-          <div class="kpi">필요 볼 수: <strong>${origCalc?.balls != null ? origCalc.balls + "볼" : "정보 없음"}</strong><br>총 무게: <strong>${origCalc?.totalG ? fmt(origCalc.totalG) + "g" : "정보 없음"}</strong></div>
-          <details><summary>계산 근거 보기</summary>기본 ${fmt(Math.round(baseLen))}m × (1+${Math.round(bufferRate * 100)}%) = ${fmt(Math.round(needLen))}m → ÷ ${origM}m 올림 = ${origCalc?.balls}볼 (남는 양 ${fmt(Math.round(origCalc?.leftoverM ?? 0))}m)</details>
-          ${sourceBlock(selectedOrig)}
-        </article>`;
+    function showAltOcrProgress(label, pct) {
+      document.getElementById("altOcrProgressWrap").classList.remove("hidden");
+      document.getElementById("altOcrStage").textContent = label + "…";
+      document.getElementById("altOcrPct").textContent = pct + "%";
+      document.getElementById("altOcrBarFill").style.width = Math.max(0, Math.min(100, pct)) + "%";
+    }
+    function showAltOcrFailure(reason) {
+      document.getElementById("altOcrProgressWrap").classList.add("hidden");
+      document.getElementById("altOcrChips").classList.add("hidden");
+      document.getElementById("altOcrResultHead").classList.add("hidden");
+      const d = document.getElementById("altOcrDraft");
+      d.classList.add("hidden"); d.innerHTML = "";
+      const e = document.getElementById("altOcrError");
+      e.textContent = "⚠ " + reason;
+      e.classList.remove("hidden");
+    }
+    function cancelAltOcr() {
+      if (!altOcrInFlight && !altOcrWorkerRec) return;
+      altOcrRunId++;
+      altOcrInFlight = false;
+      const rec = altOcrWorkerRec;
+      altOcrWorkerRec = null;
+      if (rec) {
+        Promise.resolve(rec.rawPromise).then((w) => { if (w && typeof w.terminate === "function") return w.terminate(); }).catch(() => {});
+      }
+      const pw = document.getElementById("altOcrProgressWrap");
+      if (pw) pw.classList.add("hidden");
+    }
+    function resetAltOcrUi() {
+      cancelAltOcr();
+      if (altOcrObjectUrl) { URL.revokeObjectURL(altOcrObjectUrl); altOcrObjectUrl = null; }
+      altOcrDraft = null;
+      const inp = document.getElementById("altOcrInput");
+      if (inp) inp.value = "";
+      ["altOcrState", "altOcrProgressWrap", "altOcrError", "altOcrResultHead", "altOcrChips", "altOcrRaw", "altOcrDraft"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.add("hidden");
+        if (id === "altOcrChips" || id === "altOcrDraft") el.innerHTML = "";
+      });
+      const idle = document.getElementById("altOcrIdle"); if (idle) idle.classList.remove("hidden");
+      const thumb = document.getElementById("altOcrThumb"); if (thumb) thumb.removeAttribute("src");
+      const rawText = document.getElementById("altOcrRawText"); if (rawText) rawText.textContent = "";
+      const err = document.getElementById("altOcrError"); if (err) err.textContent = "";
+    }
+    function ensureAltOcrWorker(runId) {
+      if (!window.Tesseract) return Promise.reject(new Error("ocr_engine_missing"));
+      if (!altOcrWorkerRec) {
+        const rec = { token: ++altOcrTokenSeq, rawPromise: null, ready: null };
+        const boundId = rec.token;
+        const rawPromise = window.Tesseract.createWorker("kor+eng", 1, {
+          logger: (m) => {
+            if (!altOcrInFlight || altOcrWorkerRec !== rec || altOcrTokenSeq !== boundId || runId !== altOcrRunId) return;
+            const st = OCR_STAGE_MAP[m && m.status];
+            if (!st) return;
+            const prog = typeof m.progress === "number" ? m.progress : 0;
+            showAltOcrProgress(st.label, Math.round((st.base + st.span * prog) * 100));
+          },
+        });
+        rec.rawPromise = rawPromise;
+        rawPromise.catch(() => {});
+        rec.ready = withTimeout(rawPromise, 45000, "ocr_init_timeout").catch((err) => {
+          if (altOcrWorkerRec === rec) altOcrWorkerRec = null;
+          Promise.resolve(rec.rawPromise).then((w) => { if (w && typeof w.terminate === "function") return w.terminate(); }).catch(() => {});
+          throw err;
+        });
+        altOcrWorkerRec = rec;
+      }
+      return altOcrWorkerRec.ready;
+    }
+    function buildAltOcrItems(parsed) {
+      const items = [];
+      if (parsed.yarn) {
+        const y = parsed.yarn;
+        items.push({
+          label: `실 이름 ${y.brand} ${y.name}`,
+          apply: () => {
+            altOcrDraft.name = `${y.brand} ${y.name}`.trim();
+            if (y.weightG && altOcrDraft.weightG == null) altOcrDraft.weightG = y.weightG;
+            if (y.lengthM && altOcrDraft.lengthM == null) altOcrDraft.lengthM = y.lengthM;
+            if (y.priceKrw && altOcrDraft.priceKrw == null) altOcrDraft.priceKrw = y.priceKrw;
+            if (y.needleMm && !altOcrDraft.needleMm) altOcrDraft.needleMm = y.needleMm;
+            if (y.fiber) altOcrDraft.fiber = y.fiber;
+            if (y.fiberGroup) altOcrDraft.fiberGroup = y.fiberGroup;
+            if (y.gaugeSts10cm && altOcrDraft.gaugeSts10cm == null) {
+              altOcrDraft.gaugeSts10cm = y.gaugeSts10cm;
+              altOcrDraft.gaugeRows10cm = y.gaugeRows10cm ?? null;
+              altOcrDraft.gaugeBasisW = 10;
+              altOcrDraft.gaugeBasisH = 10;
+            }
+          },
+        });
+      } else if (parsed.yarnName) {
+        items.push({ label: `실 이름 ${parsed.yarnName}`, apply: () => { altOcrDraft.name = parsed.yarnName; } });
+      }
+      if (parsed.weightG) items.push({ label: `무게 ${parsed.weightG}g`, apply: () => { altOcrDraft.weightG = parsed.weightG; } });
+      if (parsed.lengthM) items.push({ label: `길이 ${parsed.lengthM}m`, apply: () => { altOcrDraft.lengthM = parsed.lengthM; } });
+      if (parsed.gaugeSts || parsed.gaugeRows) {
+        const txt = [parsed.gaugeSts ? `${parsed.gaugeSts}코` : null, parsed.gaugeRows ? `${parsed.gaugeRows}단` : null].filter(Boolean).join(" × ");
+        const hasBasis = parsed.gaugeBasisW != null && parsed.gaugeBasisH != null;
+        items.push({
+          label: `게이지 ${hasBasis ? `${parsed.gaugeBasisW}×${parsed.gaugeBasisH}cm 기준 ` : ""}${txt}${hasBasis ? "" : " · 기준 cm 정보 없음"}`,
+          apply: () => {
+            if (parsed.gaugeSts) altOcrDraft.gaugeSts10cm = parsed.gaugeSts;
+            if (parsed.gaugeRows) altOcrDraft.gaugeRows10cm = parsed.gaugeRows;
+            if (hasBasis) { altOcrDraft.gaugeBasisW = parsed.gaugeBasisW; altOcrDraft.gaugeBasisH = parsed.gaugeBasisH; }
+          },
+        });
+      }
+      if (parsed.needleMm) items.push({ label: `바늘 ${parsed.needleMm}`, apply: () => { altOcrDraft.needleMm = parsed.needleMm; } });
+      return items;
+    }
+    function renderAltOcrDraft() {
+      const wrap = document.getElementById("altOcrDraft");
+      const d = altOcrDraft;
+      if (!d) { wrap.classList.add("hidden"); wrap.innerHTML = ""; return; }
+      const gaugeTxt = [d.gaugeSts10cm ? d.gaugeSts10cm + "코" : null, d.gaugeRows10cm ? d.gaugeRows10cm + "단" : null].filter(Boolean).join(" × ");
+      const basisTxt = d.gaugeBasisW && d.gaugeBasisH ? `${d.gaugeBasisW}×${d.gaugeBasisH}cm` : "기준 cm 미확인";
+      wrap.innerHTML = `
+        <div class="detail-grid">
+          <div><span>실 이름</span><strong>${esc(d.name || "미확인")}</strong></div>
+          <div><span>1볼 중량</span><strong>${d.weightG ? esc(d.weightG) + "g" : "미확인"}</strong></div>
+          <div><span>1볼 길이</span><strong>${d.lengthM ? esc(d.lengthM) + "m" : "미확인"}</strong></div>
+          <div><span>1볼 가격</span><strong>${d.priceKrw != null ? fmt(d.priceKrw) + "원" : "미확인"}</strong></div>
+          <div><span>게이지</span><strong>${gaugeTxt ? esc(gaugeTxt) + " · " + esc(basisTxt) : "미확인"}</strong></div>
+          <div><span>바늘</span><strong>${d.needleMm ? esc(d.needleMm) : "미확인"}</strong></div>
+        </div>
+        <button type="button" class="btn-primary" id="altOcrAddBtn">이 내용으로 대체실 추가</button>
+        <button type="button" class="chip" id="altOcrToManualBtn" style="margin-top:8px;width:100%;">직접 입력에서 고치기</button>`;
+      wrap.classList.remove("hidden");
+      document.getElementById("altOcrAddBtn").addEventListener("click", () => {
+        if (altList.length >= ALT_MAX) return;
+        if (!d.name) {
+          document.getElementById("altOcrToManualBtn").click();
+          return;
+        }
+        const data = {
+          name: d.name,
+          weightG: d.weightG, lengthM: d.lengthM, priceKrw: d.priceKrw,
+          gaugeSts10cm: d.gaugeSts10cm, gaugeRows10cm: d.gaugeRows10cm,
+          gaugeBasisW: d.gaugeBasisW, gaugeBasisH: d.gaugeBasisH,
+          needleMm: d.needleMm, fiber: d.fiber, fiberGroup: d.fiberGroup,
+          source: null, checkedAt: null, partial: false,
+        };
+        const key = "manual:" + (++altSeq);
+        altList.push({ key, kind: "manual", data });
+        resetAltOcrUi();
+        afterAltAdded(key);
+      });
+      document.getElementById("altOcrToManualBtn").addEventListener("click", () => {
+        document.getElementById("amName").value = d.name || "";
+        document.getElementById("amG").value = d.weightG != null ? d.weightG : "";
+        document.getElementById("amM").value = d.lengthM != null ? d.lengthM : "";
+        document.getElementById("amPrice").value = d.priceKrw != null ? d.priceKrw : "";
+        document.getElementById("amSts").value = d.gaugeSts10cm != null ? d.gaugeSts10cm : "";
+        document.getElementById("amRows").value = d.gaugeRows10cm != null ? d.gaugeRows10cm : "";
+        document.getElementById("amBasisW").value = d.gaugeBasisW != null ? d.gaugeBasisW : "";
+        document.getElementById("amBasisH").value = d.gaugeBasisH != null ? d.gaugeBasisH : "";
+        document.getElementById("amNeedle").value = d.needleMm || "";
+        document.getElementById("amFiber").value = d.fiber || "";
+        document.getElementById("amFiberGroup").value = d.fiberGroup || "";
+        switchAltTab("manual");
+      });
+    }
+    function showAltOcrSuccess(items, runId) {
+      if (runId !== altOcrRunId) return;
+      document.getElementById("altOcrProgressWrap").classList.add("hidden");
+      document.getElementById("altOcrError").classList.add("hidden");
+      const head = document.getElementById("altOcrResultHead");
+      head.textContent = `✔ ${items.length}개 값 인식 완료 — 아래 내용을 확인해 주세요`;
+      head.classList.remove("hidden");
+      const chips = document.getElementById("altOcrChips");
+      chips.innerHTML = "";
+      chips.classList.remove("hidden");
+      items.forEach((it) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "chip applied";
+        b.textContent = "✓ " + it.label;
+        b.addEventListener("click", () => { it.apply(); renderAltOcrDraft(); });
+        chips.appendChild(b);
+      });
+      altOcrDraft = { name: null, weightG: null, lengthM: null, priceKrw: null, gaugeSts10cm: null, gaugeRows10cm: null, gaugeBasisW: null, gaugeBasisH: null, needleMm: null, fiber: null, fiberGroup: null };
+      items.forEach((it) => it.apply());
+      renderAltOcrDraft();
+    }
+    async function handleAltOcrFile(file) {
+      if (!file) return;
+      cancelAltOcr();
+      const runId = ++altOcrRunId;
+      altOcrInFlight = true;
+      altOcrDraft = null;
+      document.getElementById("altOcrIdle").classList.add("hidden");
+      document.getElementById("altOcrState").classList.remove("hidden");
+      if (altOcrObjectUrl) URL.revokeObjectURL(altOcrObjectUrl);
+      altOcrObjectUrl = URL.createObjectURL(file);
+      document.getElementById("altOcrThumb").src = altOcrObjectUrl;
+      document.getElementById("altOcrFilename").textContent = file.name || "캡처 이미지";
+      document.getElementById("altOcrFileMeta").textContent = `${Math.max(1, Math.round(file.size / 1024))}KB · 해상도 확인 중…`;
+      document.getElementById("altOcrChips").innerHTML = "";
+      document.getElementById("altOcrChips").classList.add("hidden");
+      document.getElementById("altOcrError").classList.add("hidden");
+      document.getElementById("altOcrResultHead").classList.add("hidden");
+      document.getElementById("altOcrRaw").classList.add("hidden");
+      document.getElementById("altOcrRawText").textContent = "";
+      const draftEl = document.getElementById("altOcrDraft");
+      draftEl.classList.add("hidden"); draftEl.innerHTML = "";
+      showAltOcrProgress("사진 불러오는 중", 3);
 
-      const krSave = origCalc?.totalCost && krCalc?.totalCost ? origCalc.totalCost - krCalc.totalCost : null;
-      cards.innerHTML += `
-        <article class="cmp">
-          <div class="cmp-top"><span class="tier-tag kr">국내 가성비로</span><span>${strands}가닥</span></div>
-          <div class="price">${krCalc?.totalCost != null ? fmt(krCalc.totalCost) + "원" : "가격 정보 없음"}</div>
-          <div class="unit100">100m당 ${krCalc?.per100m != null ? fmt(krCalc.per100m) + "원" : "정보 없음"}</div>
-          <div class="save">${krSave != null ? `${fmt(krSave)}원 아껴요 (${Math.round((krSave / origCalc.totalCost) * 100)}% 절약)` : "원작실 가격 입력 시 절약액 표시"}</div>
-          ${scoreBadge(krScore)}
-          <div class="pros">${fiberPros("wool_blend", false, krG)}</div>
-          <div class="kpi">필요 볼 수: <strong>${krCalc?.balls != null ? krCalc.balls + "볼" : "정보 없음"}</strong><br>총 무게: <strong>${krCalc?.totalG ? fmt(krCalc.totalG) + "g" : "정보 없음"}</strong></div>
-          <details><summary>계산 근거 보기</summary>필요 ${fmt(Math.round(needLen))}m × ${strands}가닥 ÷ ${krM}m 올림 = ${krCalc?.balls}볼 (남는 양 ${fmt(Math.round(krCalc?.leftoverM ?? 0))}m)</details>
-          ${sourceBlock(null)}
-        </article>`;
+      let w = 0, h = 0;
+      try {
+        const bmp = await createImageBitmap(file);
+        w = bmp.width; h = bmp.height;
+        if (bmp.close) bmp.close();
+      } catch (e) { /* resolution unavailable — keep progress text */ }
+      if (runId !== altOcrRunId) return;
+      document.getElementById("altOcrFileMeta").textContent = `${w ? w + "×" + h + "px · " : ""}${Math.max(1, Math.round(file.size / 1024))}KB`;
 
-      const dSave = origCalc?.totalCost && daisoCalc?.totalCost ? origCalc.totalCost - daisoCalc.totalCost : null;
-      cards.innerHTML += `
-        <article class="cmp highlight">
-          <div class="cmp-top"><span class="tier-tag daiso">다이소로 절약</span><span>${daisoSel.gaugeSts10cm ? daisoSel.gaugeSts10cm + "코" : "게이지 정보 없음"}</span></div>
-          <div class="price">${daisoCalc?.totalCost != null ? fmt(daisoCalc.totalCost) + "원" : "라벨 m 입력 필요"}</div>
-          <div class="unit100">100m당 ${daisoCalc?.per100m != null ? fmt(daisoCalc.per100m) + "원" : "정보 없음"}</div>
-          <div class="save">${dSave != null ? `${fmt(dSave)}원 아껴요 (${Math.round((dSave / origCalc.totalCost) * 100)}% 절약)` : "라벨에 적힌 길이를 넣어주세요"}</div>
-          ${scoreBadge(daisoScore)}
-          <div class="pros">${fiberPros(daisoSel.fiberGroup, true, daisoSel.weightG)}</div>
-          <div class="kpi">필요 볼 수: <strong>${daisoCalc?.balls != null ? daisoCalc.balls + "볼" : "정보 없음"}</strong><br>품번: <strong>${daisoSel.daisoCode ?? "정보 없음"}</strong></div>
-          ${!daisoCalc ? `<div class="warn-box">다이소몰에 1볼 길이(m) 표기가 없어 추정하지 않습니다. 라벨에 적힌 길이를 넣어주세요.</div>` : ""}
-          ${widthWarn ? `<div class="warn-box">${widthWarn}</div>` : ""}
-          ${fiberWarn ? `<div class="warn-box">${fiberWarn}</div>` : ""}
-          ${daisoCalc ? `<details><summary>계산 근거 보기</summary>필요 ${fmt(Math.round(needLen))}m × ${strands}가닥 ÷ ${daisoM}m 올림 = ${daisoCalc.balls}볼 (남는 양 ${fmt(Math.round(daisoCalc.leftoverM))}m)</details>` : ""}
-          ${sourceBlock(daisoSel)}
-        </article>`;
+      if (file.type && !file.type.startsWith("image/")) {
+        altOcrInFlight = false;
+        showAltOcrFailure("이미지 파일(JPG·PNG)이 아니에요. 캡처 이미지를 올려주세요.");
+        return;
+      }
+      try {
+        const worker = await ensureAltOcrWorker(runId);
+        if (runId !== altOcrRunId) return;
+        showAltOcrProgress("글자 읽는 중", 50);
+        const res = await withTimeout(worker.recognize(file), 30000, "ocr_recognize_timeout");
+        if (runId !== altOcrRunId) return;
+        altOcrInFlight = false;
+        const raw = (res && res.data && res.data.text) || "";
+        document.getElementById("altOcrRawText").textContent = raw.slice(0, 1200);
+        document.getElementById("altOcrRaw").classList.remove("hidden");
+        const parsed = parseOcrText(raw);
+        const items = buildAltOcrItems(parsed);
+        if (!items.length) {
+          showAltOcrFailure("사진에서 실 이름·수치를 찾지 못했어요. ‘사용 실·소요량’ 표 부분만 잘라서 다시 올려주세요.");
+          return;
+        }
+        showAltOcrSuccess(items, runId);
+      } catch (err) {
+        if (runId !== altOcrRunId) return;
+        altOcrInFlight = false;
+        const isTimeout = err && (err.message === "ocr_init_timeout" || err.message === "ocr_recognize_timeout");
+        if (isTimeout) {
+          cancelAltOcr();
+          showAltOcrFailure("인식 시간이 너무 오래 걸려 중단했어요. 다시 올리거나 ‘직접 입력’으로 계속해 주세요.");
+        } else if (!window.Tesseract) {
+          showAltOcrFailure("사진 읽기를 시작하지 못했어요(인터넷 연결 확인). ‘직접 입력’으로 계속할 수 있어요.");
+        } else {
+          cancelAltOcr();
+          showAltOcrFailure("글자를 읽는 중 문제가 생겼어요. ‘다시 올리기’를 눌러보거나 ‘직접 입력’을 이용해 주세요.");
+        }
+      }
     }
 
     init();
