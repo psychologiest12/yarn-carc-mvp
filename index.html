@@ -593,11 +593,41 @@
     .ball-details-body .quick-balls { max-width: none; margin: 0; }
     .ball-details-note { margin: 0; font-size: 11.5px; color: var(--muted); line-height: 1.45; }
 
-  </style>
+  
+body:not([data-screen=compare]) :is(#tab-yarn,#mobileBar),body:not([data-screen=tools]) #tab-size,body:not([data-screen=home]) #landing,body:not([data-screen=search]) #finder,header,.tabs{display:none!important}
+#topnav,.pickrow,#filters,#fast{display:flex;align-items:center;gap:10px}
+#topnav{margin-bottom:18px}
+#topnav a,.portal{color:var(--ink);text-decoration:none;padding:10px;font-weight:700}
+#topnav a:first-child{margin-right:auto;font-size:24px;padding-left:0}
+#topnav a[aria-current]{color:#a54126}
+#hero{background:radial-gradient(circle at 95% -80%,#ffc595,transparent 62%),#f9e7d8;text-align:center;padding:36px 14px;border-radius:24px}
+#hero h1{font-size:clamp(23px,5vw,36px);margin:0}
+#hero p{margin:8px 0 20px;color:#755646}
+#hero a,.portal{display:block;background:white;border-radius:15px;text-align:left;padding:17px 20px;box-shadow:0 3px 14px #5420000a;color:#624838;text-decoration:none}
+#hero a{max-width:510px;margin:auto}
+#hero b,.portal b{float:right}
+#landing h2{margin:24px 0 10px;font-size:17px}
+#fast,#filters{flex-wrap:wrap;gap:6px}
+#filters{margin:12px 0}
+#filters [aria-pressed=true],.pickrow button{background:#41352f;color:white}
+.pickrow{width:100%;background:white;padding:12px;border:0;border-bottom:1px solid #eee;text-align:left;color:inherit;font:inherit}
+.pickrow>span:nth-child(2){flex:1;min-width:0;overflow-wrap:anywhere;font-size:14px;font-weight:700}
+.pickrow small{display:block;color:#766960;margin-top:5px;font-weight:400}
+.pickrow .photo-slot{width:54px;height:54px;flex:0 0 54px}
+#finder input{font-size:17px;padding:15px}
+#finder a{display:inline-block;margin:12px 0;color:#75432c}
+</style>
 </head>
 <body>
   <div class="wrap">
-    <header>
+    
+<nav id="topnav"><a href="#home">실타기</a><a href="#search">실 찾기</a><a href="#tools">도구</a><a href="#compare" id="resume" hidden>비교</a></nav>
+<main id="landing"><div id="hero"><h1>이 실 대신, 뭐로 뜨지?</h1><p id="counts"></p><a href="#search">실 이름이나 브랜드 검색 <b>찾기 →</b></a></div>
+<h2>빠른 비교</h2><div id="fast"></div>
+<h2>도구</h2><a class="portal" href="#tools">사이즈 조정 프롬프트 생성 <b>→</b></a>
+<h2>최근 추가된 실</h2><div id="recent"></div></main>
+<main id="finder"><h2>실 찾기</h2><input id="query" type="search" aria-label="실 이름이나 브랜드 검색" placeholder="실 이름이나 브랜드 검색"><div id="filters"></div><a href="#compare" id="manualEntry">도안으로 찾기 · 직접 입력 →</a><div id="matches"></div></main>
+<header>
       <div class="brand-row">
         <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.1"/><path d="M4.9 8.9c3.6 1.4 7.6 4.9 9.7 10.4"/><path d="M8.9 4.6c2.6 2.7 5.8 6.9 7.3 12.4"/><path d="M18.3 7.1c-3.1 1.7-7 5.1-9.1 11.2"/><path d="M4.1 13.6c3.2.2 7.2-.8 10.4-3"/><path d="M19.6 13.1c-2.3 1.1-5.1 2.6-8.3 5.6"/></svg></span>
         <h1>실타기</h1>
@@ -747,7 +777,7 @@
       <h2 class="result-h2" id="resultAnchor">2. 한눈에 절약 비교</h2>
       <div class="empty-state" id="compareEmpty">
         <p>아직 원작실을 고르지 않았어요.<br>위에서 <strong>🔍 실 검색</strong> · <strong>✍ 직접 입력</strong> · <strong>📷 사진으로 채우기</strong> 중 하나를 쓰면<br>원작에 맞는 <strong>기본 추천 대체실 1건</strong>을 골라 나란히 비교해 드려요.</p>
-        <button type="button" class="btn-ghost" id="sampleBtn">예시로 먼저 둘러보기 (Sandnes Sunday 8볼)</button>
+        <details><summary>도움말</summary><button type="button" class="btn-ghost" id="sampleBtn">예시로 먼저 둘러보기 (Sandnes Sunday 8볼)</button></details>
       </div>
       <div id="compareArea" class="hidden">
         <div id="headline" class="headline"></div>
@@ -805,10 +835,10 @@
     <!-- TAB 2: SIZE PROMPT GENERATOR -->
     <div id="tab-size" class="hidden">
       <section class="panel">
-        <h2>도안에 없는 사이즈 계산 질문 만들기</h2>
+        <h2>사이즈 조정 프롬프트 생성</h2><details><summary>도움말</summary>
         <p class="sub" style="margin-bottom:12px;">
           저작권 보호를 위해 <strong>도안 업로드 칸은 두지 않습니다.</strong> 숫자만 채워 본인 ChatGPT·Claude에 붙여넣어 주세요 (개인 제작 참고용, 변형 도안 재배포·판매 금지).
-        </p>
+        </p></details>
         <div class="grid2">
           <div>
             <label for="spItem">작품 이름</label>
@@ -3674,7 +3704,47 @@
       }
     }
 
-    init();
+
+    init().then(()=>{
+      const el=id=>document.getElementById(id),items=yarns.filter(y=>y.name);
+      el('counts').textContent='실 '+yarns.length+'종 · 도안 726건';
+      let filter='',last='',pos=0;
+      const row=(y,quick=false)=>{
+        const tag=quick?'button':'div';
+        return '<'+tag+' class="pickrow" '+(quick?'data-pick="'+esc(y.id)+'"':'')+'>'+photoSlotHtml(y.name,y.fiberGroup,{remote:yarnImageUrl(y)})+'<span>'+esc(y.name)+'<small>'+(!quick&&y.weightG?y.weightG+'g · ':'')+(y.priceKrw?y.priceKrw.toLocaleString()+'원':'가격 미확인')+'</small></span>'+(quick?'':'<button class="chip" data-pick="'+esc(y.id)+'">비교하기</button>')+'</'+tag+'>';
+      };
+      el('recent').innerHTML=items.slice(-5).reverse().map(y=>row(y,true)).join('');
+      el('fast').innerHTML=['선데이','하비울','만다라 케이크','핸드다이드 헤븐','굵은 울'].map(k=>items.find(y=>y.name.includes(k))).filter(Boolean).map(y=>'<button class="chip" data-pick="'+esc(y.id)+'">'+esc(y.name)+'</button>').join('');
+      function list(){
+        const q=softKo(el('query').value.trim());
+        const hits=items.filter(y=>{const t=softKo([y.brand,y.name,y.retailer,y.fiber,y.id].join(' '));return (!q||t.includes(q))&&(!filter||t.includes(softKo(filter)))});
+        el('matches').innerHTML=hits.map(y=>row(y)).join('')||'<p>검색 결과가 없습니다. 다른 이름을 입력하거나 필터를 바꿔 보세요.</p>';
+        el('filters').innerHTML=['','쎄비','바늘이야기','다이소','DROPS'].map(k=>'<button class="chip" aria-pressed="'+(filter===k)+'" data-filter="'+k+'">'+(k||'전체')+'</button>').join('');
+      }
+      el('query').oninput=list;
+      document.addEventListener('click',e=>{
+        const b=e.target.closest('[data-pick],[data-filter]');
+        if(!b)return;
+        if(b.hasAttribute('data-filter')){filter=b.dataset.filter;list();return}
+        const y=items.find(y=>y.id===b.dataset.pick);
+        if(y){location.hash='compare';applyOrigYarn(y)}
+      });
+      history.scrollRestoration='manual';
+      function route(){
+        const r=['search','compare','tools'].includes(location.hash.slice(1))?location.hash.slice(1):'home';
+        if(last==='search')pos=scrollY;
+        document.body.dataset.screen=r;
+        el('tab-size').classList.toggle('hidden',r!=='tools');
+        el('tab-yarn').classList.toggle('hidden',r!=='compare');
+        el('resume').hidden=!hasSelection;
+        document.querySelectorAll('#topnav a').forEach(a=>a.hash==='#'+r?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+        if(r==='search'){if(!last||!el('filters').children.length)list();el('query').focus({preventScroll:true})}
+        if(r==='compare')render();
+        scrollTo(0,r==='search'?pos:0);last=r;
+      }
+      addEventListener('hashchange',route);route();
+    }).catch(e=>{console.error(e);document.getElementById('counts').textContent='목록을 불러오지 못했습니다. 새로고침해 주세요.'});
+
   </script>
 </body>
 </html>
