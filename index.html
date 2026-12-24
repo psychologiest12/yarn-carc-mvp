@@ -545,7 +545,7 @@
     .s-remove { flex: 0 0 auto; min-width: 44px; min-height: 44px; border: none; background: transparent; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0; margin: -4px -4px 0 0; }
     .s-remove span { width: 28px; height: 28px; border-radius: 50%; background: #ebe3d7; color: var(--ink); font-size: 16px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; line-height: 1; }
     .s-spec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
-    .s-spec-cell { background: #faf7f3; border-radius: 10px; padding: 8px 10px; min-width: 0; }
+    .s-spec-cell { margin-bottom: 8px; background: #faf7f3; border-radius: 10px; padding: 8px 10px; min-width: 0; }
     .s-orig .s-spec-cell { background: #fff; border: 1px solid #f3dace; }
     .s-spec-cell span { display: block; font-size: 11px; font-weight: 700; color: var(--muted); line-height: 1.25; }
     .s-spec-cell strong { display: block; font-size: 14.5px; font-weight: 800; line-height: 1.3; overflow-wrap: anywhere; margin-top: 1px; }
@@ -794,7 +794,7 @@
             <li><strong>스와치 먼저!</strong> 소재가 달라 완성 느낌(드레이프·신축·세탁 후 변화)은 다를 수 있어요.</li>
             <li>배색 도안은 전체 합산이 아니라 색상별로 따로 올림해 주세요.</li>
           </ul>
-          <p class="score-note" style="margin:0;"><strong>데이터 기준</strong>: 제조사·판매처 공개 라벨 기준이며 정보가 없는 값은 추정하지 않아요. 가격은 일치도 점수에 포함하지 않고, 1볼 판매가를 표시하고 100g 미만만 100g 환산가를 함께 보여드려요.</p>
+          <p class="score-note" style="margin:0;"><strong>데이터 기준</strong>: 제조사·판매처 공개 라벨 기준이며 정보가 없는 값은 추정하지 않아요. 가격은 일치도 점수에 포함하지 않고, 1볼 판매가를 표시하고 100g이 아닌 경우에만 100g 환산가를 함께 보여드려요.</p>
         </div>
       </details>
     </div>
@@ -1137,7 +1137,7 @@
       const op = orig && orig.priceKrw != null && orig.priceKrw >= 0 ? orig.priceKrw : null;
       const ap = alt && alt.priceKrw != null && alt.priceKrw >= 0 ? alt.priceKrw : null;
       if (op == null || ap == null) return false;
-      if (orig.weightG > 0 && alt.weightG > 0 && Math.max(orig.weightG, alt.weightG) <= 100) return true;
+      if (orig.weightG > 0 && alt.weightG > 0) return true;
       return false;
     }
     function singleItemBasisLabel(orig, alt) {
@@ -2649,13 +2649,13 @@
     }
 
     function weightPrice(price, grams) {
-      if (price == null || !(grams > 0) || grams > 100) return null;
+      if (price == null || !(grams > 0)) return null;
       return grams === 100 ? price : Math.round(price * 100 / grams);
     }
     function matrixPrices(price, grams) {
       const cell = (label, value) => `<div class="m-cell r-per100"><span class="m-cell-label">${label}</span><span class="m-cell-val">${fmt(value)}원</span></div>`;
       if (price == null) return "";
-      return cell(grams > 0 ? `1볼 (${Number(grams)}g)` : "1볼 가격", price) + (grams > 0 && grams < 100 ? cell("100g 환산", weightPrice(price, grams)) : "");
+      return cell(grams > 0 ? `1볼 (${Number(grams)}g)` : "1볼 가격", price) + (grams > 0 && grams !== 100 ? cell("100g 환산", weightPrice(price, grams)) : "");
     }
 
     function origColumnHtml(ctx) {
@@ -2767,7 +2767,7 @@
       </button>`;
     }
 
-    // ---- v6: 가격 비교 단위(100g 미만만 환산 명시 → 가격 미확인) & 매칭률 근거 ----
+    // ---- v6: 가격 비교 단위(100g이 아닌 경우에만 환산 명시 → 가격 미확인) & 매칭률 근거 ----
     function higherPrice(pc, original) {
       return (original != null && pc.altPrice > original) ||
         (pc.origPer != null && pc.altPer > pc.origPer);
@@ -2801,13 +2801,23 @@
       if (!altHasLen) return used ? `1볼 길이 정보 부족 · ${used} 기준` : "1볼 길이 정보 부족";
       return "";
     }
+    function ballSummary(a) {
+      const parts = [a.weightG > 0 && a.weightG + "g", a.lengthM > 0 && a.lengthM + "m"].filter(Boolean);
+      return parts.length ? `<div class="s-sub">1볼 ${esc(parts.join(" / "))}</div>` : "";
+    }
+    function summarySpecs(a, g, fiber) {
+      const {priceKrw:price, weightG:w, needleMm:n} = a;
+      const cell = (slot,label,value,sub) => !value || ["정보 없음","미확인"].includes(value) ? "" :
+        `<div class="s-spec-cell" style="grid-area:${slot}"><span>${label}</span><strong>${esc(value)}</strong>${sub ? `<small>${esc(sub)}</small>` : ""}</div>`;
+      return `<div class="s-spec-grid" style="grid-template-areas:'price unit' 'gauge needle' 'fiber fiber';row-gap:0">
+        ${cell("price",w===100?"1볼 가격 (100g)":"1볼 가격",price!=null && fmt(price)+"원")}
+        ${cell("unit","100g 환산",price!=null && w>0 && w!==100 && fmt(weightPrice(price,w))+"원")}
+        ${cell("gauge","게이지",g.main,g.sub)}
+        ${cell("needle","바늘",n && (/mm/i.test(n)?String(n):n+"mm"))}
+        ${cell("fiber","소재",fiber)}
+      </div>`;
+    }
     function stackOrigCardHtml(ctx) {
-      const w = ctx.origG > 0 ? ctx.origG : null;
-      const m = ctx.origM > 0 ? ctx.origM : null;
-      const oneBall = `${w ? w + "g" : "정보 없음"} / ${m ? m + "m" : "정보 없음"}`;
-      const priceTxt = ctx.origPrice != null ? `${fmt(ctx.origPrice)}원` : "정보 없음";
-      const unitVal = ctx.origG > 0 && ctx.origG < 100 && ctx.origPrice != null ? fmt(weightPrice(ctx.origPrice, ctx.origG)) + "원" : "정보 없음";
-      const unitLabel = "100g 환산";
       const origGaugeObj = ctx.origGauge
         ? { gaugeSts10cm: ctx.origGauge, gaugeRows10cm: ctx.origRowsRaw, gaugeBasisW: ctx.basisKnown ? ctx.basis.w : null, gaugeBasisH: ctx.basisKnown ? ctx.basis.h : null, basisAssumed: ctx.basisIs10 && ctx.basisAssumed }
         : null;
@@ -2818,15 +2828,10 @@
           <div class="s-tit">
             <div class="s-tags"><span class="tier-tag orig-tag">원작실</span></div>
             <div class="s-name">${esc(ctx.origName)}</div>
-            <div class="s-sub">1볼 ${esc(oneBall)}</div>
+            ${ballSummary(ctx.origSpec)}
           </div>
         </div>
-        <div class="s-spec-grid">
-          <div class="s-spec-cell"><span>1볼 가격</span><strong>${esc(priceTxt)}</strong></div>
-          <div class="s-spec-cell"><span>${esc(unitLabel)}</span><strong>${esc(unitVal)}</strong></div>
-          <div class="s-spec-cell"><span>게이지</span><strong>${esc(g.main)}</strong>${g.sub ? `<small>${esc(g.sub)}</small>` : ""}</div>
-          <div class="s-spec-cell"><span>소재</span><strong>${esc(ctx.origFiber)}</strong></div>
-        </div>
+        ${summarySpecs(ctx.origSpec,g,ctx.origFiber)}
         ${ctx.hasBalls ? `<div class="s-calc-line">도안 ${ctx.origBallsEff != null ? ctx.origBallsEff + "볼" : "볼 수 정보 없음"} 기준 · 원작 총액 <strong>${ctx.origCost != null ? fmt(ctx.origCost) + "원" : "정보 없음"}</strong>${ctx.hasPatternTotalM && ctx.baseLen != null ? ` (도안 기준 ${fmt(Math.round(ctx.baseLen))}m)` : ""}</div>` : ""}
         <div class="s-actions">
           <button type="button" class="s-btn" data-act="orig-edit">✍ 수정·직접 입력</button>
@@ -2847,18 +2852,6 @@
         : (v.score
           ? `<span class="s-match-badge ${v.score.cls}">매칭 ${v.score.score}점</span>`
           : `<span class="s-match-badge muted">매칭 정보 없음</span>`);
-      // 맨 위에는 매칭 배지와 가격 차이(1볼 원화 가격 포함)를 먼저 보여준다.
-      let topPrice;
-      if (pc.mode === "unknown") {
-        topPrice = { cls: "unknown", text: "가격 미확인" };
-      } else {
-        const base = `1볼 ${fmt(pc.altPrice)}원`;
-        if (a.kind === "rec" && higherPrice(pc, ctx.origPrice)) topPrice = { cls: "unknown", text: base };
-        else if (pc.chip) topPrice = { cls: pc.chip.cls, text: `${base} · ${pc.unit} ${pc.chip.text}` };
-        else topPrice = { cls: "unknown", text: base };
-      }
-      const unitLabel = "100g 환산";
-      const unitVal = a.weightG > 0 && a.weightG < 100 && pc.altPrice != null ? fmt(weightPrice(pc.altPrice, a.weightG)) + "원" : "정보 없음";
       const url = v.url;
       const linkHtml = url
         ? `<a class="s-btn s-btn-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">판매처 바로가기 ↗</a>`
@@ -2882,7 +2875,6 @@
       return `<article class="s-card s-alt" data-key="${esc(a.key)}" aria-label="${esc(a.name)} 비교 카드">
         <div class="s-topbar">
           ${matchBadge}
-          <span class="s-price-chip ${topPrice.cls}">${esc(topPrice.text)}</span>
           <button type="button" class="s-remove" data-act="remove" data-key="${esc(a.key)}" aria-label="${esc(a.name)} 비교에서 빼기"><span aria-hidden="true">×</span></button>
         </div>
         <div class="s-top">
@@ -2894,16 +2886,11 @@
               ${recWarn ? `<span class="badge-note">⚠ 참고 추천</span>` : ""}
             </div>
             <div class="s-name">${esc(a.name)}</div>
-            <div class="s-sub">${a.brand ? esc(a.brand) : ""}</div>
+            ${ballSummary(a)}
           </div>
         </div>
         ${v.reason ? `<div class="s-reason"><b>추천 이유</b>${esc(v.reason)}</div>` : ""}
-        <div class="s-spec-grid">
-          <div class="s-spec-cell"><span>게이지</span><strong>${esc(g.main === "미확인" ? "정보 없음" : g.main)}</strong>${g.sub ? `<small>${esc(g.sub)}</small>` : ""}</div>
-          <div class="s-spec-cell"><span>바늘</span><strong>${esc(needle)}</strong></div>
-          <div class="s-spec-cell"><span>소재</span><strong>${esc(fiber)}</strong></div>
-          <div class="s-spec-cell"><span>${esc(unitLabel)}</span><strong>${esc(unitVal)}</strong></div>
-        </div>
+        ${summarySpecs(a,g,fiber)}
         ${calcHtml}
         <div class="s-actions">
           <button type="button" class="s-btn" data-act="detail" data-key="${esc(a.key)}" aria-haspopup="dialog" aria-expanded="${detailAltKey === a.key}">자세히 보기</button>
@@ -2975,7 +2962,7 @@
       const missingBadge = ((v.comp.partial || v.comp.missing.length) ? ` <span class="badge-note m-part">미확인</span>` : "") + recBadge;
       const inverseHtml = c
         ? `<div class="detail-inverse"><strong>${esc(needInverseText(ctx, c.balls))}</strong><span>원작 소요량 ${ctx.hasPatternTotalM ? "(도안 기준)" : `${ctx.origBalls}볼 × ${ctx.origM}m`}에 여유 ${Math.round(bufferRate * 100)}%를 더한 총 ${fmt(Math.round(ctx.needLen))}m를 이 실 ${a.lengthM}m로 나눈 올림 값이에요.</span></div>`
-        : `<div class="detail-inverse"><strong>${ctx.hasBalls ? "필요 볼 수를 계산할 수 없어요" : "필요 볼 수 정보 없음"}</strong><span>${ctx.hasBalls ? "1볼 길이(m) 정보가 없어 필요 볼 수를 계산하지 않았어요." : "도안 볼 수 정보가 없어 필요 볼 수·총액은 계산하지 않았어요. 매칭률과 100m·100g 기준 가격은 그대로 볼 수 있어요."}</span></div>`;
+        : `<div class="detail-inverse"><strong>${ctx.hasBalls ? "필요 볼 수를 계산할 수 없어요" : "필요 볼 수 정보 없음"}</strong><span>${ctx.hasBalls ? "1볼 길이(m) 정보가 없어 필요 볼 수를 계산하지 않았어요." : "도안 볼 수 정보가 없어 필요 볼 수·총액은 계산하지 않았어요. 매칭률과 중량 기준 가격은 그대로 볼 수 있어요."}</span></div>`;
 
       const cautions = [];
       cautions.push(`합사 ${strands}가닥 기준으로 계산했어요.${strands > 1 ? " 각 가닥이 전체 길이를 사용해요." : ""}`);
@@ -3054,6 +3041,7 @@
           <div><span>필요 볼 수</span><strong>${ballsTxt}</strong></div>
           <div><span>총 금액</span><strong>${amountTxt}</strong></div>
           <div><span>${esc(per100Label)}</span><strong>${per100Txt}</strong></div>
+          ${a.priceKrw != null && a.weightG > 0 && a.weightG !== 100 ? `<div><span>100g 환산</span><strong>${fmt(weightPrice(a.priceKrw,a.weightG))}원</strong></div>` : ""}
         </div>
         ${inverseHtml}
         <h4 class="detail-h">합사 · 특이사항 주의</h4>
