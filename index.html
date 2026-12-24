@@ -831,15 +831,20 @@ label,.direct-form label{color:var(--muted)}
 .headline,.m-status,.m-reason,.s-reason,.alt-find-note,.direct-lead{height:auto;max-height:none;overflow:visible;display:block}
 .m-status:empty,.m-reason:empty,.s-reason:empty,.alt-find-note:empty,.direct-lead:empty,.pickrow small:empty{display:none}
 .m-cell.r-fiber .m-cell-val{font-size:13px}
+
+.callout-note:not(.hidden){background:var(--wash);color:var(--c-body);font-size:13px;line-height:1.5;border:1px solid var(--line);padding:12px 14px;border-radius:12px;height:auto}
+.callout-note:empty{display:none}
+.m-reason.callout-note,.s-reason.callout-note{display:flex;justify-content:center;align-items:center;gap:6px;text-align:center;flex-wrap:wrap;max-height:none;min-height:0}
+@media(max-width:360px){#topnav a:not(:first-child){font-size:13px}#topnav a:first-child{font-size:19px}}
 </style>
 </head>
 <body>
   <div class="wrap">
     
-<nav id="topnav"><a href="#home">실타기</a><a href="#search">실 찾기</a><a href="#tools">도구</a><a href="#compare" id="resume">비교</a></nav>
+<nav id="topnav"><a href="#home">실타기</a><a href="#search">실 찾기</a><a href="#tools">뜨개 도우미</a><a href="#compare" id="resume">비교</a></nav>
 <main id="landing"><div id="hero"><h1>대체실을 찾아보세요</h1><p id="counts"></p><div class="modes"><button class="chip" data-mode="y">실 이름으로 찾기</button><button class="chip" data-mode="p">도안으로 찾기</button></div><a href="#search" id="launch"></a><button id="directHome"></button></div>
 <h2>빠른 비교</h2><div id="fast"></div>
-<h2>도구</h2><a class="portal" href="#tools"><b>→</b>사이즈 조정 프롬프트 생성<small>치수와 게이지로 사이즈 변경을 질문하세요.</small></a>
+<h2>뜨개 도우미</h2><a class="portal" href="#tools"><b>→</b>사이즈 조정 프롬프트 생성<small>치수와 게이지로 사이즈 변경을 질문하세요.</small></a>
 <h2>최근 추가된 실</h2><div id="recent"></div></main>
 <main id="finder"><h2>실 찾기</h2><div class="modes"><button class="chip" data-mode="y">실 이름으로 찾기</button><button class="chip" data-mode="p">도안으로 찾기</button></div><input id="query" type="search" aria-label="실 이름이나 브랜드 검색" placeholder="실 이름이나 브랜드 검색"><button id="manualEntry"></button><button type="button" id="manualEntryRequest">찾는 실/도안이 없으신가요? 등록 요청 →</button><div id="filters"></div><div id="patternForm" hidden></div><div id="matches"></div></main>
 <header>
@@ -887,7 +892,7 @@ label,.direct-form label{color:var(--muted)}
           <button type="button" class="btn-direct btn-find-small" id="directInputBtn" aria-expanded="false" aria-controls="origDetails">✍ 직접 입력</button>
           <button type="button" class="btn-capture btn-find-small" id="ocrPickBtn" aria-expanded="false" aria-controls="origDetails">📷 사진으로 채우기</button>
         </div>
-        <p class="alt-find-note">찾는 실·도안이 없거나 소요량 캡처가 있으면 위 버튼을 눌러 입력창을 열어 주세요.</p>
+        <p class="alt-find-note callout-note">찾는 실·도안이 없거나 소요량 캡처가 있으면 위 버튼을 눌러 입력창을 열어 주세요.</p>
         <div class="request-row">
           <button type="button" class="request-link" id="requestOpenBtn">찾는 실/도안이 없으신가요? <b>등록 요청 →</b></button>
         </div>
@@ -998,7 +1003,7 @@ label,.direct-form label{color:var(--muted)}
         <details><summary>도움말</summary><button type="button" class="btn-ghost" id="sampleBtn">예시로 먼저 둘러보기 (Sandnes Sunday 8볼)</button></details>
       </div>
       <div id="compareArea" class="hidden">
-        <div id="headline" class="headline"></div>
+        <div id="headline" class="headline callout-note"></div>
         <div class="matrix-wrap">
           <div class="matrix-scroll" id="matrixScroll" role="region" aria-label="원작실과 대체실 비교표 — 옆으로 넘겨 보세요">
             <div class="matrix-track" id="matrixTrack"></div>
@@ -1028,7 +1033,7 @@ label,.direct-form label{color:var(--muted)}
               <input id="quickLen" type="number" inputmode="numeric" min="1" placeholder="원작 1볼 길이 m (아는 경우)" aria-label="원작실 1볼 길이 m" />
               <button type="button" class="btn-ghost" id="quickLenBtn">적용</button>
             </div>
-            <p class="ball-details-note">도안에 적힌 볼 수를 알고 있을 때만 넣어 주세요. 비워 두어도 스펙 일치도과 가격 비교는 그대로 보여요.</p>
+            <p class="ball-details-note callout-note">도안에 적힌 볼 수를 알고 있을 때만 넣어 주세요. 비워 두어도 스펙 일치도과 가격 비교는 그대로 보여요.</p>
           </div>
         </details>
       </div>
@@ -1037,7 +1042,7 @@ label,.direct-form label{color:var(--muted)}
         <summary>자세히 보기 · 유의사항 · 점수 기준 · 데이터 안내</summary>
         <div class="ball-details-body">
           <div id="matrixNotices"></div>
-          <p class="photo-note">실 사진은 판매처 저작권 보호를 위해 현재 기본 아이콘으로 표시해요. 직접 올린 캡처 사진은 바로 보입니다.</p>
+          <p class="photo-note callout-note">실 사진은 판매처 저작권 보호를 위해 현재 기본 아이콘으로 표시해요. 직접 올린 캡처 사진은 바로 보입니다.</p>
           <p>판매 가격을 확인하지 못한 실은 가격 차이를 계산하지 않아요. 한 항목만 비교할 수 있으면 점수 대신 비교한 항목을 표시해요.</p>
           <p class="score-note" style="margin:0 0 10px;"><strong>일치도 점수(실과의 일치도)</strong>: 원작실과 게이지·두께·소재·바늘을 비교했어요. 100점 만점이며 가격은 점수에 포함하지 않아요.</p>
           <ul class="checklist" style="margin:0 0 10px;">
@@ -1053,7 +1058,7 @@ label,.direct-form label{color:var(--muted)}
     <!-- TAB 2: SIZE PROMPT GENERATOR -->
     <div id="tab-size" class="hidden">
       <section class="panel">
-        <h2>사이즈 조정 프롬프트 생성</h2><details><summary>도움말</summary>
+        <h2>뜨개 도우미</h2><h3>사이즈 조정 프롬프트 생성</h3><details><summary>도움말</summary>
         <p class="sub" style="margin-bottom:12px;">
           저작권 보호를 위해 <strong>도안 업로드 칸은 두지 않습니다.</strong> 숫자만 채워 본인 ChatGPT·Claude에 붙여넣어 주세요 (개인 제작 참고용, 변형 도안 재배포·판매 금지).
         </p></details>
@@ -1244,7 +1249,7 @@ label,.direct-form label{color:var(--muted)}
         <button type="button" class="modal-close" id="directModalClose" aria-label="닫기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
       </div>
       <div class="modal-body">
-        <p class="direct-lead">찾는 실·도안의 스펙을 아는 만큼만 적어 주세요. <strong>입력 완료</strong>를 누르면 바로 대체실을 비교하고, 같은 내용을 <strong>실·도안 등록 요청</strong>으로도 보내요.</p>
+        <p class="direct-lead callout-note">찾는 실·도안의 스펙을 아는 만큼만 적어 주세요. <strong>입력 완료</strong>를 누르면 바로 대체실을 비교하고, 같은 내용을 <strong>실·도안 등록 요청</strong>으로도 보내요.</p>
         <div class="di-kind" role="group" aria-label="등록 요청 구분">
           <button type="button" class="active" data-dikind="실" aria-pressed="true">🧶 실</button>
           <button type="button" data-dikind="도안" aria-pressed="false">📐 도안</button>
@@ -3285,7 +3290,7 @@ label,.direct-form label{color:var(--muted)}
       const showPart = !!(v.comp.partial || v.comp.missing.length);
       const recWarn = a.kind === "rec" && (a.recTentative || a.recFallback);
       const statusTxt = sel ? "✓ 선택됨" : (recWarn ? "⚠ 참고 추천" : "");
-      const reasonHtml = v.reason ? `<div class="m-reason" title="${esc(v.reason)}">${esc(v.reason)}</div>` : "";
+      const reasonHtml = v.reason ? `<div class="m-reason callout-note" title="${esc(v.reason)}">${esc(v.reason)}</div>` : "";
       const linkHtml = v.url
         ? `<a class="m-btn-link" href="${esc(v.url)}" target="_blank" rel="noopener noreferrer">판매처 바로가기 ↗</a>`
         : `<span class="m-btn-link disabled" aria-disabled="true">링크 미확인</span>`;
@@ -3446,7 +3451,7 @@ label,.direct-form label{color:var(--muted)}
             ${ballSummary(a)}
           </div>
         </div>
-        ${v.reason ? `<div class="s-reason"><b>추천 이유</b>${esc(v.reason)}</div>` : ""}
+        ${v.reason ? `<div class="s-reason callout-note"><b>추천 이유</b>${esc(v.reason)}</div>` : ""}
         ${summarySpecs(a,g,fiber)}
         ${calcHtml}
         <div class="s-actions">
@@ -3622,7 +3627,7 @@ label,.direct-form label{color:var(--muted)}
           </div>
           <button type="button" class="detail-close" data-act="detail-close" aria-label="상세 닫기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
         </div>
-        ${v.reason ? `<div class="s-reason"><b>추천 이유</b>${esc(v.reason)}</div>` : ""}
+        ${v.reason ? `<div class="s-reason callout-note"><b>추천 이유</b>${esc(v.reason)}</div>` : ""}
         <div class="detail-grid">
           <div><span>바늘</span><strong>${needle ? esc(needle) : "미확인"}</strong></div>
           <div><span>1볼 길이</span><strong>${a.lengthM ? esc(a.lengthM) + "m" : "미확인"}</strong></div>
