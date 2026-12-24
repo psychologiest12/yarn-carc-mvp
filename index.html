@@ -568,7 +568,7 @@
     .s-spec-line { display: flex; gap: 8px; font-size: 12.5px; line-height: 1.4; }
     .s-spec-line b { flex: 0 0 46px; font-size: 11.5px; font-weight: 700; color: var(--muted); }
     .s-spec-line span { min-width: 0; font-weight: 700; overflow-wrap: anywhere; }
-    .s-actions { display: flex; gap: 8px; margin-top: 10px; }
+    .s-orig .s-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); } .s-actions { display: flex; gap: 8px; margin-top: 10px; }
     .s-btn { flex: 1 1 0; min-height: 44px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--ink); font-size: 13px; font-weight: 800; cursor: pointer; padding: 6px 8px; display: inline-flex; align-items: center; justify-content: center; text-align: center; line-height: 1.25; font-family: inherit; text-decoration: none; min-width: 0; }
     .s-btn-link { border-color: var(--accent); background: var(--accent); color: #fff; }
     .s-btn-link.disabled { background: #f1ece4; border-color: var(--line); color: var(--muted); }
@@ -2684,6 +2684,7 @@
           <div class="m-cell r-gauge"><span class="m-cell-label">게이지</span><span class="m-cell-val">${esc(gMain)}</span><span class="m-cell-sub">${esc(gSub)}</span></div>
           <div class="m-cell r-fiber"><span class="m-cell-label">소재 · 혼용률</span><span class="m-cell-val">${esc(ctx.origFiber)}</span></div>
           <div class="m-actions">
+            ${originalActions(ctx)}
             <button type="button" class="m-btn" data-act="orig-edit">원작 정보 수정</button>
           </div>
         </div>`;
@@ -2834,6 +2835,7 @@
         ${summarySpecs(ctx.origSpec,g,ctx.origFiber)}
         ${ctx.hasBalls ? `<div class="s-calc-line">도안 ${ctx.origBallsEff != null ? ctx.origBallsEff + "볼" : "볼 수 정보 없음"} 기준 · 원작 총액 <strong>${ctx.origCost != null ? fmt(ctx.origCost) + "원" : "정보 없음"}</strong>${ctx.hasPatternTotalM && ctx.baseLen != null ? ` (도안 기준 ${fmt(Math.round(ctx.baseLen))}m)` : ""}</div>` : ""}
         <div class="s-actions">
+          ${originalActions(ctx,true)}
           <button type="button" class="s-btn" data-act="orig-edit">✍ 수정·직접 입력</button>
           <button type="button" class="s-btn" data-act="orig-other">🔍 다른 실</button>
         </div>
@@ -2936,9 +2938,44 @@
       scroll.scrollLeft = prevScroll;
     }
 
+    function originalLink(ctx, mobile=false) {
+      const url = safeExternalUrl(ctx.origYarn);
+      if (!url) return "";
+      const seller = /^(banul|sevy|daisomall|ancalls)\.co\.kr$|^ancalls\.com$/.test(hostOf(url));
+      return `<a class="${mobile?"s-btn s-btn-link":"m-btn-link"}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${seller?"판매처":"출처"} 바로가기 ↗</a>`;
+    }
+    function originalActions(ctx, mobile=false) {
+      return `<button type="button" class="${mobile?"s-btn":"m-btn"}" data-act="detail" data-key="original" aria-haspopup="dialog" aria-expanded="${detailAltKey==="original"}">자세히 보기</button>${originalLink(ctx,mobile)}`;
+    }
+    function originalDetails(ctx) {
+      const a=ctx.origSpec, g=gaugeParts(a);
+      const row=(label,value)=>`<div><span>${label}</span><strong>${esc(value || "정보 없음")}</strong></div>`;
+      const money=v=>v==null?"":fmt(v)+"원";
+      return `<div class="detail-head"><div class="detail-title" id="detailModalTitle">원작실 · ${esc(ctx.origName)}</div>
+        <button type="button" class="detail-close" data-act="detail-close" aria-label="상세 닫기">×</button></div>
+        <div class="detail-grid">
+          ${row("1볼 중량",a.weightG && a.weightG+"g")}${row("1볼 길이",a.lengthM && a.lengthM+"m")}
+          ${row("1볼 가격",money(a.priceKrw))}
+          ${a.weightG>0 && a.weightG!==100 ? row("100g 환산",money(weightPrice(a.priceKrw,a.weightG))):""}
+          ${row("게이지",[g.main,g.sub].filter(Boolean).join(" · "))}
+          ${row("바늘",a.needleMm && String(a.needleMm).replace(/(mm)?$/i,"mm"))}
+          ${row("소재",ctx.origFiber)}${row("도안 볼 수",ctx.origBallsEff && ctx.origBallsEff+"볼")}${row("총 금액",money(ctx.origCost))}
+        </div>
+        <h4 class="detail-h">출처 · 확인일</h4>
+        <div class="detail-src">${esc([sourceLabelOf(a),checkedDateOf(a),a.priceNote].filter(Boolean).join(" · ") || "정보 없음")}</div>
+        <div class="detail-link-row">${originalLink(ctx)}</div>`;
+    }
+
     function renderAltDetail(views, ctx) {
       const modal = document.getElementById("detailModal");
       const panel = document.getElementById("detailModalBody");
+      if (detailAltKey === "original") {
+        panel.innerHTML = originalDetails(ctx);
+        modal.classList.remove("hidden");
+        document.body.style.overflow = "hidden";
+        detailModalOpen = true;
+        return;
+      }
       const v = views.find((x) => x.a.key === detailAltKey);
       if (!v) {
         detailAltKey = null;
