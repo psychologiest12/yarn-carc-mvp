@@ -759,13 +759,63 @@ label { font-size: var(--fs-badge); font-weight: var(--fw-badge); color: var(--c
 .btn-ghost, .tab-btn, .chip, .ftab { min-height: var(--btn-secondary-h); }
 .btn-primary, .btn-ghost, .btn-direct, .btn-capture, .btn-add-alt, .request-link, #finder #manualEntryRequest { border-radius: var(--btn-radius); }
 .btn-primary { font-size: var(--fs-body); font-weight: 700; }
+:root{
+ --bg:#fff;--ink:#182738;--c-body:#344456;--c-caption:#59697b;--line:#dce3eb;--accent:#5140bb;--accent-soft:#efedff;
+ --fs-h1:clamp(28px,8.5vw,34px);--fs-h2:19px;--fs-h3:17px;--fs-body:15px;--fs-caption:13px;--fs-badge:12px;
+ --page:26px;--edge:16px;--section-gap:28px;--h2-gap:12px;--card-pad:16px;--row:12px;--wash:#f5f7fa
+}
+@media(min-width:768px){:root{--fs-h1:46px;--fs-h2:24px;--fs-h3:19px;--fs-body:16px;--fs-caption:14px;--page:34px;--edge:32px;--section-gap:48px;--h2-gap:20px;--card-pad:24px;--row:16px}}
+body{font-size:var(--fs-body);letter-spacing:-.015em;font-variant-numeric:tabular-nums}
+.wrap{max-width:1024px;padding:0 var(--edge) 32px}
+#topnav{min-height:64px;margin:0;gap:clamp(8px,3vw,32px)}
+#topnav a{padding:12px 0;font-size:14px;color:var(--muted);font-weight:600}
+#topnav a:first-child{font-weight:900;letter-spacing:-.06em;color:var(--ink)}
+#topnav a:first-child:before{content:"";display:inline-block;width:20px;height:20px;border-radius:50%;background:repeating-linear-gradient(135deg,var(--accent) 0 4px,white 4px 6px);margin-right:7px}
+#topnav a[aria-current]{color:var(--accent)}
+#hero{padding:28px 12px 10px;background:radial-gradient(ellipse at top right,#dedcff,transparent 60%),linear-gradient(125deg,#e9f5ff,#f5f3ff);border-radius:20px}
+#hero h1,#finder h2,#tab-size h2,#searchPanel h2,.modal-head h3,.s-name,.m-name{color:var(--ink);letter-spacing:-.04em;word-break:keep-all}
+#hero p{color:var(--muted);margin:8px 0 16px;font-size:var(--fs-caption)}
+.modes{display:flex;justify-content:center;gap:0;margin:0 auto 10px;max-width:500px}
+#hero .modes .chip,#finder .modes .chip{border:none;background:transparent;color:var(--muted);margin:0;padding:6px 8px;min-height:42px;border-radius:0;font-size:14px;border-bottom:2px solid transparent}
+#hero .modes [aria-pressed=true],#finder .modes [aria-pressed=true]{color:var(--accent);border-bottom-color:currentColor;font-weight:800}
+#hero #launch,#finder #query{display:flex;justify-content:space-between;background:white;color:var(--muted);border:1px solid #bab9df;border-radius:14px;box-shadow:0 4px 12px #2920570a;font-size:16px;padding:15px 18px;min-height:54px;align-items:center}
+#hero #launch:after{content:"";width:21px;height:21px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235140bb' stroke-width='2'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='M15 15l7 7'/%3E%3C/svg%3E")}
+#hero #directHome,#finder #manualEntry{color:var(--muted);font-size:13px;min-height:44px;cursor:pointer}
+#fast,#filters{gap:8px}
+#fast .chip,#filters .chip,.btn-ghost,.btn-direct,.btn-capture,.s-btn,.m-btn{background:var(--wash);color:var(--c-body);border:1px solid var(--line);font-size:14px;font-weight:600;min-height:44px;margin:0}
+#filters .chip[aria-pressed=true],.pickrow button,.btn-primary,.btn-add-alt{background:var(--accent);color:white;border-color:var(--accent)}
+.portal,#finder #manualEntryRequest{background:var(--accent-soft);color:var(--accent);padding:16px;border:0;border-radius:14px;box-shadow:none;font-weight:700}
+.pickrow{gap:14px;padding:var(--row) 0;border-bottom:1px solid var(--line);color:var(--ink);cursor:pointer}
+.pickrow small{margin-top:4px;color:var(--muted)}
+.pickrow .photo-slot{background:var(--wash);border:0}
+.panel,.s-card,.matrix-track>.mcol,.modal-sheet,.direct-sheet{box-shadow:none;background:white;border-color:var(--line);border-radius:16px}
+#finder h2,#tab-size h2,#searchPanel h2{font-size:var(--page);margin:12px 0 20px}
+#finder,#tab-size{max-width:740px;margin:auto}
+#tab-size .panel,#searchPanel{padding:0;border:0}
+#tab-size details{margin-bottom:20px}
+#tab-size .grid2,.direct-form{gap:16px}
+label,.direct-form label{font-size:13px;color:var(--c-body);margin-bottom:6px}
+input:not([type=checkbox]):not([type=radio]),select,textarea{border:1px solid var(--line);border-radius:10px;background:var(--wash);color:var(--ink);min-height:46px;font-size:16px}
+:focus-visible{outline:3px solid #8276df;outline-offset:2px}
+.m-cell .m-cell-label,.s-spec-cell span,.direct-lead,.m-cell .m-cell-sub{color:var(--muted);font-size:var(--fs-caption)}
+.m-cell .m-cell-val,.s-spec-cell strong{color:var(--ink);font-size:var(--fs-body);font-weight:700}
+.m-cell{border-top:1px solid var(--line)}
+.matrix-track>.mcol.selected{border-color:var(--accent)}
+.modal-head,.direct-sheet .modal-head,.direct-foot{padding:var(--card-pad)}
+@media(min-width:768px){
+ #topnav{min-height:84px}#topnav a{font-size:16px}
+ #hero{padding:48px 32px 24px}#hero p{margin:12px 0 24px}
+ #recent{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
+ #hero .modes .chip,#finder .modes .chip{font-size:16px;padding-inline:18px}
+}
+
 </style>
 </head>
 <body>
   <div class="wrap">
     
 <nav id="topnav"><a href="#home">실타기</a><a href="#search">실 찾기</a><a href="#tools">도구</a><a href="#compare" id="resume">비교</a></nav>
-<main id="landing"><div id="hero"><h1>이 실 대신, 뭐로 뜨지?</h1><p id="counts"></p><div class="modes"><button class="chip" data-mode="y">실 이름으로 찾기</button><button class="chip" data-mode="p">도안으로 찾기</button></div><a href="#search" id="launch"></a><button id="directHome"></button></div>
+<main id="landing"><div id="hero"><h1>대체실을 찾아보세요</h1><p id="counts"></p><div class="modes"><button class="chip" data-mode="y">실 이름으로 찾기</button><button class="chip" data-mode="p">도안으로 찾기</button></div><a href="#search" id="launch"></a><button id="directHome"></button></div>
 <h2>빠른 비교</h2><div id="fast"></div>
 <h2>도구</h2><a class="portal" href="#tools">사이즈 조정 프롬프트 생성 <b>→</b></a>
 <h2>최근 추가된 실</h2><div id="recent"></div></main>
@@ -787,7 +837,7 @@ label { font-size: var(--fs-badge); font-weight: var(--fw-badge); color: var(--c
     <!-- TAB 1: YARN SUBSTITUTE -->
     <div id="tab-yarn">
       <section class="panel" id="searchPanel"><strong id="patternNote"></strong>
-        <h2>1. 도안 원작실 찾기</h2>
+        <h2>원작실 찾기</h2>
 
         <!-- 1순위: 실 검색 · 도안으로 찾기 -->
         <div class="find-tabs" role="tablist" aria-label="원작실 찾는 방법">
@@ -920,7 +970,7 @@ label { font-size: var(--fs-badge); font-weight: var(--fw-badge); color: var(--c
 
       </section>
 
-      <h2 class="result-h2" id="resultAnchor">2. 한눈에 절약 비교</h2>
+      <h2 class="result-h2" id="resultAnchor">대체실 비교</h2>
       <div class="empty-state" id="compareEmpty">
         <p>아직 원작실을 고르지 않았어요.<br>위에서 <strong>🔍 실 검색</strong> · <strong>✍ 직접 입력</strong> · <strong>📷 사진으로 채우기</strong> 중 하나를 쓰면<br>원작에 맞는 <strong>기본 추천 대체실 1건</strong>을 골라 나란히 비교해 드려요.</p>
         <details><summary>도움말</summary><button type="button" class="btn-ghost" id="sampleBtn">예시로 먼저 둘러보기 (Sandnes Sunday 8볼)</button></details>
@@ -4166,7 +4216,7 @@ label { font-size: var(--fs-badge); font-weight: var(--fw-badge); color: var(--c
         pat=value;
         document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.mode==='p')===pat)));
         const label=pat?'도안 이름 검색':'실 이름이나 브랜드 검색';
-        el('launch').textContent=label+'  →';el('query').placeholder=label;el('query').setAttribute('aria-label',label);
+        el('launch').textContent=label;el('query').placeholder=label;el('query').setAttribute('aria-label',label);
         el('directHome').textContent=el('manualEntry').textContent=pat?'찾는 도안이 없어요 · 직접 입력하기':'찾는 실이 없어요 · 직접 입력하기';
         el('query').value='';el('filters').style.display=pat?'none':'flex';el('patternForm').hidden=true;
         el('matches').replaceChildren();if(location.hash==='#search')list();
