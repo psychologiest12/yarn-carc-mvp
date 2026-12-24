@@ -836,6 +836,13 @@ label,.direct-form label{color:var(--muted)}
 .callout-note:empty{display:none}
 .m-reason.callout-note,.s-reason.callout-note{display:flex;justify-content:center;align-items:center;gap:6px;text-align:center;flex-wrap:wrap;max-height:none;min-height:0}
 @media(max-width:360px){#topnav a:not(:first-child){font-size:13px}#topnav a:first-child{font-size:19px}}
+
+.s-spec-grid:not(:has(.s-spec-cell)){display:none}
+.s-spec-grid [data-spec=fiber],
+.s-spec-grid:not(:has([data-spec=unit])) [data-spec=price],
+.s-spec-grid:not(:has([data-spec=price])) [data-spec=unit],
+.s-spec-grid:not(:has([data-spec=needle])) [data-spec=gauge],
+.s-spec-grid:not(:has([data-spec=gauge])) [data-spec=needle]{grid-column:1/-1}
 </style>
 </head>
 <body>
@@ -875,7 +882,7 @@ label,.direct-form label{color:var(--muted)}
           <div class="db-search" id="dbSearch">
             <label for="yarnSearch" class="db-label">브랜드·실 이름으로 검색해 주세요</label>
             <div class="search-wrap">
-              <input id="yarnSearch" type="search" inputmode="search" placeholder="브랜드·실 이름 검색 (예: Sandnes, 선데이, 다이소)" autocomplete="off" aria-label="원작실 검색" />
+              <input id="yarnSearch" type="search" inputmode="search" placeholder="실 이름 또는 브랜드 검색" autocomplete="off" aria-label="원작실 검색" />
               <div id="searchResults" class="search-results hidden" role="listbox"></div>
             </div>
           </div>
@@ -3371,8 +3378,8 @@ label,.direct-form label{color:var(--muted)}
     function summarySpecs(a, g, fiber) {
       const {priceKrw:price, weightG:w, needleMm:n} = a;
       const cell = (slot,label,value,sub) => !value || ["정보 없음","미확인"].includes(value) ? "" :
-        `<div class="s-spec-cell" style="grid-area:${slot}"><span>${label}</span><strong>${esc(value)}</strong>${sub ? `<small>${esc(sub)}</small>` : ""}</div>`;
-      return `<div class="s-spec-grid" style="grid-template-areas:'price unit' 'gauge needle' 'fiber fiber';row-gap:0">
+        `<div class="s-spec-cell" data-spec="${slot}"><span>${label}</span><strong>${esc(value)}</strong>${sub ? `<small>${esc(sub)}</small>` : ""}</div>`;
+      return `<div class="s-spec-grid">
         ${cell("price",w===100?"1볼 가격 (100g)":"1볼 가격",price!=null && fmt(price)+"원")}
         ${cell("unit","100g 환산",price!=null && w>0 && w!==100 && fmt(weightPrice(price,w))+"원")}
         ${cell("gauge","게이지",g.main,g.sub)}
