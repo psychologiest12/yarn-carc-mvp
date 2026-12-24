@@ -1128,8 +1128,8 @@
 
     // ================= 기본 추천 1건 (소요 볼 수 없이 원작실 스펙만으로 선정) =================
     // 원작실·이미 추가한 실 제외, 게이지 차이 10%·g당 길이 차이 30% 이내 후보를 우선한다.
-    // 정렬: 1순위 매칭 점수, 2순위 최고 점수에서 8점 이내 근접 구간이면 가격 있는 실(동점·근접 우선).
-    const REC_NEAR_GAP = 8;
+    // 정렬: 1순위 비교 가능 항목 2개 이상 우선 & 매칭 점수, 2순위 동점(REC_NEAR_GAP=0)이면 비교 항목 수·가격 있는 실 우선.
+    const REC_NEAR_GAP = 0;
     function yarnDensity(y) {
       return (y && y.lengthM > 0 && y.weightG > 0) ? y.lengthM / y.weightG : null;
     }
@@ -1141,9 +1141,22 @@
       if (orig.weightG > 0 && alt.weightG > 0) return true;
       return false;
     }
+    function singleItemBasisLabel(orig, alt) {
+      const items = usedScoreItems(orig, alt);
+      if (items.length !== 1) return null;
+      const it = items[0];
+      return it.level === "good" ? `${it.label}만 일치 · 매칭 근거 부족` : `${it.label}만 비교 · 매칭 근거 부족`;
+    }
     function pickBestCandidate(orig, list) {
       if (!list || !list.length) return null;
-      const byScore = list.slice().sort((a, b) => b.score - a.score ||
+      const enriched = list.map((c) => Object.assign({}, c, {
+        itemCount: usedScoreItems(orig, c.yarn).length,
+      }));
+      const multi = enriched.filter((c) => c.itemCount >= 2);
+      const basePool = multi.length ? multi : enriched;
+      const byScore = basePool.slice().sort((a, b) =>
+        b.score - a.score ||
+        b.itemCount - a.itemCount ||
         (a.densityGap ?? 9) - (b.densityGap ?? 9) ||
         (a.gaugeGap ?? 9) - (b.gaugeGap ?? 9) ||
         a.yarn.id.localeCompare(b.yarn.id));
@@ -1151,8 +1164,7 @@
       const near = byScore.filter((c) => c.score >= topScore - REC_NEAR_GAP);
       const priced = near.filter((c) => c.yarn.priceKrw != null && c.yarn.priceKrw >= 0);
       if (!priced.length) return near[0];
-      // 근접 구간에 가격 있는 실이 있으면 그중 100m당·100g당 공통 단가 비교가 가능한 실을 먼저,
-      // 그다음 매칭 점수가 높은 순으로 고른다.
+      // 동점 구간에 가격 있는 실이 있으면 그중 100m당·100g당 공통 단가 비교가 가능한 실을 먼저 고른다.
       const comparable = priced.filter((c) => hasCommonUnitPrice(orig, c.yarn));
       const pool = comparable.length ? comparable : priced;
       return pool[0];
@@ -1298,9 +1310,10 @@
     function buildRecReason(orig, alt, score, opts) {
       const o = orig || {}, a = alt || {}, opt = opts || {};
       const items = usedScoreItems(o, a);
+      const singleLbl = items.length === 1 ? (items[0].level === "good" ? `${items[0].label}만 일치 · 매칭 근거 부족` : `${items[0].label}만 비교 · 매칭 근거 부족`) : null;
       const matchConn = matchReasonText(items, false);
       const matchTerm = matchReasonText(items, true);
-      const scorePart = (score != null) ? `(매칭 ${score}점)` : "";
+      const scorePart = singleLbl ? `(${singleLbl})` : ((score != null) ? `(매칭 ${score}점)` : "");
       const op = (o.priceKrw != null && o.priceKrw >= 0) ? o.priceKrw : null;
       const ap = (a.priceKrw != null && a.priceKrw >= 0) ? a.priceKrw : null;
       let priceKnown = false, compareClause = "";
@@ -2694,11 +2707,14 @@
       if (v.per100 == null && a.priceKrw != null && a.weightG > 0 && !(a.lengthM > 0)) { per100Label = "100g당 가격"; per100 = `${fmt(Math.round((a.priceKrw / a.weightG) * 100))}원`; }
       const g = gaugeParts(a);
       const fiber = shortFiber(a);
-      const scoreHtml = v.score
-        ? `<span class="score-pill ${v.score.cls}">${v.score.score}점</span>`
-        : `<span class="m-val-muted">정보 없음</span>`;
+      const singleLbl = singleItemBasisLabel(ctx.origSpec, a);
+      const scoreHtml = singleLbl
+        ? `<span class="score-pill muted" style="font-size:11px;line-height:1.25;">${esc(singleLbl)}</span>`
+        : (v.score
+          ? `<span class="score-pill ${v.score.cls}">${v.score.score}점</span>`
+          : `<span class="m-val-muted">정보 없음</span>`);
       const basisNote = scoreBasisNote(ctx, a);
-      const scoreSub = v.score ? (basisNote || v.score.label) : "일치도 계산 불가";
+      const scoreSub = singleLbl ? "비교 항목 1개" : (v.score ? (basisNote || v.score.label) : "일치도 계산 불가");
       const showPart = !!(v.comp.partial || v.comp.missing.length);
       const recWarn = a.kind === "rec" && (a.recTentative || a.recFallback);
       const statusTxt = sel ? "✓ 선택됨" : (recWarn ? "⚠ 참고 추천" : "");
@@ -2842,9 +2858,12 @@
       const fiber = shortFiber(a);
       const pc = priceCompareInfo(ctx, a);
       const basisNote = scoreBasisNote(ctx, a);
-      const matchBadge = v.score
-        ? `<span class="s-match-badge ${v.score.cls}">매칭 ${v.score.score}점</span>`
-        : `<span class="s-match-badge muted">매칭 정보 없음</span>`;
+      const singleLbl = singleItemBasisLabel(ctx.origSpec, a);
+      const matchBadge = singleLbl
+        ? `<span class="s-match-badge muted">${esc(singleLbl)}</span>`
+        : (v.score
+          ? `<span class="s-match-badge ${v.score.cls}">매칭 ${v.score.score}점</span>`
+          : `<span class="s-match-badge muted">매칭 정보 없음</span>`);
       // 맨 위에는 매칭 배지와 가격 차이(1볼 원화 가격 포함)를 먼저 보여준다.
       let topPrice;
       if (pc.mode === "unknown") {
@@ -3008,7 +3027,10 @@
         if (c.per100m < ctx.origPer100) pros.push(`100m당 ${fmt(ctx.origPer100 - c.per100m)}원 더 저렴해요`);
         else if (c.per100m > ctx.origPer100) cons.push(`100m당 ${fmt(c.per100m - ctx.origPer100)}원 더 비싸요`);
       }
-      if (v.score) {
+      const singleLbl = singleItemBasisLabel(ctx.origSpec, a);
+      if (singleLbl) {
+        cons.push(singleLbl);
+      } else if (v.score) {
         if (v.score.score >= 85) pros.push(`실과의 일치도 ${v.score.score}점 — ${v.score.label}`);
         else if (v.score.score >= 70) pros.push(`실과의 일치도 ${v.score.score}점 — ${v.score.label}`);
         else cons.push(`실과의 일치도 ${v.score.score}점 — ${v.score.label}`);
