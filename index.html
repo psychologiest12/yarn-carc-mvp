@@ -564,7 +564,7 @@
         </details>
 
         <div class="db-search" id="dbSearch">
-          <label for="yarnSearch" class="db-label">🔍 또는 실 목록에서 고르기 <span class="db-count">22종</span></label>
+          <label for="yarnSearch" class="db-label">🔍 또는 실 목록에서 고르기 <span class="db-count" id="dbCount"></span></label>
           <div class="search-wrap">
             <input id="yarnSearch" type="search" inputmode="search" placeholder="브랜드·실 이름 검색 (예: Sandnes, 선데이, 다이소)" autocomplete="off" aria-label="원작실 검색" />
             <div id="searchResults" class="search-results hidden" role="listbox"></div>
@@ -713,7 +713,7 @@
     </div>
 
     <footer>
-      <span class="foot-brand">실타기</span> · 데이터 기준: 제조사·판매처 공개 라벨 (2026-12-23 확인). 정보가 없는 값은 추정하지 않으며, 가격은 일치도 점수에 포함하지 않아요. 절약액과 100m당 가격은 따로 보여드려요.
+      <span class="foot-brand">실타기</span> · 데이터 기준: 제조사·판매처 공개 라벨 (<span id="footerUpdatedAt">2026-12-24</span> 확인). 정보가 없는 값은 추정하지 않으며, 가격은 일치도 점수에 포함하지 않아요. 절약액과 100m당 가격은 따로 보여드려요.
     </footer>
   </div>
 
@@ -1667,6 +1667,10 @@
       const res = await fetch("./yarns.json");
       const data = await res.json();
       yarns = data.yarns;
+      const dbCountEl = document.getElementById("dbCount");
+      if (dbCountEl) dbCountEl.textContent = `${yarns.length}종`;
+      const footerUpdatedEl = document.getElementById("footerUpdatedAt");
+      if (footerUpdatedEl && data.updatedAt) footerUpdatedEl.textContent = data.updatedAt;
       buildSearchIndex();
       selectedOrig = {};
       hasSelection = false;
