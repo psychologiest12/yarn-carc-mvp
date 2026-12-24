@@ -1829,10 +1829,7 @@
       "gaugeRows10cm": 24.0,
       "gaugeNeedleMm": 5.0,
       "gaugeTechnique": "메리야스뜨기",
-      "amountPerSizeG": [
-        500,
-        600
-      ],
+      "amountPerSizeG": null,
       "lengthPerSizeCm": [
         55,
         55,
@@ -6829,9 +6826,7 @@
       "finishedDimensions": null,
       "sku": "118001000951",
       "checkedAt": "2026-12-24",
-      "amountPerSizeG": [
-        64
-      ],
+      "amountPerSizeG": null,
       "lengthPerSizeCm": [
         52,
         53,
@@ -9978,10 +9973,7 @@
       "finishedDimensions": null,
       "sku": "153000000569",
       "checkedAt": "2026-12-24",
-      "amountPerSizeG": [
-        500,
-        600
-      ],
+      "amountPerSizeG": null,
       "lengthPerSizeCm": [
         55,
         55,
@@ -11826,11 +11818,7 @@
         10
       ],
       "ballUnit": "볼",
-      "amountPerSizeG": [
-        180,
-        185,
-        190
-      ],
+      "amountPerSizeG": null,
       "lengthPerSizeCm": [
         44,
         45,
@@ -12866,9 +12854,7 @@
       "gaugeRows10cm": 15.0,
       "gaugeNeedleMm": 8.0,
       "gaugeTechnique": "메리야스뜨기",
-      "amountPerSizeG": [
-        100
-      ],
+      "amountPerSizeG": null,
       "sizeCount": 3
     },
     {
@@ -15158,9 +15144,7 @@
       "gaugeRows10cm": 40.0,
       "gaugeNeedleMm": 4.5,
       "gaugeTechnique": "메리야스뜨기",
-      "amountPerSizeG": [
-        310
-      ],
+      "amountPerSizeG": null,
       "lengthPerSizeCm": [
         57,
         59
@@ -15822,9 +15806,7 @@
       "checkedAt": "2026-12-24",
       "gaugeSts10cm": 21.0,
       "gaugeRows10cm": 14.0,
-      "amountPerSizeG": [
-        45
-      ],
+      "amountPerSizeG": null,
       "lengthPerSizeCm": [
         35,
         40
@@ -15854,9 +15836,7 @@
       "gaugeRows10cm": 36.0,
       "gaugeNeedleMm": 3.0,
       "gaugeTechnique": "메리야스",
-      "amountPerSizeG": [
-        45
-      ],
+      "amountPerSizeG": null,
       "lengthPerSizeCm": [
         47,
         54,
@@ -16048,9 +16028,7 @@
       "gaugeRows10cm": 44.0,
       "gaugeNeedleMm": 3.5,
       "gaugeTechnique": "무늬뜨기",
-      "amountPerSizeG": [
-        45
-      ],
+      "amountPerSizeG": null,
       "lengthPerSizeCm": [
         45,
         47,
@@ -17806,13 +17784,9 @@
       "gaugeRows10cm": 30.0,
       "gaugeNeedleMm": 4.0,
       "gaugeTechnique": "메리야스뜨기",
-      "ballsPerSize": [
-        1
-      ],
+      "ballsPerSize": null,
       "ballUnit": "볼",
-      "amountPerSizeG": [
-        100
-      ]
+      "amountPerSizeG": null
     },
     {
       "id": "banul-pattern-10700226",
