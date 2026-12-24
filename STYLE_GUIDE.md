@@ -36,14 +36,14 @@
 | `--space-2` | 8px | 버튼·칩·인라인 간격 |
 | `--space-3` | 12px | 폼 필드 간격, 카드 내부 소간격 |
 | `--space-4` | 16px | **H2–콘텐츠 간격(`--h2-gap`)**, **카드 내부 패딩(모바일, `--card-pad`)** |
-| `--space-5` | 24px | **카드 내부 패딩(PC)**, 패널 간 간격 |
+| `--space-5` | 24px | 패널 간 간격, 모달 내부 큰 간격 |
 | `--space-6` | 32px | **섹션 상단 여백(모바일, `--section-gap`)** |
 | `--space-7` | 40px | **섹션 상단 여백(PC)**, 히어로 상하 패딩 |
 | `--space-8` | 48px | 최대 섹션 간격, 상단 여백 상한 |
 
 규칙
 
-- 카드 내부 패딩: 모바일 **16px** / PC **20px** (`--card-pad`) — `.panel`, `.s-card`, PC 매트릭스 `.mcol`
+- 카드 내부 패딩: 모바일 **16px** / PC **20px** (`--card-pad`, PC 20px는 스케일 밖 카드 전용 예외 값) — `.panel`, `.s-card`, PC 매트릭스 `.mcol`
 - 섹션 간 간격: **32~48px** (모바일 32 / PC 40 기본, `--section-gap`)
 - H2 `margin-top`: 32px(모바일) / 40px(PC), H2 `margin-bottom`: 16px
 - 페이지 좌우 여백은 `.wrap`이 갖는다(모바일 14px / PC 16px)
@@ -87,7 +87,7 @@
   :root {
     --fs-h1: 40px; --fs-h2: 24px; --fs-h3: 18px;
     --section-gap: var(--space-7);
-    --card-pad: var(--space-5);
+    --card-pad: 20px; /* 카드 내부 패딩 PC 전용 값 (스케일 밖 예외: 16+4) */
   }
 }
 ```
