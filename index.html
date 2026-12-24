@@ -794,7 +794,7 @@
             <li><strong>스와치 먼저!</strong> 소재가 달라 완성 느낌(드레이프·신축·세탁 후 변화)은 다를 수 있어요.</li>
             <li>배색 도안은 전체 합산이 아니라 색상별로 따로 올림해 주세요.</li>
           </ul>
-          <p class="score-note" style="margin:0;"><strong>데이터 기준</strong>: 제조사·판매처 공개 라벨 기준이며 정보가 없는 값은 추정하지 않아요. 가격은 일치도 점수에 포함하지 않고, 절약액과 100m당 가격은 따로 보여드려요.</p>
+          <p class="score-note" style="margin:0;"><strong>데이터 기준</strong>: 제조사·판매처 공개 라벨 기준이며 정보가 없는 값은 추정하지 않아요. 가격은 일치도 점수에 포함하지 않고, 1볼 판매가를 표시하고 100g 미만만 100g 환산가를 함께 보여드려요.</p>
         </div>
       </details>
     </div>
@@ -1137,8 +1137,7 @@
       const op = orig && orig.priceKrw != null && orig.priceKrw >= 0 ? orig.priceKrw : null;
       const ap = alt && alt.priceKrw != null && alt.priceKrw >= 0 ? alt.priceKrw : null;
       if (op == null || ap == null) return false;
-      if (orig.lengthM > 0 && alt.lengthM > 0) return true;
-      if (orig.weightG > 0 && alt.weightG > 0) return true;
+      if (orig.weightG > 0 && alt.weightG > 0 && Math.max(orig.weightG, alt.weightG) <= 100) return true;
       return false;
     }
     function singleItemBasisLabel(orig, alt) {
@@ -1164,7 +1163,7 @@
       const near = byScore.filter((c) => c.score >= topScore - REC_NEAR_GAP);
       const priced = near.filter((c) => c.yarn.priceKrw != null && c.yarn.priceKrw >= 0);
       if (!priced.length) return near[0];
-      // 동점 구간에 가격 있는 실이 있으면 그중 100m당·100g당 공통 단가 비교가 가능한 실을 먼저 고른다.
+      // 동점 구간에 가격 있는 실이 있으면 그중 중량 기준 공통 단가 비교가 가능한 실을 먼저 고른다.
       const comparable = priced.filter((c) => hasCommonUnitPrice(orig, c.yarn));
       const pool = comparable.length ? comparable : priced;
       return pool[0];
@@ -1327,13 +1326,9 @@
         return matchTerm ? matchTerm + " 스와치로 확인해 볼 후보예요." : "비교 정보가 부족해 스와치 확인이 필요해요.";
       }
       let priceKnown = false, compareClause = "";
-      if (ap != null) {
+      if (pc.chip) {
         priceKnown = true;
-        const om = o.lengthM > 0 ? o.lengthM : null, og = o.weightG > 0 ? o.weightG : null;
-        const am = a.lengthM > 0 ? a.lengthM : null, ag = a.weightG > 0 ? a.weightG : null;
-        let unit = null, oPer = null, aPer = null;
-        if (op != null && om && am) { unit = "100m당"; oPer = Math.round((op / om) * 100); aPer = Math.round((ap / am) * 100); }
-        else if (op != null && og && ag) { unit = "100g당"; oPer = Math.round((op / og) * 100); aPer = Math.round((ap / ag) * 100); }
+        const {unit, origPer:oPer, altPer:aPer} = pc;
         if (unit && oPer > 0) {
           const raw = ((aPer - oPer) / oPer) * 100;
           const pct = Math.round(Math.abs(raw));
@@ -2653,11 +2648,14 @@
       setMobileBar(text, "result");
     }
 
-    function matrixPrices(ctx, price, grams, meters) {
+    function weightPrice(price, grams) {
+      if (price == null || !(grams > 0) || grams > 100) return null;
+      return grams === 100 ? price : Math.round(price * 100 / grams);
+    }
+    function matrixPrices(price, grams) {
       const cell = (label, value) => `<div class="m-cell r-per100"><span class="m-cell-label">${label}</span><span class="m-cell-val">${fmt(value)}원</span></div>`;
       if (price == null) return "";
-      const size = ctx.priceUnit === "g" ? grams : meters;
-      return cell("1볼 가격", price) + (ctx.priceUnit && size > 0 ? cell("100" + ctx.priceUnit + "당 가격", Math.round(price * 100 / size)) : "");
+      return cell(grams > 0 ? `1볼 (${Number(grams)}g)` : "1볼 가격", price) + (grams > 0 && grams < 100 ? cell("100g 환산", weightPrice(price, grams)) : "");
     }
 
     function origColumnHtml(ctx) {
@@ -2682,7 +2680,7 @@
           <div class="m-cell r-amount"><span class="m-cell-label">총 금액</span><span class="m-cell-val">${amountMain}</span><span class="m-cell-sub">${esc(amountSub)}</span></div>
           <div class="m-cell r-need"><span class="m-cell-label">원작 소요량</span><span class="m-cell-val">${esc(needMain)}</span><span class="m-cell-sub">${esc(needSub)}</span></div>
           <div class="m-cell r-score"><span class="m-cell-label">일치도</span><span><span class="score-pill score-hi">100점</span></span><span class="m-cell-sub">기준 실</span></div>
-          ${matrixPrices(ctx, ctx.origPrice, ctx.origG, ctx.origM)}
+          ${matrixPrices(ctx.origPrice, ctx.origG)}
           <div class="m-cell r-gauge"><span class="m-cell-label">게이지</span><span class="m-cell-val">${esc(gMain)}</span><span class="m-cell-sub">${esc(gSub)}</span></div>
           <div class="m-cell r-fiber"><span class="m-cell-label">소재 · 혼용률</span><span class="m-cell-val">${esc(ctx.origFiber)}</span></div>
           <div class="m-actions">
@@ -2751,7 +2749,7 @@
           <div class="m-cell r-amount"><span class="m-cell-label">총 금액</span><span class="m-cell-val">${amountMain}</span><span class="m-cell-sub">${esc(amountSub)}</span></div>
           <div class="m-cell r-need"><span class="m-cell-label">필요 볼 수 역산</span><span class="m-cell-val">${esc(needMain)}</span><span class="m-cell-sub">${esc(needSub)}</span></div>
           <div class="m-cell r-score"><span class="m-cell-label">일치도</span><span>${scoreHtml}</span><span class="m-cell-sub">${esc(scoreSub)}</span></div>
-          ${matrixPrices(ctx, a.priceKrw, a.weightG, a.lengthM)}
+          ${matrixPrices(a.priceKrw, a.weightG)}
           <div class="m-cell r-gauge"><span class="m-cell-label">게이지</span><span class="m-cell-val">${esc(g.main)}</span><span class="m-cell-sub">${esc(g.sub)}</span></div>
           <div class="m-cell r-fiber"><span class="m-cell-label">소재 · 혼용률</span><span class="m-cell-val">${esc(fiber)}</span></div>
           <div class="m-actions">
@@ -2769,7 +2767,7 @@
       </button>`;
     }
 
-    // ---- v6: 가격 비교 단위(100m당 → 100g당 명시 → 가격 미확인) & 매칭률 근거 ----
+    // ---- v6: 가격 비교 단위(100g 미만만 환산 명시 → 가격 미확인) & 매칭률 근거 ----
     function higherPrice(pc, original) {
       return (original != null && pc.altPrice > original) ||
         (pc.origPer != null && pc.altPer > pc.origPer);
@@ -2778,14 +2776,8 @@
     function priceCompareInfo(ctx, a) {
       const altPrice = (a.priceKrw != null && a.priceKrw >= 0) ? a.priceKrw : null;
       const origPrice = (ctx.origPrice != null && ctx.origPrice >= 0) ? ctx.origPrice : null;
-      const altM = a.lengthM > 0 ? a.lengthM : null;
-      const altG = a.weightG > 0 ? a.weightG : null;
-      const origM = ctx.origM > 0 ? ctx.origM : null;
-      const origG = ctx.origG > 0 ? ctx.origG : null;
-      const altPer100m = (altPrice != null && altM) ? Math.round((altPrice / altM) * 100) : null;
-      const origPer100m = (origPrice != null && origM) ? Math.round((origPrice / origM) * 100) : null;
-      const altPer100g = (altPrice != null && altG) ? Math.round((altPrice / altG) * 100) : null;
-      const origPer100g = (origPrice != null && origG) ? Math.round((origPrice / origG) * 100) : null;
+      const altPer100g = weightPrice(altPrice, a.weightG);
+      const origPer100g = weightPrice(origPrice, ctx.origG);
       const diffChip = (altPer, origPer) => {
         if (altPer == null || origPer == null || origPer <= 0) return null;
         const raw = ((altPer - origPer) / origPer) * 100;
@@ -2795,14 +2787,9 @@
         return { cls: "more", text: `원작 대비 ${pct}% 비쌈` };
       };
       if (altPrice == null) return { mode: "unknown" };
-      if (altPer100m != null && origPer100m != null) {
-        return { mode: "100m", unit: "100m당", altPer: altPer100m, origPer: origPer100m, altPrice, chip: diffChip(altPer100m, origPer100m) };
-      }
       if (altPer100g != null && origPer100g != null) {
         return { mode: "100g", unit: "100g당", altPer: altPer100g, origPer: origPer100g, altPrice, chip: diffChip(altPer100g, origPer100g) };
       }
-      if (altPer100m != null) return { mode: "altOnly", unit: "100m당", altPer: altPer100m, altPrice };
-      if (altPer100g != null) return { mode: "altOnly", unit: "100g당", altPer: altPer100g, altPrice };
       return { mode: "priceOnly", altPrice };
     }
     function scoreBasisNote(ctx, a) {
@@ -2819,9 +2806,8 @@
       const m = ctx.origM > 0 ? ctx.origM : null;
       const oneBall = `${w ? w + "g" : "정보 없음"} / ${m ? m + "m" : "정보 없음"}`;
       const priceTxt = ctx.origPrice != null ? `${fmt(ctx.origPrice)}원` : "정보 없음";
-      let unitLabel = "100m당 가격";
-      let unitVal = ctx.origPer100 != null ? `${fmt(ctx.origPer100)}원` : "정보 없음";
-      if (ctx.origPer100 == null && ctx.origPer100g != null) { unitLabel = "100g당 가격"; unitVal = `${fmt(ctx.origPer100g)}원`; }
+      const unitVal = ctx.origG > 0 && ctx.origG < 100 && ctx.origPrice != null ? fmt(weightPrice(ctx.origPrice, ctx.origG)) + "원" : "정보 없음";
+      const unitLabel = "100g 환산";
       const origGaugeObj = ctx.origGauge
         ? { gaugeSts10cm: ctx.origGauge, gaugeRows10cm: ctx.origRowsRaw, gaugeBasisW: ctx.basisKnown ? ctx.basis.w : null, gaugeBasisH: ctx.basisKnown ? ctx.basis.h : null, basisAssumed: ctx.basisIs10 && ctx.basisAssumed }
         : null;
@@ -2869,12 +2855,10 @@
         const base = `1볼 ${fmt(pc.altPrice)}원`;
         if (a.kind === "rec" && higherPrice(pc, ctx.origPrice)) topPrice = { cls: "unknown", text: base };
         else if (pc.chip) topPrice = { cls: pc.chip.cls, text: `${base} · ${pc.unit} ${pc.chip.text}` };
-        else if (pc.altPer != null) topPrice = { cls: "unknown", text: `${base} · ${pc.unit} ${fmt(pc.altPer)}원` };
         else topPrice = { cls: "unknown", text: base };
       }
-      let unitLabel = "가격", unitVal = "정보 없음";
-      if (a.kind !== "rec" && pc.altPer != null) { unitLabel = `${pc.unit} 가격`; unitVal = `${fmt(pc.altPer)}원`; }
-      else if (pc.altPrice != null) { unitLabel = "1볼 가격"; unitVal = `${fmt(pc.altPrice)}원`; }
+      const unitLabel = "100g 환산";
+      const unitVal = a.weightG > 0 && a.weightG < 100 && pc.altPrice != null ? fmt(weightPrice(pc.altPrice, a.weightG)) + "원" : "정보 없음";
       const url = v.url;
       const linkHtml = url
         ? `<a class="s-btn s-btn-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">판매처 바로가기 ↗</a>`
@@ -2947,16 +2931,14 @@
       const prevScroll = scroll.scrollLeft;
 
       if (!views.length) {
-        track.innerHTML = "";
-        scroll.classList.add("hidden");
+        track.innerHTML = origColumnHtml(ctx);
+        scroll.classList.remove("hidden");
         hint.classList.add("hidden");
         emptyBox.classList.remove("hidden");
         return;
       }
       emptyBox.classList.add("hidden");
 
-      ctx.priceUnit = ctx.origM > 0 && views.every(v => v.a.lengthM > 0) ? "m"
-        : ctx.origG > 0 && views.every(v => v.a.weightG > 0) ? "g" : null;
       const cols = [origColumnHtml(ctx)];
       views.forEach((v) => cols.push(altColumnHtml(v, ctx)));
       track.innerHTML = cols.join("");
@@ -2986,9 +2968,9 @@
       const amountTxt = c && c.totalCost != null ? `${fmt(c.totalCost)}원` : "정보 없음";
       const ballsTxt = c && c.balls != null ? `${c.balls}볼` : "정보 없음";
       const pc = priceCompareInfo(ctx, a);
-      let per100Label = "100m당 가격";
-      let per100Txt = v.per100 != null ? `${fmt(v.per100)}원` : "정보 없음";
-      if (v.per100 == null && a.priceKrw != null && a.weightG > 0 && !(a.lengthM > 0)) { per100Label = "100g당 가격"; per100Txt = `${fmt(Math.round((a.priceKrw / a.weightG) * 100))}원`; }
+      const per100Label = "1볼 가격";
+      const per100Txt = a.priceKrw == null ? "정보 없음" : fmt(a.priceKrw) + "원";
+
       const recBadge = a.kind === "rec" && (a.recTentative || a.recFallback) ? ` <span class="badge-note m-part">참고 추천</span>` : "";
       const missingBadge = ((v.comp.partial || v.comp.missing.length) ? ` <span class="badge-note m-part">미확인</span>` : "") + recBadge;
       const inverseHtml = c
@@ -3005,7 +2987,7 @@
       if (fp && fp !== "스펙 입력값 기준 비교") cautions.push(fp);
       if (v.widthWarn) cautions.push(v.widthWarn);
       if (v.fiberWarn) cautions.push(v.fiberWarn);
-      if (!(a.lengthM > 0)) cautions.push(a.kind === "daiso" ? "다이소몰에 1볼 길이(m) 표기가 없어 추정하지 않았어요. 1볼 길이는 100m당 가격 대신 100g당 가격으로 비교할 수 있어요." : "1볼 길이(m)가 확인되지 않아 필요 볼 수·금액을 계산하지 않았어요.");
+      if (!(a.lengthM > 0)) cautions.push(a.kind === "daiso" ? "다이소몰에 1볼 길이(m) 표기가 없어 추정하지 않았어요." : "1볼 길이(m)가 확인되지 않아 필요 볼 수·금액을 계산하지 않았어요.");
       else if (a.priceKrw == null) cautions.push("1볼 가격이 확인되지 않아 금액은 계산하지 않았어요.");
       if (v.comp.partial || v.comp.missing.length) cautions.push(`미확인 항목: ${v.comp.missing.join(", ") || "일부 스펙"}`);
       if (a.gaugeSts10cm && a.basisAssumed) cautions.push("게이지 기준 10×10cm는 라벨에서 확인되지 않아 기본값으로 표시했어요.");
@@ -3022,9 +3004,6 @@
       if (pc && pc.chip) {
         const t = `${pc.unit} 기준 ${pc.chip.text}`;
         if (pc.chip.cls === "more") cons.push(t); else pros.push(t);
-      } else if (c && c.per100m != null && ctx.origPer100 != null) {
-        if (c.per100m < ctx.origPer100) pros.push(`100m당 ${fmt(ctx.origPer100 - c.per100m)}원 더 저렴해요`);
-        else if (c.per100m > ctx.origPer100) cons.push(`100m당 ${fmt(c.per100m - ctx.origPer100)}원 더 비싸요`);
       }
       const singleLbl = singleItemBasisLabel(ctx.origSpec, a);
       if (singleLbl) {
