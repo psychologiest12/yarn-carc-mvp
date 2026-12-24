@@ -310,8 +310,9 @@
       scroll-snap-type: x mandatory;
       scroll-padding-left: calc(var(--orig-w) + var(--col-gap));
       padding: 6px 0 8px;
-      scrollbar-width: thin;
+      scrollbar-width: none;
     }
+    .matrix-scroll::-webkit-scrollbar { display: none; }
     @media (min-width: 601px) { .matrix-scroll { --orig-w: 116px; --alt-w: 156px; } }
     .matrix-track { display: flex; align-items: stretch; gap: var(--col-gap); width: max-content; }
     .m-spacer { flex: 0 0 auto; height: 1px; }
@@ -410,6 +411,7 @@
     .alt-pick-main { min-width: 0; display: block; }
     .alt-pick-name { display: block; font-size: 13px; font-weight: 800; line-height: 1.3; overflow-wrap: anywhere; }
     .alt-pick-sub { display: block; font-size: 11.5px; color: var(--muted); line-height: 1.35; margin-top: 2px; overflow-wrap: anywhere; }
+    .alt-pick-sub .tier-tag { display: inline-block; vertical-align: middle; }
     .alt-pick-act { flex: 0 0 auto; font-size: 12px; font-weight: 800; color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 5px 9px; background: var(--accent-soft); white-space: nowrap; }
     .alt-pick-empty { padding: 14px 4px; font-size: 13px; color: var(--muted); text-align: center; }
     .m-form { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -1806,13 +1808,13 @@
     const TIER_TAG = {
       value_kr: { label: "국내 가성비", cls: "kr" },
       daiso: { label: "다이소", cls: "daiso" },
-      original: { label: "원작", cls: "" },
+      original: { label: "원작실", cls: "" },
     };
     function altTagInfo(a) {
       if (a.kind === "kr") return { label: "국내 가성비", cls: "kr" };
       if (a.kind === "manual") return { label: "직접 입력", cls: "" };
+      if (a.tier === "original") return { label: "다른 원작실", cls: "" };
       return TIER_TAG[a.tier] || { label: "대체실", cls: "" };
-    }
 
     // 외부 링크 보안 가드: new URL()로 파싱해 http(s) 프로토콜만 허용
     function safeExternalUrl(y) {
@@ -1884,6 +1886,7 @@
         return {
           ...y,
           key: entry.key, kind: "db",
+          name: (y.tier === "original" && y.brand) ? `${y.brand} ${y.name}` : (y.name || "대체실"),
           gaugeBasisW: y.gaugeSts10cm ? 10 : null,
           gaugeBasisH: y.gaugeSts10cm ? 10 : null,
           basisAssumed: !!y.gaugeSts10cm,
@@ -1914,7 +1917,7 @@
       let basis = null;
       if (a.gaugeBasisW && a.gaugeBasisH) basis = `${a.gaugeBasisW}×${a.gaugeBasisH}cm`;
       if (!basis) return { main: nums, sub: "기준 cm 미확인" };
-      return { main: nums, sub: `${basis} 기준${a.basisAssumed ? " (라벨 기준 미확인)" : ""}` };
+      return { main: nums, sub: `${basis} 기준${a.basisAssumed ? " · 기본값" : ""}` };
     }
 
     function shortFiber(a) {
@@ -1941,7 +1944,7 @@
       return calcNeed(needLen, a.lengthM, a.weightG ?? null, a.priceKrw ?? null, strands);
     }
     function missingReasonFor(a) {
-      if (!(a.lengthM > 0)) return a.kind === "daiso" ? "1볼 길이(m) 라벨 미확인" : "1볼 길이(m) 미확인";
+      if (!(a.lengthM > 0)) return (a.kind === "daiso" || a.isDaiso) ? "1볼 길이(m) 라벨 미확인" : "1볼 길이(m) 미확인";
       if (a.priceKrw == null) return "가격 미확인";
       return "정보 없음";
     }
@@ -2005,7 +2008,7 @@
       let gMain = "미확인", gSub = "";
       if (ctx.origGauge) {
         gMain = `${ctx.origGauge}코${ctx.origRowsRaw ? "×" + ctx.origRowsRaw + "단" : ""}`;
-        if (ctx.basisKnown) gSub = `${ctx.basis.w}×${ctx.basis.h}cm 기준${ctx.basisIs10 && origBasisAssumed ? " (라벨 미확인·기본값)" : ""}`;
+        if (ctx.basisKnown) gSub = `${ctx.basis.w}×${ctx.basis.h}cm 기준${ctx.basisIs10 && origBasisAssumed ? " · 기본값" : ""}`;
         else gSub = "기준 cm 미확인";
       }
       const per100 = c && c.per100m != null ? `${fmt(c.per100m)}원` : "정보 없음";
