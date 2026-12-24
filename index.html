@@ -296,7 +296,7 @@
 
     /* Keep anchor jumps clear of the sticky tab bar (and mobile bottom bar) */
     #searchPanel, #origDetails, #dbSearch, #altPanel, #resultAnchor, #compareEmpty,
-    #compareIncomplete, #quickBalls, #cards, .result-h2 { scroll-margin-top: 84px; }
+    #quickBalls, #ballDetails, #cards, .result-h2 { scroll-margin-top: 84px; }
     .result-h2 { font-size: 16px; margin: 16px 0 6px; }
 
     .src-line {
@@ -507,6 +507,82 @@
     .m-form label { font-size: 11.5px; margin-bottom: 3px; }
     .m-form .req { color: var(--accent); }
 
+    /* ===== v6: 모바일(<768px) 풀폭 상하 카드 / PC(>=768px) 가로 매트릭스 ===== */
+    .stack-wrap { display: none; }
+    @media (min-width: 768px) {
+      .stack-wrap { display: none !important; }
+      .matrix-wrap { display: block; }
+    }
+    @media (max-width: 767px) {
+      .matrix-wrap, .matrix-hint { display: none !important; }
+      .stack-wrap { display: block; }
+    }
+    .s-card {
+      background: #fff; border: 1.5px solid var(--line); border-radius: 16px;
+      padding: 12px; margin-top: 10px; width: 100%; min-width: 0;
+      box-shadow: 0 2px 8px rgba(31,27,24,0.04);
+    }
+    .s-card.s-orig { background: linear-gradient(180deg, #fff8f6 0%, #fff 78%); border-color: #efc8ba; }
+    .s-top { display: flex; align-items: flex-start; gap: 10px; }
+    .s-photo { flex: 0 0 56px; }
+    .s-tit { min-width: 0; flex: 1; }
+    .s-tags { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 3px; }
+    .s-tags .tier-tag { font-size: 11px; padding: 2px 8px; line-height: 1.35; }
+    .s-name { font-size: 15.5px; font-weight: 800; line-height: 1.3; overflow-wrap: anywhere; letter-spacing: -0.01em; }
+    .s-sub { font-size: 12.5px; font-weight: 700; color: var(--muted); margin-top: 3px; line-height: 1.35; overflow-wrap: anywhere; }
+    .s-remove { flex: 0 0 auto; min-width: 44px; min-height: 44px; border: none; background: transparent; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0; margin: -4px -4px 0 0; }
+    .s-remove span { width: 28px; height: 28px; border-radius: 50%; background: #ebe3d7; color: var(--ink); font-size: 16px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; line-height: 1; }
+    .s-spec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .s-spec-cell { background: #faf7f3; border-radius: 10px; padding: 8px 10px; min-width: 0; }
+    .s-orig .s-spec-cell { background: #fff; border: 1px solid #f3dace; }
+    .s-spec-cell span { display: block; font-size: 11px; font-weight: 700; color: var(--muted); line-height: 1.25; }
+    .s-spec-cell strong { display: block; font-size: 14.5px; font-weight: 800; line-height: 1.3; overflow-wrap: anywhere; margin-top: 1px; }
+    .s-spec-cell small { display: block; font-size: 10.5px; color: var(--muted); font-weight: 600; margin-top: 2px; line-height: 1.3; overflow-wrap: anywhere; }
+    .s-score-row { display: flex; align-items: center; gap: 12px; margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: #f7f5f0; }
+    .s-score-num { flex: 0 0 auto; font-size: 28px; font-weight: 900; line-height: 1; letter-spacing: -0.03em; }
+    .s-score-num.score-hi { color: var(--score-hi); }
+    .s-score-num.score-mid { color: var(--score-mid); }
+    .s-score-num.score-lo { color: var(--score-lo); }
+    .s-score-num.muted { color: var(--muted); font-size: 16px; }
+    .s-score-meta { min-width: 0; }
+    .s-score-label { font-size: 11px; font-weight: 800; color: var(--muted); display: block; }
+    .s-score-sub { font-size: 12.5px; font-weight: 700; line-height: 1.3; display: block; overflow-wrap: anywhere; }
+    .s-score-basis { font-size: 11.5px; font-weight: 700; color: var(--warn); display: block; margin-top: 2px; overflow-wrap: anywhere; }
+    .s-price-box { margin-top: 8px; border-radius: 12px; padding: 10px 12px; background: var(--green-soft); border: 1px solid #cfe9df; }
+    .s-price-box.unknown { background: #f6f2ec; border-color: var(--line); }
+    .s-price-main { font-size: 14px; font-weight: 800; line-height: 1.35; overflow-wrap: anywhere; }
+    .s-price-box.unknown .s-price-main { color: var(--muted); }
+    .s-price-sub { font-size: 11.5px; font-weight: 700; color: var(--muted); margin-top: 2px; line-height: 1.35; overflow-wrap: anywhere; }
+    .s-price-chip { display: inline-block; margin-top: 6px; font-size: 12px; font-weight: 800; padding: 3px 9px; border-radius: 999px; }
+    .s-price-chip.save { background: var(--green); color: #fff; }
+    .s-price-chip.more { background: #fde8e2; color: #b91c1c; }
+    .s-price-chip.same { background: #e9e2d8; color: var(--ink); }
+    .s-specs { margin-top: 8px; display: flex; flex-direction: column; gap: 4px; }
+    .s-spec-line { display: flex; gap: 8px; font-size: 12.5px; line-height: 1.4; }
+    .s-spec-line b { flex: 0 0 46px; font-size: 11.5px; font-weight: 700; color: var(--muted); }
+    .s-spec-line span { min-width: 0; font-weight: 700; overflow-wrap: anywhere; }
+    .s-actions { display: flex; gap: 8px; margin-top: 10px; }
+    .s-btn { flex: 1 1 0; min-height: 44px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--ink); font-size: 13px; font-weight: 800; cursor: pointer; padding: 6px 8px; display: inline-flex; align-items: center; justify-content: center; text-align: center; line-height: 1.25; font-family: inherit; text-decoration: none; min-width: 0; }
+    .s-btn-link { border-color: var(--accent); background: var(--accent); color: #fff; }
+    .s-btn-link.disabled { background: #f1ece4; border-color: var(--line); color: var(--muted); }
+    .s-empty { margin-top: 10px; }
+    .s-calc-box { margin-top: 8px; border-radius: 12px; padding: 9px 12px; background: #f7f5f0; border: 1px dashed var(--line); font-size: 13px; font-weight: 700; line-height: 1.45; overflow-wrap: anywhere; }
+    .s-calc-box strong { font-weight: 900; }
+    .s-calc-box .save { color: var(--green); font-weight: 800; }
+    .s-calc-box .more { color: #b91c1c; font-weight: 800; }
+    .s-calc-line { margin-top: 8px; font-size: 12.5px; font-weight: 700; color: var(--muted); line-height: 1.45; }
+    .s-calc-line strong { color: var(--ink); font-weight: 800; }
+
+    /* 결과 하단: 도안 볼 수를 아는 사용자만 여는 접힘 입력 */
+    .ball-details { margin-top: 12px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 0 12px; }
+    .ball-details > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-size: 12.5px; font-weight: 700; color: var(--muted); list-style: none; }
+    .ball-details > summary::-webkit-details-marker { display: none; }
+    .ball-details > summary::before { content: "▸"; margin-right: 6px; color: var(--muted); }
+    .ball-details[open] > summary::before { content: "▾"; }
+    .ball-details-body { padding: 2px 0 12px; display: flex; flex-direction: column; gap: 8px; }
+    .ball-details-body .quick-balls { max-width: none; margin: 0; }
+    .ball-details-note { margin: 0; font-size: 11.5px; color: var(--muted); line-height: 1.45; }
+
   </style>
 </head>
 <body>
@@ -709,17 +785,6 @@
         <p>아직 원작실을 고르지 않았어요.<br>위에서 <strong>🔍 실 검색</strong> · <strong>✍ 직접 입력</strong> · <strong>📷 사진으로 채우기</strong> 중 하나를 쓰면<br>원작에 맞는 <strong>기본 추천 대체실 1건</strong>을 골라 나란히 비교해 드려요.</p>
         <button type="button" class="btn-ghost" id="sampleBtn">예시로 먼저 둘러보기 (Sandnes Sunday 8볼)</button>
       </div>
-      <div class="empty-state hidden" id="compareIncomplete">
-        <p><strong id="incompleteTitle">볼 수만 넣으면 비교표가 나와요.</strong><br><span id="incompleteDesc">도안에 적힌 소요 볼 수를 넣어 주세요.</span></p>
-        <div class="quick-balls" id="quickBallsRow">
-          <input id="quickBalls" type="number" inputmode="numeric" min="1" placeholder="볼 수 (예: 8)" aria-label="도안 소요 볼 수" />
-          <button type="button" class="btn-ghost" id="quickBallsBtn">적용</button>
-        </div>
-        <div class="quick-balls hidden" id="quickLenRow">
-          <input id="quickLen" type="number" inputmode="numeric" min="1" placeholder="1볼 길이 m (예: 235)" aria-label="원작실 1볼 길이 m" />
-          <button type="button" class="btn-ghost" id="quickLenBtn">적용</button>
-        </div>
-      </div>
       <div id="compareArea" class="hidden">
         <div id="headline" class="headline"></div>
         <div id="matrixNotices"></div>
@@ -733,11 +798,29 @@
             <button type="button" class="btn-ghost" id="matrixEmptyAddBtn">＋ 대체실 추가</button>
           </div>
         </div>
+        <div class="stack-wrap" id="stackWrap">
+          <div id="stackOrigCard"></div>
+          <div id="stackAltList"></div>
+        </div>
         <p class="photo-note">실 사진은 판매처 저작권 보호를 위해 현재 기본 아이콘으로 표시해요. 직접 올린 캡처 사진은 바로 보입니다.</p>
         <div class="add-row hidden" id="addRow">
-          <button type="button" class="btn-add-alt" id="addAltBtn">＋ 대체실 추가 (0/4)</button>
+          <button type="button" class="btn-add-alt" id="addAltBtn">＋ 다른 대체실 추가 비교 (0/4)</button>
           <div class="add-cap" id="addCap"></div>
         </div>
+        <details class="ball-details" id="ballDetails">
+          <summary>도안 볼 수를 알고 있으면 총액·필요 볼 수도 계산해요</summary>
+          <div class="ball-details-body">
+            <div class="quick-balls">
+              <input id="quickBalls" type="number" inputmode="numeric" min="1" placeholder="도안 소요 볼 수 (예: 8)" aria-label="도안 소요 볼 수" />
+              <button type="button" class="btn-ghost" id="quickBallsBtn">적용</button>
+            </div>
+            <div class="quick-balls hidden" id="quickLenRow">
+              <input id="quickLen" type="number" inputmode="numeric" min="1" placeholder="원작 1볼 길이 m (아는 경우)" aria-label="원작실 1볼 길이 m" />
+              <button type="button" class="btn-ghost" id="quickLenBtn">적용</button>
+            </div>
+            <p class="ball-details-note">도안에 적힌 볼 수를 알고 있을 때만 넣어 주세요. 비워 두어도 매칭률과 가격 비교는 그대로 보여요.</p>
+          </div>
+        </details>
       </div>
 
       <section class="panel" style="margin-top:14px;">
@@ -1682,6 +1765,8 @@
       origSource = "db";
       origView = "collapsed"; // 실 목록에서 골랐을 땐 이름·g 요약 카드만 보여요
       recState.enabled = true; // 원작실을 새로 골랐으니 기본 추천 1건을 다시 선정
+      const bd = document.getElementById("ballDetails");
+      if (bd) bd.open = false;
       document.getElementById("searchResults").classList.add("hidden");
       document.getElementById("yarnSearch").value = "";
       render();
@@ -1772,7 +1857,7 @@
       document.getElementById("mobileBarText").textContent = text;
       const btn = document.getElementById("mobileBarBtn");
       btn.dataset.mode = mode;
-      btn.textContent = mode === "result" ? "비교표 보기 ↑" : mode === "balls" ? "볼 수 입력 ↑" : "원작실 찾기 ↑";
+      btn.textContent = mode === "result" ? "비교 보기 ↑" : mode === "balls" ? "비교 보기 ↑" : "원작실 찾기 ↑";
     }
 
     document.getElementById("mobileBarBtn").addEventListener("click", () => {
@@ -1780,8 +1865,8 @@
       if (btn.dataset.mode === "result") {
         document.getElementById("resultAnchor").scrollIntoView({ behavior: "smooth", block: "start" });
       } else if (btn.dataset.mode === "balls") {
-        document.getElementById("compareIncomplete").scrollIntoView({ behavior: "smooth", block: "center" });
-        document.getElementById("quickBalls").focus();
+        const bd = document.getElementById("ballDetails");
+        if (bd) { bd.open = true; bd.scrollIntoView({ behavior: "smooth", block: "center" }); }
       } else {
         document.getElementById("searchPanel").scrollIntoView({ behavior: "smooth", block: "start" });
       }
@@ -2058,6 +2143,32 @@
         const col = e.target.closest(".mcol-alt");
         if (col && e.target === col) { e.preventDefault(); toggleSelectAlt(col.dataset.key); }
       });
+      // v6: 모바일 풀폭 상하 카드 이벤트 위임
+      const stackEl = document.getElementById("stackWrap");
+      if (stackEl) {
+        stackEl.addEventListener("click", (e) => {
+          const rm = e.target.closest('[data-act="remove"]');
+          if (rm) { e.stopPropagation(); removeAlt(rm.dataset.key); return; }
+          const dt = e.target.closest('[data-act="detail"]');
+          if (dt) { e.stopPropagation(); openDetailModal(dt.dataset.key, dt); return; }
+          if (e.target.closest('[data-act="orig-edit"]')) {
+            origSource = "manual";
+            origView = "expanded";
+            render();
+            document.getElementById("origDetails").scrollIntoView({ behavior: "smooth", block: "start" });
+            return;
+          }
+          if (e.target.closest('[data-act="orig-other"]')) {
+            document.querySelector('.ftab[data-ftab="search"]').click();
+            const s = document.getElementById("yarnSearch");
+            document.getElementById("dbSearch").scrollIntoView({ behavior: "smooth", block: "center" });
+            s.focus();
+            return;
+          }
+          const add = e.target.closest('[data-act="stack-add"]');
+          if (add) { openAltModal(add); return; }
+        });
+      }
       const detailModalEl = document.getElementById("detailModal");
       detailModalEl.addEventListener("click", (e) => {
         if (e.target.closest('[data-act="detail-close"]')) { closeDetailModal(); return; }
@@ -2203,8 +2314,8 @@
       modalFocusState.delete(backdropId);
       let target = st ? st.returnEl : null;
       if (!isUsableFocusEl(target) && st && st.returnKey) {
-        // 목록이 다시 그려져 호출 버튼이 새 DOM으로 바뀌었으면 같은 data-act·data-key 버튼을 찾는다
-        const alt = Array.from(document.querySelectorAll('[data-act="' + (st.returnAct || "detail") + '"]')).find((el) => el.dataset.key === st.returnKey);
+        // 목록이 다시 그려져 호출 버튼이 새 DOM으로 바뀌었으면 같은 data-act·data-key 버튼 중 지금 보이는 것을 찾는다
+        const alt = Array.from(document.querySelectorAll('[data-act="' + (st.returnAct || "detail") + '"]')).find((el) => el.dataset.key === st.returnKey && isUsableFocusEl(el));
         if (isUsableFocusEl(alt)) target = alt;
       }
       if (!isUsableFocusEl(target)) {
@@ -2462,10 +2573,14 @@
       const priced = views.filter((v) => v.calc && v.calc.totalCost != null);
       let text;
       if (!ctx.hasBalls) {
-        const recName = (recState.result && recState.result.yarn) ? recDisplayName(recState.result.yarn) : null;
-        text = recName
-          ? `기본 추천 ${recName} · 도안 소요 볼 수를 입력하면 총 예상 금액을 계산해 드려요`
-          : "도안 소요 볼 수를 입력하면 총 예상 금액을 계산해 드려요";
+        const res = recState.result;
+        const recName = (res && res.yarn) ? recDisplayName(res.yarn) : null;
+        if (recName) {
+          const sc = (res.score != null) ? ` · 매칭률 ${res.score}점` : "";
+          text = `원작 ${ctx.origName} → 기본 추천 ${recName}${sc}`;
+        } else {
+          text = `원작 ${ctx.origName}의 대체실을 비교해 볼 수 있어요`;
+        }
       } else if (!priced.length) {
         const recV = views.find((v) => v.a.kind === "rec" && v.calc != null);
         if (recV) text = `${origBasisLabel(ctx)} → ${recV.a.name} ${recV.calc.balls}볼 필요 (가격 정보가 없어 절약액은 계산하지 않았어요)`;
@@ -2478,26 +2593,28 @@
           else if (save === 0) text = `원작과 ${best.a.name}의 총 금액이 같아요 · ${fmt(ctx.origCost)}원`;
           else text = `원작이 가장 저렴해요 · 원작 ${fmt(ctx.origCost)}원 (가장 싼 대체실 ${fmt(best.calc.totalCost)}원)`;
         } else {
-          text = `가장 저렴한 대체실: ${best.a.name} ${fmt(best.calc.totalCost)}원 (원작 가격을 넣으면 절약액을 계산해 드려요)`;
+          text = `가장 저렴한 대체실: ${best.a.name} ${fmt(best.calc.totalCost)}원 (원작 가격 정보가 없어 절약액은 계산하지 않았어요)`;
         }
       }
       headline.textContent = text;
-      setMobileBar(text, ctx.hasBalls ? "result" : "balls");
+      setMobileBar(text, "result");
     }
 
     function origColumnHtml(ctx) {
       const c = ctx.origCalc;
-      const amountMain = c && c.totalCost != null ? `${fmt(c.totalCost)}원` : (!ctx.hasBalls ? "볼 수 입력 후 계산" : "정보 없음");
-      const amountSub = c ? `${c.balls}볼 · 기준 실` : (!ctx.hasBalls ? "도안 소요 볼 수 미입력" : "볼 수 정보 없음");
-      const needMain = ctx.hasBalls ? `${ctx.origBallsEff}볼` : "볼 수 입력 후 계산";
-      const needSub = ctx.hasBalls ? `총 ${fmt(Math.round(ctx.needLen))}m · 여유 ${Math.round(bufferRate * 100)}% 포함` : "도안 소요 볼 수 미입력";
+      const amountMain = c && c.totalCost != null ? `${fmt(c.totalCost)}원` : "정보 없음";
+      const amountSub = c ? `${c.balls}볼 · 기준 실` : "볼 수 정보 없음";
+      const needMain = ctx.hasBalls ? `${ctx.origBallsEff}볼` : "정보 없음";
+      const needSub = ctx.hasBalls ? `총 ${fmt(Math.round(ctx.needLen))}m · 여유 ${Math.round(bufferRate * 100)}% 포함` : "도안 볼 수 정보 없음";
       let gMain = "미확인", gSub = "";
       if (ctx.origGauge) {
         gMain = `${ctx.origGauge}코${ctx.origRowsRaw ? "×" + ctx.origRowsRaw + "단" : ""}`;
         if (ctx.basisKnown) gSub = `${ctx.basis.w}×${ctx.basis.h}cm 기준${ctx.basisIs10 && origBasisAssumed ? " · 기본값" : ""}`;
         else gSub = "기준 cm 미확인";
       }
-      const per100 = ctx.origPer100 != null ? `${fmt(ctx.origPer100)}원` : "정보 없음";
+      let per100Label = "100m당 가격";
+      let per100 = ctx.origPer100 != null ? `${fmt(ctx.origPer100)}원` : "정보 없음";
+      if (ctx.origPer100 == null && ctx.origPer100g != null) { per100Label = "100g당 가격"; per100 = `${fmt(ctx.origPer100g)}원`; }
       return `
         <div class="mcol mcol-orig" aria-label="원작실 기준 열">
           <div class="mcol-head">
@@ -2508,7 +2625,7 @@
           <div class="m-cell r-amount"><span class="m-cell-label">총 금액</span><span class="m-cell-val">${amountMain}</span><span class="m-cell-sub">${esc(amountSub)}</span></div>
           <div class="m-cell r-need"><span class="m-cell-label">원작 소요량</span><span class="m-cell-val">${esc(needMain)}</span><span class="m-cell-sub">${esc(needSub)}</span></div>
           <div class="m-cell r-score"><span class="m-cell-label">일치도</span><span><span class="score-pill score-hi">100점</span></span><span class="m-cell-sub">기준 실</span></div>
-          <div class="m-cell r-per100"><span class="m-cell-label">100m당 가격</span><span class="m-cell-val">${per100}</span></div>
+          <div class="m-cell r-per100"><span class="m-cell-label">${esc(per100Label)}</span><span class="m-cell-val">${per100}</span></div>
           <div class="m-cell r-gauge"><span class="m-cell-label">게이지</span><span class="m-cell-val">${esc(gMain)}</span><span class="m-cell-sub">${esc(gSub)}</span></div>
           <div class="m-cell r-fiber"><span class="m-cell-label">소재 · 혼용률</span><span class="m-cell-val">${esc(ctx.origFiber)}</span></div>
           <div class="m-actions">
@@ -2524,7 +2641,7 @@
       const tag = v.tag;
       const amountMain = v.calc && v.calc.totalCost != null
         ? `${fmt(v.calc.totalCost)}원`
-        : (!ctx.hasBalls && a.lengthM > 0 ? "볼 수 입력 후 계산" : "정보 없음");
+        : "정보 없음";
       let amountSub;
       if (v.calc) {
         amountSub = `${v.calc.balls}볼${v.calc.totalCost == null ? " · 가격 미확인" : ""}`;
@@ -2535,20 +2652,23 @@
           else amountSub = `${v.calc.balls}볼 · 원작과 같은 금액`;
         }
       } else if (!ctx.hasBalls && a.lengthM > 0) {
-        amountSub = "도안 소요 볼 수 미입력";
+        amountSub = "볼 수 정보 없음";
       } else {
         amountSub = v.missingReason || "정보 없음";
       }
       // 필요 볼 수 역산: 원작 N볼(총 XXXm) → 이 실 M볼 필요
-      const needMain = v.calc ? `${v.calc.balls}볼 필요` : (!ctx.hasBalls ? "볼 수 입력 후 계산" : "정보 없음");
-      const needSub = v.calc ? `${origBasisLabel(ctx)} → ${v.calc.balls}볼` : (!ctx.hasLen ? "1볼 길이(m) 입력 후 계산" : (!ctx.hasBalls ? "도안 소요 볼 수 미입력" : (v.missingReason || "정보 없음")));
-      const per100 = v.per100 != null ? `${fmt(v.per100)}원` : "정보 없음";
+      const needMain = v.calc ? `${v.calc.balls}볼 필요` : "정보 없음";
+      const needSub = v.calc ? `${origBasisLabel(ctx)} → ${v.calc.balls}볼` : (!ctx.hasLen ? "길이 정보 없음" : (!ctx.hasBalls ? "볼 수 정보 없음" : (v.missingReason || "정보 없음")));
+      let per100Label = "100m당 가격";
+      let per100 = v.per100 != null ? `${fmt(v.per100)}원` : "정보 없음";
+      if (v.per100 == null && a.priceKrw != null && a.weightG > 0 && !(a.lengthM > 0)) { per100Label = "100g당 가격"; per100 = `${fmt(Math.round((a.priceKrw / a.weightG) * 100))}원`; }
       const g = gaugeParts(a);
       const fiber = shortFiber(a);
       const scoreHtml = v.score
         ? `<span class="score-pill ${v.score.cls}">${v.score.score}점</span>`
         : `<span class="m-val-muted">정보 없음</span>`;
-      const scoreSub = v.score ? v.score.label : "일치도 계산 불가";
+      const basisNote = scoreBasisNote(ctx, a);
+      const scoreSub = v.score ? (basisNote || v.score.label) : "일치도 계산 불가";
       const showPart = !!(v.comp.partial || v.comp.missing.length);
       const recWarn = a.kind === "rec" && (a.recTentative || a.recFallback);
       const statusTxt = sel ? "✓ 선택됨" : (recWarn ? "⚠ 조건 확인 필요" : "");
@@ -2572,7 +2692,7 @@
           <div class="m-cell r-amount"><span class="m-cell-label">총 금액</span><span class="m-cell-val">${amountMain}</span><span class="m-cell-sub">${esc(amountSub)}</span></div>
           <div class="m-cell r-need"><span class="m-cell-label">필요 볼 수 역산</span><span class="m-cell-val">${esc(needMain)}</span><span class="m-cell-sub">${esc(needSub)}</span></div>
           <div class="m-cell r-score"><span class="m-cell-label">일치도</span><span>${scoreHtml}</span><span class="m-cell-sub">${esc(scoreSub)}</span></div>
-          <div class="m-cell r-per100"><span class="m-cell-label">100m당 가격</span><span class="m-cell-val">${per100}</span></div>
+          <div class="m-cell r-per100"><span class="m-cell-label">${esc(per100Label)}</span><span class="m-cell-val">${per100}</span></div>
           <div class="m-cell r-gauge"><span class="m-cell-label">게이지</span><span class="m-cell-val">${esc(g.main)}</span><span class="m-cell-sub">${esc(g.sub)}</span></div>
           <div class="m-cell r-fiber"><span class="m-cell-label">소재 · 혼용률</span><span class="m-cell-val">${esc(fiber)}</span></div>
           <div class="m-actions">
@@ -2588,6 +2708,176 @@
         <span>대체실 추가</span>
         <span style="font-size:11px;font-weight:600;">최대 ${ALT_MAX}개까지</span>
       </button>`;
+    }
+
+    // ---- v6: 가격 비교 단위(100m당 → 100g당 명시 → 가격 미확인) & 매칭률 근거 ----
+    function priceCompareInfo(ctx, a) {
+      const altPrice = (a.priceKrw != null && a.priceKrw >= 0) ? a.priceKrw : null;
+      const origPrice = (ctx.origPrice != null && ctx.origPrice >= 0) ? ctx.origPrice : null;
+      const altM = a.lengthM > 0 ? a.lengthM : null;
+      const altG = a.weightG > 0 ? a.weightG : null;
+      const origM = ctx.origM > 0 ? ctx.origM : null;
+      const origG = ctx.origG > 0 ? ctx.origG : null;
+      const altPer100m = (altPrice != null && altM) ? Math.round((altPrice / altM) * 100) : null;
+      const origPer100m = (origPrice != null && origM) ? Math.round((origPrice / origM) * 100) : null;
+      const altPer100g = (altPrice != null && altG) ? Math.round((altPrice / altG) * 100) : null;
+      const origPer100g = (origPrice != null && origG) ? Math.round((origPrice / origG) * 100) : null;
+      const diffChip = (altPer, origPer) => {
+        if (altPer == null || origPer == null || origPer <= 0) return null;
+        const raw = ((altPer - origPer) / origPer) * 100;
+        const pct = Math.round(Math.abs(raw));
+        if (pct === 0) return { cls: "same", text: "원작과 동일" };
+        if (raw < 0) return { cls: "save", text: `원작 대비 ${pct}% 절약` };
+        return { cls: "more", text: `원작 대비 ${pct}% 비쌈` };
+      };
+      if (altPrice == null) return { mode: "unknown" };
+      if (altPer100m != null && origPer100m != null) {
+        return { mode: "100m", unit: "100m당", altPer: altPer100m, origPer: origPer100m, altPrice, chip: diffChip(altPer100m, origPer100m) };
+      }
+      if (altPer100g != null && origPer100g != null) {
+        return { mode: "100g", unit: "100g당", altPer: altPer100g, origPer: origPer100g, altPrice, chip: diffChip(altPer100g, origPer100g) };
+      }
+      if (altPer100m != null) return { mode: "altOnly", unit: "100m당", altPer: altPer100m, altPrice };
+      if (altPer100g != null) return { mode: "altOnly", unit: "100g당", altPer: altPer100g, altPrice };
+      return { mode: "priceOnly", altPrice };
+    }
+    function scoreBasisNote(ctx, a) {
+      const origHasLen = ctx.origM > 0 && ctx.origG > 0;
+      const altHasLen = a.lengthM > 0 && a.weightG > 0;
+      const altHasDensity = altHasLen || (a.mPerG != null && a.mPerG > 0);
+      if (!origHasLen || !altHasDensity) return "길이 정보 부족 · 게이지·소재 기준";
+      if (!altHasLen) return "1볼 길이 정보 부족 · 게이지·소재·굵기(m/g) 기준";
+      return "";
+    }
+    function stackPriceHtml(pc) {
+      if (pc.mode === "unknown") {
+        return `<div class="s-price-box unknown"><div class="s-price-main">가격 미확인</div></div>`;
+      }
+      if (pc.mode === "100m" || pc.mode === "100g") {
+        const basis = pc.mode === "100g"
+          ? `<div class="s-price-sub">100g당 기준 · 원작 100g당 ${fmt(pc.origPer)}원</div>`
+          : `<div class="s-price-sub">원작 100m당 ${fmt(pc.origPer)}원</div>`;
+        return `<div class="s-price-box">
+          <div class="s-price-main">1볼 ${fmt(pc.altPrice)}원 · ${pc.unit} ${fmt(pc.altPer)}원</div>
+          ${basis}
+          ${pc.chip ? `<span class="s-price-chip ${pc.chip.cls}">${esc(pc.chip.text)}</span>` : ""}
+        </div>`;
+      }
+      if (pc.mode === "altOnly") {
+        return `<div class="s-price-box unknown"><div class="s-price-main">1볼 ${fmt(pc.altPrice)}원 · ${pc.unit} ${fmt(pc.altPer)}원</div><div class="s-price-sub">원작 가격 정보가 없어 절약률은 비교하지 않았어요</div></div>`;
+      }
+      return `<div class="s-price-box unknown"><div class="s-price-main">1볼 ${fmt(pc.altPrice)}원</div><div class="s-price-sub">100m·100g당 가격 정보 없음</div></div>`;
+    }
+    function stackOrigCardHtml(ctx) {
+      const w = ctx.origG > 0 ? ctx.origG : null;
+      const m = ctx.origM > 0 ? ctx.origM : null;
+      const oneBall = `${w ? w + "g" : "정보 없음"} / ${m ? m + "m" : "정보 없음"}`;
+      const priceTxt = ctx.origPrice != null ? `${fmt(ctx.origPrice)}원` : "정보 없음";
+      let unitLabel = "100m당 가격";
+      let unitVal = ctx.origPer100 != null ? `${fmt(ctx.origPer100)}원` : "정보 없음";
+      if (ctx.origPer100 == null && ctx.origPer100g != null) { unitLabel = "100g당 가격"; unitVal = `${fmt(ctx.origPer100g)}원`; }
+      const origGaugeObj = ctx.origGauge
+        ? { gaugeSts10cm: ctx.origGauge, gaugeRows10cm: ctx.origRowsRaw, gaugeBasisW: ctx.basisKnown ? ctx.basis.w : null, gaugeBasisH: ctx.basisKnown ? ctx.basis.h : null, basisAssumed: ctx.basisIs10 && ctx.basisAssumed }
+        : null;
+      const g = origGaugeObj ? gaugeParts(origGaugeObj) : { main: "정보 없음", sub: "" };
+      return `<article class="s-card s-orig" aria-label="원작실 요약 카드">
+        <div class="s-top">
+          <div class="s-photo">${photoSlotHtml(ctx.origName, ctx.origFiberGroup, { local: ctx.origPhotoLocal, remote: yarnImageUrl(ctx.origYarn) })}</div>
+          <div class="s-tit">
+            <div class="s-tags"><span class="tier-tag orig-tag">원작실</span></div>
+            <div class="s-name">${esc(ctx.origName)}</div>
+            <div class="s-sub">1볼 ${esc(oneBall)}</div>
+          </div>
+        </div>
+        <div class="s-spec-grid">
+          <div class="s-spec-cell"><span>1볼 가격</span><strong>${esc(priceTxt)}</strong></div>
+          <div class="s-spec-cell"><span>${esc(unitLabel)}</span><strong>${esc(unitVal)}</strong></div>
+          <div class="s-spec-cell"><span>게이지</span><strong>${esc(g.main)}</strong>${g.sub ? `<small>${esc(g.sub)}</small>` : ""}</div>
+          <div class="s-spec-cell"><span>소재</span><strong>${esc(ctx.origFiber)}</strong></div>
+        </div>
+        ${ctx.hasBalls ? `<div class="s-calc-line">도안 ${ctx.origBallsEff != null ? ctx.origBallsEff + "볼" : "볼 수 정보 없음"} 기준 · 원작 총액 <strong>${ctx.origCost != null ? fmt(ctx.origCost) + "원" : "정보 없음"}</strong>${ctx.hasPatternTotalM && ctx.baseLen != null ? ` (도안 기준 ${fmt(Math.round(ctx.baseLen))}m)` : ""}</div>` : ""}
+        <div class="s-actions">
+          <button type="button" class="s-btn" data-act="orig-edit">✍ 수정·직접 입력</button>
+          <button type="button" class="s-btn" data-act="orig-other">🔍 다른 실</button>
+        </div>
+      </article>`;
+    }
+    function stackAltCardHtml(v, ctx) {
+      const a = v.a;
+      const tag = v.tag;
+      const g = gaugeParts(a);
+      const needle = a.needleMm ? (/mm/i.test(String(a.needleMm)) ? String(a.needleMm) : a.needleMm + "mm") : "정보 없음";
+      const fiber = shortFiber(a);
+      const pc = priceCompareInfo(ctx, a);
+      const basisNote = scoreBasisNote(ctx, a);
+      const scoreHtml = v.score
+        ? `<div class="s-score-num ${v.score.cls}">${v.score.score}점</div>`
+        : `<div class="s-score-num muted">정보 없음</div>`;
+      const scoreSub = v.score ? v.score.label : "일치도 계산 불가";
+      const url = v.url;
+      const linkHtml = url
+        ? `<a class="s-btn s-btn-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">판매처 바로가기 ↗</a>`
+        : `<span class="s-btn s-btn-link disabled" aria-disabled="true">판매처 링크 미확인</span>`;
+      const recWarn = a.kind === "rec" && (a.recTentative || a.recFallback);
+      let calcHtml = "";
+      if (ctx.hasBalls && v.calc) {
+        const totalTxt = v.calc.totalCost != null ? `${fmt(v.calc.totalCost)}원` : "가격 미확인";
+        let saveHtml = "";
+        if (v.calc.totalCost != null && ctx.origCost != null) {
+          const save = ctx.origCost - v.calc.totalCost;
+          if (save > 0) saveHtml = ` · <span class="save">${fmt(save)}원 절약</span>`;
+          else if (save < 0) saveHtml = ` · <span class="more">원작보다 ${fmt(-save)}원 비쌈</span>`;
+          else saveHtml = " · 원작과 같은 금액";
+        }
+        calcHtml = `<div class="s-calc-box">이 실 <strong>${v.calc.balls}볼</strong> 필요 · 총 <strong>${esc(totalTxt)}</strong>${saveHtml}</div>`;
+      } else if (ctx.hasBalls) {
+        calcHtml = `<div class="s-calc-box">1볼 길이 정보가 없어 필요 볼 수·총액은 계산하지 않았어요</div>`;
+      }
+      return `<article class="s-card s-alt" data-key="${esc(a.key)}" aria-label="${esc(a.name)} 비교 카드">
+        <div class="s-top">
+          <div class="s-photo">${photoSlotHtml(a.name, a.fiberGroup, { local: localPhotoUrl(a), remote: yarnImageUrl(a) })}</div>
+          <div class="s-tit">
+            <div class="s-tags">
+              <span class="tier-tag ${tag.cls}">${esc(tag.label)}</span>
+              ${(v.comp.partial || v.comp.missing.length) ? `<span class="badge-note">미확인</span>` : ""}
+              ${recWarn ? `<span class="badge-note">⚠ 조건 확인 필요</span>` : ""}
+            </div>
+            <div class="s-name">${esc(a.name)}</div>
+            <div class="s-sub">${a.brand ? esc(a.brand) : ""}</div>
+          </div>
+          <button type="button" class="s-remove" data-act="remove" data-key="${esc(a.key)}" aria-label="${esc(a.name)} 비교에서 빼기"><span aria-hidden="true">×</span></button>
+        </div>
+        <div class="s-score-row">
+          ${scoreHtml}
+          <div class="s-score-meta">
+            <span class="s-score-label">매칭률</span>
+            <span class="s-score-sub">${esc(scoreSub)}</span>
+            ${basisNote ? `<span class="s-score-basis">${esc(basisNote)}</span>` : ""}
+          </div>
+        </div>
+        ${stackPriceHtml(pc)}
+        ${calcHtml}
+        <div class="s-specs">
+          <div class="s-spec-line"><b>게이지</b><span>${esc(g.main === "미확인" ? "정보 없음" : g.main)}${g.sub ? ` · ${esc(g.sub)}` : ""}</span></div>
+          <div class="s-spec-line"><b>바늘</b><span>${esc(needle)}</span></div>
+          <div class="s-spec-line"><b>소재</b><span>${esc(fiber)}</span></div>
+        </div>
+        <div class="s-actions">
+          <button type="button" class="s-btn" data-act="detail" data-key="${esc(a.key)}" aria-haspopup="dialog" aria-expanded="${detailAltKey === a.key}">자세히 보기</button>
+          ${linkHtml}
+        </div>
+      </article>`;
+    }
+    function renderStack(views, ctx) {
+      const origBox = document.getElementById("stackOrigCard");
+      const listBox = document.getElementById("stackAltList");
+      if (!origBox || !listBox) return;
+      origBox.innerHTML = stackOrigCardHtml(ctx);
+      if (!views.length) {
+        listBox.innerHTML = `<div class="matrix-empty s-empty"><p>기본 추천 대체실을 찾지 못했어요. 다른 대체실을 추가해 비교해 보세요.</p><button type="button" class="btn-ghost" data-act="stack-add">＋ 대체실 추가</button></div>`;
+        return;
+      }
+      listBox.innerHTML = views.map((v) => stackAltCardHtml(v, ctx)).join("");
     }
 
     function renderMatrix(views, ctx) {
@@ -2642,24 +2932,29 @@
       const fiber = a.fiber || (a.fiberGroup ? (FIBER_LABEL[a.fiberGroup] || a.fiberGroup) : "");
       const g = gaugeParts(a);
       const gaugeTxt = g.main === "미확인" ? "미확인" : `${g.main}${g.sub ? ` (${g.sub})` : ""}`;
-      const amountTxt = c && c.totalCost != null ? `${fmt(c.totalCost)}원` : (!ctx.hasBalls ? "볼 수 입력 후 계산" : "정보 없음");
-      const ballsTxt = c && c.balls != null ? `${c.balls}볼` : (!ctx.hasBalls ? "볼 수 입력 후 계산" : "정보 없음");
-      const per100Txt = v.per100 != null ? `${fmt(v.per100)}원` : "정보 없음";
+      const amountTxt = c && c.totalCost != null ? `${fmt(c.totalCost)}원` : "정보 없음";
+      const ballsTxt = c && c.balls != null ? `${c.balls}볼` : "정보 없음";
+      const pc = priceCompareInfo(ctx, a);
+      let per100Label = "100m당 가격";
+      let per100Txt = v.per100 != null ? `${fmt(v.per100)}원` : "정보 없음";
+      if (v.per100 == null && a.priceKrw != null && a.weightG > 0 && !(a.lengthM > 0)) { per100Label = "100g당 가격"; per100Txt = `${fmt(Math.round((a.priceKrw / a.weightG) * 100))}원`; }
       const recBadge = a.kind === "rec" && (a.recTentative || a.recFallback) ? ` <span class="badge-note m-part">조건 확인 필요</span>` : "";
       const missingBadge = ((v.comp.partial || v.comp.missing.length) ? ` <span class="badge-note m-part">미확인</span>` : "") + recBadge;
       const inverseHtml = c
         ? `<div class="detail-inverse"><strong>${esc(needInverseText(ctx, c.balls))}</strong><span>원작 소요량 ${ctx.hasPatternTotalM ? "(도안 기준)" : `${ctx.origBalls}볼 × ${ctx.origM}m`}에 여유 ${Math.round(bufferRate * 100)}%를 더한 총 ${fmt(Math.round(ctx.needLen))}m를 이 실 ${a.lengthM}m로 나눈 올림 값이에요.</span></div>`
-        : `<div class="detail-inverse"><strong>${ctx.hasBalls ? "필요 볼 수를 계산할 수 없어요" : "볼 수 입력 후 계산"}</strong><span>도안 소요 볼 수를 입력하면 원작 소요량에서 이 실의 필요 볼 수를 역산해 드려요.</span></div>`;
+        : `<div class="detail-inverse"><strong>${ctx.hasBalls ? "필요 볼 수를 계산할 수 없어요" : "필요 볼 수 정보 없음"}</strong><span>${ctx.hasBalls ? "1볼 길이(m) 정보가 없어 필요 볼 수를 계산하지 않았어요." : "도안 볼 수 정보가 없어 필요 볼 수·총액은 계산하지 않았어요. 매칭률과 100m·100g 기준 가격은 그대로 볼 수 있어요."}</span></div>`;
 
       const cautions = [];
       cautions.push(`합사 ${strands}가닥 기준으로 계산했어요.${strands > 1 ? " 각 가닥이 전체 길이를 사용해요." : ""}`);
-      if (!ctx.hasBalls) cautions.push("도안 소요 볼 수가 입력되지 않아 필요 볼 수·총 금액은 아직 계산하지 않았어요.");
+      if (!ctx.hasBalls) cautions.push("도안 볼 수 정보가 없어 필요 볼 수·총 금액은 계산하지 않았어요.");
+      const basisNote = scoreBasisNote(ctx, a);
+      if (basisNote) cautions.push(`매칭률 근거: ${basisNote}`);
       if (a.kind === "rec" && (a.recTentative || a.recFallback)) cautions.push(`기본 추천은 조건 확인이 필요해요: ${(a.recReasons || []).join(", ") || "일부 스펙 미확인"}`);
       const fp = fiberPros(a.fiberGroup, !!(a.isDaiso || a.kind === "daiso"), a.weightG);
       if (fp && fp !== "스펙 입력값 기준 비교") cautions.push(fp);
       if (v.widthWarn) cautions.push(v.widthWarn);
       if (v.fiberWarn) cautions.push(v.fiberWarn);
-      if (!(a.lengthM > 0)) cautions.push(a.kind === "daiso" ? "다이소몰에 1볼 길이(m) 표기가 없어 추정하지 않았어요. 라벨에 적힌 길이를 넣으면 계산돼요." : "1볼 길이(m)가 확인되지 않아 필요 볼 수·금액을 계산하지 않았어요.");
+      if (!(a.lengthM > 0)) cautions.push(a.kind === "daiso" ? "다이소몰에 1볼 길이(m) 표기가 없어 추정하지 않았어요. 1볼 길이는 100m당 가격 대신 100g당 가격으로 비교할 수 있어요." : "1볼 길이(m)가 확인되지 않아 필요 볼 수·금액을 계산하지 않았어요.");
       else if (a.priceKrw == null) cautions.push("1볼 가격이 확인되지 않아 금액은 계산하지 않았어요.");
       if (v.comp.partial || v.comp.missing.length) cautions.push(`미확인 항목: ${v.comp.missing.join(", ") || "일부 스펙"}`);
       if (a.gaugeSts10cm && a.basisAssumed) cautions.push("게이지 기준 10×10cm는 라벨에서 확인되지 않아 기본값으로 표시했어요.");
@@ -2673,7 +2968,10 @@
         else if (save < 0) cons.push(`원작보다 ${fmt(-save)}원 비싸요`);
         else pros.push("원작과 총 금액이 같아요");
       }
-      if (c && c.per100m != null && ctx.origPer100 != null) {
+      if (pc && pc.chip) {
+        const t = `${pc.unit} 기준 ${pc.chip.text}`;
+        if (pc.chip.cls === "more") cons.push(t); else pros.push(t);
+      } else if (c && c.per100m != null && ctx.origPer100 != null) {
         if (c.per100m < ctx.origPer100) pros.push(`100m당 ${fmt(ctx.origPer100 - c.per100m)}원 더 저렴해요`);
         else if (c.per100m > ctx.origPer100) cons.push(`100m당 ${fmt(c.per100m - ctx.origPer100)}원 더 비싸요`);
       }
@@ -2697,7 +2995,7 @@
 
       const rationale = c
         ? `${origBasisLabel(ctx, true)} × ${strands}가닥 ÷ ${a.lengthM}m 올림 = ${c.balls}볼 (남는 양 ${fmt(Math.round(c.leftoverM))}m)`
-        : (ctx.hasBalls ? "1볼 길이(m) 정보가 없어 필요 볼 수를 계산하지 않았어요." : "도안 소요 볼 수를 입력하면 원작 소요량에서 필요 볼 수를 역산해 드려요.");
+        : (ctx.hasBalls ? "1볼 길이(m) 정보가 없어 필요 볼 수를 계산하지 않았어요." : "도안 볼 수 정보가 없어 필요 볼 수는 계산하지 않았어요.");
 
       const photoHtml = photoSlotHtml(a.name, a.fiberGroup, { local: localPhotoUrl(a), remote: yarnImageUrl(a) });
       panel.dataset.key = a.key;
@@ -2721,7 +3019,7 @@
           <div><span>게이지</span><strong>${esc(gaugeTxt)}</strong></div>
           <div><span>필요 볼 수</span><strong>${ballsTxt}</strong></div>
           <div><span>총 금액</span><strong>${amountTxt}</strong></div>
-          <div><span>100m당 가격</span><strong>${per100Txt}</strong></div>
+          <div><span>${esc(per100Label)}</span><strong>${per100Txt}</strong></div>
         </div>
         ${inverseHtml}
         <h4 class="detail-h">합사 · 특이사항 주의</h4>
@@ -2775,7 +3073,7 @@
       const cap = document.getElementById("addCap");
       addRow.classList.toggle("hidden", n === 0);
       btn.disabled = full;
-      btn.textContent = `＋ 대체실 추가 (${n}/${ALT_MAX})`;
+      btn.textContent = `＋ 다른 대체실 추가 비교 (${n}/${ALT_MAX})`;
       cap.textContent = full ? "최대 4개까지 비교할 수 있어요" : "";
     }
 
@@ -2786,15 +3084,13 @@
 
       const compareArea = document.getElementById("compareArea");
       const compareEmpty = document.getElementById("compareEmpty");
-      const incompleteEl = document.getElementById("compareIncomplete");
       const headline = document.getElementById("headline");
 
       if (!hasSelection) {
         compareArea.classList.add("hidden");
-        incompleteEl.classList.add("hidden");
         compareEmpty.classList.remove("hidden");
         headline.textContent = "";
-        setMobileBar("소요량 캡처를 올리거나 직접 입력하면 절약액을 계산해 드려요", "search");
+        setMobileBar("원작실을 고르면 대체실·절약 비교를 바로 보여드려요", "search");
         return;
       }
       compareEmpty.classList.add("hidden");
@@ -2832,9 +3128,6 @@
       const hasLen = origM > 0 || patternTotalM != null;
       const hasBalls = hasLen && (patternTotalM != null || origBalls > 0);
 
-      const incTitle = document.getElementById("incompleteTitle");
-      const incDesc = document.getElementById("incompleteDesc");
-      const quickBallsRow = document.getElementById("quickBallsRow");
       const quickLenRow = document.getElementById("quickLenRow");
 
       const baseLen = hasBalls ? (patternTotalM != null ? patternTotalM : origBalls * origM) : null;
@@ -2844,36 +3137,25 @@
         ? (origBalls > 0 ? origBalls : (origM > 0 ? Math.ceil(patternTotalM / origM) : null))
         : origBalls;
       const origPer100 = (origPriceVal != null && origM > 0) ? Math.round((origPriceVal / origM) * 100) : null;
+      const origPer100g = (origPriceVal != null && origG > 0) ? Math.round((origPriceVal / origG) * 100) : null;
       const origName = document.getElementById("origName").value.trim() || "원작실";
       const ctx = {
         hasBalls, hasLen, hasPatternTotalM: patternTotalM != null,
-        baseLen, needLen, origCalc, origSpec, origBalls, origBallsEff, origM, origGauge, origGauge10, origRowsRaw,
-        basis, basisKnown, basisIs10, origGaugeNote, gaugeExcludeMsg, origName,
+        baseLen, needLen, origCalc, origSpec, origBalls, origBallsEff, origM, origG, origGauge, origGauge10, origRowsRaw,
+        basis, basisKnown, basisIs10, basisAssumed: origBasisAssumed, origGaugeNote, gaugeExcludeMsg, origName,
         origYarn: selectedOrig, origFiberGroup: selectedOrig.fiberGroup || null,
         origPhotoLocal: (origOcrPhotoBound && ocrObjectUrl) ? ocrObjectUrl : "",
         origCost: (hasBalls && origCalc && origCalc.totalCost != null) ? origCalc.totalCost : null,
-        origPer100,
+        origPrice: origPriceVal,
+        origPer100, origPer100g,
         origFiber: selectedOrig.fiber || (selectedOrig.fiberGroup ? (FIBER_LABEL[selectedOrig.fiberGroup] || selectedOrig.fiberGroup) : "") || "정보 없음",
       };
 
       // 기본 추천 1건은 소요 볼 수·길이가 없어도 게이지·소재 등 스펙만으로 먼저 선정한다.
       syncRec(ctx);
 
-      if (!hasLen) {
-        incompleteEl.classList.remove("hidden");
-        incTitle.textContent = "1볼 길이(m)를 넣으면 볼 수·금액이 계산돼요.";
-        incDesc.textContent = "일치도와 기본 추천 1건·직접 추가는 먼저 쓸 수 있어요. 원작실 1볼 길이(m)를 넣어 주세요.";
-        quickBallsRow.classList.add("hidden");
-        quickLenRow.classList.remove("hidden");
-      } else if (!hasBalls) {
-        incompleteEl.classList.remove("hidden");
-        incTitle.textContent = "볼 수만 넣으면 총 예상 금액이 계산돼요.";
-        incDesc.textContent = "도안에 적힌 소요 볼 수를 넣어 주세요. 일치도와 기본 추천 1건은 먼저 보여드려요.";
-        quickBallsRow.classList.remove("hidden");
-        quickLenRow.classList.add("hidden");
-      } else {
-        incompleteEl.classList.add("hidden");
-      }
+      // 사용자에게 입력을 요구하지 않는다. 아는 사용자만 결과 하단 접힘 영역에서 볼 수를 넣는다.
+      if (quickLenRow) quickLenRow.classList.toggle("hidden", hasLen);
       compareArea.classList.remove("hidden");
 
       const views = altList.map((entry) => {
@@ -2884,6 +3166,7 @@
       renderNotices(ctx);
       renderHeadline(views, ctx);
       renderMatrix(views, ctx);
+      renderStack(views, ctx);
       renderAltDetail(views, ctx);
       renderAddRow();
     }
@@ -2907,6 +3190,10 @@
     function afterAltAdded(key) {
       closeAltModal();
       render();
+      if (window.matchMedia("(max-width: 767px)").matches) {
+        const card = document.querySelector(`#stackAltList .s-alt[data-key="${key}"]`);
+        if (card) { card.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+      }
       const sc = document.getElementById("matrixScroll");
       const colEl = document.querySelector(`.mcol-alt[data-key="${key}"]`);
       if (sc && colEl) {
