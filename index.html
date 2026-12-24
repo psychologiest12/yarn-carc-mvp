@@ -357,7 +357,8 @@
     }
     .matrix-scroll::-webkit-scrollbar { display: none; }
     @media (min-width: 601px) { .matrix-scroll { --orig-w: 116px; --alt-w: 156px; } }
-    .matrix-track { display: flex; align-items: stretch; gap: var(--col-gap); width: max-content; margin: 0 auto; }
+    .matrix-track { display: flex; align-items: stretch; gap: var(--col-gap); width: 100%; margin: 0 auto; }
+    .matrix-track > .mcol { flex: 1 1 0; width: auto; }
     .m-spacer { flex: 0 0 auto; height: 1px; }
     .mcol {
       background: #fff; border: 1.5px solid var(--line); border-radius: 14px;
@@ -1830,7 +1831,7 @@
     function fillFromYarn(y) {
       cancelActiveOcr();
       selectedOrig = { ...y };
-      document.getElementById("origName").value = `${y.brand} · ${y.name}`;
+      document.getElementById("origName").value = `${y.brand ? y.brand + " · " : ""}${y.name}`;
       document.getElementById("origM").value = y.lengthM ?? "";
       document.getElementById("origG").value = y.weightG ?? "";
       document.getElementById("origPrice").value = y.priceKrw ?? "";
@@ -1920,7 +1921,7 @@
         const lTxt = y.lengthM != null ? `${y.lengthM}m` : "길이 정보 없음";
         const gTxt = y.gaugeSts10cm != null ? `${y.gaugeSts10cm}코` : "게이지 정보 없음";
         const nTxt = y.needleMm ? (/mm/i.test(y.needleMm) ? y.needleMm : y.needleMm + "mm") : "바늘 정보 없음";
-        div.innerHTML = `<div class="si-main">${esc(y.brand)} · ${esc(y.name)}</div><div class="si-sub">${wTxt} · ${lTxt} · ${gTxt} · ${esc(nTxt)} · ${esc(fiberLabel(y.fiberGroup))}${y.isDaiso ? " · 다이소 " + esc(y.daisoCode || "") : ""}</div>`;
+        div.innerHTML = `<div class="si-main">${y.brand ? esc(y.brand) + " · " : ""}${esc(y.name)}</div><div class="si-sub">${wTxt} · ${lTxt} · ${gTxt} · ${esc(nTxt)} · ${esc(fiberLabel(y.fiberGroup))}${y.isDaiso ? " · 다이소 " + esc(y.daisoCode || "") : ""}</div>`;
         div.addEventListener("click", () => applyOrigYarn(y));
         box.appendChild(div);
       });
@@ -2652,6 +2653,13 @@
       setMobileBar(text, "result");
     }
 
+    function matrixPrices(ctx, price, grams, meters) {
+      const cell = (label, value) => `<div class="m-cell r-per100"><span class="m-cell-label">${label}</span><span class="m-cell-val">${fmt(value)}원</span></div>`;
+      if (price == null) return "";
+      const size = ctx.priceUnit === "g" ? grams : meters;
+      return cell("1볼 가격", price) + (ctx.priceUnit && size > 0 ? cell("100" + ctx.priceUnit + "당 가격", Math.round(price * 100 / size)) : "");
+    }
+
     function origColumnHtml(ctx) {
       const c = ctx.origCalc;
       const amountMain = c && c.totalCost != null ? `${fmt(c.totalCost)}원` : "정보 없음";
@@ -2664,9 +2672,6 @@
         if (ctx.basisKnown) gSub = `${ctx.basis.w}×${ctx.basis.h}cm 기준${ctx.basisIs10 && origBasisAssumed ? " · 기본값" : ""}`;
         else gSub = "기준 cm 미확인";
       }
-      let per100Label = "100m당 가격";
-      let per100 = ctx.origPer100 != null ? `${fmt(ctx.origPer100)}원` : "정보 없음";
-      if (ctx.origPer100 == null && ctx.origPer100g != null) { per100Label = "100g당 가격"; per100 = `${fmt(ctx.origPer100g)}원`; }
       return `
         <div class="mcol mcol-orig" aria-label="원작실 기준 열">
           <div class="mcol-head">
@@ -2677,7 +2682,7 @@
           <div class="m-cell r-amount"><span class="m-cell-label">총 금액</span><span class="m-cell-val">${amountMain}</span><span class="m-cell-sub">${esc(amountSub)}</span></div>
           <div class="m-cell r-need"><span class="m-cell-label">원작 소요량</span><span class="m-cell-val">${esc(needMain)}</span><span class="m-cell-sub">${esc(needSub)}</span></div>
           <div class="m-cell r-score"><span class="m-cell-label">일치도</span><span><span class="score-pill score-hi">100점</span></span><span class="m-cell-sub">기준 실</span></div>
-          <div class="m-cell r-per100"><span class="m-cell-label">${esc(per100Label)}</span><span class="m-cell-val">${per100}</span></div>
+          ${matrixPrices(ctx, ctx.origPrice, ctx.origG, ctx.origM)}
           <div class="m-cell r-gauge"><span class="m-cell-label">게이지</span><span class="m-cell-val">${esc(gMain)}</span><span class="m-cell-sub">${esc(gSub)}</span></div>
           <div class="m-cell r-fiber"><span class="m-cell-label">소재 · 혼용률</span><span class="m-cell-val">${esc(ctx.origFiber)}</span></div>
           <div class="m-actions">
@@ -2711,9 +2716,7 @@
       // 필요 볼 수 역산: 원작 N볼(총 XXXm) → 이 실 M볼 필요
       const needMain = v.calc ? `${v.calc.balls}볼 필요` : "정보 없음";
       const needSub = v.calc ? `${origBasisLabel(ctx)} → ${v.calc.balls}볼` : (!ctx.hasLen ? "길이 정보 없음" : (!ctx.hasBalls ? "볼 수 정보 없음" : (v.missingReason || "정보 없음")));
-      let per100Label = "100m당 가격";
-      let per100 = v.per100 != null ? `${fmt(v.per100)}원` : "정보 없음";
-      if (v.per100 == null && a.priceKrw != null && a.weightG > 0 && !(a.lengthM > 0)) { per100Label = "100g당 가격"; per100 = `${fmt(Math.round((a.priceKrw / a.weightG) * 100))}원`; }
+
       const g = gaugeParts(a);
       const fiber = shortFiber(a);
       const singleLbl = singleItemBasisLabel(ctx.origSpec, a);
@@ -2748,7 +2751,7 @@
           <div class="m-cell r-amount"><span class="m-cell-label">총 금액</span><span class="m-cell-val">${amountMain}</span><span class="m-cell-sub">${esc(amountSub)}</span></div>
           <div class="m-cell r-need"><span class="m-cell-label">필요 볼 수 역산</span><span class="m-cell-val">${esc(needMain)}</span><span class="m-cell-sub">${esc(needSub)}</span></div>
           <div class="m-cell r-score"><span class="m-cell-label">일치도</span><span>${scoreHtml}</span><span class="m-cell-sub">${esc(scoreSub)}</span></div>
-          <div class="m-cell r-per100"><span class="m-cell-label">${esc(per100Label)}</span><span class="m-cell-val">${per100}</span></div>
+          ${matrixPrices(ctx, a.priceKrw, a.weightG, a.lengthM)}
           <div class="m-cell r-gauge"><span class="m-cell-label">게이지</span><span class="m-cell-val">${esc(g.main)}</span><span class="m-cell-sub">${esc(g.sub)}</span></div>
           <div class="m-cell r-fiber"><span class="m-cell-label">소재 · 혼용률</span><span class="m-cell-val">${esc(fiber)}</span></div>
           <div class="m-actions">
@@ -2952,6 +2955,8 @@
       }
       emptyBox.classList.add("hidden");
 
+      ctx.priceUnit = ctx.origM > 0 && views.every(v => v.a.lengthM > 0) ? "m"
+        : ctx.origG > 0 && views.every(v => v.a.weightG > 0) ? "g" : null;
       const cols = [origColumnHtml(ctx)];
       views.forEach((v) => cols.push(altColumnHtml(v, ctx)));
       track.innerHTML = cols.join("");
@@ -3217,6 +3222,9 @@
       renderHeadline(views, ctx);
       renderMatrix(views, ctx);
       renderStack(views, ctx);
+      document.querySelectorAll("#matrixTrack .m-cell-val, .stack-wrap .s-spec-cell strong").forEach(el => {
+        if (/^(정보 없음|미확인|가격 미확인)$/.test(el.textContent.trim())) el.closest(".m-cell, .s-spec-cell").remove();
+      });
       renderAltDetail(views, ctx);
       renderAddRow();
     }
@@ -3326,7 +3334,7 @@
           const gt = y.gaugeSts10cm != null ? `${y.gaugeSts10cm}코` : "게이지 미확인";
           return `<button type="button" class="alt-pick-item" data-pick="${esc(y.id)}" ${already || full ? "disabled" : ""}>
             <span class="alt-pick-main">
-              <span class="alt-pick-name">${esc(y.brand)} · ${esc(y.name)}</span>
+              <span class="alt-pick-name">${y.brand ? esc(y.brand) + " · " : ""}${esc(y.name)}</span>
               <span class="alt-pick-sub"><span class="tier-tag m-tag ${tag.cls}">${esc(tag.label)}</span> ${esc(w)} · ${esc(l)} · ${esc(gt)} · ${esc(fiberLabel(y.fiberGroup))}</span>
             </span>
             <span class="alt-pick-act">${isRec ? "기본 추천" : already ? "비교 중" : "＋ 추가"}</span>
