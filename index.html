@@ -559,11 +559,6 @@
     .s-score-label { font-size: 11px; font-weight: 800; color: var(--muted); display: block; }
     .s-score-sub { font-size: 12.5px; font-weight: 700; line-height: 1.3; display: block; overflow-wrap: anywhere; }
     .s-score-basis { font-size: 11.5px; font-weight: 700; color: var(--warn); display: block; margin-top: 2px; overflow-wrap: anywhere; }
-    .s-price-box { margin-top: 8px; border-radius: 12px; padding: 10px 12px; background: var(--green-soft); border: 1px solid #cfe9df; }
-    .s-price-box.unknown { background: #f6f2ec; border-color: var(--line); }
-    .s-price-main { font-size: 14px; font-weight: 800; line-height: 1.35; overflow-wrap: anywhere; }
-    .s-price-box.unknown .s-price-main { color: var(--muted); }
-    .s-price-sub { font-size: 11.5px; font-weight: 700; color: var(--muted); margin-top: 2px; line-height: 1.35; overflow-wrap: anywhere; }
     .s-price-chip { display: inline-block; margin-top: 6px; font-size: 12px; font-weight: 800; padding: 3px 9px; border-radius: 999px; }
     .s-price-chip.save { background: var(--green); color: #fff; }
     .s-price-chip.more { background: #fde8e2; color: #b91c1c; }
@@ -752,7 +747,6 @@
       </div>
       <div id="compareArea" class="hidden">
         <div id="headline" class="headline"></div>
-        <div id="matrixNotices"></div>
         <div class="matrix-wrap">
           <div class="matrix-scroll" id="matrixScroll" role="region" aria-label="원작실과 대체실 비교표 — 옆으로 넘겨 보세요">
             <div class="matrix-track" id="matrixTrack"></div>
@@ -767,7 +761,6 @@
           <div id="stackOrigCard"></div>
           <div id="stackAltList"></div>
         </div>
-        <p class="photo-note">실 사진은 판매처 저작권 보호를 위해 현재 기본 아이콘으로 표시해요. 직접 올린 캡처 사진은 바로 보입니다.</p>
         <div class="add-row hidden" id="addRow">
           <button type="button" class="btn-add-alt" id="addAltBtn">＋ 다른 대체실 추가 비교 (0/3)</button>
           <div class="add-cap" id="addCap"></div>
@@ -791,6 +784,9 @@
       <details class="ball-details" id="notesDetails" style="margin-top:14px;">
         <summary>자세히 보기 · 유의사항 · 점수 기준 · 데이터 안내</summary>
         <div class="ball-details-body">
+          <div id="matrixNotices"></div>
+          <p class="photo-note">실 사진은 판매처 저작권 보호를 위해 현재 기본 아이콘으로 표시해요. 직접 올린 캡처 사진은 바로 보입니다.</p>
+          <p>판매 가격을 확인하지 못한 실은 가격 차이를 계산하지 않아요. 한 항목만 비교할 수 있으면 점수 대신 비교한 항목을 표시해요.</p>
           <p class="score-note" style="margin:0 0 10px;"><strong>일치도 점수(실과의 일치도)</strong>: 원작실과 게이지·두께·소재·바늘을 비교했어요. 100점 만점이며 가격은 점수에 포함하지 않아요.</p>
           <ul class="checklist" style="margin:0 0 10px;">
             <li><strong>같은 탕(염색 번호)인지 확인</strong>하고, <strong>여유로 1볼 더</strong> 챙겨두는 게 안전해요.</li>
@@ -1316,7 +1312,7 @@
       const singleLbl = items.length === 1 ? (items[0].level === "good" ? `${items[0].label}만 일치 · 매칭 근거 부족` : `${items[0].label}만 비교 · 매칭 근거 부족`) : null;
       const matchConn = matchReasonText(items, false);
       const matchTerm = matchReasonText(items, true);
-      const scorePart = singleLbl ? `(${singleLbl})` : ((score != null) ? `(매칭 ${score}점)` : "");
+      if (singleLbl) return items[0].level === "good" ? `${subjJosa(items[0].label)} 일치해 참고 후보로 골랐어요.` : `${items[0].label}만 비교할 수 있어 참고 후보로 표시해요.`;
       const op = (o.priceKrw != null && o.priceKrw >= 0) ? o.priceKrw : null;
       const ap = (a.priceKrw != null && a.priceKrw >= 0) ? a.priceKrw : null;
       let priceKnown = false, compareClause = "";
@@ -1337,15 +1333,14 @@
           compareClause = `1볼 가격은 ${fmt(ap)}원이에요.`;
         }
       }
-      const prefix = opt.fallback ? "조건에 딱 맞는 실은 없지만 " : ((opt.tentative && opt.missing) ? "일부 스펙 정보가 부족하지만 " : "");
       const base = matchTerm || "비교할 스펙이 아직 부족하지만";
       if (!priceKnown) {
-        if (opt.tentative) return `${prefix}${base}${scorePart} 참고용으로 추천했고, 가격 정보는 아직 미확인이에요.`;
-        return `${prefix}${base}${scorePart} 추천했지만, 가격 정보는 아직 미확인이에요.`;
+        if (opt.tentative) return `${base} 참고용으로 추천해요.`;
+        return `${base} 추천해요.`;
       }
-      if (opt.tentative) return `${prefix}${base}${scorePart} 참고용으로 추천했고, ${compareClause}`;
+      if (opt.tentative) return `${base} 참고용으로 추천했고, ${compareClause}`;
       const conn = matchConn || "비교할 스펙이 아직 부족하고";
-      return `${prefix}${conn}${scorePart}, ${compareClause}`;
+      return `${conn}, ${compareClause}`;
     }
 
     // ---------- OCR text parser (Korean knitting shop label/spec tables) ----------
@@ -2717,8 +2712,7 @@
         : (v.score
           ? `<span class="score-pill ${v.score.cls}">${v.score.score}점</span>`
           : `<span class="m-val-muted">정보 없음</span>`);
-      const basisNote = scoreBasisNote(ctx, a);
-      const scoreSub = singleLbl ? "비교 항목 1개" : (v.score ? (basisNote || v.score.label) : "일치도 계산 불가");
+      const scoreSub = singleLbl ? "" : (v.score ? v.score.label : "일치도 계산 불가");
       const showPart = !!(v.comp.partial || v.comp.missing.length);
       const recWarn = a.kind === "rec" && (a.recTentative || a.recFallback);
       const statusTxt = sel ? "✓ 선택됨" : (recWarn ? "⚠ 참고 추천" : "");
@@ -2802,25 +2796,6 @@
       if (!altHasLen) return used ? `1볼 길이 정보 부족 · ${used} 기준` : "1볼 길이 정보 부족";
       return "";
     }
-    function stackPriceHtml(pc) {
-      if (pc.mode === "unknown") {
-        return `<div class="s-price-box unknown"><div class="s-price-main">가격 미확인</div></div>`;
-      }
-      if (pc.mode === "100m" || pc.mode === "100g") {
-        const basis = pc.mode === "100g"
-          ? `<div class="s-price-sub">100g당 기준 · 원작 100g당 ${fmt(pc.origPer)}원</div>`
-          : `<div class="s-price-sub">원작 100m당 ${fmt(pc.origPer)}원</div>`;
-        return `<div class="s-price-box">
-          <div class="s-price-main">1볼 ${fmt(pc.altPrice)}원 · ${pc.unit} ${fmt(pc.altPer)}원</div>
-          ${basis}
-          ${pc.chip ? `<span class="s-price-chip ${pc.chip.cls}">${esc(pc.chip.text)}</span>` : ""}
-        </div>`;
-      }
-      if (pc.mode === "altOnly") {
-        return `<div class="s-price-box unknown"><div class="s-price-main">1볼 ${fmt(pc.altPrice)}원 · ${pc.unit} ${fmt(pc.altPer)}원</div><div class="s-price-sub">원작 가격 정보가 없어 절약률은 비교하지 않았어요</div></div>`;
-      }
-      return `<div class="s-price-box unknown"><div class="s-price-main">1볼 ${fmt(pc.altPrice)}원</div><div class="s-price-sub">100m·100g당 가격 정보 없음</div></div>`;
-    }
     function stackOrigCardHtml(ctx) {
       const w = ctx.origG > 0 ? ctx.origG : null;
       const m = ctx.origM > 0 ? ctx.origM : null;
@@ -2862,7 +2837,6 @@
       const needle = a.needleMm ? (/mm/i.test(String(a.needleMm)) ? String(a.needleMm) : a.needleMm + "mm") : "정보 없음";
       const fiber = shortFiber(a);
       const pc = priceCompareInfo(ctx, a);
-      const basisNote = scoreBasisNote(ctx, a);
       const singleLbl = singleItemBasisLabel(ctx.origSpec, a);
       const matchBadge = singleLbl
         ? `<span class="s-match-badge muted">${esc(singleLbl)}</span>`
@@ -2875,12 +2849,12 @@
         topPrice = { cls: "unknown", text: "가격 미확인" };
       } else {
         const base = `1볼 ${fmt(pc.altPrice)}원`;
-        if (pc.chip) topPrice = { cls: pc.chip.cls, text: `${base} · ${pc.chip.text}` };
+        if (pc.chip) topPrice = { cls: pc.chip.cls, text: `${base} · ${pc.unit} ${pc.chip.text}` };
         else if (pc.altPer != null) topPrice = { cls: "unknown", text: `${base} · ${pc.unit} ${fmt(pc.altPer)}원` };
         else topPrice = { cls: "unknown", text: base };
       }
       let unitLabel = "가격", unitVal = "정보 없음";
-      if (pc.mode === "100m" || pc.mode === "100g") { unitLabel = `${pc.unit} 가격`; unitVal = `${fmt(pc.altPer)}원`; }
+      if (pc.altPer != null) { unitLabel = `${pc.unit} 가격`; unitVal = `${fmt(pc.altPer)}원`; }
       else if (pc.altPrice != null) { unitLabel = "1볼 가격"; unitVal = `${fmt(pc.altPrice)}원`; }
       const url = v.url;
       const linkHtml = url
@@ -2920,14 +2894,12 @@
           </div>
         </div>
         ${v.reason ? `<div class="s-reason"><b>추천 이유</b>${esc(v.reason)}</div>` : ""}
-        ${basisNote ? `<div class="s-score-basis" style="margin-top:6px;">${esc(basisNote)}</div>` : ""}
         <div class="s-spec-grid">
           <div class="s-spec-cell"><span>게이지</span><strong>${esc(g.main === "미확인" ? "정보 없음" : g.main)}</strong>${g.sub ? `<small>${esc(g.sub)}</small>` : ""}</div>
           <div class="s-spec-cell"><span>바늘</span><strong>${esc(needle)}</strong></div>
           <div class="s-spec-cell"><span>소재</span><strong>${esc(fiber)}</strong></div>
           <div class="s-spec-cell"><span>${esc(unitLabel)}</span><strong>${esc(unitVal)}</strong></div>
         </div>
-        ${stackPriceHtml(pc)}
         ${calcHtml}
         <div class="s-actions">
           <button type="button" class="s-btn" data-act="detail" data-key="${esc(a.key)}" aria-haspopup="dialog" aria-expanded="${detailAltKey === a.key}">자세히 보기</button>
@@ -3150,6 +3122,7 @@
         compareArea.classList.add("hidden");
         compareEmpty.classList.remove("hidden");
         headline.textContent = "";
+        document.getElementById("matrixNotices").replaceChildren();
         setMobileBar("원작실을 고르면 대체실·절약 비교를 바로 보여드려요", "search");
         return;
       }
