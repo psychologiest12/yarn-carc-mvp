@@ -1815,6 +1815,7 @@
       if (a.kind === "manual") return { label: "직접 입력", cls: "" };
       if (a.tier === "original") return { label: "다른 원작실", cls: "" };
       return TIER_TAG[a.tier] || { label: "대체실", cls: "" };
+    }
 
     // 외부 링크 보안 가드: new URL()로 파싱해 http(s) 프로토콜만 허용
     function safeExternalUrl(y) {
