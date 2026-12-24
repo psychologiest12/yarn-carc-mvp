@@ -1315,6 +1315,16 @@
       if (singleLbl) return items[0].level === "good" ? `${subjJosa(items[0].label)} 일치해 참고 후보로 골랐어요.` : `${items[0].label}만 비교할 수 있어 참고 후보로 표시해요.`;
       const op = (o.priceKrw != null && o.priceKrw >= 0) ? o.priceKrw : null;
       const ap = (a.priceKrw != null && a.priceKrw >= 0) ? a.priceKrw : null;
+      const pc = priceCompareInfo({origPrice: op, origM: o.lengthM, origG: o.weightG}, a);
+      if (higherPrice(pc, op)) {
+        const fiber = String(a.fiber || a.fiberGroup || "");
+        const feature = /메리노|merino/i.test(fiber) ? "메리노 울의 부드러운 촉감을 선호할 때"
+          : /코튼|목화|면사|cotton|^면/i.test(fiber) ? "흡습성이 있는 면 소재를 원할 때"
+          : /모헤어|mohair/i.test(fiber) ? "보송한 잔털감을 원할 때"
+          : /실크|silk|견사/i.test(fiber) ? "은은한 광택을 원할 때" : "";
+        if (feature) return feature + (opt.tentative ? " 참고할 후보예요." : " 고려해 보세요.");
+        return matchTerm ? matchTerm + " 스와치로 확인해 볼 후보예요." : "비교 정보가 부족해 스와치 확인이 필요해요.";
+      }
       let priceKnown = false, compareClause = "";
       if (ap != null) {
         priceKnown = true;
@@ -2757,6 +2767,11 @@
     }
 
     // ---- v6: 가격 비교 단위(100m당 → 100g당 명시 → 가격 미확인) & 매칭률 근거 ----
+    function higherPrice(pc, original) {
+      return (original != null && pc.altPrice > original) ||
+        (pc.origPer != null && pc.altPer > pc.origPer);
+    }
+
     function priceCompareInfo(ctx, a) {
       const altPrice = (a.priceKrw != null && a.priceKrw >= 0) ? a.priceKrw : null;
       const origPrice = (ctx.origPrice != null && ctx.origPrice >= 0) ? ctx.origPrice : null;
@@ -2849,12 +2864,13 @@
         topPrice = { cls: "unknown", text: "가격 미확인" };
       } else {
         const base = `1볼 ${fmt(pc.altPrice)}원`;
-        if (pc.chip) topPrice = { cls: pc.chip.cls, text: `${base} · ${pc.unit} ${pc.chip.text}` };
+        if (a.kind === "rec" && higherPrice(pc, ctx.origPrice)) topPrice = { cls: "unknown", text: base };
+        else if (pc.chip) topPrice = { cls: pc.chip.cls, text: `${base} · ${pc.unit} ${pc.chip.text}` };
         else if (pc.altPer != null) topPrice = { cls: "unknown", text: `${base} · ${pc.unit} ${fmt(pc.altPer)}원` };
         else topPrice = { cls: "unknown", text: base };
       }
       let unitLabel = "가격", unitVal = "정보 없음";
-      if (pc.altPer != null) { unitLabel = `${pc.unit} 가격`; unitVal = `${fmt(pc.altPer)}원`; }
+      if (a.kind !== "rec" && pc.altPer != null) { unitLabel = `${pc.unit} 가격`; unitVal = `${fmt(pc.altPer)}원`; }
       else if (pc.altPrice != null) { unitLabel = "1볼 가격"; unitVal = `${fmt(pc.altPrice)}원`; }
       const url = v.url;
       const linkHtml = url
@@ -2868,6 +2884,7 @@
         if (v.calc.totalCost != null && ctx.origCost != null) {
           const save = ctx.origCost - v.calc.totalCost;
           if (save > 0) saveHtml = ` · <span class="save">${fmt(save)}원 절약</span>`;
+          else if (save < 0 && a.kind === "rec") saveHtml = "";
           else if (save < 0) saveHtml = ` · <span class="more">원작보다 ${fmt(-save)}원 비쌈</span>`;
           else saveHtml = " · 원작과 같은 금액";
         }
