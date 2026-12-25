@@ -883,6 +883,49 @@ label,.direct-form label{color:var(--muted)}
 .compare-topbar { display: flex; justify-content: flex-start; margin-bottom: 2px; }
 #compareEmpty .empty-actions { margin-top: 4px; }
 #compareEmpty { word-break: keep-all; }
+
+/* ===== 모바일(<768px) 좌우 스크롤 비교표 (#compare) — 실키키 레퍼런스: 작은 썸네일 + 고정 항목 열 + 가로 스크롤 ===== */
+.mtbl-card { background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.mtbl-scroll { width: 100%; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.mtbl-scroll::-webkit-scrollbar { display: none; }
+.mtbl { border-collapse: separate; border-spacing: 0; table-layout: fixed; width: 356px; min-width: 100%; font-variant-numeric: tabular-nums; }
+.mtbl-label { position: sticky; left: 0; z-index: 2; background: #fff; text-align: left; vertical-align: middle;
+  padding: 11px 4px 11px 10px; font-size: 12px; font-weight: 600; color: #64748B; line-height: 1.3;
+  word-break: keep-all; border-right: 1px solid var(--line); box-shadow: 5px 0 6px -5px rgba(27,42,61,0.14); }
+.mtbl-corner { vertical-align: bottom; z-index: 3; }
+.mtbl thead th.mtbl-col { vertical-align: top; padding: 12px 8px; border-bottom: 1px solid var(--line); min-width: 0; }
+.mtbl thead th.mtbl-col + th.mtbl-col, .mtbl tbody td.mtbl-cell + td.mtbl-cell { border-left: 1px solid #EEF0F3; }
+.mtbl tbody th.mtbl-label, .mtbl tbody td.mtbl-cell { border-top: 1px solid var(--line); }
+.mtbl-head { position: relative; display: flex; flex-direction: column; min-width: 0; }
+.mtbl-tags { display: flex; flex-wrap: wrap; align-items: center; align-content: flex-start; gap: 4px; min-height: 44px; margin-bottom: 4px; }
+.mtbl-col-alt .mtbl-tags { padding-right: 26px; }
+.mtbl-tags .tier-tag { font-size: 10px; font-weight: 700; padding: 2px 6px; line-height: 1.4; border-radius: 999px; white-space: nowrap; letter-spacing: -.01em; }
+.mtbl-tags .s-match-badge { font-size: 10px; font-weight: 800; padding: 3px 6px; line-height: 1.4; letter-spacing: -.01em; word-break: keep-all; }
+.mtbl-tags .badge-note { font-size: 10px; }
+.mtbl-remove { position: absolute; top: -4px; right: -6px; width: 44px; height: 44px; border: none; background: transparent; cursor: pointer;
+  display: flex; align-items: flex-start; justify-content: flex-end; padding: 4px; z-index: 3; }
+.mtbl-remove span { width: 24px; height: 24px; border-radius: 50%; background: #E5E8EB; color: var(--ink); font-size: 14px; font-weight: 800;
+  display: flex; align-items: center; justify-content: center; line-height: 1; }
+.mtbl-photo { display: flex; align-items: center; justify-content: center; margin: 0 0 8px; }
+.mtbl-photo .photo-slot { width: 100px; height: 100px; flex: 0 0 100px; border-radius: 12px; }
+.mtbl-photo .photo-slot > svg { width: 40px; height: 40px; }
+.mtbl-photo .photo-slot > img { object-fit: cover; }
+.mtbl-photo .photo-link-badge { width: 20px; height: 20px; line-height: 20px; font-size: 11px; right: 5px; bottom: 5px; }
+.mtbl-name { font-size: 13px; font-weight: 700; color: var(--ink); line-height: 1.3; letter-spacing: -.02em; word-break: keep-all; overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; min-height: 3.9em; }
+.mtbl-ball { margin-top: 3px; font-size: 11.5px; font-weight: 500; color: #64748B; line-height: 1.35; word-break: keep-all; overflow-wrap: anywhere; }
+.mtbl-note { margin-top: 2px; font-size: 10.5px; font-weight: 500; color: #64748B; line-height: 1.35; word-break: keep-all; overflow-wrap: anywhere; }
+.mtbl td.mtbl-cell { vertical-align: middle; padding: 11px 8px; min-width: 0; }
+.mtbl-val { display: block; font-size: 13.5px; font-weight: 700; color: var(--ink); line-height: 1.3; letter-spacing: -.01em; word-break: keep-all; overflow-wrap: anywhere; }
+.mtbl-val.is-muted { color: #8B95A1; font-weight: 600; }
+.mtbl-sub { display: block; margin-top: 2px; font-size: 11px; font-weight: 500; color: #64748B; line-height: 1.35; word-break: keep-all; overflow-wrap: anywhere; }
+.mtbl-dash { color: #8B95A1; font-weight: 600; font-size: 13px; }
+.mtbl-reason { font-size: 11.5px; font-weight: 500; color: #3D4A5C; line-height: 1.45; text-align: center; word-break: keep-all; overflow-wrap: anywhere; }
+.mtbl-actions { display: flex; flex-direction: column; gap: 6px; }
+.mtbl .m-btn, .mtbl .m-btn-link { width: 100%; min-height: 44px; border-radius: 10px; padding: 5px 2px; font-size: 12px; line-height: 1.25; }
+.mtbl .m-btn { font-weight: 700; }
+.mtbl .m-btn-link { font-weight: 800; }
+.mtbl-hint { margin: 8px 0 0; text-align: center; font-size: 12px; font-weight: 600; color: var(--muted); line-height: 1.4; }
 </style>
 </head>
 <body>
@@ -1004,8 +1047,16 @@ label,.direct-form label{color:var(--muted)}
           </div>
         </div>
         <div class="stack-wrap" id="stackWrap">
-          <div id="stackOrigCard"></div>
-          <div id="stackAltList"></div>
+          <div class="mtbl-card" id="mtblCard">
+            <div class="mtbl-scroll" id="mtblScroll" role="region" aria-label="원작실과 대체실 비교표 — 옆으로 넘겨 보세요">
+              <table class="mtbl" id="mtblTable"></table>
+            </div>
+          </div>
+          <div class="mtbl-hint hidden" id="mtblHint">← 옆으로 넘겨 다른 대체실과 비교해 보세요 →</div>
+          <div class="matrix-empty hidden" id="mtblEmpty">
+            <p>기본 추천 대체실을 찾지 못했어요. 다른 대체실을 추가해 비교해 보세요.</p>
+            <button type="button" class="btn-ghost" data-act="stack-add">＋ 대체실 추가</button>
+          </div>
         </div>
         <div class="add-row hidden" id="addRow">
           <button type="button" class="btn-add-alt" id="addAltBtn">＋ 다른 대체실 추가 비교 (0/3)</button>
@@ -2786,7 +2837,7 @@ label,.direct-form label{color:var(--muted)}
       document.getElementById("altPickList").addEventListener("click", (e) => {
         const b = e.target.closest("button");
         if (!b || b.disabled) return;
-        if (b.dataset.pick) addDbAlt(b.dataset.pick);
+        if (b.dataset.pick) { e.stopPropagation(); addDbAlt(b.dataset.pick); } // 문서 레벨 검색 [data-pick] 핸들러가 원작실을 바꾸지 않도록
       });
       document.getElementById("amAddBtn").addEventListener("click", addManualAlt);
       document.getElementById("altOcrPickBtn").addEventListener("click", () => {
@@ -3357,112 +3408,169 @@ label,.direct-form label{color:var(--muted)}
       if (!altHasLen) return used ? `1볼 길이 정보 부족 · ${used} 기준` : "1볼 길이 정보 부족";
       return "";
     }
-    function ballSummary(a) {
-      const parts = [a.weightG > 0 && a.weightG + "g", a.lengthM > 0 && a.lengthM + "m"].filter(Boolean);
-      return parts.length ? `<div class="s-sub">1볼 ${esc(parts.join(" / "))}</div>` : "";
+    // ---- 모바일(<768px) 좌우 스크롤 비교표(#compare): 작은 썸네일 + 고정 항목 열 + 가로 스크롤 (실키키 레퍼런스) ----
+    const MTBL_LABEL_W = 74, MTBL_COL_W = 141;
+    function mtblNeedleText(n) {
+      if (n == null) return "";
+      const s = String(n).trim();
+      if (!s) return "";
+      return /mm/i.test(s) ? s : s + "mm";
     }
-    function summarySpecs(a, g, fiber) {
-      const {priceKrw:price, weightG:w, needleMm:n} = a;
-      const cell = (slot,label,value,sub) => !value || ["정보 없음","미확인"].includes(value) ? "" :
-        `<div class="s-spec-cell" data-spec="${slot}"><span>${label}</span><strong>${esc(value)}</strong>${sub ? `<small>${esc(sub)}</small>` : ""}</div>`;
-      return `<div class="s-spec-grid">
-        ${cell("price",w===100?"1볼 가격 (100g)":"1볼 가격",price!=null && fmt(price)+"원")}
-        ${cell("unit","100g 환산",price!=null && w>0 && w!==100 && fmt(weightPrice(price,w))+"원")}
-        ${cell("gauge","게이지",g.main,g.sub)}
-        ${cell("needle","바늘",n && (/mm/i.test(n)?String(n):n+"mm"))}
-        ${cell("fiber","소재",fiber)}
-      </div>`;
+    function mtblBallText(weightG, lengthM) {
+      const parts = [weightG > 0 ? weightG + "g" : "", lengthM > 0 ? lengthM + "m" : ""].filter(Boolean);
+      return parts.length ? `1볼 ${parts.join(" / ")}` : "1볼 정보 미확인";
     }
-    function stackOrigCardHtml(ctx) {
-      const origGaugeObj = ctx.origGauge
-        ? { gaugeSts10cm: ctx.origGauge, gaugeRows10cm: ctx.origRowsRaw, gaugeBasisW: ctx.basisKnown ? ctx.basis.w : null, gaugeBasisH: ctx.basisKnown ? ctx.basis.h : null, basisAssumed: ctx.basisIs10 && ctx.basisAssumed }
-        : null;
-      const g = origGaugeObj ? gaugeParts(origGaugeObj) : { main: "정보 없음", sub: "" };
-      return `<article class="s-card s-orig" aria-label="원작실 요약 카드">
-        <div class="s-top">
-          <div class="s-photo">${photoSlotHtml(ctx.origName, ctx.origFiberGroup, { local: ctx.origPhotoLocal, remote: yarnImageUrl(ctx.origYarn), href: safeExternalUrl(ctx.origYarn) })}</div>
-          <div class="s-tit">
-            <div class="s-tags"><span class="tier-tag orig-tag">원작실</span><span class="s-match-badge">스펙 일치도 기준 · 100점</span></div>
-            <div class="s-name">${esc(ctx.origName)}</div>
-            ${ballSummary(ctx.origSpec)}${ctx.origM>0?"":"<small>1볼 길이 미확인</small>"}
-          </div>
-        </div>
-        ${summarySpecs(ctx.origSpec,g,ctx.origFiber)}
-        ${ctx.hasBalls ? `<div class="s-calc-line">도안 ${ctx.origBallsEff != null ? ctx.origBallsEff + "볼" : "볼 수 정보 없음"} 기준 · 원작 총액 <strong>${ctx.origCost != null ? fmt(ctx.origCost) + "원" : "정보 없음"}</strong>${ctx.hasPatternTotalM && ctx.baseLen != null ? ` (도안 기준 ${fmt(Math.round(ctx.baseLen))}m)` : ""}</div>` : ""}
-        <div class="s-actions">
-          ${originalActions(ctx,true)}
-        </div>
-      </article>`;
+    function mtblCellHtml(main, sub, muted) {
+      return `<span class="mtbl-val${muted ? " is-muted" : ""}">${esc(main)}</span>${sub ? `<span class="mtbl-sub">${esc(sub)}</span>` : ""}`;
     }
-    function stackAltCardHtml(v, ctx) {
+    function mtblOrigValues(ctx) {
+      const c = ctx.origCalc;
+      let gMain = "미확인", gSub = "";
+      if (ctx.origGauge) {
+        gMain = `${ctx.origGauge}코${ctx.origRowsRaw ? "×" + ctx.origRowsRaw + "단" : ""}`;
+        if (ctx.basisKnown) gSub = `${ctx.basis.w}×${ctx.basis.h}cm 기준${ctx.basisIs10 && origBasisAssumed ? " · 기본값" : ""}`;
+        else gSub = "기준 cm 미확인";
+      }
+      const amountMain = c && c.totalCost != null ? `${fmt(c.totalCost)}원` : "정보 없음";
+      const amountSub = c ? `${c.balls}볼 · 기준 실` : "볼 수 정보 없음";
+      const needMain = ctx.hasBalls ? `${ctx.origBallsEff}볼` : "정보 없음";
+      const needSub = ctx.hasBalls ? `총 ${fmt(Math.round(ctx.needLen))}m · 여유 ${Math.round(bufferRate * 100)}% 포함` : "도안 볼 수 정보 없음";
+      const p = ctx.origPrice, g = ctx.origG;
+      const needle = mtblNeedleText(ctx.origSpec.needleMm);
+      const fiber = ctx.origFiber || "정보 없음";
+      return {
+        need: [needMain, needSub, false],
+        amount: [amountMain, amountSub, !(c && c.totalCost != null)],
+        price: [p != null ? `${fmt(p)}원` : "미확인", "", p == null],
+        per100: [p != null && g > 0 ? `${fmt(weightPrice(p, g))}원` : "미확인", "", !(p != null && g > 0)],
+        gauge: [gMain, gSub, !ctx.origGauge],
+        needle: [needle || "미확인", "", !needle],
+        fiber: [fiber, "", fiber === "정보 없음"],
+        reason: "",
+        actions: originalActions(ctx, false),
+      };
+    }
+    function mtblAltValues(v, ctx) {
       const a = v.a;
-      const tag = v.tag;
-      const g = gaugeParts(a);
-      const needle = a.needleMm ? (/mm/i.test(String(a.needleMm)) ? String(a.needleMm) : a.needleMm + "mm") : "정보 없음";
-      const fiber = shortFiber(a);
-      const pc = priceCompareInfo(ctx, a);
-      const singleLbl = singleItemBasisLabel(ctx.origSpec, a);
-      const matchBadge = singleLbl
-        ? `<span class="s-match-badge muted">${esc(singleLbl)}</span>`
-        : (v.score
-          ? `<span class="s-match-badge ${v.score.cls}">스펙 일치도 ${v.score.score}점</span>`
-          : `<span class="s-match-badge muted">매칭 정보 없음</span>`);
-      const url = v.url;
-      const linkHtml = url
-        ? `<a class="s-btn s-btn-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">판매처 바로가기 ↗</a>`
-        : `<span class="s-btn s-btn-link disabled" aria-disabled="true">판매처 링크 미확인</span>`;
-      const recWarn = a.kind === "rec" && (a.recTentative || a.recFallback);
-      let calcHtml = "";
-      if (ctx.hasBalls && v.calc) {
-        const totalTxt = v.calc.totalCost != null ? `${fmt(v.calc.totalCost)}원` : "가격 미확인";
-        let saveHtml = "";
+      let amountMain = "정보 없음", amountSub;
+      if (v.calc) {
+        amountMain = v.calc.totalCost != null ? `${fmt(v.calc.totalCost)}원` : "정보 없음";
+        amountSub = `${v.calc.balls}볼${v.calc.totalCost == null ? " · 가격 미확인" : ""}`;
         if (v.calc.totalCost != null && ctx.origCost != null) {
           const save = ctx.origCost - v.calc.totalCost;
-          if (save > 0) saveHtml = ` · <span class="save">${fmt(save)}원 절약</span>`;
-          else if (save < 0 && a.kind === "rec") saveHtml = "";
-          else if (save < 0) saveHtml = ` · <span class="more">원작보다 ${fmt(-save)}원 비쌈</span>`;
-          else saveHtml = " · 원작과 같은 금액";
+          if (save > 0) amountSub = `${v.calc.balls}볼 · ${fmt(save)}원 절약`;
+          else if (save < 0) amountSub = `${v.calc.balls}볼 · 원작보다 ${fmt(-save)}원 비쌈`;
+          else amountSub = `${v.calc.balls}볼 · 원작과 같은 금액`;
         }
-        calcHtml = `<div class="s-calc-box">이 실 <strong>${v.calc.balls}볼</strong> 필요 · 총 <strong>${esc(totalTxt)}</strong>${saveHtml}</div>`;
-      } else if (ctx.hasBalls) {
-        calcHtml = `<div class="s-calc-box">1볼 길이 정보가 없어 필요 볼 수·총액은 계산하지 않았어요</div>`;
+      } else if (!ctx.hasBalls && a.lengthM > 0) {
+        amountSub = "볼 수 정보 없음";
+      } else {
+        amountSub = v.missingReason || "정보 없음";
       }
-      return `<article class="s-card s-alt" data-key="${esc(a.key)}" aria-label="${esc(a.name)} 비교 카드">
-        <div class="s-topbar">
-          ${matchBadge}
-          <button type="button" class="s-remove" data-act="remove" data-key="${esc(a.key)}" aria-label="${esc(a.name)} 비교에서 빼기"><span aria-hidden="true">×</span></button>
-        </div>
-        <div class="s-top">
-          <div class="s-photo">${photoSlotHtml(a.name, a.fiberGroup, { local: localPhotoUrl(a), remote: yarnImageUrl(a), href: url })}</div>
-          <div class="s-tit">
-            <div class="s-tags">
-              <span class="tier-tag ${tag.cls}">${esc(tag.label)}</span>
-              ${(v.comp.partial || v.comp.missing.length) ? `<span class="badge-note">${esc(v.comp.missing.join(", ")||"일부 스펙")} 미확인</span>` : ""}
-              ${recWarn ? `<span class="badge-note">⚠ 참고 추천</span>` : ""}
-            </div>
-            <div class="s-name">${esc(a.name)}</div>
-            ${ballSummary(a)}
-          </div>
-        </div>
-        ${v.reason ? `<div class="s-reason callout-note"><b>추천 이유</b>${esc(v.reason)}</div>` : ""}
-        ${summarySpecs(a,g,fiber)}
-        ${calcHtml}
-        <div class="s-actions">
-          <button type="button" class="s-btn" data-act="detail" data-key="${esc(a.key)}" aria-haspopup="dialog" aria-expanded="${detailAltKey === a.key}">자세히 보기</button>
-          ${linkHtml}
-        </div>
-      </article>`;
+      const needMain = v.calc ? `${v.calc.balls}볼 필요` : "정보 없음";
+      const needSub = v.calc ? `${origBasisLabel(ctx)} → ${v.calc.balls}볼` : (!ctx.hasLen ? "길이 정보 없음" : (!ctx.hasBalls ? "볼 수 정보 없음" : (v.missingReason || "정보 없음")));
+      const g = gaugeParts(a);
+      const fiber = shortFiber(a);
+      const needle = mtblNeedleText(a.needleMm);
+      const p = a.priceKrw, w = a.weightG;
+      const open = detailAltKey === a.key;
+      const linkHtml = v.url
+        ? `<a class="m-btn-link" href="${esc(v.url)}" target="_blank" rel="noopener noreferrer">판매처 바로가기 ↗</a>`
+        : `<span class="m-btn-link disabled" aria-disabled="true">링크 미확인</span>`;
+      const actions = `<button type="button" class="m-btn${open ? " detail-active" : ""}" data-act="detail" data-key="${esc(a.key)}" aria-haspopup="dialog" aria-expanded="${open}">자세히 보기</button>${linkHtml}`;
+      return {
+        need: [needMain, needSub, !v.calc],
+        amount: [amountMain, amountSub || "", amountMain === "정보 없음"],
+        price: [p != null ? `${fmt(p)}원` : "미확인", "", p == null],
+        per100: [p != null && w > 0 ? `${fmt(weightPrice(p, w))}원` : "미확인", "", !(p != null && w > 0)],
+        gauge: [g.main, g.sub, g.main === "미확인"],
+        needle: [needle || "미확인", "", !needle],
+        fiber: [fiber, "", fiber === "정보 없음"],
+        reason: v.reason || "",
+        actions,
+      };
     }
-    function renderStack(views, ctx) {
-      const origBox = document.getElementById("stackOrigCard");
-      const listBox = document.getElementById("stackAltList");
-      if (!origBox || !listBox) return;
-      origBox.innerHTML = stackOrigCardHtml(ctx);
+    function renderMobileTable(views, ctx) {
+      const card = document.getElementById("mtblCard");
+      const table = document.getElementById("mtblTable");
+      const scroll = document.getElementById("mtblScroll");
+      const hint = document.getElementById("mtblHint");
+      const emptyBox = document.getElementById("mtblEmpty");
+      if (!card || !table || !scroll || !hint || !emptyBox) return;
+      const prevScroll = scroll.scrollLeft;
       if (!views.length) {
-        listBox.innerHTML = `<div class="matrix-empty s-empty"><p>기본 추천 대체실을 찾지 못했어요. 다른 대체실을 추가해 비교해 보세요.</p><button type="button" class="btn-ghost" data-act="stack-add">＋ 대체실 추가</button></div>`;
+        table.innerHTML = "";
+        card.classList.add("hidden");
+        hint.classList.add("hidden");
+        emptyBox.classList.remove("hidden");
         return;
       }
-      listBox.innerHTML = views.map((v) => stackAltCardHtml(v, ctx)).join("");
+      emptyBox.classList.add("hidden");
+      card.classList.remove("hidden");
+
+      const origVal = mtblOrigValues(ctx);
+      const altVals = views.map((v) => mtblAltValues(v, ctx));
+      const vals = [origVal, ...altVals];
+
+      const origTh = `<th class="mtbl-col mtbl-col-orig" scope="col">
+          <div class="mtbl-head">
+            <div class="mtbl-tags"><span class="tier-tag orig-tag">원작실</span><span class="s-match-badge score-hi">기준 100점</span></div>
+            <div class="mtbl-photo">${photoSlotHtml(ctx.origName, ctx.origFiberGroup, { local: ctx.origPhotoLocal, remote: yarnImageUrl(ctx.origYarn), href: safeExternalUrl(ctx.origYarn) })}</div>
+            <div class="mtbl-name">${esc(ctx.origName)}</div>
+            <div class="mtbl-ball">${esc(mtblBallText(ctx.origG, ctx.origM))}</div>
+          </div>
+        </th>`;
+      const altTh = (v) => {
+        const a = v.a, tag = v.tag;
+        const singleLbl = singleItemBasisLabel(ctx.origSpec, a);
+        const badge = singleLbl
+          ? `<span class="s-match-badge muted">${esc(singleLbl)}</span>`
+          : (v.score ? `<span class="s-match-badge ${v.score.cls}">스펙 일치도 ${v.score.score}점</span>` : `<span class="s-match-badge muted">매칭 정보 없음</span>`);
+        const recWarn = a.kind === "rec" && (a.recTentative || a.recFallback);
+        const notes = [];
+        if (v.comp.partial || v.comp.missing.length) notes.push(`${v.comp.missing.join(", ") || "일부 스펙"} 미확인`);
+        if (recWarn) notes.push("⚠ 참고 추천");
+        const noteHtml = notes.length ? `<div class="mtbl-note">${esc(notes.join(" · "))}</div>` : "";
+        return `<th class="mtbl-col mtbl-col-alt" scope="col" data-key="${esc(a.key)}">
+          <div class="mtbl-head">
+            <button type="button" class="mtbl-remove" data-act="remove" data-key="${esc(a.key)}" aria-label="${esc(a.name)} 비교에서 빼기"><span aria-hidden="true">×</span></button>
+            <div class="mtbl-tags"><span class="tier-tag ${tag.cls}">${esc(tag.label)}</span>${badge}</div>
+            <div class="mtbl-photo">${photoSlotHtml(a.name, a.fiberGroup, { local: localPhotoUrl(a), remote: yarnImageUrl(a), href: v.url || safeExternalUrl(a) })}</div>
+            <div class="mtbl-name">${esc(a.name)}</div>
+            <div class="mtbl-ball">${esc(mtblBallText(a.weightG, a.lengthM))}</div>
+            ${noteHtml}
+          </div>
+        </th>`;
+      };
+
+      const rows = [];
+      const valRow = (label, key) => rows.push({ label, html: (val) => mtblCellHtml(val[key][0], val[key][1], val[key][2]) });
+      if (ctx.hasBalls) {
+        valRow("필요 볼 수", "need");
+        valRow("총 금액", "amount");
+      }
+      valRow("1볼 가격", "price");
+      valRow("100g 환산", "per100");
+      valRow("게이지", "gauge");
+      valRow("바늘", "needle");
+      valRow("소재", "fiber");
+      rows.push({ label: "추천 이유", html: (val) => val.reason ? `<div class="mtbl-reason">${esc(val.reason)}</div>` : `<span class="mtbl-dash" aria-hidden="true">—</span>` });
+      rows.push({ label: "상세 · 구매", html: (val) => `<div class="mtbl-actions">${val.actions}</div>` });
+
+      const nCols = 1 + views.length;
+      table.style.width = `${MTBL_LABEL_W + MTBL_COL_W * nCols}px`;
+      table.innerHTML = `
+        <colgroup><col style="width:${MTBL_LABEL_W}px">${Array(nCols).fill(`<col style="width:${MTBL_COL_W}px">`).join("")}</colgroup>
+        <thead><tr>
+          <th class="mtbl-label mtbl-corner" scope="col" aria-label="비교 항목"></th>
+          ${origTh}${views.map(altTh).join("")}
+        </tr></thead>
+        <tbody>
+          ${rows.map((r) => `<tr><th class="mtbl-label" scope="row">${esc(r.label)}</th>${vals.map((val) => `<td class="mtbl-cell">${r.html(val)}</td>`).join("")}</tr>`).join("")}
+        </tbody>`;
+      scroll.scrollLeft = prevScroll;
+      const scrollable = scroll.scrollWidth > scroll.clientWidth + 2;
+      hint.classList.toggle("hidden", !scrollable);
     }
 
     function renderMatrix(views, ctx) {
@@ -3781,10 +3889,7 @@ label,.direct-form label{color:var(--muted)}
       renderNotices(ctx);
       renderHeadline(views, ctx);
       renderMatrix(views, ctx);
-      renderStack(views, ctx);
-      document.querySelectorAll(".stack-wrap .s-spec-cell strong").forEach(el => {
-        if (/^(정보 없음|미확인|가격 미확인)$/.test(el.textContent.trim())) el.closest(".m-cell, .s-spec-cell").remove();
-      });
+      renderMobileTable(views, ctx);
       renderAltDetail(views, ctx);
       renderAddRow();
     }
@@ -3809,8 +3914,19 @@ label,.direct-form label{color:var(--muted)}
       closeAltModal();
       render();
       if (window.matchMedia("(max-width: 767px)").matches) {
-        const card = document.querySelector(`#stackAltList .s-alt[data-key="${key}"]`);
-        if (card) { card.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+        // 추가 직후 후속 render()가 한 번 더 돌아 스크롤 위치를 되돌리므로, 렌더가 끝난 다음 틱에 새 열로 이동한다
+        setTimeout(() => {
+          const msc = document.getElementById("mtblScroll");
+          const mth = msc ? Array.from(msc.querySelectorAll(".mtbl-col-alt")).find((el) => el.dataset.key === key) : null;
+          if (!msc || !mth) return;
+          const labelEl = msc.querySelector(".mtbl-label");
+          const labelW = labelEl ? labelEl.getBoundingClientRect().width : 74;
+          const sr = msc.getBoundingClientRect(), r = mth.getBoundingClientRect();
+          msc.scrollTo({ left: Math.max(0, msc.scrollLeft + (r.left - sr.left) - labelW), behavior: "smooth" });
+          const cardEl = document.getElementById("mtblCard");
+          if (cardEl) cardEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }, 80);
+        return;
       }
       const sc = document.getElementById("matrixScroll");
       const colEl = document.querySelector(`.mcol-alt[data-key="${key}"]`);
