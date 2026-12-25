@@ -6,7 +6,28 @@ function installDetails(items,manual) {
   const byId=new Map(items.map(y=>[y.id,y]));
   let stack=[];
   function open(ys,p=null,index=0,size=0) {
-    if(!ys.length){manual(p);return}
+    if(!ys.length){
+      const spec=[p.needleMm && '바늘 '+p.needleMm+'mm',
+        p.gaugeSts10cm && '10cm당 '+p.gaugeSts10cm+'코'].filter(Boolean);
+      const amounts=p.amountPerSizeG?.length?p.amountPerSizeG:p.ballsPerSize;
+      const unit=p.amountPerSizeG?.length?'g':p.ballUnit;
+      const url=safeExternalUrl(p);
+      dlg.innerHTML=`<div class="yr-head"><strong>도안 상세</strong><button class="chip" data-close>닫기</button></div>
+        <h2>${esc(p.nameClean||p.name)}</h2>
+        <p>${esc(spec.join(' · '))}</p>
+        ${amounts?.length && unit?'<p>소요량'+(amounts.length>1?' (도안 사이즈 순)':'')+'<br>'+esc(amounts.map(a=>a>0?a+unit:'–').join(' · '))+'</p>':''}
+        <h3>사용실 정보 확인 중</h3>
+        <p>원작실이 확인되면 대체실과 예상 비용을 비교할 수 있어요.</p>
+        ${url?'<p><a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">원본 도안 보기 ↗</a></p>':''}
+        <button class="chip" data-edit>도안 정보 보완하기</button>`;
+      dlg.onclick=e=>{
+        if(e.target.closest('[data-close]'))dlg.close();
+        if(e.target.closest('[data-edit]')){dlg.close();manual(p)}
+      };
+      dlg.showModal();
+      dlg.scrollTop=0;
+      return;
+    }
     const y=ys[index];
     const n=Math.max(p?.amountPerSizeG?.length||0,p?.ballsPerSize?.length||0);
     let meters=patternMeters(p,y,size);

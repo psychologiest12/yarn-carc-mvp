@@ -4936,7 +4936,7 @@ label,.direct-form label{color:var(--muted)}
           el('matches').innerHTML=patterns?patterns.map((x,i)=>{
             if(!norm(x.name).includes(norm(el('query').value)))return '';
             const hits=(x.yarnIds||[]).map(id=>yarnById.get(id)).filter(Boolean);
-            const thumb=photoSlotHtml(x.nameClean||x.name,'',{remote:safeExternalUrl(x.imageUrl)||''});
+            const thumb=photoSlotHtml(x.nameClean||x.name,'',{remote:safeExternalUrl({sourceUrl:x.imageUrl})||''});
             return `<button class="pickrow" data-pattern="${i}">${thumb}<span>${esc(x.nameClean||x.name)}${patternPreview(x,hits[0])}</span></button>`;
           }).join('')||'도안을 찾지 못했습니다.':'도안 목록을 불러오지 못했습니다.';return
         }
