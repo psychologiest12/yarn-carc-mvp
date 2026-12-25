@@ -928,6 +928,12 @@ label,.direct-form label{color:var(--muted)}
 .mtbl .m-btn { font-weight: 700; }
 .mtbl .m-btn-link { font-weight: 800; }
 .mtbl-hint { margin: 8px 0 0; text-align: center; font-size: 12px; font-weight: 600; color: var(--muted); line-height: 1.4; }
+
+/* ===== #484: 검색 필터 칩 — yarns.json 판매처에서 자동 생성 + 한 줄 가로 스크롤 ===== */
+#filters { flex-wrap: nowrap; width: 100%; max-width: 100%; min-width: 0; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; scrollbar-width: none; -ms-overflow-style: none; padding: 4px 2px; }
+#filters::-webkit-scrollbar { display: none; }
+#filters .chip { flex: 0 0 auto; white-space: nowrap; touch-action: pan-x; }
+#filters .chip[aria-pressed="true"] { font-weight: 700; }
 </style>
 </head>
 <body>
@@ -1456,6 +1462,56 @@ label,.direct-form label{color:var(--muted)}
     function yarnStockLabel(y) {
       const s = yarnStockState(y);
       return s === "partial" ? "일부 색상 품절" : s === "soldout" ? "품절" : s === "discontinued" ? "단종" : "";
+    }
+
+    // #484: 표시명에서 브랜드와 중복되는 `[브랜드]` 접두를 걷어낸다.
+    // `[10+1]`·`[1팩/4볼]`처럼 실제로 다른 정보(묶음·행사·키트)인 괄호는 보존한다.
+    const BRAND_BRACKET_ALIASES = { "삼남뜨개실": ["made by samnam", "samnam"] };
+    function cleanYarnName(name, brand) {
+      const raw = String(name ?? "").trim();
+      const m = raw.match(/^\[([^\]]+)\]\s*(.+)$/);
+      if (!m) return raw;
+      const inside = m[1].trim();
+      const keyOf = (s) => String(s ?? "").toLowerCase().replace(/[\s\-_/·().]/g, "");
+      const b = keyOf(brand), iv = keyOf(inside);
+      if (!b || !iv) return raw;
+      const aliases = (BRAND_BRACKET_ALIASES[String(brand ?? "").trim()] || []).map(keyOf);
+      const dup = iv === b || b.includes(iv) || iv.includes(b) || aliases.some((a) => a && (iv === a || iv.includes(a)));
+      return dup ? m[2].trim() : raw;
+    }
+    function yarnDisplayName(y) {
+      if (!y) return "";
+      const brand = String(y.brand || "").trim();
+      const name = cleanYarnName(y.name, brand);
+      return brand ? `${brand} · ${name}` : name;
+    }
+    // #484: 판매처(retailer) 표기 정리 — 도메인·혼용 표기를 한 판매처 이름으로 묶는다(목록·개수는 yarns.json에서 동적으로 집계).
+    const SELLER_ALIASES = {
+      "쎄비 sevy": "쎄비", "www.sevy.co.kr": "쎄비", "sevy.co.kr": "쎄비",
+      "isager (isagerstrik.dk)": "Isager", "isagerstrik.dk": "Isager",
+      "linea.kr": "리네아",
+      "www.ancalls.com": "앵콜스", "쿠팡 / 앵콜스": "앵콜스",
+      "www.daisomall.co.kr": "다이소", "다이소 / 다이소몰": "다이소",
+      "굿실(goodsil)": "굿실",
+      "www.banul.co.kr": "바늘이야기",
+      "www.garnstudio.com": "DROPS",
+      "www.sandnes-garn.com": "Sandnes Garn",
+      "knittingforolive.com": "Knitting for Olive",
+      "knitrowan.com": "Rowan",
+      "malabrigoyarn.com": "Malabrigo",
+      "en.filcolana.dk": "Filcolana",
+    };
+    function yarnSellerLabel(y) {
+      const raw = String((y && y.retailer) || "").trim();
+      const key = raw.toLowerCase();
+      if (SELLER_ALIASES[key]) return SELLER_ALIASES[key];
+      const generic = !raw || /^(직구|국내\s*수입|네이버\s*스마트스토어|쿠팡)/.test(raw) || /^[\w.-]+\.(com|kr|dk|net)$/i.test(raw);
+      if (generic) {
+        const brand = String((y && y.brand) || "").trim();
+        if (brand) return brand;
+        return raw || "기타";
+      }
+      return raw;
     }
 
     // Korean-friendly fuzzy search: tense consonants collapsed (썬데이 → 선데이), spaces ignored
@@ -2130,7 +2186,7 @@ label,.direct-form label{color:var(--muted)}
       if (parsed.yarn) {
         const y = parsed.yarn;
         items.push({
-          label: `실 이름 ${y.brand} ${y.name}`,
+          label: `실 이름 ${yarnDisplayName(y)}`,
           fields: ["origName", "origM", "origG", "origGauge", "origPrice"],
           apply: () => fillFromYarn(y),
         });
@@ -2184,7 +2240,7 @@ label,.direct-form label{color:var(--muted)}
         el.value = v;
         filled.push(id);
       };
-      const name = y ? [y.brand, y.name].filter(Boolean).join(" · ") : (parsed.yarnName || "");
+      const name = y ? yarnDisplayName(y) : (parsed.yarnName || "");
       put("diName", name);
       put("diG", parsed.weightG);
       put("diM", parsed.lengthM);
@@ -2324,7 +2380,7 @@ label,.direct-form label{color:var(--muted)}
     function fillFromYarn(y) {
       cancelActiveOcr();
       selectedOrig = { ...y };
-      document.getElementById("origName").value = `${y.brand ? y.brand + " · " : ""}${y.name}`;
+      document.getElementById("origName").value = yarnDisplayName(y);
       document.getElementById("origM").value = y.lengthM ?? "";
       document.getElementById("origG").value = y.weightG ?? "";
       document.getElementById("origPrice").value = y.priceKrw ?? "";
@@ -3133,7 +3189,7 @@ label,.direct-form label{color:var(--muted)}
         return {
           ...y,
           key: entry.key, kind: entry.kind,
-          name: (y.tier === "original" && y.brand) ? `${y.brand} ${y.name}` : (y.name || "대체실"),
+          name: (() => { const clean = cleanYarnName(y.name, y.brand); return ((y.tier === "original" && y.brand) ? `${y.brand} ${clean}` : (clean || "대체실")); })(),
           gaugeBasisW: y.gaugeSts10cm ? 10 : null,
           gaugeBasisH: y.gaugeSts10cm ? 10 : null,
           basisAssumed: !!y.gaugeSts10cm,
@@ -4089,7 +4145,7 @@ label,.direct-form label{color:var(--muted)}
           const gt = y.gaugeSts10cm != null ? `${y.gaugeSts10cm}코` : "게이지 미확인";
           return `<button type="button" class="alt-pick-item" data-pick="${esc(y.id)}" ${already || full ? "disabled" : ""}>
             <span class="alt-pick-main">
-              <span class="alt-pick-name">${y.brand ? esc(y.brand) + " · " : ""}${esc(y.name)}</span>
+              <span class="alt-pick-name">${esc(yarnDisplayName(y))}</span>
               <span class="alt-pick-sub"><span class="tier-tag m-tag ${tag.cls}">${esc(tag.label)}</span> ${esc(w)} · ${esc(l)} · ${esc(gt)} · ${esc(fiberLabel(y.fiberGroup))}${yarnStockLabel(y) ? ` · ${esc(yarnStockLabel(y))}` : ""}</span>
             </span>
             <span class="alt-pick-act">${isRec ? "기본 추천" : already ? "비교 중" : "＋ 추가"}</span>
@@ -4229,9 +4285,9 @@ label,.direct-form label{color:var(--muted)}
       if (parsed.yarn) {
         const y = parsed.yarn;
         items.push({
-          label: `실 이름 ${y.brand} ${y.name}`,
+          label: `실 이름 ${yarnDisplayName(y)}`,
           apply: () => {
-            altOcrDraft.name = `${y.brand} ${y.name}`.trim();
+            altOcrDraft.name = yarnDisplayName(y);
             if (y.weightG && altOcrDraft.weightG == null) altOcrDraft.weightG = y.weightG;
             if (y.lengthM && altOcrDraft.lengthM == null) altOcrDraft.lengthM = y.lengthM;
             if (y.priceKrw && altOcrDraft.priceKrw == null) altOcrDraft.priceKrw = y.priceKrw;
@@ -4423,14 +4479,16 @@ label,.direct-form label{color:var(--muted)}
       const setCounts=()=>{el('counts').textContent='실 '+yarns.length+'종'+(Array.isArray(patterns)?' · 도안 '+patterns.length+'건':'')};
       setCounts();
       const yarnById=new Map(items.map(y=>[y.id,y]));
+      // #484: 판매처 칩은 yarns.json 실제 판매처를 실 개수 많은 순으로 동적 집계한다(전체가 첫 번째).
+      const filterOptions=(()=>{const c=new Map();items.forEach(y=>{const s=yarnSellerLabel(y);if(s)c.set(s,(c.get(s)||0)+1)});return ['',...[...c.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'ko')).map(([s])=>s)]})();
       let filter='',last='',pos=0;
       const row=(y,quick=false)=>{
         const tag=quick?'button':'div';
         const stockLbl=yarnStockLabel(y);
-        return '<'+tag+' class="pickrow" '+(quick?'data-pick="'+esc(y.id)+'"':'')+'>'+photoSlotHtml(y.name,y.fiberGroup,{remote:yarnImageUrl(y)})+'<span>'+esc([y.brand,y.name].filter(Boolean).join(' · '))+(quick?'<small>'+esc([y.weightG?y.weightG+'g':'',String(y.fiber||'').replace(/^\(±\)\s*\/?\s*/,'')].filter(Boolean).join(' · '))+'</small>':'')+'<small>'+(!quick&&el('query').value?(['이름','브랜드','판매처','소재','상품 코드'][[y.name,y.brand,y.retailer,y.fiber,y.id].findIndex(z=>norm(z).includes(norm(el('query').value)))]||'검색어')+' 일치 · ':'')+(!quick&&y.weightG?y.weightG+'g · ':'')+(y.priceKrw?y.priceKrw.toLocaleString()+'원':'가격 미확인')+(stockLbl?' · '+esc(stockLbl):'')+'</small></span>'+(quick?'':'<button class="chip" data-pick="'+esc(y.id)+'">비교하기</button>')+'</'+tag+'>';
+        return '<'+tag+' class="pickrow" '+(quick?'data-pick="'+esc(y.id)+'"':'')+'>'+photoSlotHtml(cleanYarnName(y.name,y.brand),y.fiberGroup,{remote:yarnImageUrl(y)})+'<span>'+esc(yarnDisplayName(y))+(quick?'<small>'+esc([y.weightG?y.weightG+'g':'',String(y.fiber||'').replace(/^\(±\)\s*\/?\s*/,'')].filter(Boolean).join(' · '))+'</small>':'')+'<small>'+(!quick&&el('query').value?(['이름','브랜드','판매처','소재','상품 코드'][[y.name,y.brand,y.retailer,y.fiber,y.id].findIndex(z=>norm(z).includes(norm(el('query').value)))]||'검색어')+' 일치 · ':'')+(!quick&&y.weightG?y.weightG+'g · ':'')+(y.priceKrw?y.priceKrw.toLocaleString()+'원':'가격 미확인')+(stockLbl?' · '+esc(stockLbl):'')+'</small></span>'+(quick?'':'<button class="chip" data-pick="'+esc(y.id)+'">비교하기</button>')+'</'+tag+'>';
       };
       el('recent').innerHTML=items.slice(-5).reverse().map(y=>row(y,true)).join('');
-      el('fast').innerHTML=['선데이','하비울','만다라 케이크','핸드다이드 헤븐','굵은 울'].map(k=>items.find(y=>y.name.includes(k))).filter(Boolean).map(y=>'<button class="chip" data-pick="'+esc(y.id)+'">'+esc(y.name)+'</button>').join('');
+      el('fast').innerHTML=['선데이','하비울','만다라 케이크','핸드다이드 헤븐','굵은 울'].map(k=>items.find(y=>y.name.includes(k))).filter(Boolean).map(y=>'<button class="chip" data-pick="'+esc(y.id)+'">'+esc(cleanYarnName(y.name,y.brand))+'</button>').join('');
       const norm=x=>String(x||'').toLowerCase().replace(/\s/g,'');
       function mode(value){
         pat=value;
@@ -4463,15 +4521,18 @@ label,.direct-form label{color:var(--muted)}
           el('matches').innerHTML=patterns?patterns.map((x,i)=>{
             if(!norm(x.name).includes(norm(el('query').value)))return '';
             const hits=(x.yarnIds||[]).map(id=>yarnById.get(id)).filter(Boolean);
-            const tail=hits.length?` · 사용실 ${esc(hits.slice(0,2).map(y=>y.name).join(', '))}${hits.length>2?' 외 '+(hits.length-2):''}`:' · 정보 보완 필요';
+            const tail=hits.length?` · 사용실 ${esc(hits.slice(0,2).map(y=>cleanYarnName(y.name,y.brand)).join(', '))}${hits.length>2?' 외 '+(hits.length-2):''}`:' · 정보 보완 필요';
             return `<button class="pickrow" data-pattern="${i}">${esc(x.nameClean||x.name)}${tail}</button>`;
           }).join('')||'도안을 찾지 못했습니다.':'도안 목록을 불러오지 못했습니다.';return
         }
+        if(filter&&!filterOptions.includes(filter))filter='';
         const q=norm(el('query').value);
-        const hits=items.filter(y=>{const t=norm([y.brand,y.name,y.retailer,y.fiber,y.id].join(' '));return (!q||t.includes(q))&&(!filter||t.includes(norm(filter)))});
+        const hits=items.filter(y=>{const t=norm([y.brand,y.name,y.retailer,y.fiber,y.id].join(' '));return (!q||t.includes(q))&&(!filter||yarnSellerLabel(y)===filter)});
         hits.sort((a,b)=>yarnStockRank(a)-yarnStockRank(b));
         el('matches').innerHTML=hits.map(y=>row(y)).join('')||'<p>검색 결과가 없습니다. 다른 이름을 입력하거나 필터를 바꿔 보세요.</p>';
-        el('filters').innerHTML=['','쎄비','바늘이야기','다이소','DROPS'].map(k=>'<button class="chip" aria-pressed="'+(filter===k)+'" data-filter="'+k+'">'+(k||'전체')+'</button>').join('');
+        const fbox=el('filters');const fleft=fbox.scrollLeft;
+        fbox.innerHTML=filterOptions.map(k=>'<button class="chip" aria-pressed="'+(filter===k)+'" data-filter="'+esc(k)+'">'+esc(k||'전체')+'</button>').join('');
+        fbox.scrollLeft=fleft;
       }
       el('query').oninput=list;
       document.addEventListener('click',e=>{
