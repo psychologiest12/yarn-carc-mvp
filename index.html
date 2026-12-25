@@ -405,17 +405,12 @@
     .m-status { height: 18px; font-size: 10.5px; font-weight: 800; color: var(--accent); display: flex; align-items: center; }
     .m-remove { position: absolute; top: 0; right: 0; width: 44px; height: 44px; border: none; background: transparent; cursor: pointer; display: flex; align-items: flex-start; justify-content: flex-end; padding: 6px 6px; z-index: 2; }
     .m-remove span { width: 26px; height: 26px; border-radius: 50%; background: #E5E8EB; color: var(--ink); font-size: 15px; font-weight: 800; display: flex; align-items: center; justify-content: center; line-height: 1; }
-    .m-cell { padding: 5px 2px 3px; border-top: 1px dashed var(--line); display: flex; flex-direction: column; gap: 1px; overflow: hidden; }
+    .m-cell { padding: 5px 2px 3px; border-top: 1px dashed var(--line); display: flex; flex-direction: column; gap: 1px; overflow: hidden; flex: 0 0 auto; }
     .m-cell-label { font-size: 10px; font-weight: 700; color: var(--muted); line-height: 1.2; }
     .m-cell-val { font-size: 13.5px; font-weight: 800; line-height: 1.25; letter-spacing: -0.01em; overflow-wrap: anywhere; }
     .m-cell-sub { font-size: 10.5px; color: var(--muted); font-weight: 600; line-height: 1.24; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
-    .m-cell.r-amount { height: 70px; }
-    .m-cell.r-need { height: 78px; }
-    .m-cell.r-score { height: 62px; }
-    .m-cell.r-per100 { height: 54px; }
-    .m-cell.r-gauge { height: 70px; }
-    .m-cell.r-fiber { height: 80px; }
-    .m-cell.r-reason { height: 70px; }
+    /* #469: PC 카드 행은 고정 높이를 두지 않고 콘텐츠 높이에 맞춘다(열끼리 같은 행 높이는 renderMatrix 뒤 syncMatrixRowHeights가 가장 큰 자연 높이로 맞춘다). */
+    .m-cell.r-amount, .m-cell.r-need, .m-cell.r-score, .m-cell.r-per100, .m-cell.r-gauge, .m-cell.r-needle, .m-cell.r-fiber, .m-cell.r-reason { height: auto; }
     .m-reason-top { display: flex; align-items: center; justify-content: space-between; gap: 4px; min-height: 15px; }
     .m-reason-status { font-size: 9.5px; font-weight: 800; color: var(--accent); display: inline-flex; align-items: center; white-space: nowrap; }
     .m-reason-status.rec-warn { color: var(--warn); }
@@ -564,6 +559,8 @@
     .s-match-badge.score-mid { background: #F2F4F6; color: var(--score-mid); }
     .s-match-badge.score-lo { background: #F2F4F6; color: var(--score-lo); }
     .s-match-badge.muted { color: var(--muted); }
+    /* #469: 게이지 미확인(최대 50점) 배지는 호박색으로 100점(초록)과 한눈에 구분한다 */
+    .score-pill.score-cap50, .s-match-badge.score-cap50 { background: #FEF3C7; color: #92400E; border: 1px solid #FDE68A; }
     .s-topbar .s-price-chip { margin-top: 0; font-size: 11.5px; padding: 3px 9px; }
     .s-topbar .s-remove { position: absolute; top: -8px; right: -6px; margin: 0; }
     .s-reason { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: #F2F4F6; border: 1px solid #E5E8EB; font-size: 13px; font-weight: 700; line-height: 1.5; overflow-wrap: anywhere; }
@@ -753,7 +750,7 @@ body { color: var(--c-body); }
 .pickrow > span:nth-child(2) { font-size: var(--fs-body); font-weight: 700; line-height: var(--lh-h3); }
 /* Body · 본문 */
 .empty-state { font-size: var(--fs-body); line-height: var(--lh-body); }
-.headline { font-size: var(--fs-body); line-height: var(--lh-body); word-break: keep-all; overflow-wrap: anywhere; }
+.headline { font-size: var(--fs-body); line-height: var(--lh-body); word-break: keep-all; overflow-wrap: anywhere; word-spacing: 2px; }
 /* Caption · 보조 설명 */
 .photo-note, .matrix-hint, .ball-details-note, .pickrow small, .si-sub,
 .alt-pick-sub, .orig-card-meta, .detail-sub, .m-hint, .score-note, .kpi, .pros, footer {
@@ -919,6 +916,7 @@ label,.direct-form label{color:var(--muted)}
   display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; min-height: 3.9em; }
 .mtbl-ball { margin-top: 3px; font-size: 11.5px; font-weight: 500; color: #64748B; line-height: 1.35; word-break: keep-all; overflow-wrap: anywhere; }
 .mtbl-note { margin-top: 2px; font-size: 10.5px; font-weight: 500; color: #64748B; line-height: 1.35; word-break: keep-all; overflow-wrap: anywhere; }
+.mtbl-note-cap { color: #92400E; font-weight: 700; }
 .mtbl td.mtbl-cell { vertical-align: middle; padding: 11px 8px; min-width: 0; }
 .mtbl-val { display: block; font-size: 13.5px; font-weight: 700; color: var(--ink); line-height: 1.3; letter-spacing: -.01em; word-break: keep-all; overflow-wrap: anywhere; }
 .mtbl-val.is-muted { color: #8B95A1; font-weight: 600; }
@@ -1547,7 +1545,7 @@ label,.direct-form label{color:var(--muted)}
       if (!gaugeCompared) {
         // 확인된 스펙 비율 × 50(상한 50) — 전부 일치해도 50점, 어긋나면 그만큼 아래로.
         const capped = Math.min(50, Math.round(ratio * 50));
-        return { score: capped, label: "게이지 미확인 · 스와치로 확인하세요", cls: "score-mid", cap70: false, cap50: true, gaugeUnknown: true };
+        return { score: capped, label: "게이지 미확인 · 최대 50점", cls: "score-cap50", cap70: false, cap50: true, gaugeUnknown: true };
       }
       let score = Math.round(ratio * 100);
       if (cap70) score = Math.min(score, 70);
@@ -3238,7 +3236,7 @@ label,.direct-form label{color:var(--muted)}
 
     function renderHeadline(views, ctx) {
       const headline = document.getElementById("headline");
-      // #456: 상단 요약은 원작실 카드(이름·스펙)와 겹치지 않는 한 줄. 도안 볼 수를 입력했을 때만 필요 볼 수·금액을 붙인다.
+      // #469: 상단 요약은 원작실 카드(이름·스펙)와 겹치지 않는 한 줄. 도안 볼 수를 입력했을 때만 필요 볼 수·금액을 붙인다.
       const n = views.length;
       let text = n > 0 ? `원작 기준 · 추천 ${n}종 비교` : "원작 기준 · 비교할 대체실 없음";
       if (ctx.hasBalls && n > 0) {
@@ -3255,14 +3253,10 @@ label,.direct-form label{color:var(--muted)}
         }
       }
       headline.textContent = text;
-      setMobileBar(text, "result");
-    }
-
-    // #463·465: 추천 이유 행의 원작실 열에 들어갈 간결한 기준 한 줄(좌우 어느 칸도 비지 않게).
-    function origReasonText(ctx) {
-      const fg = ctx.origSpec && ctx.origSpec.fiberGroup;
-      const fiberShort = (fg && FIBER_LABEL[fg]) || (ctx.origFiber && ctx.origFiber !== "정보 없음" ? String(ctx.origFiber).split(/\s+/)[0] : "") || "소재 미확인";
-      return ["원작 기준", ctx.origG > 0 ? `1볼 ${ctx.origG}g` : null, fiberShort, ctx.origGauge ? "게이지 확인" : "게이지 미확인"].filter(Boolean).join(" · ");
+      // #469: 하단 고정 바는 상단 요약과 같은 문장을 반복하지 않고 상태만 간결하게 보여준다.
+      const gaugeKnown = n > 0 && !!ctx.origGauge10 && views.every((v) => v.a.gaugeSts10cm > 0);
+      const barText = n > 0 ? `비교 ${n}종 · ${gaugeKnown ? "게이지 확인" : "게이지 미확인"}` : "비교할 대체실 없음";
+      setMobileBar(barText, "result");
     }
     function weightPrice(price, grams) {
       if (price == null || !(grams > 0)) return null;
@@ -3285,6 +3279,7 @@ label,.direct-form label{color:var(--muted)}
         if (ctx.basisKnown) gSub = `${ctx.basis.w}×${ctx.basis.h}cm 기준${ctx.basisIs10 && origBasisAssumed ? " · 기본값" : ""}`;
         else gSub = "기준 cm 미확인";
       }
+      const needleTxt = mtblNeedleText(ctx.origSpec.needleMm) || "미확인";
       return `
         <div class="mcol mcol-orig" aria-label="원작실 기준 열">
           <div class="mcol-head">
@@ -3299,8 +3294,9 @@ label,.direct-form label{color:var(--muted)}
           <div class="m-cell r-score"><span class="m-cell-label">전체 매칭도</span><span><span class="score-pill score-hi">100점</span></span><span class="m-cell-sub">기준 실</span></div>
           ${matrixPrices(ctx.origPrice, ctx.origG)}
           <div class="m-cell r-gauge"><span class="m-cell-label">게이지</span><span class="m-cell-val">${esc(gMain)}</span><span class="m-cell-sub">${esc(gSub)}</span></div>
+          <div class="m-cell r-needle"><span class="m-cell-label">바늘</span><span class="m-cell-val">${esc(needleTxt)}</span></div>
           <div class="m-cell r-fiber"><span class="m-cell-label">소재 · 혼용률</span><span class="m-cell-val">${esc(ctx.origFiber)}</span></div>
-          ${ctx.anyReason ? `<div class="m-cell r-reason"><div class="m-reason-top"><span class="m-cell-label">추천 이유</span></div><span class="m-reason-orig">${esc(origReasonText(ctx))}</span></div>` : ""}
+          ${ctx.anyReason ? `<div class="m-cell r-reason"></div>` : ""}
           <div class="m-actions">
             ${originalActions(ctx)}
           </div>
@@ -3335,13 +3331,14 @@ label,.direct-form label{color:var(--muted)}
 
       const g = gaugeParts(a);
       const fiber = shortFiber(a);
+      const needleTxt = mtblNeedleText(a.needleMm) || "미확인";
       const singleLbl = singleItemBasisLabel(ctx.origSpec, a);
       const scoreHtml = singleLbl
         ? `<span class="score-pill muted" style="font-size:11px;line-height:1.25;">${esc(singleLbl)}</span>`
         : (v.score
           ? `<span class="score-pill ${v.score.cls}">${v.score.score}점</span>`
           : `<span class="m-val-muted">정보 없음</span>`);
-      const scoreSub = singleLbl ? (v.score && v.score.cap50 ? "게이지 미확인" : "") : (v.score ? v.score.label : "전체 매칭도 계산 불가");
+      const scoreSub = singleLbl ? (v.score && v.score.cap50 ? "게이지 미확인 · 최대 50점" : "") : (v.score ? v.score.label : "전체 매칭도 계산 불가");
       const showPart = !!(v.comp.partial || v.comp.missing.length);
       const recWarn = a.kind === "rec" && (a.recTentative || a.recFallback);
       const statusTxt = sel ? "✓ 선택됨" : (recWarn ? "⚠ 참고 추천" : "");
@@ -3366,6 +3363,7 @@ label,.direct-form label{color:var(--muted)}
           <div class="m-cell r-score"><span class="m-cell-label">전체 매칭도</span><span>${scoreHtml}</span><span class="m-cell-sub">${esc(scoreSub)}</span></div>
           ${matrixPrices(a.priceKrw, a.weightG)}
           <div class="m-cell r-gauge"><span class="m-cell-label">게이지</span><span class="m-cell-val">${esc(g.main)}</span><span class="m-cell-sub">${esc(g.sub)}</span></div>
+          <div class="m-cell r-needle"><span class="m-cell-label">바늘</span><span class="m-cell-val">${esc(needleTxt)}</span></div>
           <div class="m-cell r-fiber"><span class="m-cell-label">소재 · 혼용률</span><span class="m-cell-val">${esc(fiber)}</span></div>
           ${ctx.anyReason ? `<div class="m-cell r-reason"><div class="m-reason-top"><span class="m-cell-label">추천 이유</span>${statusTxt ? `<span class="m-reason-status${(!sel && recWarn) ? " rec-warn" : ""}">${statusTxt}</span>` : ""}</div>${v.reason ? `<div class="m-reason" title="${esc(v.reason)}">${esc(v.reason)}</div>` : `<span class="m-reason-orig">비교 가능한 스펙 없음</span>`}</div>` : ""}
           <div class="m-actions">
@@ -3538,11 +3536,15 @@ label,.direct-form label{color:var(--muted)}
           ? `<span class="s-match-badge muted">${esc(singleLbl)}</span>`
           : (v.score ? `<span class="s-match-badge ${v.score.cls}">전체 매칭도 ${v.score.score}점</span>` : `<span class="s-match-badge muted">매칭 정보 없음</span>`);
         const recWarn = a.kind === "rec" && (a.recTentative || a.recFallback);
-        const notes = [];
-        if (v.comp.partial || v.comp.missing.length) notes.push(`${v.comp.missing.join(", ") || "일부 스펙"} 미확인`);
-        if (v.score && v.score.cap50 && !notes.some((n) => n.includes("게이지"))) notes.push("게이지 미확인");
-        if (recWarn) notes.push("⚠ 참고 추천");
-        const noteHtml = notes.length ? `<div class="mtbl-note">${esc(notes.join(" · "))}</div>` : "";
+        // #469: 게이지 미확인은 호박색 보조 줄 `게이지 미확인 · 최대 50점`으로 바로 보이게 한다.
+        const capNote = (v.score && v.score.cap50) ? "게이지 미확인 · 최대 50점" : "";
+        const missingTxt = v.comp.missing.filter((m) => !(capNote && m === "게이지"));
+        const noteParts = [];
+        if (missingTxt.length) noteParts.push(`<span>${esc(missingTxt.join(", ") + " 미확인")}</span>`);
+        else if (v.comp.partial && !capNote) noteParts.push(`<span>${esc("일부 스펙 미확인")}</span>`);
+        if (capNote) noteParts.push(`<span class="mtbl-note-cap">${esc(capNote)}</span>`);
+        if (recWarn) noteParts.push(`<span>${esc("⚠ 참고 추천")}</span>`);
+        const noteHtml = noteParts.length ? `<div class="mtbl-note">${noteParts.join(" · ")}</div>` : "";
         return `<th class="mtbl-col mtbl-col-alt" scope="col" data-key="${esc(a.key)}">
           <div class="mtbl-head">
             <button type="button" class="mtbl-remove" data-act="remove" data-key="${esc(a.key)}" aria-label="${esc(a.name)} 비교에서 빼기"><span aria-hidden="true">×</span></button>
@@ -3568,7 +3570,8 @@ label,.direct-form label{color:var(--muted)}
       valRow("소재", "fiber");
       if (anyReason) {
         rows.push({ label: "추천 이유", html: (val) => {
-          if (val.isOrig) return `<span class="mtbl-reason-orig">${esc(origReasonText(ctx))}</span>`;
+          // #469 대표님 정정: 원작실은 추천 대상이 아니므로 추천 이유 칸을 완전히 비워 둔다(대체실만 표시).
+          if (val.isOrig) return "";
           if (val.reason) return `<div class="mtbl-reason">${esc(val.reason)}</div>`;
           return `<span class="mtbl-reason-orig">비교 가능한 스펙 없음</span>`;
         } });
@@ -3610,6 +3613,7 @@ label,.direct-form label{color:var(--muted)}
       const cols = [origColumnHtml(ctx)];
       views.forEach((v) => cols.push(altColumnHtml(v, ctx)));
       track.innerHTML = cols.join("");
+      syncMatrixRowHeights();
       scroll.classList.remove("hidden");
       hint.textContent = "← 옆으로 넘겨 다른 대체실과 비교해 보세요 →";
       const scrollable = scroll.scrollWidth > scroll.clientWidth + 2;
@@ -3617,11 +3621,29 @@ label,.direct-form label{color:var(--muted)}
       scroll.scrollLeft = prevScroll;
     }
 
+    // #469: PC 카드 행 높이를 콘텐츠 높이에 맞추되, 열끼리 같은 행이 나란히 정렬되도록
+    // 가장 큰 자연 높이를 모든 열에 똑같이 맞춘다(고정 height 값으로 남던 빈 여백 제거).
+    function syncMatrixRowHeights() {
+      const track = document.getElementById("matrixTrack");
+      if (!track) return;
+      const cols = [...track.querySelectorAll(":scope > .mcol")];
+      if (cols.length < 2) return;
+      cols.forEach((c) => [...c.children].forEach((el) => { el.style.height = ""; el.style.minHeight = ""; }));
+      const rowCount = Math.max(...cols.map((c) => c.children.length));
+      for (let i = 0; i < rowCount; i++) {
+        const els = cols.map((c) => c.children[i]).filter(Boolean);
+        if (els.length < 2) continue;
+        const h = Math.max(...els.map((el) => el.getBoundingClientRect().height));
+        if (!(h > 0)) continue;
+        els.forEach((el) => { el.style.height = `${Math.ceil(h)}px`; });
+      }
+    }
+
     function originalLink(ctx, mobile=false) {
       const url = safeExternalUrl(ctx.origYarn);
       if (!url) return "";
-      const seller = /^(banul|sevy|daisomall|ancalls)\.co\.kr$|^ancalls\.com$/.test(hostOf(url));
-      return `<a class="${mobile?"s-btn s-btn-link":"m-btn-link"}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${seller?"판매처":"출처"} 바로가기 ↗</a>`;
+      // #469: 링크 문구는 출처/판매처 구분 없이 `판매처 바로가기 ↗` 하나로 통일한다.
+      return `<a class="${mobile?"s-btn s-btn-link":"m-btn-link"}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">판매처 바로가기 ↗</a>`;
     }
     function originalActions(ctx, mobile=false) {
       return `<button type="button" class="${mobile?"s-btn":"m-btn"}" data-act="detail" data-key="original" aria-haspopup="dialog" aria-expanded="${detailAltKey==="original"}">자세히 보기</button>${originalLink(ctx,mobile)}`;
@@ -3676,7 +3698,7 @@ label,.direct-form label{color:var(--muted)}
       const singleLbl = singleItemBasisLabel(ctx.origSpec, a);
       const scoreModalTxt = singleLbl
         ? singleLbl
-        : (v.score ? `${v.score.score}점${v.score.cap50 ? " · 게이지 미확인" : ` · ${v.score.label}`}` : "정보 없음");
+        : (v.score ? `${v.score.score}점${v.score.cap50 ? " · 게이지 미확인 · 최대 50점" : ` · ${v.score.label}`}` : "정보 없음");
 
       const recBadge = a.kind === "rec" && (a.recTentative || a.recFallback) ? ` <span class="badge-note m-part">참고 추천</span>` : "";
       const missingBadge = ((v.comp.partial || v.comp.missing.length) ? ` <span class="badge-note m-part">${esc(v.comp.missing.join(", ")||"일부 스펙")} 미확인</span>` : "") + recBadge;
