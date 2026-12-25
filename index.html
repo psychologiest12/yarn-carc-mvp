@@ -392,8 +392,10 @@
       border: 1px solid rgba(27,42,61,0.08); background: #F2F4F6; color: #8B95A1;
     }
     .photo-slot > svg { width: 34px; height: 34px; display: block; }
-    .photo-slot > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; background: #fff; }
+    .photo-slot > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; background: #fff; opacity: 0; }
+    .photo-slot.is-loaded > img { opacity: 1; }
     .photo-slot.is-photo { border-color: rgba(27,42,61,0.12); }
+    .photo-slot.is-fallback { background: #F2F4F6 !important; color: #8B95A1 !important; }
     .photo-link { cursor: pointer; text-decoration: none; }
     .photo-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .photo-link-badge { position: absolute; right: 2px; bottom: 2px; width: 16px; height: 16px; border-radius: 50%; background: rgba(27,42,61,0.72); color: #fff; font-size: 10px; font-weight: 800; line-height: 16px; text-align: center; pointer-events: none; box-shadow: 0 1px 2px rgba(0,0,0,0.25); }
@@ -3330,14 +3332,54 @@ label,.direct-form label{color:var(--muted)}
       const src = local || remote || "";
       // 썸네일 바로가기: 사용자 업로드 사진(local)은 그대로 표시하고, 외부 http(s) URL이 있을 때만 링크로 감싼다.
       const href = !local && opts && typeof opts.href === "string" && /^https?:\/\//i.test(opts.href.trim()) ? opts.href.trim() : "";
+      // #495: 이미지는 로드가 끝나야(is-loaded) 보여 주고, 그 전·실패 시에는 실타래 SVG 플레이스홀더를 보여 준다.
       const img = src
-        ? `<img src="${esc(src)}" alt="${esc(name || "실")} 사진" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.parentNode.classList.remove('is-photo');this.remove();">`
+        ? `<img src="${esc(src)}" alt="${esc(name || "실")} 사진" loading="lazy" decoding="async" referrerpolicy="no-referrer">`
         : "";
       if (href) {
         const label = `${name || "실"} 판매처 바로가기`;
-        return `<a class="photo-slot photo-link${src ? " is-photo" : ""}" style="background:${tone[0]};color:${tone[1]};" data-photo-slot href="${esc(href)}" target="_blank" rel="noopener noreferrer" title="${esc(label)}(새 탭)" aria-label="${esc(label)}(새 탭)" onclick="event.stopPropagation()">${YARN_BALL_SVG}${img}<span class="photo-link-badge" aria-hidden="true">↗</span></a>`;
+        return `<a class="photo-slot photo-link${src ? " is-photo" : " is-fallback"}" style="background:${tone[0]};color:${tone[1]};" data-photo-slot href="${esc(href)}" target="_blank" rel="noopener noreferrer" title="${esc(label)}(새 탭)" aria-label="${esc(label)}(새 탭)" onclick="event.stopPropagation()">${YARN_BALL_SVG}${img}<span class="photo-link-badge" aria-hidden="true">↗</span></a>`;
       }
-      return `<span class="photo-slot${src ? " is-photo" : ""}" style="background:${tone[0]};color:${tone[1]};" data-photo-slot>${YARN_BALL_SVG}${img}</span>`;
+      return `<span class="photo-slot${src ? " is-photo" : " is-fallback"}" style="background:${tone[0]};color:${tone[1]};" data-photo-slot>${YARN_BALL_SVG}${img}</span>`;
+    }
+    // #495: img 로드/실패 이벤트를 캡처 단계에서도 받아 상태 클래스를 확실히 반영한다.
+    document.addEventListener("load", (e) => {
+      const t = e.target;
+      if (t && t.tagName === "IMG" && t.parentNode && t.parentNode.classList && t.parentNode.classList.contains("photo-slot")) t.parentNode.classList.add("is-loaded");
+    }, true);
+    document.addEventListener("error", (e) => {
+      const t = e.target;
+      if (t && t.tagName === "IMG" && t.parentNode && t.parentNode.classList && t.parentNode.classList.contains("photo-slot")) {
+        const slot = t.parentNode;
+        slot.classList.remove("is-photo");
+        slot.classList.add("is-fallback");
+        t.remove();
+      }
+    }, true);
+    // 캐시·분리된 노드에서 이미 로드가 끝난 img는 load 이벤트를 놓칠 수 있어 렌더 후 상태를 한 번 더 맞춘다.
+    function syncPhotoSlots(root) {
+      (root || document).querySelectorAll(".photo-slot").forEach((slot) => {
+        const img = slot.querySelector("img");
+        if (!img || !img.complete) return;
+        if (img.naturalWidth > 0) { slot.classList.add("is-loaded"); return; }
+        if (img.getAttribute("src")) {
+          slot.classList.remove("is-photo");
+          slot.classList.add("is-fallback");
+          img.remove();
+        }
+      });
+    }
+    if (typeof MutationObserver !== "undefined") {
+      new MutationObserver((muts) => {
+        let need = false;
+        for (const m of muts) {
+          for (const n of m.addedNodes) {
+            if (n.nodeType === 1 && ((n.classList && n.classList.contains("photo-slot")) || (n.querySelector && n.querySelector(".photo-slot")))) { need = true; break; }
+          }
+          if (need) break;
+        }
+        if (need) requestAnimationFrame(() => syncPhotoSlots(document));
+      }).observe(document.documentElement, { childList: true, subtree: true });
     }
 
     function resolveAlt(entry) {
@@ -4653,7 +4695,8 @@ label,.direct-form label{color:var(--muted)}
         const sellers=[...new Set(members.map(m=>yarnSellerLabel(m)).filter(Boolean))];
         const brands=[...new Set(members.map(m=>yarnBrandLabel(m)).filter(Boolean))];
         const prices=members.map(m=>Number(m.priceKrw)||0).filter(n=>n>0);
-        return {key,rep:ordered[0].y,members,sellers,brands,text:norm(members.map(m=>[m.brand,m.name,m.retailer,m.fiber,m.id].join(' ')).join(' ')),display:yarnDisplayName(ordered[0].y),price:prices.length?Math.min(...prices):null,stockRank:Math.min(...members.map(m=>yarnStockRank(m))),idx:ordered[0].idx};
+        const imageUrl=ordered.map(x=>yarnImageUrl(x.y)).find(Boolean)||"";
+        return {key,rep:ordered[0].y,members,sellers,brands,imageUrl,text:norm(members.map(m=>[m.brand,m.name,m.retailer,m.fiber,m.id].join(' ')).join(' ')),display:yarnDisplayName(ordered[0].y),price:prices.length?Math.min(...prices):null,stockRank:Math.min(...members.map(m=>yarnStockRank(m))),idx:ordered[0].idx};
       });
       // 판매처 칩·브랜드 개수는 묶인 실 기준으로 센다(같은 실이 여러 판매처에 있으면 각 판매처에 1종).
       const sellerCount=new Map(),brandCount=new Map();
@@ -4681,8 +4724,12 @@ label,.direct-form label{color:var(--muted)}
         const stockLbl=yarnStockLabel(y);
         const qv=opt.q!==undefined?opt.q:el('query').value;
         const matchTxt=!quick&&qv?((opt.matchLabel||matchFieldName(y,qv)||'검색어')+' 일치 · '):'';
-        const sellerTxt=!quick&&opt.sellers&&opt.sellers.length>1?'<small class="pickrow-sellers">판매처 '+esc(opt.sellers.join(' · '))+'</small>':'';
-        return '<'+tag+' class="pickrow" '+(quick?'data-pick="'+esc(y.id)+'"':'')+'>'+photoSlotHtml(cleanYarnName(y.name,y.brand),y.fiberGroup,{remote:yarnImageUrl(y)})+'<span>'+esc(yarnDisplayName(y))+(quick?'<small>'+esc([y.weightG?y.weightG+'g':'',String(y.fiber||'').replace(/^\(±\)\s*\/?\s*/,'')].filter(Boolean).join(' · '))+'</small>':'')+'<small>'+matchTxt+(!quick&&y.weightG?y.weightG+'g · ':'')+(y.priceKrw?y.priceKrw.toLocaleString()+'원':'가격 미확인')+(stockLbl?' · '+esc(stockLbl):'')+'</small>'+sellerTxt+'</span>'+(quick?'':'<button class="chip" data-pick="'+esc(y.id)+'">비교하기</button>')+'</'+tag+'>';
+        const grouped=!quick&&opt.sellers&&opt.sellers.length>1;
+        const sellerTxt=grouped?'<small class="pickrow-sellers">판매처 '+esc(opt.sellers.join(' · '))+'</small>':'';
+        // #495: 여러 판매처에 묶인 카드는 제목에 실명만 표시하고 판매처는 아래 줄에만 적는다.
+        const title=grouped?cleanYarnName(y.name,y.brand):yarnDisplayName(y);
+        const remote=opt.remote!==undefined?opt.remote:yarnImageUrl(y);
+        return '<'+tag+' class="pickrow" '+(quick?'data-pick="'+esc(y.id)+'"':'')+'>'+photoSlotHtml(cleanYarnName(y.name,y.brand),y.fiberGroup,{remote})+'<span>'+esc(title)+(quick?'<small>'+esc([y.weightG?y.weightG+'g':'',String(y.fiber||'').replace(/^\(±\)\s*\/?\s*/,'')].filter(Boolean).join(' · '))+'</small>':'')+'<small>'+matchTxt+(!quick&&y.weightG?y.weightG+'g · ':'')+(y.priceKrw?y.priceKrw.toLocaleString()+'원':'가격 미확인')+(stockLbl?' · '+esc(stockLbl):'')+'</small>'+sellerTxt+'</span>'+(quick?'':'<button class="chip" data-pick="'+esc(y.id)+'">비교하기</button>')+'</'+tag+'>';
       };
       el('recent').innerHTML=items.slice(-5).reverse().map(y=>row(y,true)).join('');
       el('fast').innerHTML=['선데이','하비울','만다라 케이크','핸드다이드 헤븐','굵은 울'].map(k=>items.find(y=>y.name.includes(k))).filter(Boolean).map(y=>'<button class="chip" data-pick="'+esc(y.id)+'">'+esc(cleanYarnName(y.name,y.brand))+'</button>').join('');
@@ -4867,7 +4914,7 @@ label,.direct-form label{color:var(--muted)}
         document.querySelectorAll('#resultTools .sort-chip').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sort===state.sort)));
         renderApplied();
         updateFilterButton();
-        el('matches').innerHTML=hits.length?hits.map(g=>row(g.rep,false,{q:rawQ,matchLabel:groupMatchLabel(g,rawQ),sellers:g.sellers.length>1?g.sellers:null})).join(''):zeroStateHtml(rawQ,state.sellers,state.brands,'main');
+        el('matches').innerHTML=hits.length?hits.map(g=>row(g.rep,false,{q:rawQ,matchLabel:groupMatchLabel(g,rawQ),sellers:g.sellers.length>1?g.sellers:null,remote:g.imageUrl})).join(''):zeroStateHtml(rawQ,state.sellers,state.brands,'main');
         const fbox=el('filters');const fleft=fbox.scrollLeft;
         fbox.innerHTML=filterOptions.map(k=>{const pressed=k?state.sellers.has(k):state.sellers.size===0;return '<button class="chip" aria-pressed="'+pressed+'" data-filter="'+esc(k)+'">'+esc(k||'전체')+'</button>'}).join('');
         fbox.scrollLeft=fleft;
