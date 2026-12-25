@@ -1656,6 +1656,7 @@ label,.direct-form label{color:var(--muted)}
     function yarnSellerLabel(y) {
       const raw = String((y && y.retailer) || "").trim();
       const key = raw.toLowerCase();
+      if (['Isager','DROPS','Sandnes Garn','Knitting for Olive','Rowan','Filcolana','Malabrigo'].includes(raw)) return raw+' 공식';
       if (SELLER_ALIASES[key]) return SELLER_ALIASES[key];
       const generic = !raw || /^(직구|국내\s*수입|네이버\s*스마트스토어|쿠팡)/.test(raw) || /^[\w.-]+\.(com|kr|dk|net)$/i.test(raw);
       if (generic) {
@@ -4698,8 +4699,7 @@ label,.direct-form label{color:var(--muted)}
     init().then(()=>{
       const el=id=>document.getElementById(id),items=yarns.filter(y=>y.name);
       let pat=false,patterns=[];
-      const setCounts=()=>{el('counts').textContent='실 '+yarns.length.toLocaleString('ko-KR')+'종'+(Array.isArray(patterns)?' · 도안 '+patterns.length.toLocaleString('ko-KR')+'건':'')};
-      setCounts();
+      const setCounts=()=>{el('counts').textContent='실 '+GROUPS.length.toLocaleString('ko-KR')+'종'+(Array.isArray(patterns)?' · 도안 '+patterns.length.toLocaleString('ko-KR')+'건':'')};
       const yarnById=new Map(items.map(y=>[y.id,y]));
       const norm=x=>String(x||'').toLowerCase().replace(/\s/g,'');
 
@@ -4720,6 +4720,7 @@ label,.direct-form label{color:var(--muted)}
         return {key,rep:ordered[0].y,members,sellers,brands,imageUrl,text:norm(members.map(m=>[m.brand,m.name,m.retailer,m.fiber,m.id].join(' ')).join(' ')),display:yarnDisplayName(ordered[0].y),price:prices.length?Math.min(...prices):null,stockRank:Math.min(...members.map(m=>yarnStockRank(m))),idx:ordered[0].idx};
       });
       // 판매처 칩·브랜드 개수는 묶인 실 기준으로 센다(같은 실이 여러 판매처에 있으면 각 판매처에 1종).
+      setCounts();
       const sellerCount=new Map(),brandCount=new Map();
       // #499: 브랜드가 빈 실(브랜드 미확인)은 실제 브랜드 목록과 섞지 않고 맨 아래 별도 항목 1개로만 분류한다.
       const BRAND_UNKNOWN='브랜드 미확인';
