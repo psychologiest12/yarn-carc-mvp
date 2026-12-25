@@ -266,34 +266,41 @@
     .quick-balls input { flex: 1; text-align: center; }
     .quick-balls button { flex: 0 0 auto; }
     .db-search { margin-top: 0; }
-    .db-label { font-size: 12.5px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    .db-label { font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
     .db-count { font-weight: 600; font-size: 11px; color: var(--muted); background: #F2F4F6; border-radius: 999px; padding: 2px 7px; margin-left: 4px; }
     .search-row { display: flex; gap: 8px; align-items: stretch; }
     .search-wrap { position: relative; flex: 1; min-width: 0; }
 
-    /* 1순위: 실 검색 · 도안으로 찾기 탭 */
-    .find-tabs { display: flex; gap: 6px; margin-bottom: 10px; }
+    /* 1순위: 실 검색 · 도안으로 찾기 탭 — 메인 모드 탭(.modes)과 같은 텍스트 탭 규격 */
+    .find-tabs, .modes { display: flex; justify-content: center; gap: 0; margin: 0 auto 10px; max-width: 500px; }
     .ftab {
-      flex: 1 1 0; min-height: 44px; border: 1px solid var(--line); background: #fff; color: var(--ink);
-      border-radius: 999px; font-size: 13.5px; font-weight: 800; padding: 8px 6px; cursor: pointer; font-family: inherit;
+      flex: 0 1 auto; min-height: 44px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--muted);
+      border-radius: 0; font-family: inherit; font-size: 14px; font-weight: 600; padding: 8px 10px; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center; gap: 5px; white-space: nowrap;
     }
-    .ftab.active { background: var(--ink); color: #fff; border-color: var(--ink); }
-    .ftab .ftab-badge { font-size: 10.5px; font-weight: 700; background: #F2F4F6; color: var(--muted); border-radius: 999px; padding: 1px 6px; }
-    .ftab.active .ftab-badge { background: rgba(255,255,255,0.18); color: #fff; }
+    .ftab.active { background: transparent; color: var(--accent); border-bottom-color: currentColor; font-weight: 800; }
+    .ftab .ftab-badge { font-size: 11px; font-weight: 700; background: #F2F4F6; color: var(--muted); border-radius: 999px; padding: 1px 6px; }
+    .ftab.active .ftab-badge { background: var(--accent-soft); color: var(--accent); }
     #yarnSearch { font-size: 16px; }
     .pattern-soon { padding: 14px; border-radius: 12px; background: #F2F4F6; border: 1px dashed #E5E8EB; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
     .pattern-soon-title { font-size: 14px; font-weight: 800; color: var(--ink); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; }
     .pattern-badge { font-size: 10.5px; font-weight: 800; color: var(--warn); background: var(--warn-soft); border: 1px solid #E5E8EB; border-radius: 999px; padding: 2px 8px; }
     .pattern-soon p { margin: 0; }
 
-    /* 2순위: 직접 입력 · 사진으로 채우기 (작은 2열) */
-    .alt-find-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
-    .alt-find-row .btn-find-small { min-height: 44px; padding: 8px 6px; font-size: 13px; border-radius: 11px; white-space: nowrap; }
-    .alt-find-row .btn-find-small.btn-capture { border: 1.5px solid var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 800; }
-    .alt-find-row .btn-find-small.btn-direct { border: 1.5px solid var(--line); background: #fff; color: var(--ink); font-weight: 700; }
-    .alt-find-row .btn-find-small.btn-direct.is-open { background: var(--ink); border-color: var(--ink); color: #fff; }
-    .alt-find-note { margin: 6px 2px 0; font-size: 11.5px; color: var(--muted); line-height: 1.45; }
+    /* 2순위: 직접 입력 · 사진으로 채우기 — 홈·실 찾기·비교 공통 텍스트형 액션 */
+    .text-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 8px; margin: 6px auto 0; max-width: 640px; color: var(--muted); font-size: 13px; line-height: 1.45; }
+    .text-action-lead { color: var(--muted); font-weight: 600; padding: 8px 0; }
+    .text-action {
+      display: inline-flex; align-items: center; justify-content: center; width: auto; min-height: 44px; margin: 0; padding: 8px 2px;
+      background: none; border: 0; border-radius: 0; box-shadow: none; color: var(--accent); font-family: inherit; font-size: 13px;
+      font-weight: 700; line-height: 1.45; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
+      cursor: pointer; white-space: nowrap;
+    }
+    .text-action:hover { color: var(--ink); }
+    .text-action.is-open { color: var(--ink); font-weight: 800; }
+    .text-action-sep { color: #C3C9D2; }
+    @media (max-width: 479px) { .text-actions > .text-action-lead { flex-basis: 100%; text-align: center; padding: 0; } }
+    @media (min-width: 768px) { .text-actions, .text-action { font-size: 14px; } }
 
     /* Keep anchor jumps clear of the sticky tab bar (and mobile bottom bar) */
     #searchPanel, #origDetails, #dbSearch, #resultAnchor, #compareEmpty,
@@ -454,7 +461,6 @@
       display: inline-flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap;
     }
     #origDetails.follows-top { margin-top: 0; border-radius: 0 0 12px 12px; }
-    .alt-find-row .btn-find-small.is-open { background: var(--ink); border-color: var(--ink); color: #fff; }
 
     /* 기본 추천 뱃지·사진 안내 */
     .tier-tag.rec { background: var(--ink); color: #fff; }
@@ -507,9 +513,13 @@
     .modal-head h3 { margin: 0; font-size: 16px; }
     .modal-head .count { font-size: 12px; font-weight: 700; color: var(--muted); margin-left: 4px; }
     .modal-close { min-width: 44px; min-height: 44px; border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0; }
-    .modal-tabs { display: flex; gap: 6px; padding: 4px 14px 10px; border-bottom: 1px solid var(--line); }
-    .mtab { flex: 1 1 0; min-height: 44px; border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 999px; font-size: 12.5px; font-weight: 700; padding: 6px 4px; cursor: pointer; font-family: inherit; white-space: nowrap; }
-    .mtab.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .modal-tabs { display: flex; justify-content: center; gap: 0; padding: 4px var(--card-pad) 2px; border-bottom: 0; }
+    .mtab {
+      flex: 0 1 auto; min-height: 44px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--muted);
+      border-radius: 0; font-size: 14px; font-weight: 600; padding: 8px 10px; cursor: pointer; font-family: inherit; white-space: nowrap;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    }
+    .mtab.active { background: transparent; color: var(--accent); border-bottom-color: currentColor; font-weight: 800; }
     .modal-body { padding: 12px 14px calc(16px + env(safe-area-inset-bottom, 0px)); overflow-y: auto; -webkit-overflow-scrolling: touch; }
     .m-hint { font-size: 12.5px; color: var(--muted); margin: 0 0 8px; line-height: 1.45; }
     .alt-pick-list { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
@@ -641,8 +651,6 @@ body[data-screen=compare] .wrap{padding-bottom:24px}
 #topnav{gap:2px}
 #hero .chip,#finder .chip{margin:3px}
 #hero .chip[aria-pressed=true],#finder .chip[aria-pressed=true]{background:#1B2A3D;color:white}
-#hero #directHome,#finder #manualEntry{display:block;text-align:center;font-size:14px;padding:12px;background:none;border:0;box-shadow:none;margin:0 auto;width:100%}
-#finder #manualEntryRequest{display:block;margin:0 auto 8px;min-height:46px;padding:10px 14px;border:1px dashed #E5E8EB;border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;width:100%}
 @media(min-width:601px){
 .matrix-track>.mcol{min-width:300px;padding:16px}
 .mcol-head{display:flex;flex-direction:column;align-items:stretch;height:auto;padding:2px 0 4px;gap:0}
@@ -658,20 +666,20 @@ body[data-screen=compare] .wrap{padding-bottom:24px}
 .mcol-head .m-status{grid-row:4;height:18px}
 }
 
-/* 실·도안 등록 요청(직접 입력) 진입 버튼 */
-.request-row { margin-top: 10px; display: flex; justify-content: center; }
-.request-link { width: 100%; min-height: 46px; border: 1px dashed #E5E8EB; background: #fff; color: var(--ink); border-radius: 12px; padding: 8px 12px; font-size: 13px; font-weight: 800; cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
-.request-link b { color: var(--accent); }
-.request-link:hover { border-color: var(--accent); }
+/* 실·도안 등록 요청(직접 입력) 진입은 .text-action 텍스트 링크로 통일 — 별도 박스 버튼 없음 */
 
 /* ===== 직접 입력 모달 (입력 완료 → 로컬 비교 + 실·도안 등록 요청 자동 전송) ===== */
 .modal-sheet.direct-sheet { max-width: 560px; }
 .direct-sheet .modal-head { padding: 14px 16px 6px; }
 .direct-lead { margin: 0 0 var(--space-3, 12px); font-size: 12.5px; line-height: 1.45; color: #5B6B7F; }
 .direct-lead strong { color: var(--ink); }
-.di-kind { display: flex; gap: 8px; margin: 0 0 12px; }
-.di-kind button { flex: 1 1 0; min-height: 44px; border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 999px; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
-.di-kind button.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+.di-kind { display: flex; justify-content: center; gap: 0; margin: 0 auto 12px; }
+.di-kind button {
+  flex: 0 1 auto; min-width: 44px; min-height: 44px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--muted);
+  border-radius: 0; font-family: inherit; font-size: 14px; font-weight: 600; padding: 8px 12px; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+}
+.di-kind button.active { background: transparent; color: var(--accent); border-bottom-color: currentColor; font-weight: 800; }
 .direct-form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .direct-form .full { grid-column: 1 / -1; }
 .direct-form label { font-size: 11.5px; font-weight: 600; color: #5B6B7F; margin-bottom: 4px; }
@@ -743,7 +751,7 @@ body { color: var(--c-body); }
 .empty-state { font-size: var(--fs-body); line-height: var(--lh-body); }
 .headline { font-size: var(--fs-body); line-height: var(--lh-body); word-break: keep-all; overflow-wrap: anywhere; }
 /* Caption · 보조 설명 */
-.alt-find-note, .photo-note, .matrix-hint, .ball-details-note, .pickrow small, .si-sub,
+.photo-note, .matrix-hint, .ball-details-note, .pickrow small, .si-sub,
 .alt-pick-sub, .orig-card-meta, .detail-sub, .m-hint, .score-note, .kpi, .pros, footer {
   font-size: var(--fs-caption); font-weight: var(--fw-caption); line-height: var(--lh-caption); color: var(--c-caption);
 }
@@ -755,9 +763,9 @@ label { font-size: var(--fs-badge); font-weight: var(--fw-badge); color: var(--c
 .stack-wrap .s-card { padding: var(--card-pad); }
 @media (min-width: 601px) { .matrix-track > .mcol { padding: var(--card-pad); } }
 /* Buttons & Touch (주요 48 / 보조 44 / 모서리 12) */
-.btn-primary, .btn-capture, .btn-direct, .btn-add-alt, .request-link, #finder #manualEntryRequest { min-height: var(--btn-primary-h); }
-.btn-ghost, .tab-btn, .chip, .ftab { min-height: var(--btn-secondary-h); }
-.btn-primary, .btn-ghost, .btn-direct, .btn-capture, .btn-add-alt, .request-link, #finder #manualEntryRequest { border-radius: var(--btn-radius); }
+.btn-primary, .btn-capture, .btn-direct, .btn-add-alt { min-height: var(--btn-primary-h); }
+.btn-ghost, .tab-btn, .chip, .ftab, .mtab, .di-kind button, .text-action { min-height: var(--btn-secondary-h); }
+.btn-primary, .btn-ghost, .btn-direct, .btn-capture, .btn-add-alt { border-radius: var(--btn-radius); }
 .btn-primary { font-size: var(--fs-body); font-weight: 700; }
 :root{
  --bg:#F7F8FA;--ink:#1B2A3D;--c-body:#3D4A5C;--c-caption:#5B6B7F;--line:#E5E8EB;--accent:#5B3BE0;--accent-soft:#EFEAFF;
@@ -768,23 +776,24 @@ label { font-size: var(--fs-badge); font-weight: var(--fw-badge); color: var(--c
 body{font-size:var(--fs-body);letter-spacing:-.015em;font-variant-numeric:tabular-nums}
 .wrap{max-width:1024px;padding:0 var(--edge) 32px}
 #topnav{min-height:64px;margin:0;gap:clamp(8px,3vw,32px)}
-#topnav a{padding:12px 0;font-size:14px;color:var(--muted);font-weight:600}
+#topnav a{padding:12px 4px;font-size:14px;color:var(--muted);font-weight:600;display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
 #topnav a:first-child{font-weight:900;letter-spacing:-.06em;color:var(--ink)}
 #topnav a:first-child:before{content:"";display:inline-block;width:20px;height:20px;border-radius:50%;background:repeating-linear-gradient(135deg,var(--accent) 0 4px,white 4px 6px);margin-right:7px}
 #topnav a[aria-current]{color:var(--accent)}
 #hero{padding:28px 12px 10px;background:linear-gradient(125deg,#EAF4FF,#F0E9FF);border-radius:20px}
 #hero h1,#finder h2,#tab-size h2,#searchPanel h2,.modal-head h3,.s-name,.m-name{color:var(--ink);letter-spacing:-.04em;word-break:keep-all}
 #hero p{color:var(--muted);margin:8px 0 16px;font-size:var(--fs-caption)}
-.modes{display:flex;justify-content:center;gap:0;margin:0 auto 10px;max-width:500px}
-#hero .modes .chip,#finder .modes .chip{border:none;background:transparent;color:var(--muted);margin:0;padding:6px 8px;min-height:42px;border-radius:0;font-size:14px;border-bottom:2px solid transparent}
-#hero .modes [aria-pressed=true],#finder .modes [aria-pressed=true]{color:var(--accent);border-bottom-color:currentColor;font-weight:800}
-#hero #launch,#finder #query{display:flex;justify-content:space-between;background:white;color:var(--muted);border:1px solid #bab9df;border-radius:14px;box-shadow:0 4px 12px #2920570a;font-size:16px;padding:15px 18px;min-height:54px;align-items:center}
+.modes,.find-tabs{display:flex;justify-content:center;gap:0;margin:0 auto 10px;max-width:500px}
+#hero .modes .chip,#finder .modes .chip,.ftab,.mtab,.di-kind button{border:none;border-bottom:2px solid transparent;background:transparent;color:var(--muted);margin:0;padding:8px 10px;min-height:44px;min-width:44px;border-radius:0;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;flex:0 1 auto}
+#hero .modes [aria-pressed=true],#finder .modes [aria-pressed=true],.ftab.active,.mtab.active,.di-kind button.active{color:var(--accent);border-bottom-color:currentColor;font-weight:800;background:transparent}
+#hero #launch,#finder #query{display:flex;justify-content:space-between;background:white;color:var(--ink);border:1px solid #bab9df;border-radius:14px;box-shadow:0 4px 12px #2920570a;font-size:16px;padding:15px 18px;min-height:54px;align-items:center}
+#hero #launch{color:var(--muted)}
+#yarnSearch{background:white;color:var(--ink);border:1px solid #bab9df;border-radius:14px;box-shadow:0 4px 12px #2920570a;font-size:16px;padding:15px 18px;min-height:54px}
 #hero #launch:after{content:"";width:21px;height:21px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235140bb' stroke-width='2'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='M15 15l7 7'/%3E%3C/svg%3E")}
-#hero #directHome,#finder #manualEntry{color:var(--muted);font-size:13px;min-height:44px;cursor:pointer}
 #fast,#filters{gap:8px}
 #fast .chip,#filters .chip,.btn-ghost,.btn-direct,.btn-capture,.s-btn,.m-btn{background:var(--wash);color:var(--c-body);border:1px solid var(--line);font-size:14px;font-weight:600;min-height:44px;margin:0}
 #filters .chip[aria-pressed=true],.pickrow button,.btn-primary,.btn-add-alt{background:var(--accent);color:white;border-color:var(--accent)}
-.portal,#finder #manualEntryRequest{background:var(--accent-soft);color:var(--accent);padding:16px;border:0;border-radius:14px;box-shadow:none;font-weight:700}
+.portal{background:var(--accent-soft);color:var(--accent);padding:16px;border:0;border-radius:14px;box-shadow:none;font-weight:700}
 .pickrow{gap:14px;padding:var(--row) 0;border-bottom:1px solid var(--line);color:var(--ink);cursor:pointer}
 .pickrow small{margin-top:4px;color:var(--muted)}
 .pickrow .photo-slot{background:var(--wash);border:0}
@@ -806,7 +815,7 @@ input:not([type=checkbox]):not([type=radio]),select,textarea{border:1px solid va
  #topnav{min-height:84px}#topnav a{font-size:16px}
  #hero{padding:40px 32px 24px}#hero p{margin:12px 0 24px}
  #recent{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
- #hero .modes .chip,#finder .modes .chip{font-size:16px;padding-inline:18px}
+ #hero .modes .chip,#finder .modes .chip,.ftab,.mtab,.di-kind button{font-size:16px;padding-inline:18px}
 }
 
 
@@ -828,8 +837,8 @@ input:not([type=checkbox]):not([type=radio]):not([type=file]),select,.direct-for
 input::placeholder,#tab-size input::placeholder,textarea::placeholder{color:var(--placeholder);opacity:1}
 label,.direct-form label{color:var(--muted)}
 .btn-primary,.btn-add-alt,.pickrow button{min-height:48px;border-radius:12px}
-.headline,.m-status,.m-reason,.s-reason,.alt-find-note,.direct-lead{height:auto;max-height:none;overflow:visible;display:block}
-.m-status:empty,.m-reason:empty,.s-reason:empty,.alt-find-note:empty,.direct-lead:empty,.pickrow small:empty{display:none}
+.headline,.m-status,.m-reason,.s-reason,.direct-lead{height:auto;max-height:none;overflow:visible;display:block}
+.m-status:empty,.m-reason:empty,.s-reason:empty,.direct-lead:empty,.pickrow small:empty{display:none}
 .m-cell.r-fiber .m-cell-val{font-size:13px}
 
 .callout-note:not(.hidden){background:var(--wash);color:#5B6B7F;font-size:13px;line-height:1.5;border:1px solid var(--line);padding:12px 14px;border-radius:12px;height:auto}
@@ -843,17 +852,18 @@ label,.direct-form label{color:var(--muted)}
 .s-spec-grid:not(:has([data-spec=price])) [data-spec=unit],
 .s-spec-grid:not(:has([data-spec=needle])) [data-spec=gauge],
 .s-spec-grid:not(:has([data-spec=gauge])) [data-spec=needle]{grid-column:1/-1}
+#compareEmpty details > summary,#tab-size details > summary{padding:13px 0}
 </style>
 </head>
 <body>
   <div class="wrap">
     
 <nav id="topnav"><a href="#home">실타기</a><a href="#search">실 찾기</a><a href="#tools">뜨개 도우미</a><a href="#compare" id="resume">비교</a></nav>
-<main id="landing"><div id="hero"><h1>대체실을 찾아보세요</h1><p id="counts"></p><div class="modes"><button class="chip" data-mode="y">실 이름으로 찾기</button><button class="chip" data-mode="p">도안으로 찾기</button></div><a href="#search" id="launch"></a><button id="directHome"></button></div>
+<main id="landing"><div id="hero"><h1>대체실을 찾아보세요</h1><p id="counts"></p><div class="modes"><button class="chip" data-mode="y">실 이름으로 찾기</button><button class="chip" data-mode="p">도안으로 찾기</button></div><a href="#search" id="launch"></a><div class="text-actions" aria-label="찾는 실이 없을 때"><span class="text-action-lead" id="directHomeLead">찾으시는 실이 없으신가요?</span><button type="button" class="text-action" id="directHome">직접 입력하기</button><span class="text-action-sep" aria-hidden="true">·</span><button type="button" class="text-action" id="photoHome">사진으로 채우기</button></div></div>
 <h2>빠른 비교</h2><div id="fast"></div>
 <h2>뜨개 도우미</h2><a class="portal" href="#tools"><b>→</b>사이즈 조정 프롬프트 생성<small>치수와 게이지로 사이즈 변경을 질문하세요.</small></a>
 <h2>최근 추가된 실</h2><div id="recent"></div></main>
-<main id="finder"><h2>실 찾기</h2><div class="modes"><button class="chip" data-mode="y">실 이름으로 찾기</button><button class="chip" data-mode="p">도안으로 찾기</button></div><input id="query" type="search" aria-label="실 이름이나 브랜드 검색" placeholder="실 이름이나 브랜드 검색"><button id="manualEntry"></button><button type="button" id="manualEntryRequest">찾는 실/도안이 없으신가요? 등록 요청 →</button><div id="filters"></div><div id="patternForm" hidden></div><div id="matches"></div></main>
+<main id="finder"><h2>실 찾기</h2><div class="modes"><button class="chip" data-mode="y">실 이름으로 찾기</button><button class="chip" data-mode="p">도안으로 찾기</button></div><input id="query" type="search" aria-label="실 이름이나 브랜드 검색" placeholder="실 이름이나 브랜드 검색"><div class="text-actions" aria-label="찾는 실이 없을 때"><span class="text-action-lead" id="manualEntryLead">찾으시는 실이 없으신가요?</span><button type="button" class="text-action" id="manualEntry">직접 입력하기</button><span class="text-action-sep" aria-hidden="true">·</span><button type="button" class="text-action" id="photoSearch">사진으로 채우기</button></div><div id="filters"></div><div id="patternForm" hidden></div><div id="matches"></div></main>
 <header>
       <div class="brand-row">
         <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.1"/><path d="M4.9 8.9c3.6 1.4 7.6 4.9 9.7 10.4"/><path d="M8.9 4.6c2.6 2.7 5.8 6.9 7.3 12.4"/><path d="M18.3 7.1c-3.1 1.7-7 5.1-9.1 11.2"/><path d="M4.1 13.6c3.2.2 7.2-.8 10.4-3"/><path d="M19.6 13.1c-2.3 1.1-5.1 2.6-8.3 5.6"/></svg></span>
@@ -875,8 +885,8 @@ label,.direct-form label{color:var(--muted)}
 
         <!-- 1순위: 실 검색 · 도안으로 찾기 -->
         <div class="find-tabs" role="tablist" aria-label="원작실 찾는 방법">
-          <button type="button" class="ftab active" data-ftab="search" role="tab" aria-selected="true">🔍 실 검색 <span class="ftab-badge" id="dbCount"></span></button>
-          <button type="button" class="ftab" data-ftab="pattern" role="tab" aria-selected="false">📐 도안으로 찾기</button>
+          <button type="button" class="ftab active" data-ftab="search" role="tab" aria-selected="true">실 검색 <span class="ftab-badge" id="dbCount"></span></button>
+          <button type="button" class="ftab" data-ftab="pattern" role="tab" aria-selected="false">도안으로 찾기</button>
         </div>
         <div id="ftab-search" role="tabpanel">
           <div class="db-search" id="dbSearch">
@@ -894,14 +904,12 @@ label,.direct-form label{color:var(--muted)}
           </div>
         </div>
 
-        <!-- 2순위: 직접 입력 · 사진으로 채우기 (작은 2열) -->
-        <div class="alt-find-row">
-          <button type="button" class="btn-direct btn-find-small" id="directInputBtn" aria-expanded="false" aria-controls="origDetails">✍ 직접 입력</button>
-          <button type="button" class="btn-capture btn-find-small" id="ocrPickBtn" aria-expanded="false" aria-controls="origDetails">📷 사진으로 채우기</button>
-        </div>
-        <p class="alt-find-note callout-note">찾는 실·도안이 없거나 소요량 캡처가 있으면 위 버튼을 눌러 입력창을 열어 주세요.</p>
-        <div class="request-row">
-          <button type="button" class="request-link" id="requestOpenBtn">찾는 실/도안이 없으신가요? <b>등록 요청 →</b></button>
+        <!-- 2순위: 직접 입력 · 사진으로 채우기 — 홈·실 찾기와 같은 텍스트형 액션 -->
+        <div class="text-actions" aria-label="찾는 실이 없을 때">
+          <span class="text-action-lead" id="compareDirectLead">찾으시는 실이 없으신가요?</span>
+          <button type="button" class="text-action" id="directInputBtn" aria-expanded="false" aria-controls="origDetails">직접 입력하기</button>
+          <span class="text-action-sep" aria-hidden="true">·</span>
+          <button type="button" class="text-action" id="ocrPickBtn" aria-expanded="false" aria-controls="origDetails">사진으로 채우기</button>
         </div>
         <input id="ocrInput" type="file" accept="image/*" class="hidden" />
 
@@ -945,7 +953,7 @@ label,.direct-form label{color:var(--muted)}
         </div>
 
         <div class="orig-panel-top hidden" id="origPanelTop">
-          <strong id="origPanelTitle">✍ 직접 입력</strong>
+          <strong id="origPanelTitle">직접 입력</strong>
           <button type="button" class="orig-close-btn" id="origCloseTopBtn" aria-label="입력칸 닫기">닫기 ✕</button>
         </div>
         <details class="more hidden follows-top" id="origDetails">
@@ -1006,7 +1014,7 @@ label,.direct-form label{color:var(--muted)}
 
       <h2 class="result-h2" id="resultAnchor">대체실 비교</h2>
       <div class="empty-state" id="compareEmpty">
-        <p>아직 원작실을 고르지 않았어요.<br>위에서 <strong>🔍 실 검색</strong> · <strong>✍ 직접 입력</strong> · <strong>📷 사진으로 채우기</strong> 중 하나를 쓰면<br>원작에 맞는 <strong>기본 추천 대체실 1건</strong>을 골라 나란히 비교해 드려요.</p>
+        <p>아직 원작실을 고르지 않았어요.<br>위에서 <strong>실 검색</strong> · <strong>직접 입력하기</strong> · <strong>사진으로 채우기</strong> 중 하나를 쓰면<br>원작에 맞는 <strong>기본 추천 대체실 1건</strong>을 골라 나란히 비교해 드려요.</p>
         <details><summary>도움말</summary><button type="button" class="btn-ghost" id="sampleBtn">예시로 먼저 둘러보기 (Sandnes Sunday 8볼)</button></details>
       </div>
       <div id="compareArea" class="hidden">
@@ -1216,7 +1224,7 @@ label,.direct-form label{color:var(--muted)}
 
         <section id="atab-photo" class="hidden">
           <p class="m-hint">판매 페이지에서 <strong>사용 실·소요량 표 부분만</strong> 잘라 올려주세요. 사진은 이 기기 안에서만 읽고 서버로 보내지 않아요.</p>
-          <button type="button" class="btn-capture" id="altOcrPickBtn">📷 사진으로 채우기 (소요량 캡처)</button>
+          <button type="button" class="btn-capture" id="altOcrPickBtn">📷 캡처 사진 선택하기</button>
           <input id="altOcrInput" type="file" accept="image/*" class="hidden" />
           <div class="ocr-box" id="altOcrBox">
             <div id="altOcrIdle" class="ocr-hint">사진을 올리면 실 이름·중량·길이·게이지를 읽어 대체실 정보로 정리해 드려요.</div>
@@ -1258,8 +1266,8 @@ label,.direct-form label{color:var(--muted)}
       <div class="modal-body">
         <p class="direct-lead callout-note">찾는 실·도안의 스펙을 아는 만큼만 적어 주세요. <strong>입력 완료</strong>를 누르면 바로 대체실을 비교하고, 같은 내용을 <strong>실·도안 등록 요청</strong>으로도 보내요.</p>
         <div class="di-kind" role="group" aria-label="등록 요청 구분">
-          <button type="button" class="active" data-dikind="실" aria-pressed="true">🧶 실</button>
-          <button type="button" data-dikind="도안" aria-pressed="false">📐 도안</button>
+          <button type="button" class="active" data-dikind="실" aria-pressed="true">실</button>
+          <button type="button" data-dikind="도안" aria-pressed="false">도안</button>
         </div>
         <div class="direct-form">
           <div class="full">
@@ -2604,19 +2612,19 @@ label,.direct-form label{color:var(--muted)}
       const panelTop = document.getElementById("origPanelTop");
       if (panelTop) panelTop.classList.toggle("hidden", !showDet);
       const panelTitle = document.getElementById("origPanelTitle");
-      if (panelTitle) panelTitle.textContent = origSource === "ocr" ? "📷 사진으로 채우기" : (origSource === "manual" ? "✍ 직접 입력" : "원작실 스펙");
+      if (panelTitle) panelTitle.textContent = origSource === "ocr" ? "사진으로 채우기" : (origSource === "manual" ? "직접 입력" : "원작실 스펙");
       // 트리거 버튼: 펼친 동안에는 ‘닫기’로 바뀌고 다시 누르면 접힌다
       const directBtn = document.getElementById("directInputBtn");
       if (directBtn) {
         const on = showDet && origSource === "manual";
-        directBtn.textContent = on ? "✍ 직접 입력 닫기" : "✍ 직접 입력";
+        directBtn.textContent = on ? "직접 입력 닫기" : "직접 입력하기";
         directBtn.classList.toggle("is-open", on);
         directBtn.setAttribute("aria-expanded", on ? "true" : "false");
       }
       const photoBtn = document.getElementById("ocrPickBtn");
       if (photoBtn) {
         const on = showDet && origSource === "ocr";
-        photoBtn.textContent = on ? "📷 사진 입력 닫기" : "📷 사진으로 채우기";
+        photoBtn.textContent = on ? "사진 입력 닫기" : "사진으로 채우기";
         photoBtn.classList.toggle("is-open", on);
         photoBtn.setAttribute("aria-expanded", on ? "true" : "false");
       }
@@ -2827,11 +2835,7 @@ label,.direct-form label{color:var(--muted)}
         const f = e.target.files && e.target.files[0];
         if (f) handleAltOcrFile(f);
       });
-      // 직접 입력 모달(찾는 실/도안이 없을 때 · 직접 입력 버튼 공통 진입)
-      document.getElementById("requestOpenBtn").addEventListener("click", (e) => {
-        document.getElementById("patternNote").textContent = "";
-        openDirectModal({ kind: "실", trigger: e.currentTarget });
-      });
+      // 직접 입력 모달(찾는 실/도안이 없을 때 · 직접 입력하기 버튼 공통 진입)은 directInputBtn에서 연다
       document.getElementById("directModalClose").addEventListener("click", closeDirectModal);
       document.getElementById("directModal").addEventListener("click", (e) => {
         if (e.target.id === "directModal") closeDirectModal();
@@ -4251,7 +4255,9 @@ label,.direct-form label{color:var(--muted)}
         document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.mode==='p')===pat)));
         const label=pat?'도안 이름 검색':'실 이름이나 브랜드 검색';
         el('launch').textContent=label;el('query').placeholder=label;el('query').setAttribute('aria-label',label);
-        el('directHome').textContent=el('manualEntry').textContent=pat?'찾는 도안이 없어요 · 직접 입력하기':'찾는 실이 없어요 · 직접 입력하기';
+        el('directHome').textContent=el('manualEntry').textContent='직접 입력하기';
+        const leadText=pat?'찾으시는 도안이 없으신가요?':'찾으시는 실이 없으신가요?';
+        el('directHomeLead').textContent=el('manualEntryLead').textContent=leadText;
         el('query').value='';el('filters').style.display=pat?'none':'flex';el('patternForm').hidden=true;
         el('matches').replaceChildren();if(location.hash==='#search')list();
       }
@@ -4274,7 +4280,12 @@ label,.direct-form label{color:var(--muted)}
         };el('pn').focus()
       }
       el('directHome').onclick=el('manualEntry').onclick=()=>manual();
-      el('manualEntryRequest').onclick=(e)=>openDirectModal({kind: pat ? '도안' : '실', trigger: e.currentTarget});
+      // 홈·실 찾기의 ‘사진으로 채우기’ 텍스트 액션: 비교 화면으로 이동해 사진 입력칸을 펼치고 파일 선택을 연다
+      const startPhoto=()=>{
+        if(location.hash!=='#compare'){origSource='ocr';origView='expanded';location.hash='compare';render();pickOcrFile();}
+        else openPhotoInput();
+      };
+      el('photoHome').onclick=el('photoSearch').onclick=startPhoto;
       function list(){
         if(pat){
           el('matches').innerHTML=patterns?patterns.map((x,i)=>norm(x.name).includes(norm(el('query').value))?`<button class="pickrow" data-pattern="${i}">${esc(x.nameClean||x.name)} · 정보 보완 필요</button>`:'').join('')||'도안을 찾지 못했습니다.':'도안 목록을 불러오지 못했습니다.';return
