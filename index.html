@@ -854,23 +854,26 @@ label,.direct-form label{color:var(--muted)}
 .s-spec-grid:not(:has([data-spec=gauge])) [data-spec=needle]{grid-column:1/-1}
 #compareEmpty details > summary,#tab-size details > summary{padding:13px 0}
 
-/* ===== #430: 찾으시는 실 없을 때 그레이 버튼 · 비교 상단 요약 카드만 · 직접 입력 모달(직접 입력 | 사진으로 채우기) ===== */
+/* ===== #430: 찾으시는 실 없을 때 그레이 밑줄 버튼 · 비교 상단 요약 카드만 · 직접 입력 모달(직접 입력 | 사진으로 채우기) ===== */
 .btn-missing {
   display: inline-flex; align-items: center; justify-content: center;
-  min-height: 46px; max-width: 100%; margin: 0; padding: 10px 20px;
-  background: #F2F4F6; color: #334155; border: 1px solid #E2E8F0; border-radius: 12px;
-  font-family: inherit; font-size: 14px; font-weight: 700; line-height: 1.4;
+  width: auto; min-height: 44px; max-width: 100%; margin: 0; padding: 10px 8px;
+  background: transparent; color: #475569; border: none; border-radius: 6px;
+  font-family: inherit; font-size: 14px; font-weight: 600; line-height: 1.4;
   letter-spacing: -.01em; cursor: pointer; white-space: nowrap; text-align: center;
+  text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px;
 }
-.btn-missing:hover { background: #E5E7EB; }
-.btn-missing:active { background: #DDE2E8; }
+.btn-missing:hover { color: #1F2937; background: transparent; }
+.btn-missing:active { color: #111827; opacity: .75; }
+.btn-missing:focus-visible { outline: 2px solid #5B3BE0; outline-offset: 2px; }
 #hero .btn-missing { margin-top: 12px; }
-#finder .btn-missing { display: flex; margin: 10px auto 0; }
+#finder .btn-missing { display: flex; width: fit-content; margin: 10px auto 0; }
 @media (min-width: 768px) { .btn-missing { font-size: 15px; } }
 #hero { padding-bottom: 22px; }
 @media (min-width: 768px) { #hero { padding-bottom: 28px; } }
 .empty-actions { display: flex; flex-direction: column; gap: 8px; max-width: 320px; margin: 0 auto 12px; }
-.empty-actions .btn-primary, .empty-actions .btn-missing { width: 100%; margin: 0; }
+.empty-actions .btn-primary { width: 100%; margin: 0; }
+.empty-actions .btn-missing { width: auto; margin: 0 auto; align-self: center; }
 #tab-yarn #searchPanel { padding: 0; border: 0; background: transparent; border-radius: 0; }
 #tab-yarn #searchPanel .orig-card { margin-top: 0; }
 .direct-sheet .modal-tabs { padding-top: 2px; }
