@@ -2,20 +2,21 @@
 const similarCache = new WeakMap();
 function rankedYarns(orig, meters = 0, order = 'price') {
   if (!similarCache.has(orig)) similarCache.set(orig, suggestOne(orig, [], true));
-  function quote(yarn, score) {
+  function quote(yarn, score, opt) {
     const balls = meters && yarn.lengthM > 0 ? Math.ceil(meters * (1+bufferRate) / yarn.lengthM) : 0;
     const price = yarn.lengthM > 0 && yarn.priceKrw > 0 && !yarnStockRank(yarn)
       ? yarn.priceKrw * (balls || 100 / yarn.lengthM) : Infinity;
     const quality = yarn.qualitySource && Number.isFinite(yarn.qualityScore) ? yarn.qualityScore : null;
-    return {yarn, score, price, quality, balls};
+    // #547: 게이지·바늘 미확인 실의 완화 폴백 후보(relaxed)는 추천 이유 문구용 reasons를 함께 넘긴다.
+    return {yarn, score, price, quality, balls, tentative: !!(opt && opt.tentative), reasons: (opt && opt.reasons) || [], relaxed: !!(opt && opt.relaxed)};
   }
   const base = quote(orig,100);
   const groups = new Map();
   const origKey=yarnGroupKey(orig);
-  for (const {yarn,score} of similarCache.get(orig)) {
+  for (const {yarn,score,tentative,reasons,relaxed} of similarCache.get(orig)) {
     const key = yarnGroupKey(yarn);
     if (key === origKey) continue;
-    const row = quote(yarn,score);
+    const row = quote(yarn,score,{tentative,reasons,relaxed});
     if (!groups.has(key) || row.price < groups.get(key).price) groups.set(key,row);
   }
   const rows = [...groups.values()];
