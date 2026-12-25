@@ -14,6 +14,8 @@ function rankedYarns(orig, meters = 0, order = 'price') {
   const groups = new Map();
   const origKey=yarnGroupKey(orig);
   for (const {yarn,score,tentative,reasons,relaxed} of similarCache.get(orig)) {
+    // 질감 유형 가드(이중 확인): suggestOne이 이미 걸러내지만, 다른 질감 유형은 유사실 목록에 넣지 않는다.
+    if (typeof sameTexture === 'function' && !sameTexture(orig, yarn)) continue;
     const key = yarnGroupKey(yarn);
     if (key === origKey) continue;
     const row = quote(yarn,score,{tentative,reasons,relaxed});

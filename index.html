@@ -1754,6 +1754,63 @@ label,.direct-form label{color:var(--muted)}
       const similar = (origGroup === "wool" && altGroup === "wool_blend") || (origGroup === "wool_blend" && altGroup === "wool");
       return { score: similar ? 8 : 0, max: 15 };
     }
+
+    // ================= 질감 유형(textureGroup) 가드 =================
+    // 소재(fiberGroup)만으로는 레더·수면사·수세미·종이실 같은 '실의 구조·질감'이 다른 실을 걸러낼 수 없어
+    // (예: 넥스트 레더 ↔ 빅 누들 수면사), 유형별로 다른 유형과의 대체 추천을 막는다.
+    // yarns.json의 각 실에 미리 계산된 textureGroup이 있고, 직접 입력·사진 입력처럼
+    // 유형 필드가 없는 원작실은 아래 규칙으로 판별한다(수동 예외는 TEXTURE_OVERRIDES).
+    const TEXTURE_GROUP_LABEL = {
+      standard: "일반사",
+      leather: "레더·가죽",
+      raffia_paper: "라피아·종이·마",
+      scrub: "수세미",
+      chenille_sleep: "수면사·벨벳·셔닐",
+      mohair_lace: "모헤어·브러시드",
+      fur_mink: "퍼·밍크·날개사",
+      glitter_metallic: "스팽글·메탈릭",
+      boucle: "부클",
+      tape_ribbon_fabric: "패브릭·리본·마크라메",
+    };
+    // 순서 = 우선순위. 'name'은 제품명만, 'nt'는 제품명+설명, 'hay'는 제품명+소재+설명으로 검사한다.
+    const TEXTURE_RULES = [
+      ["leather", "hay", /레더|가죽|leather/i],
+      ["raffia_paper", "hay", /라피아|raffia|로피아|roffia|종이|한지|페이퍼|paper|헴프|hemp|주트|jute|황마|삼베|와시|washi|sasawashi|샤사와시|안다리아/i],
+      ["scrub", "name", /수세미|행주|스크러버|샤워세미|샤워수세미|susem|(?<![a-z])scrub(?![a-z])/i],
+      ["chenille_sleep", "nt", /수면사|수면실|(셔닐|셰닐|chenille)(?!\s*\d+\s*%)|벨벳|velvet|극세사(?!\s*아크릴)|플리스|후리스|밍키|minky|보들이|보드란|푸들|돌핀/i],
+      ["mohair_lace", "hay", /모헤어|모후|mohair|키드\s*실크|키드실크|kidsilk|kid[- ]?silk|kid[- ]?clas|키드\s*클래식|브러시드|브러쉬드|brushed|수리\s*알파카|(?<![a-z])suri(?![a-z])/i],
+      ["fur_mink", "hay", /밍크|(?<![a-z])mink(?![a-z])|페이크\s*퍼|인조\s*퍼|인조\s*모|인조\s*밍크|(?<![a-z])fur(?![a-z])|퍼실|퍼얀|퍼\s*느낌|퍼느낌|토끼\s*털|토끼털|깃털|날개사|아이래쉬|eyelash|슈퍼밍크|래빗|버니|bunny|솔잎사|눈썹사/i],
+      ["glitter_metallic", "hay", /스팽글|시퀸|spangle|파예트|payette|팔리에트|글리터|glitter|루렉스|lurex|메탈|metallic|반짝이|트윙클|twinkle|반딧불|실버코드|레인보우코드|플래티넘|일디즈|보케|금속\s*섬유/i],
+      ["boucle", "hay", /부클|boucl|루프(?!트)/i],
+      ["tape_ribbon_fabric", "hay", /패브릭|fabric|마크라메|macrame|튜브|(?<![a-z])tube(?![a-z])|리본|ribbon|테이프|(?<![a-z])tape(?![a-z])|래더|체이니|chainy|코드사|네프\s*코드|메탈릭\s*코드|메탈\s*코드|실버\s*코드|레인보우\s*코드|헴프\s*코드|로프(?!트)|(?<![a-z])rope(?![a-z])/i],
+    ];
+    const TEXTURE_OVERRIDES = {
+      "tgesil-4714-벨루나": "standard",      // "벨벳처럼"은 촉감에 비유한 표현, 울 혼방 일반사
+      "isager-isager-tweed": "standard",     // 울 70%·모헤어 30% 트위드 — 일반 트위드
+      "tgesil-4985-레비아": "standard",        // Metallic 3% 은은한 펄감 — 일반 팬시얀
+      "tgesil-5053-포포-앙고라": "fur_mink",  // 폴리에스터 인조모실(토끼 털 느낌)
+      "tgesil-4447-자이언트-앙고라": "fur_mink",
+      "tgesil-4980-쁘띠-앙고라": "fur_mink",
+    };
+    function yarnTexture(y) {
+      if (!y) return "standard";
+      if (y.textureGroup) return y.textureGroup;
+      const ov = TEXTURE_OVERRIDES[y.id];
+      if (ov) return ov;
+      const name = String(y.name || "");
+      const fiber = String(y.fiber || "");
+      const texture = String(y.texture || "");
+      const hay = name + " || " + fiber + " || " + texture;
+      const nt = name + " || " + texture + (/(수면사|수면실)/.test(fiber) ? " || 수면사" : "");
+      for (const [group, scope, rx] of TEXTURE_RULES) {
+        if (rx.test(scope === "name" ? name : scope === "nt" ? nt : hay)) return group;
+      }
+      return "standard";
+    }
+    function sameTexture(a, b) {
+      return yarnTexture(a) === yarnTexture(b);
+    }
+
     function fiberPros(fiberGroup, isDaiso, ballG) {
       const tips = [];
       if (fiberGroup === "wool") tips.push("보온·탄성 좋음 / 세탁 수축 주의");
@@ -1870,6 +1927,7 @@ label,.direct-form label{color:var(--muted)}
       const options = [];
       for (const y of yarns) {
         if (!y.id || blocked.has(y.id) || !yarnDensity(y) || !y.fiberGroup) continue;
+        if (!sameTexture(orig, y)) continue; // 질감 유형 가드: 레더·수면사·수세미 등 다른 질감은 대체 후보에서 제외
         const gauge = positive(orig.gaugeSts10cm) && positive(y.gaugeSts10cm);
         const ratio = yarnDensity(orig) ? Math.abs(yarnDensity(y) / yarnDensity(orig) - 1) : null;
         const gap = gauge ? Math.abs(y.gaugeSts10cm / orig.gaugeSts10cm - 1) : null;
@@ -1891,11 +1949,13 @@ label,.direct-form label{color:var(--muted)}
       // #547: 게이지·바늘이 비어 있어 엄격 조건을 통과한 후보가 하나도 없으면(예: 쎄비 넥스트 레더),
       // g당 길이 차이 30% 이내 + 같은 소재군인 실을 '게이지 미확인 · 최대 50점' 예비 후보로 찾는다.
       // 엄격 후보가 있는 실은 여기까지 오지 않으므로 기존 추천 결과는 그대로다.
+      // 질감 유형 가드: 완화 폴백에서도 같은 질감 유형(sameTexture)만 찾는다(넥스트 레더 → 레더 계열만).
       if (!options.length) {
         const od = yarnDensity(orig);
         if (od) {
           for (const y of yarns) {
             if (!y.id || blocked.has(y.id) || !y.fiberGroup) continue;
+            if (!sameTexture(orig, y)) continue;
             const yd = yarnDensity(y);
             if (!yd) continue;
             const ratio = Math.abs(yd / od - 1);
@@ -1923,6 +1983,7 @@ label,.direct-form label{color:var(--muted)}
       const cands = [];
       for (const y of yarns) {
         if (!y.id || blocked.has(y.id)) continue;
+        if (!sameTexture(orig, y)) continue; // 질감 유형 가드: 가장 가까운 후보에서도 다른 질감은 제외
         const m = calcMatchScore(orig, y);
         if (!m) continue;
         const yd = yarnDensity(y);

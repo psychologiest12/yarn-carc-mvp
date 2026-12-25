@@ -46,6 +46,7 @@
 | `needleMm` | string \| null | 권장 바늘(mm, 범위는 `"3.5-4"` 형식) |
 | `fiber` | string \| null | 섬유 조성 |
 | `fiberGroup` | string \| null | 소재 분류 (`wool`, `wool_blend`, `mohair`, `alpaca`, `acrylic`, `poly`, `other`) |
+| `textureGroup` | string | 질감 유형 (`standard`, `leather`, `raffia_paper`, `scrub`, `chenille_sleep`, `mohair_lace`, `fur_mink`, `glitter_metallic`, `boucle`, `tape_ribbon_fabric`) — 다른 질감 유형끼리는 대체실로 추천하지 않는다 |
 | `priceKrw` | number \| null | 1볼 가격(원) |
 | `priceNote` | string \| null | 가격 출처·메모 (미확인 사유 포함) |
 | `retailer` | string \| null | 판매처 |
