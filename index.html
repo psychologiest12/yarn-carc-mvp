@@ -415,6 +415,12 @@
     .m-cell.r-per100 { height: 54px; }
     .m-cell.r-gauge { height: 70px; }
     .m-cell.r-fiber { height: 80px; }
+    .m-cell.r-reason { height: 70px; }
+    .m-reason-top { display: flex; align-items: center; justify-content: space-between; gap: 4px; min-height: 15px; }
+    .m-reason-status { font-size: 9.5px; font-weight: 800; color: var(--accent); display: inline-flex; align-items: center; white-space: nowrap; }
+    .m-reason-status.rec-warn { color: var(--warn); }
+    .m-cell .m-reason { margin-top: 3px; font-size: 10.5px; line-height: 1.38; font-weight: 600; color: #3D4A5C; background: #F2F4F6; border: 1px solid #E5E8EB; border-radius: 8px; padding: 5px 7px; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+    .m-reason-orig { display: block; margin-top: 4px; font-size: 10.5px; line-height: 1.4; font-weight: 600; color: #5B6B7F; word-break: keep-all; }
     .m-cell.r-fiber .m-cell-val { font-size: 11.5px; font-weight: 700; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
     .m-cell.r-fiber .m-cell-sub { -webkit-line-clamp: 3; }
     .m-cell .score-pill { font-size: 11.5px; padding: 2px 7px; }
@@ -659,11 +665,9 @@ body[data-screen=compare] .wrap{padding-bottom:24px}
 .m-photo-row .photo-slot>svg{width:72px;height:72px}
 .m-photo-row .photo-slot>img{object-fit:contain}
 .m-photo-row .photo-link-badge{width:24px;height:24px;line-height:24px;font-size:13px;right:8px;bottom:8px}
-.m-head-meta{display:grid;grid-template-rows:20px 56px 52px 18px;row-gap:4px;margin-top:10px}
+.m-head-meta{display:grid;grid-template-rows:20px 56px;row-gap:4px;margin-top:10px}
 .mcol-head .m-tag-row{grid-row:1;white-space:normal;flex-wrap:wrap;padding-right:30px}
 .mcol-head .m-name{grid-row:2;font-size:18px;line-height:1.35;height:56px;-webkit-line-clamp:2;padding:0;text-align:left}
-.mcol-head .m-reason{grid-row:3;margin-top:0;height:52px;-webkit-line-clamp:4}
-.mcol-head .m-status{grid-row:4;height:18px}
 }
 
 /* 실·도안 등록 요청(직접 입력) 진입은 .text-action 텍스트 링크로 통일 — 별도 박스 버튼 없음 */
@@ -919,7 +923,7 @@ label,.direct-form label{color:var(--muted)}
 .mtbl-val { display: block; font-size: 13.5px; font-weight: 700; color: var(--ink); line-height: 1.3; letter-spacing: -.01em; word-break: keep-all; overflow-wrap: anywhere; }
 .mtbl-val.is-muted { color: #8B95A1; font-weight: 600; }
 .mtbl-sub { display: block; margin-top: 2px; font-size: 11px; font-weight: 500; color: #64748B; line-height: 1.35; word-break: keep-all; overflow-wrap: anywhere; }
-.mtbl-dash { color: #8B95A1; font-weight: 600; font-size: 13px; }
+.mtbl-reason-orig { display: block; font-size: 11px; font-weight: 600; color: #5B6B7F; line-height: 1.45; text-align: center; word-break: keep-all; overflow-wrap: anywhere; }
 .mtbl-reason { font-size: 11.5px; font-weight: 500; color: #3D4A5C; line-height: 1.45; text-align: center; word-break: keep-all; overflow-wrap: anywhere; }
 .mtbl-actions { display: flex; flex-direction: column; gap: 6px; }
 .mtbl .m-btn, .mtbl .m-btn-link { width: 100%; min-height: 44px; border-radius: 10px; padding: 5px 2px; font-size: 12px; line-height: 1.25; }
@@ -1073,7 +1077,7 @@ label,.direct-form label{color:var(--muted)}
               <input id="quickLen" type="number" inputmode="numeric" min="1" placeholder="원작 1볼 길이 m (아는 경우)" aria-label="원작실 1볼 길이 m" />
               <button type="button" class="btn-ghost" id="quickLenBtn">적용</button>
             </div>
-            <p class="ball-details-note callout-note">도안에 적힌 볼 수를 알고 있을 때만 넣어 주세요. 비워 두어도 스펙 일치도과 가격 비교는 그대로 보여요.</p>
+            <p class="ball-details-note callout-note">도안에 적힌 볼 수를 알고 있을 때만 넣어 주세요. 비워 두어도 전체 매칭도와 가격 비교는 그대로 보여요.</p>
           </div>
         </details>
       </div>
@@ -1084,13 +1088,13 @@ label,.direct-form label{color:var(--muted)}
           <div id="matrixNotices"></div>
           <p class="photo-note callout-note">실 사진은 판매처 저작권 보호를 위해 현재 기본 아이콘으로 표시해요. 직접 올린 캡처 사진은 바로 보입니다.</p>
           <p>판매 가격을 확인하지 못한 실은 가격 차이를 계산하지 않아요. 한 항목만 비교할 수 있으면 점수 대신 비교한 항목을 표시해요.</p>
-          <p class="score-note" style="margin:0 0 10px;"><strong>일치도 점수(실과의 일치도)</strong>: 원작실과 게이지·두께·소재·바늘을 비교했어요. 100점 만점이며 가격은 점수에 포함하지 않아요.</p>
+          <p class="score-note" style="margin:0 0 10px;"><strong>전체 매칭도</strong>: 원작실과 게이지·두께·소재·바늘을 비교해 100점 만점으로 계산해요(가격은 점수에 포함하지 않아요). <strong>원작실 또는 대체실의 게이지가 미확인이면 전체 매칭도 상한은 50점</strong>이에요 — 확인된 스펙이 모두 일치해도 50점으로 표시되고, 다른 스펙이 어긋나는 만큼 50점 아래로 감점해요.</p>
           <ul class="checklist" style="margin:0 0 10px;">
             <li><strong>같은 탕(염색 번호)인지 확인</strong>하고, <strong>여유로 1볼 더</strong> 챙겨두는 게 안전해요.</li>
             <li><strong>스와치 먼저!</strong> 소재가 달라 완성 느낌(드레이프·신축·세탁 후 변화)은 다를 수 있어요.</li>
             <li>배색 도안은 전체 합산이 아니라 색상별로 따로 올림해 주세요.</li>
           </ul>
-          <p class="score-note" style="margin:0;"><strong>데이터 기준</strong>: 제조사·판매처 공개 라벨 기준이며 정보가 없는 값은 추정하지 않아요. 가격은 일치도 점수에 포함하지 않고, 1볼 판매가를 표시하고 100g이 아닌 경우에만 100g 환산가를 함께 보여드려요.</p>
+          <p class="score-note" style="margin:0;"><strong>데이터 기준</strong>: 제조사·판매처 공개 라벨 기준이며 정보가 없는 값은 추정하지 않아요. 가격은 전체 매칭도 점수에 포함하지 않고, 1볼 판매가를 표시하고 100g이 아닌 경우에만 100g 환산가를 함께 보여드려요.</p>
         </div>
       </details>
     </div>
@@ -1185,7 +1189,7 @@ label,.direct-form label{color:var(--muted)}
         </section>
 
         <section id="atab-manual" class="hidden">
-          <p class="m-hint">모르는 칸은 비워 두셔도 돼요. 비운 값은 ‘미확인’으로 두고, 확인된 값만으로 일치도를 계산해요.</p>
+          <p class="m-hint">모르는 칸은 비워 두셔도 돼요. 비운 값은 ‘미확인’으로 두고, 확인된 값만으로 전체 매칭도를 계산해요(게이지 미확인이면 최대 50점).</p>
           <div class="m-form">
             <div class="full">
               <label for="amName">실 이름 <span class="req">(필수)</span></label>
@@ -1508,15 +1512,18 @@ label,.direct-form label{color:var(--muted)}
       return tips.join(" · ") || "스펙 입력값 기준 비교";
     }
     function calcMatchScore(orig, alt) {
+      const posNum = (n) => Number.isFinite(n) && n > 0;
       let earned = 0, possible = 0, cap70 = false;
-      if (orig.gaugeSts10cm && alt.gaugeSts10cm) {
+      // #456: 게이지(코수)가 원작실·대체실 중 하나라도 미확인이면 전체 매칭도 상한 50점.
+      const gaugeCompared = posNum(orig.gaugeSts10cm) && posNum(alt.gaugeSts10cm);
+      if (gaugeCompared) {
         possible += 40;
         const diff = Math.abs(orig.gaugeSts10cm - alt.gaugeSts10cm) / orig.gaugeSts10cm;
         if (diff <= 0.05) earned += 40;
         else if (diff <= 0.10) earned += 20;
         else cap70 = true;
       }
-      if (orig.gaugeRows10cm && alt.gaugeRows10cm) {
+      if (posNum(orig.gaugeRows10cm) && posNum(alt.gaugeRows10cm)) {
         possible += 10;
         const diff = Math.abs(orig.gaugeRows10cm - alt.gaugeRows10cm) / orig.gaugeRows10cm;
         if (diff <= 0.10) earned += 10;
@@ -1536,12 +1543,18 @@ label,.direct-form label{color:var(--muted)}
       const ns = needleScore(orig.needleMm, alt.needleMm);
       earned += ns.score; possible += ns.max;
       if (!possible) return null;
-      let score = Math.round((earned / possible) * 100);
+      const ratio = earned / possible;
+      if (!gaugeCompared) {
+        // 확인된 스펙 비율 × 50(상한 50) — 전부 일치해도 50점, 어긋나면 그만큼 아래로.
+        const capped = Math.min(50, Math.round(ratio * 50));
+        return { score: capped, label: "게이지 미확인 · 스와치로 확인하세요", cls: "score-mid", cap70: false, cap50: true, gaugeUnknown: true };
+      }
+      let score = Math.round(ratio * 100);
       if (cap70) score = Math.min(score, 70);
       let label = "사이즈 조정이 필요할 수 있어요", cls = "score-lo";
       if (score >= 85) { label = "스펙이 잘 맞아요"; cls = "score-hi"; }
       else if (score >= 70) { label = "스와치를 떠보고 결정하세요"; cls = "score-mid"; }
-      return { score, label, cls, cap70 };
+      return { score, label, cls, cap70, cap50: false, gaugeUnknown: false };
     }
     function calcNeed(totalLenM, ballM, ballG, unitPrice, strandCount) {
       if (!ballM || ballM <= 0) return null;
@@ -1617,7 +1630,7 @@ label,.direct-form label{color:var(--muted)}
         if (orig.partial) reasons.push("원작실 일부 스펙 미확인");
         if (y.partial) reasons.push("후보 실 일부 스펙 미확인");
         if (!fiber) reasons.push(orig.fiberGroup ? "소재 다름" : "원작 소재 미확인");
-        if (score.score < 75) reasons.push(`일치도 ${score.score}점`);
+        if (score.score < 75 && !score.cap50) reasons.push(`전체 매칭도 ${score.score}점`);
         options.push({ yarn: y, tentative: reasons.length > 0, reasons, score: score.score, gaugeGap: gap, densityGap: ratio });
       }
       if (!options.length) return null;
@@ -1651,7 +1664,7 @@ label,.direct-form label{color:var(--muted)}
         else if (near.gaugeGap > 0.1) reasons.push(`게이지 차이 ${Math.round(near.gaugeGap * 100)}%`);
         if (near.densityGap === null) reasons.push("g당 길이 미확인");
         else if (near.densityGap > 0.3) reasons.push(`g당 길이 차이 ${Math.round(near.densityGap * 100)}%`);
-        if (!reasons.length) reasons.push("일치도 기준 미달");
+        if (!reasons.length) reasons.push("전체 매칭도 기준 미달");
         return { yarn: near.yarn, tentative: true, fallback: true, reasons, score: near.score };
       }
       return { yarn: null, tentative: false, fallback: false, reasons: [], score: null };
@@ -1737,6 +1750,8 @@ label,.direct-form label{color:var(--muted)}
     function buildRecReason(orig, alt, score, opts) {
       const o = orig || {}, a = alt || {}, opt = opts || {};
       const items = usedScoreItems(o, a);
+      // #456: 비교한 스펙이 하나도 없으면 근거가 없는 것이므로 빈 문자열을 돌려준다(행 숨김 판단용).
+      if (!items.length) return "";
       const singleLbl = items.length === 1 ? (items[0].level === "good" ? `${items[0].label}만 일치 · 매칭 근거 부족` : `${items[0].label}만 비교 · 매칭 근거 부족`) : null;
       const matchConn = matchReasonText(items, false);
       const matchTerm = matchReasonText(items, true);
@@ -1745,10 +1760,11 @@ label,.direct-form label{color:var(--muted)}
       const gaugeCompared = (Number.isFinite(o.gaugeSts10cm) && o.gaugeSts10cm > 0) && (Number.isFinite(a.gaugeSts10cm) && a.gaugeSts10cm > 0);
       if (!gaugeCompared) {
         const posLabels = items.filter((it) => it.level === "good" || it.level === "near").map((it) => it.label);
+        const offLabels = items.filter((it) => it.level === "off").map((it) => it.label);
         const lbl = posLabels.join("·");
-        return lbl
-          ? `${lbl} 기준 후보예요 · 게이지는 스와치로 확인해 주세요`
-          : "게이지 미확인 후보예요 · 스와치로 확인해 주세요";
+        if (lbl) return `${lbl} 기준 후보예요 · 게이지는 스와치로 확인해 주세요`;
+        if (offLabels.length) return `${topicJosa(offLabels.join("·"))} 다르지만 게이지 미확인 후보예요 · 스와치로 확인해 주세요`;
+        return "게이지 미확인 후보예요 · 스와치로 확인해 주세요";
       }
       const op = (o.priceKrw != null && o.priceKrw >= 0) ? o.priceKrw : null;
       const ap = (a.priceKrw != null && a.priceKrw >= 0) ? a.priceKrw : null;
@@ -3165,12 +3181,15 @@ label,.direct-form label{color:var(--muted)}
       }
       const fiberWarn = ctx.origSpec.fiberGroup && a.fiberGroup && ctx.origSpec.fiberGroup !== a.fiberGroup
         ? "소재가 달라 완성 느낌은 다를 수 있어요" : "";
+      // #456: 기본 추천뿐 아니라 직접 추가한 대체실도 실제 매칭 근거로 추천 이유를 채운다.
+      // 비교 가능한 스펙이 하나도 없으면 빈 문자열(표에서 행 숨김·카드에서는 생략).
       let reason = "";
-      if (a.kind === "rec") {
-        const rs = a.recReasons || [];
+      const isRec = a.kind === "rec";
+      if (usedScoreItems(ctx.origSpec, a).length) {
+        const rs = isRec ? (a.recReasons || []) : [];
         const missing = rs.some((r) => /미확인|부족/.test(r));
         reason = buildRecReason(ctx.origSpec, a, score ? score.score : null, {
-          tentative: !!(a.recTentative || a.recFallback), fallback: !!a.recFallback, missing,
+          tentative: isRec && !!(a.recTentative || a.recFallback), fallback: isRec && !!a.recFallback, missing,
         });
       }
       return {
@@ -3217,43 +3236,34 @@ label,.direct-form label{color:var(--muted)}
       return `${origBasisLabel(ctx)} → 이 실 ${balls}볼 필요`;
     }
 
-    function recDisplayName(y) {
-      if (!y) return "";
-      return (y.tier === "original" && y.brand) ? `${y.brand} ${y.name}` : (y.name || "대체실");
-    }
     function renderHeadline(views, ctx) {
       const headline = document.getElementById("headline");
-      const priced = views.filter((v) => v.calc && v.calc.totalCost != null);
-      let text;
-      if (!ctx.hasBalls) {
-        const res = recState.result;
-        const recName = (res && res.yarn) ? recDisplayName(res.yarn) : null;
-        if (recName) {
-          const singleLbl = singleItemBasisLabel(ctx.origSpec, res.yarn);
-          const sc = singleLbl ? ` · ${singleLbl}` : ((res.score != null) ? ` · 스펙 일치도 ${res.score}점` : "");
-          text = `원작 ${ctx.origName} → 기본 추천 ${recName}${sc}`;
+      // #456: 상단 요약은 원작실 카드(이름·스펙)와 겹치지 않는 한 줄. 도안 볼 수를 입력했을 때만 필요 볼 수·금액을 붙인다.
+      const n = views.length;
+      let text = n > 0 ? `원작 기준 · 추천 ${n}종 비교` : "원작 기준 · 비교할 대체실 없음";
+      if (ctx.hasBalls && n > 0) {
+        const priced = views.filter((v) => v.calc && v.calc.totalCost != null);
+        const drafted = ctx.origBallsEff != null ? `도안 ${ctx.origBallsEff}볼` : `총 ${fmt(Math.round(ctx.needLen))}m`;
+        if (priced.length) {
+          const best = priced.reduce((m, v) => (v.calc.totalCost < m.calc.totalCost ? v : m));
+          text = `원작 기준 · 추천 ${n}종 비교 · ${drafted} → ${best.calc.balls}볼 · ${fmt(best.calc.totalCost)}원`;
         } else {
-          text = `원작 ${ctx.origName}의 대체실을 비교해 볼 수 있어요`;
-        }
-      } else if (!priced.length) {
-        const recV = views.find((v) => v.a.kind === "rec" && v.calc != null);
-        if (recV) text = `${origBasisLabel(ctx)} → ${recV.a.name} ${recV.calc.balls}볼 필요 (가격 정보가 없어 절약액은 계산하지 않았어요)`;
-        else text = `필요 총 길이(여유 ${Math.round(bufferRate * 100)}% 포함): ${fmt(Math.round(ctx.needLen))}m`;
-      } else {
-        const best = priced.reduce((m, v) => (v.calc.totalCost < m.calc.totalCost ? v : m));
-        if (ctx.origCost != null) {
-          const save = ctx.origCost - best.calc.totalCost;
-          if (save > 0) text = `${fmt(save)}원 아껴요 (${Math.round((save / ctx.origCost) * 100)}% 절약) · 원작 ${fmt(ctx.origCost)}원 → ${best.a.name} ${fmt(best.calc.totalCost)}원`;
-          else if (save === 0) text = `원작과 ${best.a.name}의 총 금액이 같아요 · ${fmt(ctx.origCost)}원`;
-          else text = `원작이 가장 저렴해요 · 원작 ${fmt(ctx.origCost)}원 (가장 싼 대체실 ${fmt(best.calc.totalCost)}원)`;
-        } else {
-          text = `가장 저렴한 대체실: ${best.a.name} ${fmt(best.calc.totalCost)}원 (원작 가격 정보가 없어 절약액은 계산하지 않았어요)`;
+          const v = views.find((x) => x.calc);
+          text = v
+            ? `원작 기준 · 추천 ${n}종 비교 · ${drafted} → ${v.calc.balls}볼 · 가격 미확인`
+            : `원작 기준 · 추천 ${n}종 비교 · 필요 총 ${fmt(Math.round(ctx.needLen))}m`;
         }
       }
       headline.textContent = text;
       setMobileBar(text, "result");
     }
 
+    // #463·465: 추천 이유 행의 원작실 열에 들어갈 간결한 기준 한 줄(좌우 어느 칸도 비지 않게).
+    function origReasonText(ctx) {
+      const fg = ctx.origSpec && ctx.origSpec.fiberGroup;
+      const fiberShort = (fg && FIBER_LABEL[fg]) || (ctx.origFiber && ctx.origFiber !== "정보 없음" ? String(ctx.origFiber).split(/\s+/)[0] : "") || "소재 미확인";
+      return ["원작 기준", ctx.origG > 0 ? `1볼 ${ctx.origG}g` : null, fiberShort, ctx.origGauge ? "게이지 확인" : "게이지 미확인"].filter(Boolean).join(" · ");
+    }
     function weightPrice(price, grams) {
       if (price == null || !(grams > 0)) return null;
       return grams === 100 ? price : Math.round(price * 100 / grams);
@@ -3286,10 +3296,11 @@ label,.direct-form label{color:var(--muted)}
           </div>
           ${ctx.hasBalls ? `<div class="m-cell r-amount"><span class="m-cell-label">총 금액</span><span class="m-cell-val">${amountMain}</span><span class="m-cell-sub">${esc(amountSub)}</span></div>
           <div class="m-cell r-need"><span class="m-cell-label">원작 소요량</span><span class="m-cell-val">${esc(needMain)}</span><span class="m-cell-sub">${esc(needSub)}</span></div>` : ""}
-          <div class="m-cell r-score"><span class="m-cell-label">스펙 일치도</span><span><span class="score-pill score-hi">100점</span></span><span class="m-cell-sub">기준 실</span></div>
+          <div class="m-cell r-score"><span class="m-cell-label">전체 매칭도</span><span><span class="score-pill score-hi">100점</span></span><span class="m-cell-sub">기준 실</span></div>
           ${matrixPrices(ctx.origPrice, ctx.origG)}
           <div class="m-cell r-gauge"><span class="m-cell-label">게이지</span><span class="m-cell-val">${esc(gMain)}</span><span class="m-cell-sub">${esc(gSub)}</span></div>
           <div class="m-cell r-fiber"><span class="m-cell-label">소재 · 혼용률</span><span class="m-cell-val">${esc(ctx.origFiber)}</span></div>
+          ${ctx.anyReason ? `<div class="m-cell r-reason"><div class="m-reason-top"><span class="m-cell-label">추천 이유</span></div><span class="m-reason-orig">${esc(origReasonText(ctx))}</span></div>` : ""}
           <div class="m-actions">
             ${originalActions(ctx)}
           </div>
@@ -3330,11 +3341,10 @@ label,.direct-form label{color:var(--muted)}
         : (v.score
           ? `<span class="score-pill ${v.score.cls}">${v.score.score}점</span>`
           : `<span class="m-val-muted">정보 없음</span>`);
-      const scoreSub = singleLbl ? "" : (v.score ? v.score.label : "일치도 계산 불가");
+      const scoreSub = singleLbl ? (v.score && v.score.cap50 ? "게이지 미확인" : "") : (v.score ? v.score.label : "전체 매칭도 계산 불가");
       const showPart = !!(v.comp.partial || v.comp.missing.length);
       const recWarn = a.kind === "rec" && (a.recTentative || a.recFallback);
       const statusTxt = sel ? "✓ 선택됨" : (recWarn ? "⚠ 참고 추천" : "");
-      const reasonHtml = v.reason ? `<div class="m-reason callout-note" title="${esc(v.reason)}">${esc(v.reason)}</div>` : "";
       const linkHtml = v.url
         ? `<a class="m-btn-link" href="${esc(v.url)}" target="_blank" rel="noopener noreferrer">판매처 바로가기 ↗</a>`
         : `<span class="m-btn-link disabled" aria-disabled="true">링크 미확인</span>`;
@@ -3348,17 +3358,16 @@ label,.direct-form label{color:var(--muted)}
                 ${showPart ? `<span class="badge-note m-part">${esc(v.comp.missing.join(", ")||"일부 스펙")} 미확인</span>` : ""}
               </div>
               <div class="m-name">${esc(a.name)}</div>
-              ${reasonHtml}
-              <div class="m-status${(!sel && recWarn) ? " rec-warn" : ""}">${statusTxt}</div>
             </div>
             <button type="button" class="m-remove" data-act="remove" data-key="${esc(a.key)}" aria-label="${esc(a.name)} 비교에서 빼기"><span aria-hidden="true">×</span></button>
           </div>
           ${ctx.hasBalls ? `<div class="m-cell r-amount"><span class="m-cell-label">총 금액</span><span class="m-cell-val">${amountMain}</span><span class="m-cell-sub">${esc(amountSub)}</span></div>
           <div class="m-cell r-need"><span class="m-cell-label">필요 볼 수 역산</span><span class="m-cell-val">${esc(needMain)}</span><span class="m-cell-sub">${esc(needSub)}</span></div>` : ""}
-          <div class="m-cell r-score"><span class="m-cell-label">스펙 일치도</span><span>${scoreHtml}</span><span class="m-cell-sub">${esc(scoreSub)}</span></div>
+          <div class="m-cell r-score"><span class="m-cell-label">전체 매칭도</span><span>${scoreHtml}</span><span class="m-cell-sub">${esc(scoreSub)}</span></div>
           ${matrixPrices(a.priceKrw, a.weightG)}
           <div class="m-cell r-gauge"><span class="m-cell-label">게이지</span><span class="m-cell-val">${esc(g.main)}</span><span class="m-cell-sub">${esc(g.sub)}</span></div>
           <div class="m-cell r-fiber"><span class="m-cell-label">소재 · 혼용률</span><span class="m-cell-val">${esc(fiber)}</span></div>
+          ${ctx.anyReason ? `<div class="m-cell r-reason"><div class="m-reason-top"><span class="m-cell-label">추천 이유</span>${statusTxt ? `<span class="m-reason-status${(!sel && recWarn) ? " rec-warn" : ""}">${statusTxt}</span>` : ""}</div>${v.reason ? `<div class="m-reason" title="${esc(v.reason)}">${esc(v.reason)}</div>` : `<span class="m-reason-orig">비교 가능한 스펙 없음</span>`}</div>` : ""}
           <div class="m-actions">
             <button type="button" class="m-btn${open ? " detail-active" : ""}" data-act="detail" data-key="${esc(a.key)}" aria-haspopup="dialog" aria-expanded="${open}">자세히 보기</button>
             ${linkHtml}
@@ -3374,7 +3383,7 @@ label,.direct-form label{color:var(--muted)}
       </button>`;
     }
 
-    // ---- v6: 가격 비교 단위(100g이 아닌 경우에만 환산 명시 → 가격 미확인) & 스펙 일치도 근거 ----
+    // ---- v6: 가격 비교 단위(100g이 아닌 경우에만 환산 명시 → 가격 미확인) & 전체 매칭도 근거 ----
     function higherPrice(pc, original) {
       return (original != null && pc.altPrice > original) ||
         (pc.origPer != null && pc.altPer > pc.origPer);
@@ -3510,7 +3519,9 @@ label,.direct-form label{color:var(--muted)}
 
       const origVal = mtblOrigValues(ctx);
       const altVals = views.map((v) => mtblAltValues(v, ctx));
-      const vals = [origVal, ...altVals];
+      const vals = [Object.assign({ isOrig: true }, origVal), ...altVals];
+      // #456: 추천 이유는 모든 대체실 열에 매칭 근거로 채우고, 모두 비면 행 자체를 숨긴다. ‘—’는 쓰지 않는다.
+      const anyReason = altVals.some((v) => !!v.reason);
 
       const origTh = `<th class="mtbl-col mtbl-col-orig" scope="col">
           <div class="mtbl-head">
@@ -3525,10 +3536,11 @@ label,.direct-form label{color:var(--muted)}
         const singleLbl = singleItemBasisLabel(ctx.origSpec, a);
         const badge = singleLbl
           ? `<span class="s-match-badge muted">${esc(singleLbl)}</span>`
-          : (v.score ? `<span class="s-match-badge ${v.score.cls}">스펙 일치도 ${v.score.score}점</span>` : `<span class="s-match-badge muted">매칭 정보 없음</span>`);
+          : (v.score ? `<span class="s-match-badge ${v.score.cls}">전체 매칭도 ${v.score.score}점</span>` : `<span class="s-match-badge muted">매칭 정보 없음</span>`);
         const recWarn = a.kind === "rec" && (a.recTentative || a.recFallback);
         const notes = [];
         if (v.comp.partial || v.comp.missing.length) notes.push(`${v.comp.missing.join(", ") || "일부 스펙"} 미확인`);
+        if (v.score && v.score.cap50 && !notes.some((n) => n.includes("게이지"))) notes.push("게이지 미확인");
         if (recWarn) notes.push("⚠ 참고 추천");
         const noteHtml = notes.length ? `<div class="mtbl-note">${esc(notes.join(" · "))}</div>` : "";
         return `<th class="mtbl-col mtbl-col-alt" scope="col" data-key="${esc(a.key)}">
@@ -3554,7 +3566,13 @@ label,.direct-form label{color:var(--muted)}
       valRow("게이지", "gauge");
       valRow("바늘", "needle");
       valRow("소재", "fiber");
-      rows.push({ label: "추천 이유", html: (val) => val.reason ? `<div class="mtbl-reason">${esc(val.reason)}</div>` : `<span class="mtbl-dash" aria-hidden="true">—</span>` });
+      if (anyReason) {
+        rows.push({ label: "추천 이유", html: (val) => {
+          if (val.isOrig) return `<span class="mtbl-reason-orig">${esc(origReasonText(ctx))}</span>`;
+          if (val.reason) return `<div class="mtbl-reason">${esc(val.reason)}</div>`;
+          return `<span class="mtbl-reason-orig">비교 가능한 스펙 없음</span>`;
+        } });
+      }
       rows.push({ label: "상세 · 구매", html: (val) => `<div class="mtbl-actions">${val.actions}</div>` });
 
       const nCols = 1 + views.length;
@@ -3655,18 +3673,23 @@ label,.direct-form label{color:var(--muted)}
       const pc = priceCompareInfo(ctx, a);
       const per100Label = "1볼 가격";
       const per100Txt = a.priceKrw == null ? "정보 없음" : fmt(a.priceKrw) + "원";
+      const singleLbl = singleItemBasisLabel(ctx.origSpec, a);
+      const scoreModalTxt = singleLbl
+        ? singleLbl
+        : (v.score ? `${v.score.score}점${v.score.cap50 ? " · 게이지 미확인" : ` · ${v.score.label}`}` : "정보 없음");
 
       const recBadge = a.kind === "rec" && (a.recTentative || a.recFallback) ? ` <span class="badge-note m-part">참고 추천</span>` : "";
       const missingBadge = ((v.comp.partial || v.comp.missing.length) ? ` <span class="badge-note m-part">${esc(v.comp.missing.join(", ")||"일부 스펙")} 미확인</span>` : "") + recBadge;
       const inverseHtml = c
         ? `<div class="detail-inverse"><strong>${esc(needInverseText(ctx, c.balls))}</strong><span>원작 소요량 ${ctx.hasPatternTotalM ? "(도안 기준)" : `${ctx.origBalls}볼 × ${ctx.origM}m`}에 여유 ${Math.round(bufferRate * 100)}%를 더한 총 ${fmt(Math.round(ctx.needLen))}m를 이 실 ${a.lengthM}m로 나눈 올림 값이에요.</span></div>`
-        : `<div class="detail-inverse"><strong>${ctx.hasBalls ? "필요 볼 수를 계산할 수 없어요" : "필요 볼 수 정보 없음"}</strong><span>${ctx.hasBalls ? "1볼 길이(m) 정보가 없어 필요 볼 수를 계산하지 않았어요." : "도안 볼 수 정보가 없어 필요 볼 수·총액은 계산하지 않았어요. 스펙 일치도과 중량 기준 가격은 그대로 볼 수 있어요."}</span></div>`;
+        : `<div class="detail-inverse"><strong>${ctx.hasBalls ? "필요 볼 수를 계산할 수 없어요" : "필요 볼 수 정보 없음"}</strong><span>${ctx.hasBalls ? "1볼 길이(m) 정보가 없어 필요 볼 수를 계산하지 않았어요." : "도안 볼 수 정보가 없어 필요 볼 수·총액은 계산하지 않았어요. 전체 매칭도와 중량 기준 가격은 그대로 볼 수 있어요."}</span></div>`;
 
       const cautions = [];
       cautions.push(`합사 ${strands}가닥 기준으로 계산했어요.${strands > 1 ? " 각 가닥이 전체 길이를 사용해요." : ""}`);
       if (!ctx.hasBalls) cautions.push("도안 볼 수 정보가 없어 필요 볼 수·총 금액은 계산하지 않았어요.");
       const basisNote = scoreBasisNote(ctx, a);
-      if (basisNote) cautions.push(`스펙 일치도 근거: ${basisNote}`);
+      if (basisNote) cautions.push(`전체 매칭도 근거: ${basisNote}`);
+      if (v.score && v.score.cap50) cautions.push("게이지가 미확인(원작실 또는 대체실)이라 전체 매칭도는 최대 50점으로 계산했어요. 확인된 스펙이 모두 맞으면 50점, 어긋나는 만큼 50점 아래로 감점해요.");
       if (a.kind === "rec" && (a.recTentative || a.recFallback)) cautions.push(`기본 추천은 조건 확인이 필요해요: ${(a.recReasons || []).join(", ") || "일부 스펙 미확인"}`);
       const fp = fiberPros(a.fiberGroup, !!(a.isDaiso || a.kind === "daiso"), a.weightG);
       if (fp && fp !== "스펙 입력값 기준 비교") cautions.push(fp);
@@ -3690,15 +3713,14 @@ label,.direct-form label{color:var(--muted)}
         const t = `${pc.unit} 기준 ${pc.chip.text}`;
         if (pc.chip.cls === "more") cons.push(t); else pros.push(t);
       }
-      const singleLbl = singleItemBasisLabel(ctx.origSpec, a);
       if (singleLbl) {
         cons.push(singleLbl);
       } else if (v.score) {
-        if (v.score.score >= 85) pros.push(`실과의 일치도 ${v.score.score}점 — ${v.score.label}`);
-        else if (v.score.score >= 70) pros.push(`실과의 일치도 ${v.score.score}점 — ${v.score.label}`);
-        else cons.push(`실과의 일치도 ${v.score.score}점 — ${v.score.label}`);
+        if (v.score.score >= 85) pros.push(`전체 매칭도 ${v.score.score}점 — ${v.score.label}`);
+        else if (v.score.score >= 70) pros.push(`전체 매칭도 ${v.score.score}점 — ${v.score.label}`);
+        else cons.push(`전체 매칭도 ${v.score.score}점 — ${v.score.label}`);
       } else {
-        cons.push("일치도 계산에 필요한 정보가 부족해요");
+        cons.push("전체 매칭도 계산에 필요한 정보가 부족해요");
       }
       if (!pros.length) pros.push("확인이 더 필요해 장점을 계산하지 못했어요");
       if (!cons.length) cons.push("특별히 확인된 주의점은 없어요");
@@ -3736,6 +3758,7 @@ label,.direct-form label{color:var(--muted)}
           <div><span>혼용률</span><strong>${fiber ? esc(fiber) : "정보 없음"}</strong></div>
           <div><span>합사</span><strong>${strands}가닥 기준</strong></div>
           <div><span>게이지</span><strong>${esc(gaugeTxt)}</strong></div>
+          <div><span>전체 매칭도</span><strong>${esc(scoreModalTxt)}</strong></div>
           <div><span>필요 볼 수</span><strong>${ballsTxt}</strong></div>
           <div><span>총 금액</span><strong>${amountTxt}</strong></div>
           <div><span>${esc(per100Label)}</span><strong>${per100Txt}</strong></div>
@@ -3838,10 +3861,10 @@ label,.direct-form label{color:var(--muted)}
           origGaugeNote = origBasisAssumed ? "게이지 기준 10×10cm는 라벨에서 확인되지 않아 기본값으로 채운 값이에요." : "";
         } else if (basisKnown) {
           origGaugeNote = `게이지 ${basis.w}×${basis.h}cm 기준 ${origGauge}코${origRowsRaw ? " × " + origRowsRaw + "단" : ""} (사진 원문 그대로)`;
-          gaugeExcludeMsg = `게이지 기준이 ${basis.w}×${basis.h}cm라 10cm 기준 일치도 비교에서 게이지를 제외했어요.`;
+          gaugeExcludeMsg = `게이지 기준이 ${basis.w}×${basis.h}cm라 10cm 기준 전체 매칭도 비교에서 게이지를 제외했어요(최대 50점).`;
         } else {
           origGaugeNote = `게이지 ${origGauge}코${origRowsRaw ? " × " + origRowsRaw + "단" : ""} · 기준 cm 정보 없음 (사진 원문 그대로)`;
-          gaugeExcludeMsg = "게이지 기준 가로·세로(cm) 정보가 없어 일치도 비교에서 게이지를 제외했어요.";
+          gaugeExcludeMsg = "게이지 기준 가로·세로(cm) 정보가 없어 전체 매칭도 비교에서 게이지를 제외했어요(최대 50점).";
         }
       }
 
@@ -3885,6 +3908,8 @@ label,.direct-form label{color:var(--muted)}
         const a = resolveAlt(entry);
         return a ? computeAltView(a, ctx) : null;
       }).filter(Boolean);
+      // #456·seq460: 모든 대체실 열에 추천 이유가 없으면 PC 카드에서도 추천 이유 행을 숨긴다.
+      ctx.anyReason = views.some((v) => !!v.reason);
 
       renderNotices(ctx);
       renderHeadline(views, ctx);
