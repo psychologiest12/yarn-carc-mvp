@@ -49,4 +49,18 @@
 .all-scroll tr>:is(:nth-child(2),:nth-child(3),:nth-child(4),:nth-child(7)){white-space:nowrap}
 .all-scroll tr>:nth-child(8){min-width:72px}
 .all-scroll tbody b{color:#176141}
+/* #543: 세로 스크롤 시 thead 아래에 원작실(고정) 행을 붙여 고정 + 행 클릭 → 실 상세 */
+.all-scroll tbody tr.all-row{cursor:pointer}
+.all-scroll tbody tr.all-row>*{transition:background-color .12s}
+.all-scroll tbody tr.is-orig>*{position:sticky;top:var(--all-head-h,38px);background:#edf6ef;z-index:1;box-shadow:0 1px 0 #c9ddd1}
+.all-scroll tbody tr.is-orig>th:first-child{z-index:4}
+.all-scroll tbody tr.all-row:not(.is-orig):hover>*{background:#F4F9F5}
+.all-scroll tbody tr.all-row:not(.is-orig):active>*{background:#E9F3EC}
+.all-scroll tbody tr.all-row.is-orig:hover>*{background:#E3F1E7}
+.all-scroll tbody tr.all-row.is-orig:active>*{background:#D9EBDD}
+.all-scroll tbody tr.all-row:focus-within>*{background:#EAF4EE}
+.all-scroll tbody tr.all-row.is-orig:focus-within>*{background:#E3F1E7}
+.all-row-btn{display:flex;flex-direction:column;align-items:flex-start;width:100%;min-height:44px;margin:0;padding:0;border:0;background:none;font:inherit;line-height:inherit;color:inherit;text-align:left;cursor:pointer}
+.all-row-btn .photo-slot{margin-bottom:5px}
+.all-row-btn:focus-visible{outline:2px solid #196647;outline-offset:2px;border-radius:6px}
 .yr-dialog>.photo-slot:not(.is-loaded){height:48px;display:grid;place-items:center}

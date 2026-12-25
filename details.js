@@ -53,6 +53,7 @@ function installDetails(items,manual) {
         const panel=dlg.querySelector('.yr');
         const ids=panel.compareIds;
         document.getElementById('allCompare').innerHTML=fullComparison(panel.comparison);
+        syncAllCompareSticky();requestAnimationFrame(()=>requestAnimationFrame(syncAllCompareSticky));
         altList=ids.map(yarnId=>({key:'db:'+yarnId,kind:'db',yarnId}));
         applyOrigYarn(meters?{...y,patternTotalM:meters}:y,false);
         requestAnimationFrame(()=>document.getElementById("allCompare").scrollIntoView());

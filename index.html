@@ -5011,7 +5011,7 @@ label,.direct-form label{color:var(--muted)}
         el('resume').hidden=false;
         document.querySelectorAll('#topnav a').forEach(a=>a.hash==='#'+r?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
         if(r==='search'){if(!last||!el('matches').children.length)list();(pat&&!el('patternForm').hidden?el('pn'):el('query')).focus({preventScroll:true})}
-        if(r==='compare')render();
+        if(r==='compare'){render();requestAnimationFrame(syncAllCompareSticky);}
         scrollTo(0,r==='search'?pos:0);last=r;
       }
       addEventListener('hashchange',route);route();
