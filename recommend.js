@@ -38,20 +38,31 @@ function showRanking(host, orig, meters=0) {
   function paint(order) {
     const {base,rows,winner}=rankedYarns(orig,meters,order);
     const unit=meters?'예상 구매액':'길이 환산 가격순';
+    // #558: 유사실 카드에 실 이름 표시 + 배지 한 줄 고정 + 후보 0종 사유 안내.
+    const emptyInfo=!rows.length && typeof recEmptyInfo==='function'?recEmptyInfo(orig):null;
     const card=r=>{
       const y=r.yarn;
+      const name=yarnDisplayName(y);
       const price=y.priceKrw>0?fmt(y.priceKrw)+'원':'가격 확인 필요';
       const per=y.priceKrw>0 && y.weightG>0?fmt(Math.round(y.priceKrw*100/y.weightG))+'원':'미확인';
-      return `<button class="yr-card${Number.isFinite(r.price)?"":" unavailable"}" data-yarn="${esc(y.id)}" aria-label="${esc(yarnDisplayName(y))} ${price} 100g당 ${per}" title="${esc(yarnDisplayName(y))}">
-        ${photoSlotHtml(yarnDisplayName(y),y.fiberGroup,{remote:yarnImageUrl(y)})}
+      return `<button class="yr-card${Number.isFinite(r.price)?"":" unavailable"}" data-yarn="${esc(y.id)}" aria-label="${esc(name)} ${price} 100g당 ${per}" title="${esc(name)}">
+        ${photoSlotHtml(name,y.fiberGroup,{remote:yarnImageUrl(y)})}
+        <span class="yr-name">${esc(name)}</span>
         <strong>${price}</strong><small>100g당 ${per}</small>
-        <small>${r===base?'원작실':'매칭 '+r.score+'점'} ${winner===r?r.score<50?'<b class="low">최저가 · 매칭 낮음</b>':'<b>최저가 추천</b>':''}</small>
+        <small class="yr-match"><span>${r===base?'원작실':'매칭 '+r.score+'점'}</span>${winner===r?r.score<50?'<b class="low">최저가 · 매칭 낮음</b>':'<b>최저가 추천</b>':''}</small>
       </button>`;
     };
+    const unitText=`${order==='match'?'매칭률순':unit}${meters?' · '+fmt(Math.ceil(meters*(1+bufferRate)))+'m · 여유 '+Math.round(bufferRate*100)+'% 포함':''}`;
+    const priceLine=rows.length?` · ${winner?winner.score<50?'최저가 고정 · 매칭 낮음':'최저가 추천 고정':!Number.isFinite(base.price)?priceIssue(orig):'비교 가능한 대체실 가격 없음'}`:'';
+    const emptyHtml=!rows.length
+      ? (emptyInfo && emptyInfo.kind==='texture'
+        ? `<div class="yr-empty"><strong>같은 질감·소재(${esc(emptyInfo.label)})의 대체실 후보가 없습니다</strong><span>다른 질감의 실은 대체실로 추천하지 않아요. ‘비교하기’를 누른 뒤 ‘＋ 대체실 추가’로 직접 골라 비교해 보세요.</span></div>`
+        : `<div class="yr-empty"><strong>대체실 후보를 찾지 못했어요</strong><span>원작실의 게이지·1볼 길이·소재 정보가 부족하면 유사실을 계산할 수 없어요. ‘비교하기’를 누른 뒤 ‘＋ 대체실 추가’로 직접 골라 비교해 보세요.</span></div>`)
+      : '';
     host.innerHTML=`<div class="yr-head"><strong>유사실 ${rows.length}종</strong><button class="chip" data-pick="${esc(orig.id)}">비교하기</button></div><div class="yr-head">
       <div class="yr-sort">${!rows.some(r=>r.quality!=null)?'<small>품질 데이터 준비 중</small>':''}<select aria-label="유사실 정렬"><option value="price">가격순</option><option value="match">매칭률순</option><option value="quality" ${rows.some(r=>r.quality!=null)?"":"disabled"}>퀄리티순</option></select></div></div>
-      <p>${order==='match'?'매칭률순':unit}${meters?' · '+fmt(Math.ceil(meters*(1+bufferRate)))+'m · 여유 '+Math.round(bufferRate*100)+'% 포함':''} · ${winner?winner.score<50?'최저가 고정 · 매칭 낮음':'최저가 추천 고정':!Number.isFinite(base.price)?priceIssue(orig):'비교 가능한 대체실 가격 없음'}</p>
-
+      <p>${unitText}${priceLine}</p>
+      ${emptyHtml}
       <div class="yr-grid">${[base,...rows].map(card).join('')}</div>
       <p>게이지 미확인 시 최대 50점입니다. 뜨기 전에 스와치로 확인해 주세요.</p>`;
     host.comparison={base,rows,winner,order};
@@ -101,7 +112,15 @@ function fullComparison({base,rows,winner,order}) {
     // #543: 행 전체 클릭(탭) → 해당 실 상세(details.js yr-dialog). 키보드는 첫 칸 버튼으로 접근한다.
     return `<tr class="all-row${r===base?' is-orig':''}" data-yarn="${esc(y.id)}"><th scope="row"><button type="button" class="all-row-btn" title="${esc(name)} 상세 보기" aria-label="${esc(name)} 상세 보기">${photoSlotHtml(y.name,y.fiberGroup,{remote:yarnImageUrl(y)})}${r===base?'<b>원작실(고정)</b><br>':''}${esc(name)}</button></th><td>${price}</td><td>${unit}</td><td>${y.lengthM>0&&y.priceKrw>0?fmt(Math.round(y.priceKrw*100/y.lengthM))+"원":esc(priceIssue(y).replace("원작실 ",""))}</td><td>${esc(y.fiber||'미확인')}</td><td>${esc(gauge||'미확인')}</td><td>${r===base?'기준':r.score+'점'}${winner===r?r.score<50?'<br>최저가 · 매칭 낮음':'<br>최저가 추천':''}</td><td>${esc(yarnSellerLabel(y))}</td></tr>`;
   });
-  return `<h3>전체 추천실 비교 · ${rows.length}종</h3><p>${order==='match'?'매칭률순':'가격순'} · ${base.balls?'필요량 구매액':'100m당 가격'} 기준${winner?' · 최저가 고정':''}</p><div class="all-scroll" tabindex="0"><table><thead><tr>${['사진 · 실명','가격','100g당','100m당','소재','굵기 · 게이지','매칭','판매처'].map(t=>'<th>'+t+'</th>').join('')}</tr></thead><tbody>${lines.join('')}</tbody></table></div><h3>선택 실 상세 비교</h3>`;
+  // #558: 후보 0종이면 표 머리말에도 같은 질감·소재 후보가 없다는 이유를 적는다.
+  let subline = `${order==='match'?'매칭률순':'가격순'} · ${base.balls?'필요량 구매액':'100m당 가격'} 기준${winner?' · 최저가 고정':''}`;
+  if (!rows.length) {
+    const info = typeof recEmptyInfo === 'function' ? recEmptyInfo(base.yarn) : null;
+    subline = info && info.kind === 'texture'
+      ? `같은 질감·소재(${esc(info.label)})의 대체실 후보가 없습니다 — 다른 질감의 실은 추천하지 않아요.`
+      : '원작실의 게이지·1볼 길이·소재 정보가 부족해 유사실을 계산하지 못했어요.';
+  }
+  return `<h3>전체 추천실 비교 · ${rows.length}종</h3><p>${subline}</p><div class="all-scroll" tabindex="0"><table><thead><tr>${['사진 · 실명','가격','100g당','100m당','소재','굵기 · 게이지','매칭','판매처'].map(t=>'<th>'+t+'</th>').join('')}</tr></thead><tbody>${lines.join('')}</tbody></table></div><h3>선택 실 상세 비교</h3>`;
 }
 
 // #543: 헤더(thead) 높이를 측정해 원작실(고정) 행이 바로 아래에 붙어 고정되도록 CSS 변수를 맞춘다.

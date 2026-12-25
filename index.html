@@ -1810,6 +1810,54 @@ label,.direct-form label{color:var(--muted)}
     function sameTexture(a, b) {
       return yarnTexture(a) === yarnTexture(b);
     }
+    // #558: 유사실 후보 0종일 때 이유 구분 — 질감 유형 가드로 같은 질감·소재 후보가 없는지, 원작 스펙이 부족한지.
+    function recEmptyInfo(orig) {
+      if (!orig) return null;
+      const textureGroup = yarnTexture(orig);
+      const label = TEXTURE_GROUP_LABEL[textureGroup] || textureGroup;
+      // 질감 유형 가드 때문에 후보가 0종이 된 것인지(가드를 풀면 후보가 있는지), 원작 스펙이 부족해 계산 자체가 안 되는지 구분한다.
+      const zero = !(suggestOne(orig, [], true) || []).length;
+      const textureBlocked = zero && (suggestOne(orig, [], true, true) || []).length > 0;
+      return { kind: textureBlocked ? "texture" : "spec", textureGroup, label };
+    }
+    function recEmptyCopy(orig) {
+      const info = recEmptyInfo(orig);
+      // 후보가 아예 없는지(질감 가드·스펙 부족)와, 후보는 있지만 사용자가 추천 열을 뺐는지를 구분한다.
+      const hasCandidates = !!(orig && typeof suggestOne === "function" && (suggestOne(orig, [], true) || []).length);
+      if (!hasCandidates && info && info.kind === "texture") {
+        return {
+          kind: "texture", label: info.label,
+          headline: `원작 기준 · 같은 질감(${info.label}) 대체실 후보 없음`,
+          bar: `같은 질감(${info.label}) 후보 없음`,
+          empty: `같은 질감·소재(${esc(info.label)})의 대체실 후보가 없습니다.<br>다른 질감의 실은 대체실로 추천하지 않아요. ‘＋ 대체실 추가’로 직접 골라 비교해 보세요.`,
+          notice: `같은 질감·소재(${esc(info.label)})의 대체실 후보가 없습니다 — 다른 질감의 실은 대체실로 추천하지 않아요. ‘＋ 대체실 추가’로 직접 골라 보세요.`,
+        };
+      }
+      if (!hasCandidates) {
+        return {
+          kind: "spec", label: info ? info.label : "",
+          headline: "원작 기준 · 비교할 대체실 없음",
+          bar: "비교할 대체실 없음",
+          empty: "원작실의 게이지·1볼 길이·소재 정보가 부족해 유사실을 계산하지 못했어요. 다른 대체실을 추가해 비교해 보세요.",
+          notice: "유사실 근거가 부족해요 — 원작실의 게이지·1볼 중량·소재 정보가 없어 추천을 계산하지 못했어요. ‘✍ 직접 입력’에서 스펙을 채우거나 ‘＋ 대체실 추가’로 직접 골라 보세요.",
+        };
+      }
+      // 후보는 있지만 유사실 추천 열을 직접 뺄 경우·상세에서 고른 후보가 없는 경우 — 일반 안내만 보여 준다.
+      return {
+        kind: "off", label: "",
+        headline: "원작 기준 · 비교할 대체실 없음",
+        bar: "비교할 대체실 없음",
+        empty: "대체실을 추가하면 원작실과 나란히 비교해 드려요.",
+        notice: "",
+      };
+    }
+    function updateEmptyCopy(ctx) {
+      const copy = recEmptyCopy(ctx.origSpec || ctx.origYarn);
+      for (const id of ["matrixEmpty", "mtblEmpty"]) {
+        const p = document.querySelector(`#${id} > p`);
+        if (p) p.innerHTML = copy.empty;
+      }
+    }
 
     function fiberPros(fiberGroup, isDaiso, ballG) {
       const tips = [];
@@ -1921,13 +1969,13 @@ label,.direct-form label{color:var(--muted)}
       const pool = comparable.length ? comparable : priced;
       return pool[0];
     }
-    function suggestOne(orig, excludedIds, all=false) {
+    function suggestOne(orig, excludedIds, all=false, ignoreTexture=false) {
       const positive = (n) => Number.isFinite(n) && n > 0;
       const blocked = new Set([orig && orig.id, ...(excludedIds || [])].filter(Boolean));
       const options = [];
       for (const y of yarns) {
         if (!y.id || blocked.has(y.id) || !yarnDensity(y) || !y.fiberGroup) continue;
-        if (!sameTexture(orig, y)) continue; // 질감 유형 가드: 레더·수면사·수세미 등 다른 질감은 대체 후보에서 제외
+        if (!ignoreTexture && !sameTexture(orig, y)) continue; // 질감 유형 가드: 레더·수면사·수세미 등 다른 질감은 대체 후보에서 제외
         const gauge = positive(orig.gaugeSts10cm) && positive(y.gaugeSts10cm);
         const ratio = yarnDensity(orig) ? Math.abs(yarnDensity(y) / yarnDensity(orig) - 1) : null;
         const gap = gauge ? Math.abs(y.gaugeSts10cm / orig.gaugeSts10cm - 1) : null;
@@ -1955,7 +2003,7 @@ label,.direct-form label{color:var(--muted)}
         if (od) {
           for (const y of yarns) {
             if (!y.id || blocked.has(y.id) || !y.fiberGroup) continue;
-            if (!sameTexture(orig, y)) continue;
+            if (!ignoreTexture && !sameTexture(orig, y)) continue;
             const yd = yarnDensity(y);
             if (!yd) continue;
             const ratio = Math.abs(yd / od - 1);
@@ -3596,7 +3644,8 @@ label,.direct-form label{color:var(--muted)}
       const res = recState.result;
       if (recState.enabled && res) {
         if (!res.yarn) {
-          bits.push(`<div class="warn-box rec-warn-box" style="margin-bottom:6px;">유사실 근거가 부족해요 — 원작실의 게이지·1볼 중량·소재 정보가 없어 추천을 계산하지 못했어요. ‘✍ 직접 입력’에서 스펙을 채우거나 ‘＋ 대체실 추가’로 직접 골라 보세요.</div>`);
+          const emptyNotice = recEmptyCopy(ctx.origSpec || ctx.origYarn).notice;
+          if (emptyNotice) bits.push(`<div class="warn-box rec-warn-box" style="margin-bottom:6px;">${emptyNotice}</div>`);
         } else if (res.fallback) {
           bits.push(`<div class="warn-box rec-warn-box" style="margin-bottom:6px;">참고 후보 — 게이지 차이 10%·g당 길이 차이 30% 이내 조건에 맞는 실이 없어 가장 가까운 후보 1건을 보여드려요. (${esc((res.reasons || []).join(", "))})</div>`);
         } else if (res.tentative) {
@@ -3629,7 +3678,8 @@ label,.direct-form label{color:var(--muted)}
       const headline = document.getElementById("headline");
       // #469: 상단 요약은 원작실 카드(이름·스펙)와 겹치지 않는 한 줄. 도안 볼 수를 입력했을 때만 필요 볼 수·금액을 붙인다.
       const n = views.length;
-      let text = n > 0 ? `원작 기준 · 대체실 ${n}종 비교` : "원작 기준 · 비교할 대체실 없음";
+      const emptyCopy = n > 0 ? null : recEmptyCopy(ctx.origSpec || ctx.origYarn);
+      let text = n > 0 ? `원작 기준 · 대체실 ${n}종 비교` : emptyCopy.headline;
       if (ctx.hasBalls && n > 0) {
         const priced = views.filter((v) => v.calc && v.calc.totalCost != null);
         const drafted = ctx.origBallsEff != null ? `도안 ${ctx.origBallsEff}볼` : `총 ${fmt(Math.round(ctx.needLen))}m`;
@@ -3646,7 +3696,7 @@ label,.direct-form label{color:var(--muted)}
       headline.textContent = text;
       // #469: 하단 고정 바는 상단 요약과 같은 문장을 반복하지 않고 상태만 간결하게 보여준다.
       const gaugeKnown = n > 0 && !!ctx.origGauge10 && views.every((v) => v.a.gaugeSts10cm > 0);
-      const barText = n > 0 ? `비교 ${n}종 · ${gaugeKnown ? "게이지 확인" : "게이지 미확인"}` : "비교할 대체실 없음";
+      const barText = n > 0 ? `비교 ${n}종 · ${gaugeKnown ? "게이지 확인" : "게이지 미확인"}` : emptyCopy.bar;
       setMobileBar(barText, "result");
     }
     function weightPrice(price, grams) {
@@ -4330,6 +4380,8 @@ label,.direct-form label{color:var(--muted)}
       }).filter(Boolean);
       // #456·seq460: 모든 대체실 열에 추천 이유가 없으면 PC 카드에서도 추천 이유 행을 숨긴다.
       ctx.anyReason = views.some((v) => !!v.reason);
+      // #558: 대체실이 0종일 때만 빈 상태 문구를 계산한다.
+      if (!views.length) updateEmptyCopy(ctx);
 
       renderNotices(ctx);
       renderHeadline(views, ctx);

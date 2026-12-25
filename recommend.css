@@ -9,9 +9,17 @@
 .yr-card{display:flex;flex-direction:column;align-items:start;gap:7px;background:#fafbf9;border:1px solid #dde6df;border-radius:15px;padding:12px;text-align:left;font:inherit;font-size:14px;color:inherit;overflow-wrap:anywhere;cursor:pointer}
 .yr-card:first-child{background:#edf6ef}
 .yr-card:has(b){border-color:#24815b}
-.yr-card b{background:#196647;color:white;padding:3px 6px;border-radius:8px}
+.yr-card b{background:#196647;color:white;padding:3px 6px;border-radius:8px;white-space:nowrap;flex-shrink:0}
 .yr-card small{color:#476252;font-size:12px;line-height:1.65}
 .yr-card span{font-weight:bold;margin-top:auto}
+/* #558: 카드 실 이름(2줄 말줄임) + 점수·배지 한 줄 고정 */
+.yr-card .yr-name{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;max-width:100%;margin-top:0;font-size:12.5px;font-weight:700;line-height:1.35;color:#253731;overflow-wrap:anywhere}
+.yr-card .yr-match{display:flex;flex-wrap:wrap;align-items:center;gap:4px;max-width:100%}
+.yr-card .yr-match>span{font-weight:inherit;margin-top:0}
+.yr-card .yr-match b{margin-top:0;white-space:nowrap;flex-shrink:0}
+.yr-empty{display:flex;flex-direction:column;gap:4px;background:#fff;border:1.5px dashed #d4dfd9;border-radius:12px;padding:12px;margin:0 0 10px;font-size:13px;line-height:1.55}
+.yr-empty strong{font-size:13.5px;color:#253731}
+.yr-empty span{font-size:12px;color:#53675f}
 #matches [data-yarn]{cursor:pointer}
 #matches button[data-pattern]{display:flex;text-align:left;align-items:center;gap:10px}
 #matches button[data-pattern] small{display:block;white-space:normal;line-height:1.6}
