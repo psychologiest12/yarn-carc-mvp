@@ -1,4 +1,4 @@
-﻿function installDetails(items,manual) {
+function installDetails(items,manual) {
   const dlg=document.createElement('dialog');
   dlg.className='yr-dialog';
   dlg.setAttribute('aria-label','실과 도안 상세');
@@ -9,7 +9,7 @@
     if(!ys.length){manual(p);return}
     const y=ys[index];
     const n=Math.max(p?.amountPerSizeG?.length||0,p?.ballsPerSize?.length||0);
-    const meters=patternMeters(p,y,size);
+    let meters=patternMeters(p,y,size);
     const specs=[y.weightG && y.weightG+'g',y.lengthM && y.lengthM+'m',y.fiber,
       y.needleMm && '바늘 '+y.needleMm+'mm', y.gaugeSts10cm && '10cm당 '+y.gaugeSts10cm+'코',
       y.priceKrw && fmt(y.priceKrw)+'원',y.retailer,yarnStockLabel(y)].filter(Boolean);
@@ -18,12 +18,17 @@
       ${ys.length>1?'<select aria-label="원작실" data-original>'+ys.map((a,i)=>`<option value="${i}">${esc(yarnDisplayName(a))}</option>`).join('')+'</select>':''}
       <h3>${esc(yarnDisplayName(y))}</h3>
       <p>${esc(specs.join(' · '))}</p>
-      ${p && !meters?'<p>사이즈별 실 소요량을 확정할 수 없어 각 실을 100m 기준으로 비교해요.</p>':''}
+      ${p && !meters?'<p>소요량을 입력하기 전에는 100m 기준으로 비교해요.</p><label>선택 사이즈에 필요한 길이(m) <input type="number" min="1" step="any" placeholder="여유분 제외" data-meters></label>':''}
       ${n>1 && ys.length===1?'<select aria-label="도안 사이즈" data-size>'+Array.from({length:n},(_,i)=>`<option value="${i}">도안 순서 ${i+1} · ${p.amountPerSizeG?.[i]?p.amountPerSizeG[i]+'g':(p.ballsPerSize?.[i]||'–')+esc(p.ballUnit||'')}</option>`).join('')+'</select>':''}
       <button class="chip" data-pick="${esc(y.id)}">비교하기</button>
       ${p?'<button class="chip" data-edit>도안 정보 보완</button>':''}
       <section class="yr"></section>`;
     showRanking(dlg.querySelector('.yr'),y,meters);
+    const input=dlg.querySelector('[data-meters]');
+    if(input)input.oninput=()=>{
+      meters=input.validity.valid && input.valueAsNumber>0 ? input.valueAsNumber : 0;
+      showRanking(dlg.querySelector('.yr'),y,meters);
+    };
     for(const [key,value] of [['original',index],['size',size]]){
       const s=dlg.querySelector('[data-'+key+']');
       if(s){s.value=value;s.onchange=()=>open(ys,p,key==='original'?+s.value:index,key==='size'?+s.value:0)}
@@ -35,7 +40,11 @@
         e.stopPropagation();dlg.close();location.hash='compare';
         applyOrigYarn(meters?{...y,patternTotalM:meters}:y);
       }
-      if(e.target.closest('[data-yarn]'))stack.push(()=>open(ys,p,index,size));
+      if(e.target.closest('[data-yarn]'))stack.push(()=>{
+        open(ys,p,index,size);
+        const restored=dlg.querySelector('[data-meters]');
+        if(restored && meters){restored.value=meters;restored.oninput()}
+      });
     };
     if(!dlg.open)dlg.showModal();
     dlg.scrollTop=0;
