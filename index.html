@@ -853,17 +853,44 @@ label,.direct-form label{color:var(--muted)}
 .s-spec-grid:not(:has([data-spec=needle])) [data-spec=gauge],
 .s-spec-grid:not(:has([data-spec=gauge])) [data-spec=needle]{grid-column:1/-1}
 #compareEmpty details > summary,#tab-size details > summary{padding:13px 0}
+
+/* ===== #430: 찾으시는 실 없을 때 그레이 버튼 · 비교 상단 요약 카드만 · 직접 입력 모달(직접 입력 | 사진으로 채우기) ===== */
+.btn-missing {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 46px; max-width: 100%; margin: 0; padding: 10px 20px;
+  background: #F2F4F6; color: #334155; border: 1px solid #E2E8F0; border-radius: 12px;
+  font-family: inherit; font-size: 14px; font-weight: 700; line-height: 1.4;
+  letter-spacing: -.01em; cursor: pointer; white-space: nowrap; text-align: center;
+}
+.btn-missing:hover { background: #E5E7EB; }
+.btn-missing:active { background: #DDE2E8; }
+#hero .btn-missing { margin-top: 12px; }
+#finder .btn-missing { display: flex; margin: 10px auto 0; }
+@media (min-width: 768px) { .btn-missing { font-size: 15px; } }
+#hero { padding-bottom: 22px; }
+@media (min-width: 768px) { #hero { padding-bottom: 28px; } }
+.empty-actions { display: flex; flex-direction: column; gap: 8px; max-width: 320px; margin: 0 auto 12px; }
+.empty-actions .btn-primary, .empty-actions .btn-missing { width: 100%; margin: 0; }
+#tab-yarn #searchPanel { padding: 0; border: 0; background: transparent; border-radius: 0; }
+#tab-yarn #searchPanel .orig-card { margin-top: 0; }
+.direct-sheet .modal-tabs { padding-top: 2px; }
+.direct-ocr-note { margin: 0 0 12px; }
+#dtab-photo .btn-capture { margin-top: 4px; }
+#dtab-photo .ocr-box { margin-top: 10px; }
+.compare-topbar { display: flex; justify-content: flex-start; margin-bottom: 2px; }
+#compareEmpty .empty-actions { margin-top: 4px; }
+#compareEmpty { word-break: keep-all; }
 </style>
 </head>
 <body>
   <div class="wrap">
     
 <nav id="topnav"><a href="#home">실타기</a><a href="#search">실 찾기</a><a href="#tools">뜨개 도우미</a><a href="#compare" id="resume">비교</a></nav>
-<main id="landing"><div id="hero"><h1>대체실을 찾아보세요</h1><p id="counts"></p><div class="modes"><button class="chip" data-mode="y">실 이름으로 찾기</button><button class="chip" data-mode="p">도안으로 찾기</button></div><a href="#search" id="launch"></a><div class="text-actions" aria-label="찾는 실이 없을 때"><span class="text-action-lead" id="directHomeLead">찾으시는 실이 없으신가요?</span><button type="button" class="text-action" id="directHome">직접 입력하기</button><span class="text-action-sep" aria-hidden="true">·</span><button type="button" class="text-action" id="photoHome">사진으로 채우기</button></div></div>
+<main id="landing"><div id="hero"><h1>대체실을 찾아보세요</h1><p id="counts"></p><div class="modes"><button class="chip" data-mode="y">실 이름으로 찾기</button><button class="chip" data-mode="p">도안으로 찾기</button></div><a href="#search" id="launch"></a><button type="button" class="btn-missing" id="directHome">찾으시는 실이 없으신가요?</button></div>
 <h2>빠른 비교</h2><div id="fast"></div>
 <h2>뜨개 도우미</h2><a class="portal" href="#tools"><b>→</b>사이즈 조정 프롬프트 생성<small>치수와 게이지로 사이즈 변경을 질문하세요.</small></a>
 <h2>최근 추가된 실</h2><div id="recent"></div></main>
-<main id="finder"><h2>실 찾기</h2><div class="modes"><button class="chip" data-mode="y">실 이름으로 찾기</button><button class="chip" data-mode="p">도안으로 찾기</button></div><input id="query" type="search" aria-label="실 이름이나 브랜드 검색" placeholder="실 이름이나 브랜드 검색"><div class="text-actions" aria-label="찾는 실이 없을 때"><span class="text-action-lead" id="manualEntryLead">찾으시는 실이 없으신가요?</span><button type="button" class="text-action" id="manualEntry">직접 입력하기</button><span class="text-action-sep" aria-hidden="true">·</span><button type="button" class="text-action" id="photoSearch">사진으로 채우기</button></div><div id="filters"></div><div id="patternForm" hidden></div><div id="matches"></div></main>
+<main id="finder"><h2>실 찾기</h2><div class="modes"><button class="chip" data-mode="y">실 이름으로 찾기</button><button class="chip" data-mode="p">도안으로 찾기</button></div><input id="query" type="search" aria-label="실 이름이나 브랜드 검색" placeholder="실 이름이나 브랜드 검색"><button type="button" class="btn-missing" id="manualEntry">찾으시는 실이 없으신가요?</button><div id="filters"></div><div id="patternForm" hidden></div><div id="matches"></div></main>
 <header>
       <div class="brand-row">
         <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.1"/><path d="M4.9 8.9c3.6 1.4 7.6 4.9 9.7 10.4"/><path d="M8.9 4.6c2.6 2.7 5.8 6.9 7.3 12.4"/><path d="M18.3 7.1c-3.1 1.7-7 5.1-9.1 11.2"/><path d="M4.1 13.6c3.2.2 7.2-.8 10.4-3"/><path d="M19.6 13.1c-2.3 1.1-5.1 2.6-8.3 5.6"/></svg></span>
@@ -880,68 +907,8 @@ label,.direct-form label{color:var(--muted)}
 
     <!-- TAB 1: YARN SUBSTITUTE -->
     <div id="tab-yarn">
-      <section class="panel" id="searchPanel"><strong id="patternNote"></strong>
-        <h2>원작실 찾기</h2>
-
-        <!-- 1순위: 실 검색 · 도안으로 찾기 -->
-        <div class="find-tabs" role="tablist" aria-label="원작실 찾는 방법">
-          <button type="button" class="ftab active" data-ftab="search" role="tab" aria-selected="true">실 검색 <span class="ftab-badge" id="dbCount"></span></button>
-          <button type="button" class="ftab" data-ftab="pattern" role="tab" aria-selected="false">도안으로 찾기</button>
-        </div>
-        <div id="ftab-search" role="tabpanel">
-          <div class="db-search" id="dbSearch">
-            <label for="yarnSearch" class="db-label">브랜드·실 이름으로 검색해 주세요</label>
-            <div class="search-wrap">
-              <input id="yarnSearch" type="search" inputmode="search" placeholder="실 이름 또는 브랜드 검색" autocomplete="off" aria-label="원작실 검색" />
-              <div id="searchResults" class="search-results hidden" role="listbox"></div>
-            </div>
-          </div>
-        </div>
-        <div id="ftab-pattern" class="hidden" role="tabpanel">
-          <div class="pattern-soon">
-            <div class="pattern-soon-title">📐 도안으로 찾기 <span class="pattern-badge">도안 데이터 준비 중</span></div>
-            <p>공방 도안 데이터가 연동되면 도안 이름만 골라도 도안에 적힌 원작실을 바로 찾아드릴게요. 아직 준비 중이라 지금은 <strong>실 검색</strong>을 이용해 주세요.</p>
-          </div>
-        </div>
-
-        <!-- 2순위: 직접 입력 · 사진으로 채우기 — 홈·실 찾기와 같은 텍스트형 액션 -->
-        <div class="text-actions" aria-label="찾는 실이 없을 때">
-          <span class="text-action-lead" id="compareDirectLead">찾으시는 실이 없으신가요?</span>
-          <button type="button" class="text-action" id="directInputBtn" aria-expanded="false" aria-controls="origDetails">직접 입력하기</button>
-          <span class="text-action-sep" aria-hidden="true">·</span>
-          <button type="button" class="text-action" id="ocrPickBtn" aria-expanded="false" aria-controls="origDetails">사진으로 채우기</button>
-        </div>
-        <input id="ocrInput" type="file" accept="image/*" class="hidden" />
-
-        <div class="ocr-box hidden" id="ocrBox">
-          <div id="ocrIdle" class="ocr-hint">
-            판매 페이지에서 <strong>사용 실·소요량 표 부분만</strong> 잘라 올려주세요. 사진은 <strong>이 기기 안에서만 읽고, 서버로 보내거나 저장하지 않아요.</strong>
-            <button type="button" class="btn-capture" id="ocrBoxUploadBtn" style="margin-top:10px;width:100%;min-height:44px;">📷 캡처 사진 선택하기</button>
-          </div>
-          <div id="ocrState" class="hidden">
-            <div class="ocr-preview">
-              <img id="ocrThumb" alt="올린 캡처 미리보기" />
-              <div class="ocr-file">
-                <div class="ocr-filename" id="ocrFilename"></div>
-                <div class="ocr-filemeta" id="ocrFileMeta"></div>
-              </div>
-            </div>
-            <div class="ocr-progress hidden" id="ocrProgressWrap">
-              <div class="ocr-stage"><span id="ocrStage">글자 읽는 중…</span><span id="ocrPct">0%</span></div>
-              <div class="bar"><div class="bar-fill" id="ocrBarFill"></div></div>
-            </div>
-            <div class="ocr-error hidden" id="ocrError"></div>
-            <div class="ocr-result-head hidden" id="ocrResultHead"></div>
-            <div class="chips hidden" id="ocrChips"></div>
-            <details class="ocr-raw hidden" id="ocrRaw"><summary>읽은 원문 확인</summary><pre id="ocrRawText"></pre></details>
-            <div class="ocr-actions">
-              <button type="button" class="chip" id="ocrReplaceBtn">🔄 다시 올리기</button>
-              <button type="button" class="chip" id="ocrManualBtn">✍ 직접 입력</button>
-              <button type="button" class="chip" id="ocrResetBtn">× 초기화</button>
-            </div>
-          </div>
-        </div>
-
+      <section class="panel" id="searchPanel">
+        <div class="compare-topbar"><a href="#search" class="text-action compare-back" id="compareBackLink">← 실·도안 찾기</a></div>
         <div class="orig-card hidden" id="origCard">
           <div class="orig-card-top">
             <span class="tier-tag orig-tag">원작실</span>
@@ -1014,7 +981,11 @@ label,.direct-form label{color:var(--muted)}
 
       <h2 class="result-h2" id="resultAnchor">대체실 비교</h2>
       <div class="empty-state" id="compareEmpty">
-        <p>아직 원작실을 고르지 않았어요.<br>위에서 <strong>실 검색</strong> · <strong>직접 입력하기</strong> · <strong>사진으로 채우기</strong> 중 하나를 쓰면<br>원작에 맞는 <strong>기본 추천 대체실 1건</strong>을 골라 나란히 비교해 드려요.</p>
+        <p>아직 원작실을 고르지 않았어요.<br><strong>실 찾기</strong>에서 원작실을 고르면 원작에 맞는<br><strong>기본 추천 대체실 1건</strong>을 비교해 드려요.</p>
+        <div class="empty-actions">
+          <button type="button" class="btn-primary" id="emptyGoSearch">실 찾기로 이동</button>
+          <button type="button" class="btn-missing" id="emptyDirectBtn">찾으시는 실이 없으신가요?</button>
+        </div>
         <details><summary>도움말</summary><button type="button" class="btn-ghost" id="sampleBtn">예시로 먼저 둘러보기 (Sandnes Sunday 8볼)</button></details>
       </div>
       <div id="compareArea" class="hidden">
@@ -1256,85 +1227,122 @@ label,.direct-form label{color:var(--muted)}
     </div>
   </div>
 
-  <!-- 직접 입력 모달: 입력 완료 → 즉시 로컬 비교 + 실·도안 등록 요청(Google Form) 자동 전송 -->
+  <!-- 찾는 실·도안 입력 모달: 직접 입력 | 사진으로 채우기 → 입력 완료 시 즉시 로컬 비교 + 실·도안 등록 요청(Google Form) 자동 전송 -->
   <div class="modal-backdrop hidden" id="directModal">
     <div class="modal-sheet direct-sheet" role="dialog" aria-modal="true" aria-labelledby="directModalTitle">
       <div class="modal-head">
-        <h3 id="directModalTitle">직접 입력</h3>
+        <h3 id="directModalTitle">찾는 실·도안 입력</h3>
         <button type="button" class="modal-close" id="directModalClose" aria-label="닫기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
       </div>
+      <div class="modal-tabs" role="tablist" aria-label="입력 방법">
+        <button type="button" class="mtab active" data-dtab="direct" role="tab" aria-selected="true">직접 입력</button>
+        <button type="button" class="mtab" data-dtab="photo" role="tab" aria-selected="false">사진으로 채우기</button>
+      </div>
       <div class="modal-body">
-        <p class="direct-lead callout-note">찾는 실·도안의 스펙을 아는 만큼만 적어 주세요. <strong>입력 완료</strong>를 누르면 바로 대체실을 비교하고, 같은 내용을 <strong>실·도안 등록 요청</strong>으로도 보내요.</p>
-        <div class="di-kind" role="group" aria-label="등록 요청 구분">
-          <button type="button" class="active" data-dikind="실" aria-pressed="true">실</button>
-          <button type="button" data-dikind="도안" aria-pressed="false">도안</button>
-        </div>
-        <div class="direct-form">
-          <div class="full">
-            <label for="diName">실 또는 도안 이름 (브랜드 포함) <span class="req">*</span></label>
-            <input id="diName" placeholder="예: 쎄비 하비울 / 바늘이야기 연희 목도리" autocomplete="off" />
-            <div class="di-error hidden" id="diNameErr">실 또는 도안 이름을 입력해 주세요.</div>
+        <section id="dtab-direct" role="tabpanel" aria-label="직접 입력">
+          <p class="direct-lead callout-note">찾는 실·도안의 스펙을 아는 만큼만 적어 주세요. <strong>입력 완료</strong>를 누르면 바로 대체실을 비교하고, 같은 내용을 <strong>실·도안 등록 요청</strong>으로도 보내요. 캡처 사진이 있으면 위 <strong>사진으로 채우기</strong> 탭에서 값을 읽어 올 수 있어요.</p>
+          <div class="direct-ocr-note callout-note hidden" id="directOcrNote"></div>
+          <div class="di-kind" role="group" aria-label="등록 요청 구분">
+            <button type="button" class="active" data-dikind="실" aria-pressed="true">실</button>
+            <button type="button" data-dikind="도안" aria-pressed="false">도안</button>
           </div>
-          <div class="full">
-            <label for="diUrl">판매처 · 참고 URL (선택)</label>
-            <input id="diUrl" type="url" inputmode="url" placeholder="https://… 상품·도안 페이지 주소" autocomplete="off" />
-          </div>
-          <div>
-            <label for="diG">1볼 중량 (g)</label>
-            <input id="diG" type="number" inputmode="numeric" min="1" step="1" placeholder="예: 50" />
-          </div>
-          <div>
-            <label for="diM">1볼 길이 (m)</label>
-            <input id="diM" type="number" inputmode="numeric" min="1" step="1" placeholder="예: 235" />
-          </div>
-          <div class="full">
-            <label for="diGauge">게이지 코수 (라벨에 적힌 숫자 그대로)</label>
-            <div class="di-gauge-row">
-              <input id="diGauge" type="number" inputmode="decimal" min="1" step="0.5" placeholder="코수 (예: 28)" aria-label="게이지 코수" />
-              <span class="di-basis">기준 <input id="diBasisW" type="number" inputmode="decimal" min="1" max="30" step="1" placeholder="예: 10" aria-label="게이지 기준 가로 cm" /> × <input id="diBasisH" type="number" inputmode="decimal" min="1" max="30" step="1" placeholder="예: 10" aria-label="게이지 기준 세로 cm" /> cm</span>
+          <div class="direct-form">
+            <div class="full">
+              <label for="diName">실 또는 도안 이름 (브랜드 포함) <span class="req">*</span></label>
+              <input id="diName" placeholder="예: 쎄비 하비울 / 바늘이야기 연희 목도리" autocomplete="off" />
+              <div class="di-error hidden" id="diNameErr">실 또는 도안 이름을 입력해 주세요.</div>
+            </div>
+            <div class="full">
+              <label for="diUrl">판매처 · 참고 URL (선택)</label>
+              <input id="diUrl" type="url" inputmode="url" placeholder="https://… 상품·도안 페이지 주소" autocomplete="off" />
+            </div>
+            <div>
+              <label for="diG">1볼 중량 (g)</label>
+              <input id="diG" type="number" inputmode="numeric" min="1" step="1" placeholder="예: 50" />
+            </div>
+            <div>
+              <label for="diM">1볼 길이 (m)</label>
+              <input id="diM" type="number" inputmode="numeric" min="1" step="1" placeholder="예: 235" />
+            </div>
+            <div class="full">
+              <label for="diGauge">게이지 코수 (라벨에 적힌 숫자 그대로)</label>
+              <div class="di-gauge-row">
+                <input id="diGauge" type="number" inputmode="decimal" min="1" step="0.5" placeholder="코수 (예: 28)" aria-label="게이지 코수" />
+                <span class="di-basis">기준 <input id="diBasisW" type="number" inputmode="decimal" min="1" max="30" step="1" placeholder="예: 10" aria-label="게이지 기준 가로 cm" /> × <input id="diBasisH" type="number" inputmode="decimal" min="1" max="30" step="1" placeholder="예: 10" aria-label="게이지 기준 세로 cm" /> cm</span>
+              </div>
+            </div>
+            <div>
+              <label for="diFiber">소재 · 혼용률</label>
+              <input id="diFiber" placeholder="예: 메리노울 100%" />
+            </div>
+            <div>
+              <label for="diFiberGroup">소재 종류</label>
+              <select id="diFiberGroup">
+                <option value="">선택 안 함</option>
+                <option value="wool">울</option>
+                <option value="wool_blend">울혼방</option>
+                <option value="acrylic">아크릴</option>
+                <option value="acrylic_blend">아크릴혼방</option>
+                <option value="mohair">모헤어</option>
+                <option value="alpaca">알파카</option>
+                <option value="cotton">면</option>
+                <option value="cotton_blend">면혼방</option>
+                <option value="poly">폴리</option>
+                <option value="other">기타</option>
+              </select>
+            </div>
+            <div>
+              <label for="diNeedle">바늘 (mm)</label>
+              <input id="diNeedle" inputmode="decimal" placeholder="예: 3" />
+            </div>
+            <div>
+              <label for="diPrice">1볼 가격 (원)</label>
+              <input id="diPrice" type="number" inputmode="numeric" min="0" step="100" placeholder="예: 12000" />
+            </div>
+            <div>
+              <label for="diBalls">도안 소요 볼 수</label>
+              <input id="diBalls" type="number" inputmode="numeric" min="1" step="1" placeholder="예: 8" />
             </div>
           </div>
-          <div>
-            <label for="diFiber">소재 · 혼용률</label>
-            <input id="diFiber" placeholder="예: 메리노울 100%" />
+          <div class="di-send-row">
+            <label for="diSend">
+              <input type="checkbox" id="diSend" checked />
+              <span>DB 등록 요청 보내기 (기본 켜짐)
+                <small>끄면 이 기기에서 비교만 해요. 켜면 입력한 내용이 <strong>실·도안 등록 요청</strong>으로 접수되고, 검토 후 DB에 반영돼요.</small>
+              </span>
+            </label>
           </div>
-          <div>
-            <label for="diFiberGroup">소재 종류</label>
-            <select id="diFiberGroup">
-              <option value="">선택 안 함</option>
-              <option value="wool">울</option>
-              <option value="wool_blend">울혼방</option>
-              <option value="acrylic">아크릴</option>
-              <option value="acrylic_blend">아크릴혼방</option>
-              <option value="mohair">모헤어</option>
-              <option value="alpaca">알파카</option>
-              <option value="cotton">면</option>
-              <option value="cotton_blend">면혼방</option>
-              <option value="poly">폴리</option>
-              <option value="other">기타</option>
-            </select>
+        </section>
+        <section id="dtab-photo" class="hidden" role="tabpanel" aria-label="사진으로 채우기">
+          <p class="m-hint">판매 페이지에서 <strong>사용 실·소요량 표 부분만</strong> 잘라 올려주세요. 사진은 <strong>이 기기 안에서만 읽고, 서버로 보내거나 저장하지 않아요.</strong> 읽은 값은 <strong>직접 입력</strong> 칸에 채워져요.</p>
+          <button type="button" class="btn-capture" id="ocrBoxUploadBtn">📷 캡처 사진 선택하기</button>
+          <input id="ocrInput" type="file" accept="image/*" class="hidden" />
+          <div class="ocr-box" id="ocrBox">
+            <div id="ocrIdle" class="ocr-hint">사진을 올리면 실 이름·중량·길이·게이지를 읽어 <strong>직접 입력</strong> 칸에 채워 드려요.</div>
+            <div id="ocrState" class="hidden">
+              <div class="ocr-preview">
+                <img id="ocrThumb" alt="올린 캡처 미리보기" />
+                <div class="ocr-file">
+                  <div class="ocr-filename" id="ocrFilename"></div>
+                  <div class="ocr-filemeta" id="ocrFileMeta"></div>
+                </div>
+              </div>
+              <div class="ocr-progress hidden" id="ocrProgressWrap">
+                <div class="ocr-stage"><span id="ocrStage">글자 읽는 중…</span><span id="ocrPct">0%</span></div>
+                <div class="bar"><div class="bar-fill" id="ocrBarFill"></div></div>
+              </div>
+              <div class="ocr-error hidden" id="ocrError"></div>
+              <div class="ocr-result-head hidden" id="ocrResultHead"></div>
+              <div class="chips hidden" id="ocrChips"></div>
+              <details class="ocr-raw hidden" id="ocrRaw"><summary>읽은 원문 확인</summary><pre id="ocrRawText"></pre></details>
+              <div class="ocr-actions">
+                <button type="button" class="chip" id="ocrReplaceBtn">🔄 다시 올리기</button>
+                <button type="button" class="chip" id="ocrManualBtn">✍ 직접 입력</button>
+                <button type="button" class="chip" id="ocrResetBtn">× 초기화</button>
+              </div>
+            </div>
           </div>
-          <div>
-            <label for="diNeedle">바늘 (mm)</label>
-            <input id="diNeedle" inputmode="decimal" placeholder="예: 3" />
-          </div>
-          <div>
-            <label for="diPrice">1볼 가격 (원)</label>
-            <input id="diPrice" type="number" inputmode="numeric" min="0" step="100" placeholder="예: 12000" />
-          </div>
-          <div>
-            <label for="diBalls">도안 소요 볼 수</label>
-            <input id="diBalls" type="number" inputmode="numeric" min="1" step="1" placeholder="예: 8" />
-          </div>
-        </div>
-        <div class="di-send-row">
-          <label for="diSend">
-            <input type="checkbox" id="diSend" checked />
-            <span>DB 등록 요청 보내기 (기본 켜짐)
-              <small>끄면 이 기기에서 비교만 해요. 켜면 입력한 내용이 <strong>실·도안 등록 요청</strong>으로 접수되고, 검토 후 DB에 반영돼요.</small>
-            </span>
-          </label>
-        </div>
+        </section>
       </div>
       <div class="direct-foot">
         <button type="button" class="btn-ghost" id="directCancelBtn">취소</button>
@@ -1766,10 +1774,10 @@ label,.direct-form label{color:var(--muted)}
 
       const matSoft = matName ? softKo(matName) : "";
       const matchedYarn = yarns.find(y =>
-        cleanRaw.toLowerCase().includes(y.name.toLowerCase()) ||
+        (y.name && cleanRaw.toLowerCase().includes(y.name.toLowerCase())) ||
         (y.nameKo && cleanRaw.includes(y.nameKo)) ||
         (yarnName && y.nameKo && (yarnName.includes(y.nameKo) || y.nameKo.includes(yarnName))) ||
-        (matSoft && (softKo(y.name).includes(matSoft) || matSoft.includes(softKo(y.name).replace(/[0-9()]/g, "")) || (y.nameKo && softKo(y.nameKo).includes(matSoft))))
+        (matSoft && y.name && (softKo(y.name).includes(matSoft) || matSoft.includes(softKo(y.name).replace(/[0-9()]/g, "")) || (y.nameKo && softKo(y.nameKo).includes(matSoft))))
       );
 
       // 2. weight(g) — ignore ±3g tolerance, allow OCR g→9 confusion (100g → 1009, ≒100g → 21009)
@@ -2073,40 +2081,63 @@ label,.direct-form label{color:var(--muted)}
       return items;
     }
 
-    function showOcrSuccess(items, runId) {
+    // 사진(OCR)에서 읽은 값을 모달 ‘직접 입력’ 칸으로 옮긴다
+    function fillDirectFormFromOcr(parsed) {
+      const y = parsed && parsed.yarn ? parsed.yarn : null;
+      const filled = [];
+      const put = (id, v) => {
+        if (v === null || v === undefined || v === "") return;
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.value = v;
+        filled.push(id);
+      };
+      const name = y ? [y.brand, y.name].filter(Boolean).join(" · ") : (parsed.yarnName || "");
+      put("diName", name);
+      put("diG", parsed.weightG);
+      put("diM", parsed.lengthM);
+      put("diGauge", parsed.gaugeSts);
+      put("diBasisW", parsed.gaugeBasisW);
+      put("diBasisH", parsed.gaugeBasisH);
+      put("diNeedle", parsed.needleMm);
+      put("diBalls", parsed.balls);
+      if (y) { put("diFiber", String(y.fiber || "").replace(/^\(±\)\s*\/?\s*/, "")); put("diFiberGroup", y.fiberGroup); put("diPrice", y.priceKrw); }
+      return filled;
+    }
+
+    function showOcrSuccess(items, parsed, runId) {
       if (runId !== ocrRunId) return; // stale result — user reset or replaced the photo
       document.getElementById("ocrProgressWrap").classList.add("hidden");
       document.getElementById("ocrError").classList.add("hidden");
       const head = document.getElementById("ocrResultHead");
-      head.textContent = `✔ ${items.length}개 값 인식 완료 — 원작실 입력칸에 반영했어요`;
+      head.textContent = `✔ ${items.length}개 값 인식 완료 — 직접 입력 칸에 채웠어요`;
       head.classList.remove("hidden");
 
       const chips = document.getElementById("ocrChips");
       chips.innerHTML = "";
       chips.classList.remove("hidden");
       items.forEach((it) => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "chip applied";
-        b.textContent = "✓ " + it.label;
-        b.addEventListener("click", () => { it.apply(); flashFields(it.fields); render(); });
-        chips.appendChild(b);
+        const c = document.createElement("span");
+        c.className = "chip applied";
+        c.textContent = "✓ " + it.label;
+        chips.appendChild(c);
       });
 
-      // Stage 3: 이전 예시/다른 실 값이 섞이지 않도록 먼저 초기화 → apply → highlight fields → scroll to result
       if (runId !== ocrRunId) return;
-      clearOrigFieldsForOcr();
-      items.forEach((it) => it.apply());
-      origOcrPhotoBound = true; // 지금 올린 사진을 원작실 썸네일로
-      const fieldIds = [...new Set(items.flatMap((it) => it.fields || []))];
-      hasSelection = true;
-      origSource = "ocr";
-      origView = "expanded"; // 사진으로 채운 값은 확인·수정할 수 있게 펼쳐 보여요
-      recState.enabled = true; // 새 원작실 정보 → 기본 추천 갱신
-      document.getElementById("origDetails").open = true;
-      flashFields(fieldIds);
-      render();
-      scrollToResults();
+      const filled = fillDirectFormFromOcr(parsed);
+      const nameEl = document.getElementById("diName");
+      if (nameEl && nameEl.value.trim()) document.getElementById("diNameErr").classList.add("hidden");
+      const note = document.getElementById("directOcrNote");
+      if (note) {
+        note.textContent = filled.length
+          ? `📷 사진에서 ${items.length}개 값을 읽어 직접 입력 칸에 채웠어요. 빠진 값만 확인·수정한 뒤 ‘입력 완료’를 눌러 주세요.`
+          : "사진에서 읽은 값을 직접 입력 칸에 채우지 못했어요. 칸을 직접 확인해 주세요.";
+        note.classList.remove("hidden");
+      }
+      // 사진으로 채운 값을 바로 확인·제출할 수 있게 직접 입력 탭으로 이어 준다
+      switchDirectTab("direct");
+      flashFields(filled);
+      if (nameEl) nameEl.focus({ preventScroll: true });
     }
 
     async function handleOcrFile(file) {
@@ -2175,7 +2206,7 @@ label,.direct-form label{color:var(--muted)}
           showOcrFailure("사진에서 실 이름·수치를 찾지 못했어요. ‘사용 실·소요량’ 표 부분만 잘라서 다시 올려주세요.");
           return;
         }
-        showOcrSuccess(items, runId);
+        showOcrSuccess(items, parsed, runId);
       } catch (err) {
         if (runId !== ocrRunId) return;
         ocrInFlight = false;
@@ -2246,8 +2277,6 @@ label,.direct-form label{color:var(--muted)}
       recState.enabled = true; // 원작실을 새로 골랐으니 기본 추천 1건을 다시 선정
       const bd = document.getElementById("ballDetails");
       if (bd) bd.open = false;
-      document.getElementById("searchResults").classList.add("hidden");
-      document.getElementById("yarnSearch").value = "";
       render();
       scrollToResults();
     }
@@ -2257,38 +2286,6 @@ label,.direct-form label{color:var(--muted)}
         const el = document.getElementById("resultAnchor");
         if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
       }, 80);
-    }
-
-    function updateSearch(q) {
-      const box = document.getElementById("searchResults");
-      const raw = q.trim();
-      if (!raw) { box.classList.add("hidden"); box.innerHTML = ""; return; }
-      const term = softKo(raw);
-      const hits = searchIndex.filter((it) => it.text.includes(term));
-      hits.sort((a, b) => (b.text.startsWith(term) ? 1 : 0) - (a.text.startsWith(term) ? 1 : 0));
-      if (!hits.length) {
-        box.innerHTML = `<div class="search-item si-empty"><div><div class="si-main">검색 결과가 없어요</div><div class="si-sub">이름 일부를 다시 확인하거나, 직접 입력할 수 있어요.</div></div><button type="button" class="chip" id="searchDirectBtn">‘${esc(raw)}’ 직접 입력</button></div>`;
-        box.querySelector("#searchDirectBtn").addEventListener("click", () => {
-          box.classList.add("hidden");
-          openDirectModal({ kind: "실", name: raw, trigger: document.getElementById("directInputBtn") });
-        });
-        box.classList.remove("hidden");
-        return;
-      }
-      box.innerHTML = "";
-      hits.slice(0, 10).forEach(({ y }) => {
-        const div = document.createElement("div");
-        div.className = "search-item";
-        div.setAttribute("role", "option");
-        const wTxt = y.weightG != null ? `${y.weightG}g` : "중량 정보 없음";
-        const lTxt = y.lengthM != null ? `${y.lengthM}m` : "길이 정보 없음";
-        const gTxt = y.gaugeSts10cm != null ? `${y.gaugeSts10cm}코` : "게이지 정보 없음";
-        const nTxt = y.needleMm ? (/mm/i.test(y.needleMm) ? y.needleMm : y.needleMm + "mm") : "바늘 정보 없음";
-        div.innerHTML = `<div class="si-main">${y.brand ? esc(y.brand) + " · " : ""}${esc(y.name)}</div><div class="si-sub">${wTxt} · ${lTxt} · ${gTxt} · ${esc(nTxt)} · ${esc(fiberLabel(y.fiberGroup))}${y.isDaiso ? " · 다이소 " + esc(y.daisoCode || "") : ""}</div>`;
-        div.addEventListener("click", () => applyOrigYarn(y));
-        box.appendChild(div);
-      });
-      box.classList.remove("hidden");
     }
 
     function renderPrompt() {
@@ -2331,7 +2328,7 @@ label,.direct-form label{color:var(--muted)}
       document.getElementById("mobileBarText").textContent = text;
       const btn = document.getElementById("mobileBarBtn");
       btn.dataset.mode = mode;
-      btn.textContent = mode === "result" ? "비교 보기 ↑" : mode === "balls" ? "비교 보기 ↑" : "원작실 찾기 ↑";
+      btn.textContent = mode === "result" ? "비교 보기 ↑" : mode === "balls" ? "비교 보기 ↑" : "실 찾기로 이동";
     }
 
     document.getElementById("mobileBarBtn").addEventListener("click", () => {
@@ -2342,13 +2339,30 @@ label,.direct-form label{color:var(--muted)}
         const bd = document.getElementById("ballDetails");
         if (bd) { bd.open = true; bd.scrollIntoView({ behavior: "smooth", block: "center" }); }
       } else {
-        document.getElementById("searchPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+        location.hash = "search";
       }
     });
 
-    // ---------- 직접 입력 모달: 입력 완료 → 로컬 비교 + 실·도안 등록 요청(Google Form) 백그라운드 전송 ----------
+    // ---------- 찾는 실·도안 입력 모달: 직접 입력 | 사진으로 채우기 → 로컬 비교 + 실·도안 등록 요청(Google Form) 백그라운드 전송 ----------
     let directKind = "실";
+    let directTab = "direct";
     let toastTimer = null;
+
+    // 비교 상단: 원작실 요약 카드만 + 좌상단 ‘← 실·도안 찾기’ 뒤로 링크(#search로 이동)
+    function switchDirectTab(tab) {
+      directTab = tab === "photo" ? "photo" : "direct";
+      document.querySelectorAll("#directModal .mtab").forEach((b) => {
+        const on = b.dataset.dtab === directTab;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      const directPanel = document.getElementById("dtab-direct");
+      const photoPanel = document.getElementById("dtab-photo");
+      if (directPanel) directPanel.classList.toggle("hidden", directTab !== "direct");
+      if (photoPanel) photoPanel.classList.toggle("hidden", directTab !== "photo");
+      const submit = document.getElementById("directSubmitBtn");
+      if (submit) submit.textContent = directTab === "photo" ? "직접 입력으로 계속" : "입력 완료";
+    }
 
     function setDirectKind(kind) {
       directKind = kind === "도안" ? "도안" : "실";
@@ -2371,6 +2385,9 @@ label,.direct-form label{color:var(--muted)}
       if (!m.classList.contains("hidden")) { focusFirstInModal("directModal", "#diName"); return; }
       rememberModalOpener("directModal", o.trigger || document.activeElement);
       setDirectKind(o.kind || "실");
+      switchDirectTab(o.tab || "direct");
+      const ocrNote = document.getElementById("directOcrNote");
+      if (ocrNote) { ocrNote.textContent = ""; ocrNote.classList.add("hidden"); }
       setInputVal("diName", o.name || "");
       setInputVal("diUrl", o.url || "");
       setInputVal("diG", o.g);
@@ -2395,6 +2412,8 @@ label,.direct-form label{color:var(--muted)}
     function closeDirectModal() {
       const m = document.getElementById("directModal");
       if (!m || m.classList.contains("hidden")) return;
+      cancelActiveOcr();
+      resetOcrUi();
       m.classList.add("hidden");
       const am = document.getElementById("altModal");
       const dm = document.getElementById("detailModal");
@@ -2518,13 +2537,6 @@ label,.direct-form label{color:var(--muted)}
       else showToast("비교 결과를 띄웠어요. 다만 DB 등록 요청 전송은 실패했어요 — 인터넷 연결을 확인한 뒤 다시 시도해 주세요.", "warn");
     }
 
-    function openPhotoInput() {
-      origSource = "ocr";
-      origView = "expanded";
-      render();
-      pickOcrFile();
-    }
-
     document.getElementById("sampleBtn").addEventListener("click", () => {
       cancelActiveOcr();
       const y = yarns.find((x) => x.id === "sandnes-sunday") || yarns.find((x) => x.tier === "original") || {};
@@ -2632,8 +2644,6 @@ label,.direct-form label{color:var(--muted)}
       if (doneRow) doneRow.classList.toggle("hidden", !showDet);
       const doneBtn = document.getElementById("origDoneBtn");
       if (doneBtn) doneBtn.textContent = hasSelection ? "✓ 입력 완료 · 요약으로 접기" : "✕ 입력칸 닫기";
-      const ocrBox = document.getElementById("ocrBox");
-      if (ocrBox) ocrBox.classList.toggle("hidden", !(showDet && origSource === "ocr"));
     }
 
     // 펼쳐 둔 직접 입력·사진 입력칸을 접는다(상단 닫기·하단 닫기·트리거 버튼 공통)
@@ -2651,38 +2661,14 @@ label,.direct-form label{color:var(--muted)}
       const res = await fetch("./yarns.json");
       const data = await res.json();
       yarns = data.yarns;
-      const dbCountEl = document.getElementById("dbCount");
-      if (dbCountEl) dbCountEl.textContent = `${yarns.length}종`;
       const footerUpdatedEl = document.getElementById("footerUpdatedAt");
       if (footerUpdatedEl && data.updatedAt) footerUpdatedEl.textContent = data.updatedAt;
       buildSearchIndex();
       selectedOrig = {};
       hasSelection = false;
 
-      // 1순위: 실 검색 · 도안으로 찾기 탭
-      const switchFindTab = (t) => {
-        document.querySelectorAll(".ftab").forEach((x) => {
-          const on = x.dataset.ftab === t;
-          x.classList.toggle("active", on);
-          x.setAttribute("aria-selected", on ? "true" : "false");
-        });
-        document.getElementById("ftab-search").classList.toggle("hidden", t !== "search");
-        document.getElementById("ftab-pattern").classList.toggle("hidden", t !== "pattern");
-      };
-      document.querySelectorAll(".ftab").forEach((b) => {
-        b.addEventListener("click", () => {
-          switchFindTab(b.dataset.ftab);
-          if (b.dataset.ftab === "search") document.getElementById("yarnSearch").focus();
-        });
-      });
-
-      document.getElementById("yarnSearch").addEventListener("input", e => updateSearch(e.target.value));
-      document.addEventListener("click", e => {
-        if (!e.target.closest(".search-wrap")) document.getElementById("searchResults").classList.add("hidden");
-      });
-
       document.querySelectorAll("#tab-yarn input").forEach(el => {
-        if (el.id !== "yarnSearch" && el.id !== "ocrInput") el.addEventListener("input", () => { hasSelection = true; render(); });
+        if (el.id !== "ocrInput") el.addEventListener("input", () => { hasSelection = true; render(); });
       });
       document.querySelectorAll("#tab-size input").forEach(el => el.addEventListener("input", renderPrompt));
 
@@ -2704,35 +2690,15 @@ label,.direct-form label{color:var(--muted)}
         });
       });
 
-      document.getElementById("ocrPickBtn").addEventListener("click", () => {
-        // 펼친 상태에서 같은 버튼을 다시 누르면 확실히 접는다
-        if (origView === "expanded" && origSource === "ocr") { collapseOrigView(); return; }
-        openPhotoInput();
-      });
       const ocrBoxUploadBtn = document.getElementById("ocrBoxUploadBtn");
-      if (ocrBoxUploadBtn) ocrBoxUploadBtn.addEventListener("click", () => document.getElementById("ocrInput").click());
-      document.getElementById("ocrReplaceBtn").addEventListener("click", () => openPhotoInput());
+      if (ocrBoxUploadBtn) ocrBoxUploadBtn.addEventListener("click", pickOcrFile);
+      document.getElementById("ocrReplaceBtn").addEventListener("click", pickOcrFile);
       document.getElementById("ocrResetBtn").addEventListener("click", resetOcrUi);
       document.getElementById("ocrManualBtn").addEventListener("click", () => {
-        // 사진으로 채운 값을 직접 입력 모달에 이어서 보여 준다
-        openDirectModal({
-          kind: "실",
-          name: document.getElementById("origName").value.trim(),
-          price: parseFloat(document.getElementById("origPrice").value) || null,
-          m: parseFloat(document.getElementById("origM").value) || null,
-          g: parseFloat(document.getElementById("origG").value) || null,
-          gauge: parseFloat(document.getElementById("origGauge").value) || null,
-          basisW: parseFloat(document.getElementById("origGaugeBasisW").value) || null,
-          basisH: parseFloat(document.getElementById("origGaugeBasisH").value) || null,
-          balls: parseFloat(document.getElementById("origBalls").value) || null,
-          fiberText: selectedOrig.fiber || "",
-          fiberGroup: selectedOrig.fiberGroup || "",
-          needle: selectedOrig.needleMm || "",
-        });
-      });
-      document.getElementById("directInputBtn").addEventListener("click", (e) => {
-        document.getElementById("patternNote").textContent = "";
-        openDirectModal({ kind: "실", trigger: e.currentTarget });
+        // 사진으로 읽은 값을 직접 입력 탭에서 이어서 보여 준다
+        switchDirectTab("direct");
+        const n = document.getElementById("diName");
+        if (n) n.focus({ preventScroll: true });
       });
       document.getElementById("origCloseTopBtn").addEventListener("click", () => collapseOrigView({ focusTrigger: true }));
       document.getElementById("origDoneBtn").addEventListener("click", () => collapseOrigView({ focusTrigger: true }));
@@ -2812,7 +2778,7 @@ label,.direct-form label{color:var(--muted)}
       document.getElementById("altModal").addEventListener("click", (e) => {
         if (e.target.id === "altModal") closeAltModal();
       });
-      document.querySelectorAll(".mtab").forEach((b) => b.addEventListener("click", () => switchAltTab(b.dataset.atab)));
+      document.querySelectorAll("#altModal .mtab").forEach((b) => b.addEventListener("click", () => switchAltTab(b.dataset.atab)));
       document.getElementById("altSearch").addEventListener("input", (e) => renderAltPickList(e.target.value));
       document.getElementById("altPickList").addEventListener("click", (e) => {
         const b = e.target.closest("button");
@@ -2835,14 +2801,27 @@ label,.direct-form label{color:var(--muted)}
         const f = e.target.files && e.target.files[0];
         if (f) handleAltOcrFile(f);
       });
-      // 직접 입력 모달(찾는 실/도안이 없을 때 · 직접 입력하기 버튼 공통 진입)은 directInputBtn에서 연다
+      // 찾는 실·도안 입력 모달(찾으시는 실이 없으신가요? 버튼 공통 진입) — 직접 입력 | 사진으로 채우기 탭
       document.getElementById("directModalClose").addEventListener("click", closeDirectModal);
       document.getElementById("directModal").addEventListener("click", (e) => {
         if (e.target.id === "directModal") closeDirectModal();
       });
+      document.querySelectorAll("#directModal .mtab").forEach((b) => b.addEventListener("click", () => switchDirectTab(b.dataset.dtab)));
       document.getElementById("directCancelBtn").addEventListener("click", closeDirectModal);
-      document.getElementById("directSubmitBtn").addEventListener("click", submitDirectInput);
+      document.getElementById("directSubmitBtn").addEventListener("click", () => {
+        if (directTab === "photo") {
+          switchDirectTab("direct");
+          const n = document.getElementById("diName");
+          if (n) n.focus({ preventScroll: true });
+          return;
+        }
+        submitDirectInput();
+      });
       document.querySelectorAll(".di-kind button").forEach((b) => b.addEventListener("click", () => setDirectKind(b.dataset.dikind)));
+      const emptyGoSearch = document.getElementById("emptyGoSearch");
+      if (emptyGoSearch) emptyGoSearch.addEventListener("click", () => { location.hash = "search"; });
+      const emptyDirectBtn = document.getElementById("emptyDirectBtn");
+      if (emptyDirectBtn) emptyDirectBtn.addEventListener("click", () => openDirectModal({ kind: "실" }));
       document.getElementById("diName").addEventListener("input", () => document.getElementById("diNameErr").classList.add("hidden"));
       document.addEventListener("keydown", (e) => {
         const am = document.getElementById("altModal");
@@ -3714,6 +3693,9 @@ label,.direct-form label{color:var(--muted)}
       const compareArea = document.getElementById("compareArea");
       const compareEmpty = document.getElementById("compareEmpty");
       const headline = document.getElementById("headline");
+      // 비교 상단: 원작실을 고른 상태에서만 ‘← 실·도안 찾기’ + 원작실 요약 카드를 보여 준다
+      const searchPanel = document.getElementById("searchPanel");
+      if (searchPanel) searchPanel.classList.toggle("hidden", !hasSelection);
 
       if (!hasSelection) {
         compareArea.classList.add("hidden");
@@ -3841,7 +3823,7 @@ label,.direct-form label{color:var(--muted)}
 
     // ---------- 대체실 추가 모달 ----------
     function switchAltTab(tab) {
-      document.querySelectorAll(".mtab").forEach((b) => {
+      document.querySelectorAll("#altModal .mtab").forEach((b) => {
         const on = b.dataset.atab === tab;
         b.classList.toggle("active", on);
         b.setAttribute("aria-selected", on ? "true" : "false");
@@ -4255,18 +4237,15 @@ label,.direct-form label{color:var(--muted)}
         document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.mode==='p')===pat)));
         const label=pat?'도안 이름 검색':'실 이름이나 브랜드 검색';
         el('launch').textContent=label;el('query').placeholder=label;el('query').setAttribute('aria-label',label);
-        el('directHome').textContent=el('manualEntry').textContent='직접 입력하기';
-        const leadText=pat?'찾으시는 도안이 없으신가요?':'찾으시는 실이 없으신가요?';
-        el('directHomeLead').textContent=el('manualEntryLead').textContent=leadText;
+        el('directHome').textContent=el('manualEntry').textContent=pat?'찾으시는 도안이 없으신가요?':'찾으시는 실이 없으신가요?';
         el('query').value='';el('filters').style.display=pat?'none':'flex';el('patternForm').hidden=true;
         el('matches').replaceChildren();if(location.hash==='#search')list();
       }
       mode(false);
-      document.querySelector('[data-ftab="pattern"]').addEventListener('click',e=>{e.stopImmediatePropagation();mode(true);location.hash='search'},true);
       document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>mode(b.dataset.mode==='p'));
       fetch('./patterns.json').then(r=>r.json()).then(d=>{patterns=d.patterns;if(pat&&location.hash==='#search')list()}).catch(()=>{patterns=null;if(pat)list()});
       function manual(x){
-        if(!pat){openDirectModal({kind:'실'});return}
+        if(!x){openDirectModal({kind:pat?'도안':'실'});return}
         location.hash='search';
         const f=el('patternForm');f.hidden=false;
         f.innerHTML='<h3>도안 정보</h3><label>도안 이름<input id="pn"></label><label>선택 사이즈<input id="ps"></label><label>원작실 이름<input id="py"></label><label>소요 볼 수<input type="number" min="1" id="pb"></label><label>10cm 코수<input type="number" id="pg"></label><button class="chip" id="continuePattern">원작실 정보 보완하기</button>';
@@ -4275,17 +4254,10 @@ label,.direct-form label{color:var(--muted)}
         if(x?.ballsPerSize?.length&&new Set(x.ballsPerSize).size===1&&x.ballUnit==='볼')el('pb').value=x.ballsPerSize[0];
         el('continuePattern').onclick=()=>{
           const py=el('py').value.trim(), pb=parseFloat(el('pb').value)||null, pg=parseFloat(el('pg').value)||null;
-          el('patternNote').textContent=[el('pn').value,el('ps').value].filter(Boolean).join(' · ');
           openDirectModal({kind:'도안', name:py, balls:pb, gauge:pg, basisW:pg?10:null, basisH:pg?10:null});
         };el('pn').focus()
       }
       el('directHome').onclick=el('manualEntry').onclick=()=>manual();
-      // 홈·실 찾기의 ‘사진으로 채우기’ 텍스트 액션: 비교 화면으로 이동해 사진 입력칸을 펼치고 파일 선택을 연다
-      const startPhoto=()=>{
-        if(location.hash!=='#compare'){origSource='ocr';origView='expanded';location.hash='compare';render();pickOcrFile();}
-        else openPhotoInput();
-      };
-      el('photoHome').onclick=el('photoSearch').onclick=startPhoto;
       function list(){
         if(pat){
           el('matches').innerHTML=patterns?patterns.map((x,i)=>norm(x.name).includes(norm(el('query').value))?`<button class="pickrow" data-pattern="${i}">${esc(x.nameClean||x.name)} · 정보 보완 필요</button>`:'').join('')||'도안을 찾지 못했습니다.':'도안 목록을 불러오지 못했습니다.';return
@@ -4302,7 +4274,7 @@ label,.direct-form label{color:var(--muted)}
         if(!b)return;
         if(b.hasAttribute('data-filter')){filter=b.dataset.filter;list();return}
         const y=items.find(y=>y.id===b.dataset.pick);
-        if(y){el('patternNote').textContent='';location.hash='compare';applyOrigYarn(y)}
+        if(y){location.hash='compare';applyOrigYarn(y)}
       });
       history.scrollRestoration='manual';
       function route(){
