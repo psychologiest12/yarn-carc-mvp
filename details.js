@@ -18,7 +18,7 @@ function installDetails(items,manual) {
       ${ys.length>1?'<select aria-label="원작실" data-original>'+ys.map((a,i)=>`<option value="${i}">${esc(yarnDisplayName(a))}</option>`).join('')+'</select>':''}
       <h3>${esc(yarnDisplayName(y))}</h3>
       <p>${esc(specs.join(' · '))}</p>
-      ${p && !meters?'<p>소요량을 입력하기 전에는 100m 기준으로 비교해요.</p><label>선택 사이즈에 필요한 길이(m) <input type="number" min="1" step="any" placeholder="여유분 제외" data-meters></label>':''}
+      ${p && !meters?'<p>소요량을 입력하기 전에는 100m 기준으로 비교해요.</p><label>선택 사이즈에 필요한 길이(m) <input type="number" min="1" step="any" placeholder="예: 250" data-meters></label><p>여유분을 제외한 길이를 입력하세요.</p>':''}
       ${n>1 && ys.length===1?'<select aria-label="도안 사이즈" data-size>'+Array.from({length:n},(_,i)=>`<option value="${i}">도안 순서 ${i+1} · ${p.amountPerSizeG?.[i]?p.amountPerSizeG[i]+'g':(p.ballsPerSize?.[i]||'–')+esc(p.ballUnit||'')}</option>`).join('')+'</select>':''}
       <button class="chip" data-pick="${esc(y.id)}">비교하기</button>
       ${p?'<button class="chip" data-edit>도안 정보 보완</button>':''}

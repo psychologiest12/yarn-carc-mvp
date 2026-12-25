@@ -16,3 +16,8 @@
 #matches button[data-pattern]{display:flex;text-align:left;align-items:center;gap:10px}
 #matches button[data-pattern] small{display:block;white-space:normal;line-height:1.6}
 .yr-card.unavailable{background:#f2f3f4;color:#606669}
+.yr-card:has(b.low){border-color:#d6a654}
+.yr-card b.low{display:block;margin-top:4px;background:#fff0ce;color:#814500}
+.yr-card.unavailable,.yr-card.unavailable small{color:#555d68;background:#e5e7eb;border-color:#cbd0d6}
+.yr-sort{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:5px;flex:1;min-width:0}
+.yr-sort small{font-size:11px;border-radius:8px;color:#535b65;background:#eef0f3;padding:4px}
