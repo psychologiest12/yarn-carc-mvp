@@ -1023,6 +1023,7 @@ label,.direct-form label{color:var(--muted)}
 .filter-foot-actions .btn-primary { flex: 1 1 auto; width: auto; margin: 0; min-height: 48px; }
 .filter-foot-actions .btn-primary:disabled { opacity: .45; cursor: not-allowed; }
 </style>
+<link rel="stylesheet" href="recommend.css">
 </head>
 <body>
   <div class="wrap">
@@ -1154,6 +1155,7 @@ label,.direct-form label{color:var(--muted)}
         <details><summary>도움말</summary><button type="button" class="btn-ghost" id="sampleBtn">예시로 먼저 둘러보기 (Sandnes Sunday 8볼)</button></details>
       </div>
       <div id="compareArea" class="hidden">
+        <section class="yr" id="similar"></section>
         <div id="headline" class="headline callout-note"></div>
         <div class="matrix-wrap">
           <div class="matrix-scroll" id="matrixScroll" role="region" aria-label="원작실과 대체실 비교표 — 옆으로 넘겨 보세요">
@@ -1556,6 +1558,8 @@ label,.direct-form label{color:var(--muted)}
   <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
+  <script src="recommend.js"></script>
+  <script src="details.js"></script>
   <script>
     let yarns = [];
     // 실·도안 등록 요청 Google Form — ‘입력 완료’ 시 백그라운드 formResponse 자동 전송에 쓴다.
@@ -1848,7 +1852,7 @@ label,.direct-form label{color:var(--muted)}
       const pool = comparable.length ? comparable : priced;
       return pool[0];
     }
-    function suggestOne(orig, excludedIds) {
+    function suggestOne(orig, excludedIds, all=false) {
       const positive = (n) => Number.isFinite(n) && n > 0;
       const blocked = new Set([orig && orig.id, ...(excludedIds || [])].filter(Boolean));
       const options = [];
@@ -1872,6 +1876,7 @@ label,.direct-form label{color:var(--muted)}
         if (score.score < 75 && !score.cap50) reasons.push(`전체 매칭도 ${score.score}점`);
         options.push({ yarn: y, tentative: reasons.length > 0, reasons, score: score.score, gaugeGap: gap, densityGap: ratio });
       }
+      if (all) return options;
       if (!options.length) return null;
       const bestTent = Math.min(...options.map((o) => Number(o.tentative)));
       return pickBestCandidate(orig, options.filter((o) => Number(o.tentative) === bestTent));
@@ -1910,7 +1915,12 @@ label,.direct-form label{color:var(--muted)}
     }
     function syncRec(ctx) {
       const excluded = altList.filter((e) => e.kind === "db" && e.yarnId).map((e) => e.yarnId);
-      const res = recState.enabled ? computeSuggestion(ctx.origSpec, excluded) : { yarn: null, tentative: false, fallback: false, reasons: [], score: null };
+      const meters = ctx.hasPatternTotalM ? ctx.needLen : 0;
+      const result = rankedYarns(ctx.origSpec, meters);
+      showRanking(document.getElementById('similar'),ctx.origSpec,meters);
+      ctx.bestOriginal = result.winner === result.base;
+      const candidate = result.rows.find(r=>!excluded.includes(r.yarn.id));
+      const res = recState.enabled && candidate ? {...candidate, tentative:candidate.score<75, reasons:[], fallback:false} : { yarn: null, tentative: false, fallback: false, reasons: [], score: null };
       recState.result = res;
       const idx = altList.findIndex((e) => e.key === "rec");
       if (res.yarn) {
@@ -3262,7 +3272,7 @@ label,.direct-form label{color:var(--muted)}
       original: { label: "원작실", cls: "" },
     };
     function altTagInfo(a) {
-      if (a.kind === "rec") return { label: "기본 추천", cls: "rec" };
+      if (a.kind === "rec") return { label: "유사실", cls: "rec" };
       if (a.kind === "kr") return { label: "국내 가성비", cls: "kr" };
       if (a.kind === "manual") return { label: "직접 입력", cls: "" };
       if (a.tier === "original") return { label: "다른 원작실", cls: "" };
@@ -3519,18 +3529,18 @@ label,.direct-form label{color:var(--muted)}
       const headline = document.getElementById("headline");
       // #469: 상단 요약은 원작실 카드(이름·스펙)와 겹치지 않는 한 줄. 도안 볼 수를 입력했을 때만 필요 볼 수·금액을 붙인다.
       const n = views.length;
-      let text = n > 0 ? `원작 기준 · 추천 ${n}종 비교` : "원작 기준 · 비교할 대체실 없음";
+      let text = n > 0 ? `원작 기준 · 대체실 ${n}종 비교` : "원작 기준 · 비교할 대체실 없음";
       if (ctx.hasBalls && n > 0) {
         const priced = views.filter((v) => v.calc && v.calc.totalCost != null);
         const drafted = ctx.origBallsEff != null ? `도안 ${ctx.origBallsEff}볼` : `총 ${fmt(Math.round(ctx.needLen))}m`;
         if (priced.length) {
           const best = priced.reduce((m, v) => (v.calc.totalCost < m.calc.totalCost ? v : m));
-          text = `원작 기준 · 추천 ${n}종 비교 · ${drafted} → ${best.calc.balls}볼 · ${fmt(best.calc.totalCost)}원`;
+          text = `원작 기준 · 대체실 ${n}종 비교 · ${drafted} → ${best.calc.balls}볼 · ${fmt(best.calc.totalCost)}원`;
         } else {
           const v = views.find((x) => x.calc);
           text = v
-            ? `원작 기준 · 추천 ${n}종 비교 · ${drafted} → ${v.calc.balls}볼 · 가격 미확인`
-            : `원작 기준 · 추천 ${n}종 비교 · 필요 총 ${fmt(Math.round(ctx.needLen))}m`;
+            ? `원작 기준 · 대체실 ${n}종 비교 · ${drafted} → ${v.calc.balls}볼 · 가격 미확인`
+            : `원작 기준 · 대체실 ${n}종 비교 · 필요 총 ${fmt(Math.round(ctx.needLen))}m`;
         }
       }
       headline.textContent = text;
@@ -3626,7 +3636,7 @@ label,.direct-form label{color:var(--muted)}
       if (showPart) warnParts.push(`${v.comp.missing.join(", ") || "일부 스펙"} 미확인`);
       if (yarnStockLabel(a)) warnParts.push(yarnStockLabel(a));
       const warnText = warnParts.join(" · ");
-      const statusTxt = sel ? "✓ 선택됨" : (recWarn ? "⚠ 참고 추천" : "");
+      const statusTxt = sel ? "✓ 선택됨" : (recWarn ? "⚠ 스와치 확인" : "");
       const linkHtml = v.url
         ? `<a class="m-btn-link" href="${esc(v.url)}" target="_blank" rel="noopener noreferrer">판매처 바로가기 ↗</a>`
         : `<span class="m-btn-link disabled" aria-disabled="true">링크 미확인</span>`;
@@ -3829,7 +3839,7 @@ label,.direct-form label{color:var(--muted)}
         else if (v.comp.partial && !capNote) noteParts.push(`<span>${esc("일부 스펙 미확인")}</span>`);
         if (yarnStockLabel(a)) noteParts.push(`<span>${esc(yarnStockLabel(a))}</span>`);
         if (capNote) noteParts.push(`<span class="mtbl-note-cap">${esc(capNote)}</span>`);
-        if (recWarn) noteParts.push(`<span>${esc("⚠ 참고 추천")}</span>`);
+        if (recWarn) noteParts.push(`<span>${esc("⚠ 스와치 확인")}</span>`);
         const noteHtml = noteParts.length ? `<div class="mtbl-note">${noteParts.join(" · ")}</div>` : "";
         return `<th class="mtbl-col mtbl-col-alt" scope="col" data-key="${esc(a.key)}">
           <div class="mtbl-head">
@@ -4729,7 +4739,7 @@ label,.direct-form label{color:var(--muted)}
         // #495: 여러 판매처에 묶인 카드는 제목에 실명만 표시하고 판매처는 아래 줄에만 적는다.
         const title=grouped?cleanYarnName(y.name,y.brand):yarnDisplayName(y);
         const remote=opt.remote!==undefined?opt.remote:yarnImageUrl(y);
-        return '<'+tag+' class="pickrow" '+(quick?'data-pick="'+esc(y.id)+'"':'')+'>'+photoSlotHtml(cleanYarnName(y.name,y.brand),y.fiberGroup,{remote})+'<span>'+esc(title)+(quick?'<small>'+esc([y.weightG?y.weightG+'g':'',String(y.fiber||'').replace(/^\(±\)\s*\/?\s*/,'')].filter(Boolean).join(' · '))+'</small>':'')+'<small>'+matchTxt+(!quick&&y.weightG?y.weightG+'g · ':'')+(y.priceKrw?y.priceKrw.toLocaleString()+'원':'가격 미확인')+(stockLbl?' · '+esc(stockLbl):'')+'</small>'+sellerTxt+'</span>'+(quick?'':'<button class="chip" data-pick="'+esc(y.id)+'">비교하기</button>')+'</'+tag+'>';
+        return '<'+tag+' class="pickrow" '+(quick?'data-pick="'+esc(y.id)+'"':'data-yarn="'+esc(y.id)+'"')+'>'+photoSlotHtml(cleanYarnName(y.name,y.brand),y.fiberGroup,{remote})+'<span>'+(quick?esc(title):'<button style="background:none;border:0;text-align:left;font:inherit;color:inherit;min-height:44px;padding:0">'+esc(title)+'</button>')+(quick?'<small>'+esc([y.weightG?y.weightG+'g':'',String(y.fiber||'').replace(/^\(±\)\s*\/?\s*/,'')].filter(Boolean).join(' · '))+'</small>':'')+'<small>'+matchTxt+(!quick&&y.weightG?y.weightG+'g · ':'')+(y.priceKrw?y.priceKrw.toLocaleString()+'원':'가격 미확인')+(stockLbl?' · '+esc(stockLbl):'')+'</small>'+sellerTxt+'</span>'+(quick?'':'<button class="chip" data-pick="'+esc(y.id)+'">비교하기</button>')+'</'+tag+'>';
       };
       el('recent').innerHTML=items.slice(-5).reverse().map(y=>row(y,true)).join('');
       el('fast').innerHTML=['선데이','하비울','만다라 케이크','핸드다이드 헤븐','굵은 울'].map(k=>items.find(y=>y.name.includes(k))).filter(Boolean).map(y=>'<button class="chip" data-pick="'+esc(y.id)+'">'+esc(cleanYarnName(y.name,y.brand))+'</button>').join('');
@@ -4895,14 +4905,15 @@ label,.direct-form label{color:var(--muted)}
         };el('pn').focus()
       }
       el('directHome').onclick=el('manualEntry').onclick=()=>manual();
+      const openPattern=installDetails(items,manual);
       function list(){
         if(pat){
           el('resultTools').classList.add('hidden');el('appliedFilters').classList.add('hidden');
           el('matches').innerHTML=patterns?patterns.map((x,i)=>{
             if(!norm(x.name).includes(norm(el('query').value)))return '';
             const hits=(x.yarnIds||[]).map(id=>yarnById.get(id)).filter(Boolean);
-            const tail=hits.length?` · 사용실 ${esc(hits.slice(0,2).map(y=>cleanYarnName(y.name,y.brand)).join(', '))}${hits.length>2?' 외 '+(hits.length-2):''}`:' · 정보 보완 필요';
-            return `<button class="pickrow" data-pattern="${i}">${esc(x.nameClean||x.name)}${tail}</button>`;
+            const thumb=photoSlotHtml(x.nameClean||x.name,'',{remote:safeExternalUrl(x.imageUrl)||''});
+            return `<button class="pickrow" data-pattern="${i}">${thumb}<span>${esc(x.nameClean||x.name)}${patternPreview(x,hits[0])}</span></button>`;
           }).join('')||'도안을 찾지 못했습니다.':'도안 목록을 불러오지 못했습니다.';return
         }
         [...state.sellers].forEach(s=>{if(!sellerCount.has(s))state.sellers.delete(s)});
@@ -4943,7 +4954,7 @@ label,.direct-form label{color:var(--muted)}
       el('fsBrandSearch').addEventListener('input',e=>{brandQuery=e.target.value;renderBrandOptions()});
       el('fsBrandMore').addEventListener('click',()=>{brandExpanded=!brandExpanded;renderBrandOptions()});
       document.addEventListener('click',e=>{
-        const hit=e.target.closest('[data-pattern]');if(hit){manual(patterns[hit.dataset.pattern]);return}
+        const hit=e.target.closest('[data-pattern]');if(hit){openPattern(patterns[hit.dataset.pattern]);return}
         const rel=e.target.closest('[data-release]');
         if(rel){releaseApplied(rel.dataset.releaseType,rel.dataset.release);return}
         if(e.target.closest('[data-zero-reset]')){resetMain();return}

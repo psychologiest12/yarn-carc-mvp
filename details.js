@@ -1,0 +1,53 @@
+﻿function installDetails(items,manual) {
+  const dlg=document.createElement('dialog');
+  dlg.className='yr-dialog';
+  dlg.setAttribute('aria-label','실과 도안 상세');
+  document.body.append(dlg);
+  const byId=new Map(items.map(y=>[y.id,y]));
+  let stack=[];
+  function open(ys,p=null,index=0,size=0) {
+    if(!ys.length){manual(p);return}
+    const y=ys[index];
+    const n=Math.max(p?.amountPerSizeG?.length||0,p?.ballsPerSize?.length||0);
+    const meters=patternMeters(p,y,size);
+    const specs=[y.weightG && y.weightG+'g',y.lengthM && y.lengthM+'m',y.fiber,
+      y.needleMm && '바늘 '+y.needleMm+'mm', y.gaugeSts10cm && '10cm당 '+y.gaugeSts10cm+'코',
+      y.priceKrw && fmt(y.priceKrw)+'원',y.retailer,yarnStockLabel(y)].filter(Boolean);
+    dlg.innerHTML=`<div class="yr-head"><strong>${p?'도안':'실'} 상세</strong><button class="chip" data-close>${stack.length?'뒤로':'닫기'}</button></div>
+      ${p?'<h2>'+esc(p.nameClean||p.name)+'</h2>':''}
+      ${ys.length>1?'<select aria-label="원작실" data-original>'+ys.map((a,i)=>`<option value="${i}">${esc(yarnDisplayName(a))}</option>`).join('')+'</select>':''}
+      <h3>${esc(yarnDisplayName(y))}</h3>
+      <p>${esc(specs.join(' · '))}</p>
+      ${p && !meters?'<p>사이즈별 실 소요량을 확정할 수 없어 각 실을 100m 기준으로 비교해요.</p>':''}
+      ${n>1 && ys.length===1?'<select aria-label="도안 사이즈" data-size>'+Array.from({length:n},(_,i)=>`<option value="${i}">도안 순서 ${i+1} · ${p.amountPerSizeG?.[i]?p.amountPerSizeG[i]+'g':(p.ballsPerSize?.[i]||'–')+esc(p.ballUnit||'')}</option>`).join('')+'</select>':''}
+      <button class="chip" data-pick="${esc(y.id)}">비교하기</button>
+      ${p?'<button class="chip" data-edit>도안 정보 보완</button>':''}
+      <section class="yr"></section>`;
+    showRanking(dlg.querySelector('.yr'),y,meters);
+    for(const [key,value] of [['original',index],['size',size]]){
+      const s=dlg.querySelector('[data-'+key+']');
+      if(s){s.value=value;s.onchange=()=>open(ys,p,key==='original'?+s.value:index,key==='size'?+s.value:0)}
+    }
+    dlg.onclick=e=>{
+      if(e.target.closest('[data-close]')){if(stack.length)stack.pop()();else dlg.close()}
+      if(e.target.closest('[data-edit]')){dlg.close();manual(p)}
+      if(e.target.closest('[data-pick]')){
+        e.stopPropagation();dlg.close();location.hash='compare';
+        applyOrigYarn(meters?{...y,patternTotalM:meters}:y);
+      }
+      if(e.target.closest('[data-yarn]'))stack.push(()=>open(ys,p,index,size));
+    };
+    if(!dlg.open)dlg.showModal();
+    dlg.scrollTop=0;
+    dlg.querySelector('[data-close]').focus();
+  }
+  document.addEventListener('click',e=>{
+    if(e.target.closest('[data-pick]'))return;
+    const hit=e.target.closest('[data-yarn]');
+    if(!hit)return;
+    const y=byId.get(hit.dataset.yarn);
+    if(y){if(!dlg.open)stack=[];open([y])}
+  });
+  window.addEventListener('hashchange',()=>dlg.close());
+  return p=>{stack=[];open((p.yarnIds||[]).map(id=>byId.get(id)).filter(Boolean),p)};
+}

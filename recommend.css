@@ -1,0 +1,17 @@
+﻿.yr-dialog{width:min(660px,96vw);max-height:90dvh;margin:auto;border:none;border-radius:22px;padding:20px;color:#253731;overflow:auto;overscroll-behavior:contain}
+.yr-dialog::backdrop{background:#12282277}
+.yr-dialog h2,.yr-dialog h3{margin:18px 0 8px;line-height:1.4}
+.yr-dialog p,.yr p{font-size:13px;color:#53675f;margin:8px 0 14px;line-height:1.6}
+.yr-head{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.yr-dialog select,.yr select{min-height:44px;max-width:100%;width:auto;border:1px solid #d4dfd9;border-radius:12px;background:white;padding:8px;color:inherit}
+.yr{margin:20px 0;min-width:0}
+.yr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(125px,48%),1fr));gap:8px;max-height:52vh;overflow:auto}
+.yr-card{display:flex;flex-direction:column;align-items:start;gap:7px;background:#fafbf9;border:1px solid #dde6df;border-radius:15px;padding:12px;text-align:left;font:inherit;font-size:14px;color:inherit;overflow-wrap:anywhere;cursor:pointer}
+.yr-card:first-child{background:#edf6ef}
+.yr-card:has(b){border-color:#24815b}
+.yr-card b{background:#196647;color:white;padding:3px 6px;border-radius:8px}
+.yr-card small{color:#476252;font-size:12px;line-height:1.65}
+.yr-card span{font-weight:bold;margin-top:auto}
+#matches [data-yarn]{cursor:pointer}
+#matches button[data-pattern]{display:flex;text-align:left;align-items:center;gap:10px}
+#matches button[data-pattern] small{display:block;white-space:normal;line-height:1.6}
