@@ -40,11 +40,17 @@ function installDetails(items,manual) {
         e.stopPropagation();dlg.close();location.hash='compare';
         applyOrigYarn(meters?{...y,patternTotalM:meters}:y);
       }
-      if(e.target.closest('[data-yarn]'))stack.push(()=>{
+      if(e.target.closest('[data-yarn]')){
+        const order=dlg.querySelector('.yr select').value,top=dlg.scrollTop,grid=dlg.querySelector('.yr-grid').scrollTop;
+        stack.push(()=>{
         open(ys,p,index,size);
         const restored=dlg.querySelector('[data-meters]');
         if(restored && meters){restored.value=meters;restored.oninput()}
-      });
+        const sort=dlg.querySelector('.yr select');
+        sort.value=order;sort.onchange();
+        dlg.scrollTop=top;dlg.querySelector('.yr-grid').scrollTop=grid;
+        });
+      }
     };
     if(!dlg.open)dlg.showModal();
     dlg.scrollTop=0;

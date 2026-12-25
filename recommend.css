@@ -15,3 +15,4 @@
 #matches [data-yarn]{cursor:pointer}
 #matches button[data-pattern]{display:flex;text-align:left;align-items:center;gap:10px}
 #matches button[data-pattern] small{display:block;white-space:normal;line-height:1.6}
+.yr-card.unavailable{background:#f2f3f4;color:#606669}
