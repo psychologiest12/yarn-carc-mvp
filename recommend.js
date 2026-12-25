@@ -45,12 +45,13 @@ function showRanking(host, orig, meters=0) {
         <small>${r===base?'원작실':'매칭 '+r.score+'점'} ${winner===r?r.score<50?'<b class="low">최저가 · 매칭 낮음</b>':'<b>최저가 추천</b>':''}</small>
       </button>`;
     };
-    host.innerHTML=`<div class="yr-head"><strong>유사실 ${rows.length}종</strong>
+    host.innerHTML=`<div class="yr-head"><strong>유사실 ${rows.length}종</strong><button class="chip" data-pick="${esc(orig.id)}">비교하기</button></div><div class="yr-head">
       <div class="yr-sort">${!rows.some(r=>r.quality!=null)?'<small>품질 데이터 준비 중</small>':''}<select aria-label="유사실 정렬"><option value="price">가격순</option><option value="match">매칭률순</option><option value="quality" ${rows.some(r=>r.quality!=null)?"":"disabled"}>퀄리티순</option></select></div></div>
       <p>${unit}${meters?' · '+fmt(Math.ceil(meters*(1+bufferRate)))+'m · 여유 '+Math.round(bufferRate*100)+'% 포함':''} · ${winner?winner.score<50?'최저가 고정 · 매칭 낮음':'최저가 추천 고정':!Number.isFinite(base.price)?'원작실 단가 미확인으로 추천 보류':'비교 가능한 대체실 가격 없음'}</p>
 
       <div class="yr-grid">${[base,...rows].map(card).join('')}</div>
       <p>게이지 미확인 시 최대 50점입니다. 뜨기 전에 스와치로 확인해 주세요.</p>`;
+    host.comparison={base,rows,winner};
     host.compareIds=rows.slice(0,ALT_MAX).map(r=>r.yarn.id);
     const select=host.querySelector('select');
     select.value=order;
@@ -73,4 +74,15 @@ function patternPreview(p,y) {
   const alt=rows[0];
   return `<small>원작실 · ${esc(yarnDisplayName(y))}${winner===base?' ✓ 최저가 추천':''}${p.yarnIds.length>1?' 외 '+(p.yarnIds.length-1)+'종':''}</small>
     <small>${alt&&Number.isFinite(alt.price)?'최저가 대체실':'대체실(매칭순)'} · ${alt?esc(yarnDisplayName(alt.yarn))+" · 매칭 "+alt.score+"점":'후보 없음'}${winner===alt && alt?alt.score<50?' · 최저가 · 매칭 낮음':' ✓ 최저가 추천':''} (${meters?'첫 사이즈 예상':'100m 기준 예시'}${alt&&Number.isFinite(alt.price-base.price)?' · '+(alt.price>base.price?'+':'')+fmt(Math.round(alt.price-base.price))+'원':''})</small>${Number.isFinite(base.price)?"":"<small>원작실 단가 미확인으로 추천 보류</small>"}`;
+}
+
+function fullComparison({base,rows,winner}) {
+  const lines=[base,...rows].map(r=>{
+    const y=r.yarn;
+    const price=y.priceKrw>0?fmt(y.priceKrw)+'원':'미확인';
+    const unit=y.weightG>0 && y.priceKrw>0?fmt(Math.round(100*y.priceKrw/y.weightG))+'원':'미확인';
+    const gauge=[y.weightG && y.lengthM?fmt(Math.round(100*y.lengthM/y.weightG))+'m/100g':'',y.gaugeSts10cm?y.gaugeSts10cm+'코/10cm':''].filter(Boolean).join(' · ');
+    return `<tr><th scope="row">${photoSlotHtml(y.name,y.fiberGroup,{remote:yarnImageUrl(y)})}${esc(yarnDisplayName(y))}</th><td>${price}</td><td>${unit}</td><td>${esc(y.fiber||'미확인')}</td><td>${esc(gauge||'미확인')}</td><td>${r===base?'원작실':r.score+'점'}${winner===r?r.score<50?' · 최저가 · 매칭 낮음':' · 최저가 추천':''}</td><td>${esc(yarnSellerLabel(y))}</td></tr>`;
+  });
+  return `<h3>전체 추천실 비교 · ${rows.length}종</h3><p>${base.balls?'필요량 구매액':'100m 기준 예시'} 기준으로 최저가를 선정합니다.</p><div class="all-scroll" tabindex="0"><table><thead><tr>${['사진 · 실명','가격','100g당','소재','굵기 · 게이지','매칭','판매처'].map(t=>'<th>'+t+'</th>').join('')}</tr></thead><tbody>${lines.join('')}</tbody></table></div><h3>선택 실 상세 비교</h3>`;
 }

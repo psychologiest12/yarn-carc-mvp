@@ -42,7 +42,6 @@ function installDetails(items,manual) {
       ${p && !meters?'<p>소요량을 입력하기 전에는 100m 기준으로 비교해요.</p><label>선택 사이즈에 필요한 길이(m) <input type="number" min="1" step="any" placeholder="예: 250" data-meters></label><p>여유분을 제외한 길이를 입력하세요.</p>':''}
       ${n>1 && ys.length===1?'<select aria-label="도안 사이즈" data-size>'+Array.from({length:n},(_,i)=>`<option value="${i}">도안 순서 ${i+1} · ${p.amountPerSizeG?.[i]?p.amountPerSizeG[i]+'g':(p.ballsPerSize?.[i]||'–')+esc(p.ballUnit||'')}</option>`).join('')+'</select>':''}
       ${p?'<button class="chip" data-edit>도안 정보 보완</button>':''}
-      <button class="chip" data-pick="${esc(y.id)}">비교하기</button>
       <section class="yr"></section>`;
     showRanking(dlg.querySelector('.yr'),y,meters);
     const input=dlg.querySelector('[data-meters]');
@@ -59,9 +58,12 @@ function installDetails(items,manual) {
       if(e.target.closest('[data-edit]')){dlg.close();manual(p)}
       if(e.target.closest('[data-pick]')){
         e.stopPropagation();dlg.close();location.hash='compare';
-        const ids=dlg.querySelector('.yr').compareIds;
+        const panel=dlg.querySelector('.yr');
+        const ids=panel.compareIds;
+        document.getElementById('allCompare').innerHTML=fullComparison(panel.comparison);
         altList=ids.map(yarnId=>({key:'db:'+yarnId,kind:'db',yarnId}));
         applyOrigYarn(meters?{...y,patternTotalM:meters}:y,false);
+        requestAnimationFrame(()=>document.getElementById("allCompare").scrollIntoView());
       }
       if(e.target.closest('[data-yarn]')){
         const order=dlg.querySelector('.yr select').value,top=dlg.scrollTop,grid=dlg.querySelector('.yr-grid').scrollTop;

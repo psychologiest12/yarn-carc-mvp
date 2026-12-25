@@ -1159,7 +1159,7 @@ label,.direct-form label{color:var(--muted)}
       </div>
       <div id="compareArea" class="hidden">
 
-        <div id="headline" class="headline callout-note"></div>
+        <section id="allCompare"></section><div id="headline" class="headline callout-note"></div>
         <div class="matrix-wrap">
           <div class="matrix-scroll" id="matrixScroll" role="region" aria-label="원작실과 대체실 비교표 — 옆으로 넘겨 보세요">
             <div class="matrix-track" id="matrixTrack"></div>
@@ -2359,6 +2359,7 @@ label,.direct-form label{color:var(--muted)}
       ["origName", "origPrice", "origBalls", "origM", "origG", "origGauge", "origGaugeBasisW", "origGaugeBasisH"].forEach((id) => {
         document.getElementById(id).value = "";
       });
+      document.getElementById('allCompare').replaceChildren();
       selectedOrig = {};
       origBasisAssumed = false;
       setStrands(1);
@@ -2592,7 +2593,7 @@ label,.direct-form label{color:var(--muted)}
     }
 
     function applyOrigYarn(y,auto=true) {
-      if(auto)altList=[];
+      if(auto){altList=[];document.getElementById('allCompare').replaceChildren()}
       origOcrPhotoBound = false;
       fillFromYarn(y);
       // 원작실을 새로 고르면 이전 실의 소요 볼 수·길이를 초기화해 오계산을 막는다.
@@ -2996,6 +2997,7 @@ label,.direct-form label{color:var(--muted)}
       const footerUpdatedEl = document.getElementById("footerUpdatedAt");
       if (footerUpdatedEl && data.updatedAt) footerUpdatedEl.textContent = data.updatedAt;
       buildSearchIndex();
+      document.getElementById('allCompare').replaceChildren();
       selectedOrig = {};
       hasSelection = false;
 
