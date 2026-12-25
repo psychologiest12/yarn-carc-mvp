@@ -3290,7 +3290,7 @@ label,.direct-form label{color:var(--muted)}
       if (a.kind === "rec") return { label: "유사실", cls: "rec" };
       if (a.kind === "kr") return { label: "국내 가성비", cls: "kr" };
       if (a.kind === "manual") return { label: "직접 입력", cls: "" };
-      if (a.tier === "original") return { label: "다른 원작실", cls: "" };
+      if (a.tier === "original") return { label: "대체실", cls: "" };
       return TIER_TAG[a.tier] || { label: "대체실", cls: "" };
     }
 
@@ -4917,7 +4917,7 @@ label,.direct-form label{color:var(--muted)}
       }
       mode(false);
       document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>mode(b.dataset.mode==='p'));
-      fetch('./patterns.json').then(r=>r.json()).then(d=>{patterns=d.patterns;setCounts();if(pat&&location.hash==='#search')list()}).catch(()=>{patterns=null;if(pat)list()});
+      fetch('./patterns.json').then(r=>r.json()).then(d=>{patterns=d.patterns;patterns.forEach(p=>patternIndex.set(p.id,p));setCounts();if(pat&&location.hash==='#search')list()}).catch(()=>{patterns=null;if(pat)list()});
       function manual(x){
         if(!x){openDirectModal({kind:pat?'도안':'실'});return}
         location.hash='search';
