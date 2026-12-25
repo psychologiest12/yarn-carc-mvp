@@ -37,14 +37,12 @@ function showRanking(host, orig, meters=0) {
     const unit=meters?'예상 구매액':'100m 기준 예시';
     const card=r=>{
       const y=r.yarn;
-      const cheap=Number.isFinite(base.price) && r.price<base.price;
-      const better=Number.isFinite(r.price) && r.price>base.price && r.score>=85 &&
-        base.quality!=null && r.quality>base.quality;
-      return `<button class="yr-card${Number.isFinite(r.price)?"":" unavailable"}" data-yarn="${esc(y.id)}">
+      const price=y.priceKrw>0?fmt(y.priceKrw)+'원':'가격 확인 필요';
+      const per=y.priceKrw>0 && y.weightG>0?fmt(Math.round(y.priceKrw*100/y.weightG))+'원':'미확인';
+      return `<button class="yr-card${Number.isFinite(r.price)?"":" unavailable"}" data-yarn="${esc(y.id)}" aria-label="${esc(yarnDisplayName(y))} ${price} 100g당 ${per}" title="${esc(yarnDisplayName(y))}">
+        ${photoSlotHtml(yarnDisplayName(y),y.fiberGroup,{remote:yarnImageUrl(y)})}
+        <strong>${price}</strong><small>100g당 ${per}</small>
         <small>${r===base?'원작실':'매칭 '+r.score+'점'} ${winner===r?r.score<50?'<b class="low">최저가 · 매칭 낮음</b>':'<b>최저가 추천</b>':''}</small>
-        <strong>${esc(yarnDisplayName(y))}${yarnSpecBadge(y)}</strong>
-        <span>${Number.isFinite(r.price)?unit+' '+(r.balls?r.balls+'볼 · ':'')+fmt(Math.round(r.price))+'원':esc(yarnStockLabel(y)||'가격 확인 필요')}</span>
-        <small>${cheap?fmt(Math.round(base.price-r.price))+'원 절약':better?'#더 좋은 실로 뜰 수 있어요':esc(y.fiber||'소재 미확인')}</small>
       </button>`;
     };
     host.innerHTML=`<div class="yr-head"><strong>유사실 ${rows.length}종</strong>
@@ -53,6 +51,7 @@ function showRanking(host, orig, meters=0) {
 
       <div class="yr-grid">${[base,...rows].map(card).join('')}</div>
       <p>게이지 미확인 시 최대 50점입니다. 뜨기 전에 스와치로 확인해 주세요.</p>`;
+    host.compareIds=rows.slice(0,ALT_MAX).map(r=>r.yarn.id);
     const select=host.querySelector('select');
     select.value=order;
     select.onchange=()=>{paint(select.value);host.querySelector('select').focus({preventScroll:true})};

@@ -21,3 +21,8 @@
 .yr-card.unavailable,.yr-card.unavailable small{color:#555d68;background:#e5e7eb;border-color:#cbd0d6}
 .yr-sort{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:5px;flex:1;min-width:0}
 .yr-sort small{font-size:11px;border-radius:8px;color:#535b65;background:#eef0f3;padding:4px}
+.yr-card .photo-slot{width:100%;height:auto;aspect-ratio:1;border-radius:10px;margin:0;overflow:hidden}
+.yr-card .photo-slot img{object-fit:cover}
+.yr-dialog [data-pick]{background:#196647;color:white}
+.yr-dialog .yr-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:768px){.yr-dialog .yr-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}

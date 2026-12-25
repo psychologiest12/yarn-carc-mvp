@@ -1158,7 +1158,7 @@ label,.direct-form label{color:var(--muted)}
         <details><summary>도움말</summary><button type="button" class="btn-ghost" id="sampleBtn">예시로 먼저 둘러보기 (Sandnes Sunday 8볼)</button></details>
       </div>
       <div id="compareArea" class="hidden">
-        <section class="yr" id="similar"></section>
+
         <div id="headline" class="headline callout-note"></div>
         <div class="matrix-wrap">
           <div class="matrix-scroll" id="matrixScroll" role="region" aria-label="원작실과 대체실 비교표 — 옆으로 넘겨 보세요">
@@ -1929,7 +1929,7 @@ label,.direct-form label{color:var(--muted)}
       const excluded = altList.filter((e) => e.kind === "db" && e.yarnId).map((e) => e.yarnId);
       const meters = ctx.hasPatternTotalM ? ctx.baseLen : 0;
       const result = rankedYarns(ctx.origSpec, meters);
-      showRanking(document.getElementById('similar'),ctx.origSpec,meters);
+
 
       const candidate = result.rows.find(r=>!excluded.includes(r.yarn.id));
       const res = recState.enabled && candidate ? {...candidate, tentative:candidate.score<75, reasons:[], fallback:false} : { yarn: null, tentative: false, fallback: false, reasons: [], score: null };
@@ -2591,7 +2591,8 @@ label,.direct-form label{color:var(--muted)}
       }
     }
 
-    function applyOrigYarn(y) {
+    function applyOrigYarn(y,auto=true) {
+      if(auto)altList=[];
       origOcrPhotoBound = false;
       fillFromYarn(y);
       // 원작실을 새로 고르면 이전 실의 소요 볼 수·길이를 초기화해 오계산을 막는다.
@@ -2605,7 +2606,7 @@ label,.direct-form label{color:var(--muted)}
       hasSelection = true;
       origSource = "db";
       origView = "collapsed"; // 실 목록에서 골랐을 땐 이름·g 요약 카드만 보여요
-      recState.enabled = true; // 원작실을 새로 골랐으니 유사실 1건을 다시 선정
+      recState.enabled = auto; // 원작실을 새로 골랐으니 유사실 1건을 다시 선정
       const bd = document.getElementById("ballDetails");
       if (bd) bd.open = false;
       render();
