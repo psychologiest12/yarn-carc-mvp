@@ -94,7 +94,7 @@ function fullComparison({base,rows,winner,order}) {
     const price=y.priceKrw>0?fmt(y.priceKrw)+'원':'미확인';
     const unit=y.weightG>0 && y.priceKrw>0?fmt(Math.round(100*y.priceKrw/y.weightG))+'원':'미확인';
     const gauge=[y.weightG && y.lengthM?fmt(Math.round(100*y.lengthM/y.weightG))+'m/100g':'',y.gaugeSts10cm?y.gaugeSts10cm+'코/10cm':''].filter(Boolean).join(' · ');
-    return `<tr><th scope="row">${photoSlotHtml(y.name,y.fiberGroup,{remote:yarnImageUrl(y)})}${esc(yarnDisplayName(y))}</th><td>${price}</td><td>${unit}</td><td>${y.lengthM>0&&y.priceKrw>0?fmt(Math.round(y.priceKrw*100/y.lengthM))+"원":esc(priceIssue(y).replace("원작실 ",""))}</td><td>${esc(y.fiber||'미확인')}</td><td>${esc(gauge||'미확인')}</td><td>${r===base?'원작실':r.score+'점'}${winner===r?r.score<50?' · 최저가 · 매칭 낮음':' · 최저가 추천':''}</td><td>${esc(yarnSellerLabel(y))}</td></tr>`;
+    return `<tr><th scope="row">${photoSlotHtml(y.name,y.fiberGroup,{remote:yarnImageUrl(y)})}${r===base?'<b>원작실(고정)</b><br>':''}${esc(yarnDisplayName(y))}</th><td>${price}</td><td>${unit}</td><td>${y.lengthM>0&&y.priceKrw>0?fmt(Math.round(y.priceKrw*100/y.lengthM))+"원":esc(priceIssue(y).replace("원작실 ",""))}</td><td>${esc(y.fiber||'미확인')}</td><td>${esc(gauge||'미확인')}</td><td>${r===base?'기준':r.score+'점'}${winner===r?r.score<50?'<br>최저가 · 매칭 낮음':'<br>최저가 추천':''}</td><td>${esc(yarnSellerLabel(y))}</td></tr>`;
   });
   return `<h3>전체 추천실 비교 · ${rows.length}종</h3><p>${order==='match'?'매칭률순':'가격순'} · ${base.balls?'필요량 구매액':'100m당 가격'} 기준${winner?' · 최저가 고정':''}</p><div class="all-scroll" tabindex="0"><table><thead><tr>${['사진 · 실명','가격','100g당','100m당','소재','굵기 · 게이지','매칭','판매처'].map(t=>'<th>'+t+'</th>').join('')}</tr></thead><tbody>${lines.join('')}</tbody></table></div><h3>선택 실 상세 비교</h3>`;
 }

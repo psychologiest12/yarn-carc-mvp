@@ -1,4 +1,4 @@
-﻿.yr-dialog{width:min(660px,96vw);max-height:90dvh;margin:auto;border:none;border-radius:22px;padding:20px;color:#253731;overflow:auto;overscroll-behavior:contain}
+.yr-dialog{width:min(660px,96vw);max-height:90dvh;margin:auto;border:none;border-radius:22px;padding:20px;color:#253731;overflow:auto;overscroll-behavior:contain}
 .yr-dialog::backdrop{background:#12282277}
 .yr-dialog h2,.yr-dialog h3{margin:18px 0 8px;line-height:1.4}
 .yr-dialog p,.yr p{font-size:13px;color:#53675f;margin:8px 0 14px;line-height:1.6}
@@ -28,7 +28,7 @@
 @media(min-width:768px){.yr-dialog .yr-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 #allCompare{scroll-margin-top:80px;min-width:0}
 .all-scroll{overflow:auto;max-height:60vh;border:1px solid #ddd;border-radius:14px;margin:12px 0}
-.all-scroll table{border-collapse:separate;border-spacing:0;width:100%;min-width:890px;font-size:13px}
+.all-scroll table{border-collapse:separate;border-spacing:0;width:100%;min-width:840px;font-size:13px}
 .all-scroll td,.all-scroll th{padding:10px;text-align:left;background:white;border-bottom:1px solid #eee}
 .all-scroll th:first-child{position:sticky;left:0;width:150px}
 .all-scroll thead th{position:sticky;top:0;background:#edf6ef;z-index:2}
@@ -44,5 +44,9 @@
 #matches button[data-pattern]>span:last-child{flex:1;min-width:0;white-space:normal;overflow-wrap:anywhere}
 .yr-dialog>.photo-slot{display:block;width:100%;height:220px}
 .yr-dialog>.photo-slot img{object-fit:contain}
-.all-scroll table{min-width:1020px}
+ .all-scroll tbody tr:first-child>*{background:#edf6ef}
+.all-scroll :is(td,th){padding:8px 5px;overflow-wrap:anywhere}
+.all-scroll tr>:is(:nth-child(2),:nth-child(3),:nth-child(4),:nth-child(7)){white-space:nowrap}
+.all-scroll tr>:nth-child(8){min-width:72px}
+.all-scroll tbody b{color:#176141}
 .yr-dialog>.photo-slot:not(.is-loaded){height:48px;display:grid;place-items:center}
