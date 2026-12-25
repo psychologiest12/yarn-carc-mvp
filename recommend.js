@@ -1,9 +1,9 @@
-﻿// Shared by comparison, yarn detail and pattern cards.
+// Shared by comparison, yarn detail and pattern cards.
 const similarCache = new WeakMap();
 function rankedYarns(orig, meters = 0, order = 'price') {
   if (!similarCache.has(orig)) similarCache.set(orig, suggestOne(orig, [], true));
   function quote(yarn, score) {
-    const balls = meters && yarn.lengthM > 0 ? Math.ceil(meters / yarn.lengthM) : 0;
+    const balls = meters && yarn.lengthM > 0 ? Math.ceil(meters * (1+bufferRate) / yarn.lengthM) : 0;
     const price = yarn.lengthM > 0 && yarn.priceKrw > 0 && !yarnStockRank(yarn)
       ? yarn.priceKrw * (balls || 100 / yarn.lengthM) : Infinity;
     const quality = yarn.qualitySource && Number.isFinite(yarn.qualityScore) ? yarn.qualityScore : null;
@@ -11,9 +11,10 @@ function rankedYarns(orig, meters = 0, order = 'price') {
   }
   const base = quote(orig,100);
   const groups = new Map();
+  const origKey=yarnGroupKey(orig);
   for (const {yarn,score} of similarCache.get(orig)) {
     const key = yarnGroupKey(yarn);
-    if (key === yarnGroupKey(orig)) continue;
+    if (key === origKey) continue;
     const row = quote(yarn,score);
     if (!groups.has(key) || row.price < groups.get(key).price) groups.set(key,row);
   }
@@ -40,14 +41,14 @@ function showRanking(host, orig, meters=0) {
         base.quality!=null && r.quality>base.quality;
       return `<button class="yr-card" data-yarn="${esc(y.id)}">
         <small>${r===base?'원작실':'매칭 '+r.score+'점'} ${winner===r?'<b>추천</b>':''}</small>
-        <strong>${esc(yarnDisplayName(y))}</strong>
+        <strong>${esc(yarnDisplayName(y))}${yarnSpecBadge(y)}</strong>
         <span>${Number.isFinite(r.price)?(r.balls?r.balls+'볼 · ':'')+fmt(Math.round(r.price))+'원':esc(yarnStockLabel(y)||'비교가 미확인')}</span>
         <small>${cheap?'#더 저렴하게 뜰 수 있어요':better?'#더 좋은 실로 뜰 수 있어요':esc(y.fiber||'소재 미확인')}</small>
       </button>`;
     };
     host.innerHTML=`<div class="yr-head"><strong>유사실 ${rows.length}종</strong>
       <select aria-label="유사실 정렬"><option value="price">가격순</option><option value="match">매칭률순</option><option value="quality">퀄리티순</option></select></div>
-      <p>${unit}${meters?' · '+fmt(Math.ceil(meters))+'m 기준':''} · ${winner?'최저가 추천 고정':'비교 가능한 가격 부족'}</p>
+      <p>${unit}${meters?' · '+fmt(Math.ceil(meters*(1+bufferRate)))+'m · 여유 '+Math.round(bufferRate*100)+'% 포함':''} · ${winner?'최저가 추천 고정':'비교 가능한 가격 부족'}</p>
       ${order==='quality'?'<p>품질 자료가 없는 실은 가격순으로 표시해요.</p>':''}
       <div class="yr-grid">${[base,...rows].map(card).join('')}</div>
       <p>게이지 미확인 시 최대 50점입니다. 뜨기 전에 스와치로 확인해 주세요.</p>`;

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.1.0",
   "updatedAt": "2026-12-25",
-  "note": "바늘이야기 전수 수집본 2차 파싱 공개본. 게이지·실 사용량·길이·사이즈 구조화. sizesWorn은 착용 예시(색상 포함), sizeCount는 수량·길이 시퀀스 길이에서 유도. isBundle=true이면 묶음 상품이므로 pricePerUnitKrw는 null(단가 보류). 가격은 공식몰 기준. / 2026-12-25 1차 확장: 실타기 실 DB 확장 후보 중 사용실 매칭 도안 250건 추가(yarnIds는 이번 yarns.json에 존재하는 실 ID만 유지, 2차 partial/unverified 실만 참조하던 도안은 yarnIds=[]·yarnMatchStatus=pending).",
+  "note": "바늘이야기 전수 수집본 2차 파싱 공개본. 게이지·실 사용량·길이·사이즈 구조화. sizesWorn은 착용 예시(색상 포함), sizeCount는 수량·길이 시퀀스 길이에서 유도. isBundle=true이면 묶음 상품이므로 pricePerUnitKrw는 null(단가 보류). 가격은 공식몰 기준. / 2026-12-25 1차 확장: 실타기 실 DB 확장 후보 중 사용실 매칭 도안 250건 추가(yarnIds는 이번 yarns.json에 존재하는 실 ID만 유지, 2차 partial/unverified 실만 참조하던 도안은 yarnIds=[]·yarnMatchStatus=pending). / 2026-12-25 2차 확장(#499): 2차 후보와 도안 재연결 132건 반영(추가 yarnIds 중 unverified 제외분 7개 인용(5개 ID)은 제외).",
   "patterns": [
     {
       "id": "banul-pattern-10701444",
@@ -18220,8 +18220,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://tgesil.com/web/product/medium/202604/80d233c3c89df8065149452cc59b44aa.jpg",
       "retailer": "청송뜨개실",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "tgesil-1218-해피"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -18352,7 +18354,9 @@
       "retailer": "야나(YARN-A)",
       "yarnIds": [
         "sevy-1265-울-플러스",
-        "tgesil-4679-소울"
+        "tgesil-4679-소울",
+        "yarn-a-4375-소울-플러스-so-wool-100g",
+        "yarn-a-3918-소울-so-wool-50g"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -18379,7 +18383,10 @@
       "retailer": "야나(YARN-A)",
       "yarnIds": [
         "banul_10701429",
-        "tgesil-4679-소울"
+        "tgesil-4679-소울",
+        "yarn-a-4443-소울-실크-모헤어-so-wool-silk-mohair-20g",
+        "tgesil-833-실크모헤어",
+        "yarn-a-3918-소울-so-wool-50g"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -18405,7 +18412,8 @@
       "imageUrl": "https://yarn-a.com/web/product/medium/202612/3744c3ed6478e984404a53e2400b3445.jpg",
       "retailer": "야나(YARN-A)",
       "yarnIds": [
-        "sevy-1123-캔디"
+        "sevy-1123-캔디",
+        "yarn-a-4423-캔디-캐시미어-candy-cashmere-50g"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -18432,7 +18440,9 @@
       "retailer": "야나(YARN-A)",
       "yarnIds": [
         "sevy-1265-울-플러스",
-        "tgesil-4679-소울"
+        "tgesil-4679-소울",
+        "yarn-a-4375-소울-플러스-so-wool-100g",
+        "yarn-a-3918-소울-so-wool-50g"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -18459,7 +18469,9 @@
       "retailer": "야나(YARN-A)",
       "yarnIds": [
         "sevy-1265-울-플러스",
-        "tgesil-4679-소울"
+        "tgesil-4679-소울",
+        "yarn-a-4375-소울-플러스-so-wool-100g",
+        "yarn-a-3918-소울-so-wool-50g"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -18484,8 +18496,11 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://yarn-a.com/web/product/medium/202612/971976431d98683ac6ff7f929c23a0cc.jpg",
       "retailer": "야나(YARN-A)",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "yarn-a-4416-nako-나코-슈퍼램스-스페셜-nako-super-lambs",
+        "yarn-a-2547-보울보울-bohwool-bohwool-50g-몽글몽글한-링구사"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -18510,7 +18525,9 @@
       "retailer": "야나(YARN-A)",
       "yarnIds": [
         "sevy-1265-울-플러스",
-        "tgesil-4679-소울"
+        "tgesil-4679-소울",
+        "yarn-a-4375-소울-플러스-so-wool-100g",
+        "yarn-a-3918-소울-so-wool-50g"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -18537,7 +18554,9 @@
       "retailer": "야나(YARN-A)",
       "yarnIds": [
         "sevy-1265-울-플러스",
-        "tgesil-4679-소울"
+        "tgesil-4679-소울",
+        "yarn-a-4375-소울-플러스-so-wool-100g",
+        "yarn-a-3918-소울-so-wool-50g"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -18562,8 +18581,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://yarn-a.com/web/product/medium/202611/c1519242b8989dd35618f3b8390bca7e.jpg",
       "retailer": "야나(YARN-A)",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "yarn-a-3100-써니-sunny-45g"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -18586,8 +18607,12 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://yarn-a.com/web/product/medium/202611/dd6deeef919f167b938dfb8ecaca7ce8.jpg",
       "retailer": "야나(YARN-A)",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "yarn-a-53-10-1-해피코튼-happy-cotton-아가한테-쓰기-좋은",
+        "tgesil-2091-해피코튼",
+        "tgesil-1218-해피"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -18612,7 +18637,9 @@
       "retailer": "야나(YARN-A)",
       "yarnIds": [
         "sevy-1265-울-플러스",
-        "tgesil-4679-소울"
+        "tgesil-4679-소울",
+        "yarn-a-4375-소울-플러스-so-wool-100g",
+        "yarn-a-3918-소울-so-wool-50g"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -18638,7 +18665,8 @@
       "imageUrl": "https://yarn-a.com/web/product/medium/202611/087e497d8e7d4c15d93d30119d20f735.jpg",
       "retailer": "야나(YARN-A)",
       "yarnIds": [
-        "tgesil-4679-소울"
+        "tgesil-4679-소울",
+        "yarn-a-3918-소울-so-wool-50g"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -18664,7 +18692,8 @@
       "imageUrl": "https://yarn-a.com/web/product/medium/202611/ab0ad1b624a5e3a8858c4c7d17c15d42.jpg",
       "retailer": "야나(YARN-A)",
       "yarnIds": [
-        "tgesil-4679-소울"
+        "tgesil-4679-소울",
+        "yarn-a-3918-소울-so-wool-50g"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -18689,8 +18718,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://yarn-a.com/web/product/medium/202611/06494ae3c76ab6a8c1ac61fe02a22c29.jpg",
       "retailer": "야나(YARN-A)",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "yarn-a-2547-보울보울-bohwool-bohwool-50g-몽글몽글한-링구사"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -18713,8 +18744,12 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://yarn-a.com/web/product/medium/202610/b899562b491c8474bd2ccd4d4c9cd89f.jpg",
       "retailer": "야나(YARN-A)",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "yarn-a-53-10-1-해피코튼-happy-cotton-아가한테-쓰기-좋은",
+        "tgesil-2091-해피코튼",
+        "tgesil-1218-해피"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -18739,7 +18774,9 @@
       "retailer": "야나(YARN-A)",
       "yarnIds": [
         "sevy-1265-울-플러스",
-        "tgesil-4679-소울"
+        "tgesil-4679-소울",
+        "yarn-a-4375-소울-플러스-so-wool-100g",
+        "yarn-a-3918-소울-so-wool-50g"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -18766,7 +18803,9 @@
       "retailer": "야나(YARN-A)",
       "yarnIds": [
         "sevy-1265-울-플러스",
-        "tgesil-4679-소울"
+        "tgesil-4679-소울",
+        "yarn-a-4375-소울-플러스-so-wool-100g",
+        "yarn-a-3918-소울-so-wool-50g"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -18793,7 +18832,9 @@
       "retailer": "야나(YARN-A)",
       "yarnIds": [
         "sevy-1265-울-플러스",
-        "tgesil-4679-소울"
+        "tgesil-4679-소울",
+        "yarn-a-4375-소울-플러스-so-wool-100g",
+        "yarn-a-3918-소울-so-wool-50g"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -18819,7 +18860,10 @@
       "imageUrl": "https://yarn-a.com/web/product/medium/202610/bf1c7c1f5313b507376f0ee637b2c76b.jpg",
       "retailer": "야나(YARN-A)",
       "yarnIds": [
-        "tgesil-4679-소울"
+        "tgesil-4679-소울",
+        "yarn-a-3677-한지소울-hanji-soul-50g",
+        "yarn-a-3678-한지소울-hanji-soul-200g",
+        "yarn-a-3918-소울-so-wool-50g"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -18871,7 +18915,8 @@
       "imageUrl": "https://yarn-a.com/web/product/medium/202608/7860393879cdbac0a5ccc7f3fdfd9b7f.jpg",
       "retailer": "야나(YARN-A)",
       "yarnIds": [
-        "tgesil-4679-소울"
+        "tgesil-4679-소울",
+        "yarn-a-3918-소울-so-wool-50g"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -18897,7 +18942,8 @@
       "imageUrl": "https://yarn-a.com/web/product/medium/202510/7ae21781d80fa6111f09b759495d99ea.jpg",
       "retailer": "야나(YARN-A)",
       "yarnIds": [
-        "tgesil-4717-린다-메리노"
+        "tgesil-4717-린다-메리노",
+        "yarn-a-3915-린다-메리노-linda-merino-콘사-100g"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -18923,7 +18969,8 @@
       "imageUrl": "https://yarn-a.com/web/product/medium/202601/93b9c0faf606c869b5e0de133ba71268.jpg",
       "retailer": "야나(YARN-A)",
       "yarnIds": [
-        "tgesil-4679-소울"
+        "tgesil-4679-소울",
+        "yarn-a-3918-소울-so-wool-50g"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -18949,7 +18996,10 @@
       "imageUrl": "https://yarn-a.com/web/product/medium/202601/5b9344715338474e9e46e1a92bdc778b.jpg",
       "retailer": "야나(YARN-A)",
       "yarnIds": [
-        "tgesil-4679-소울"
+        "tgesil-4679-소울",
+        "yarn-a-2258-nako-나코-모헤어-엘리트-mohair-elite",
+        "yarn-a-28-엘리트-elite-fine-wool-100",
+        "yarn-a-3918-소울-so-wool-50g"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -18975,7 +19025,9 @@
       "imageUrl": "https://yarn-a.com/web/product/medium/202512/10cd49fd7f0268fe4417840eb1357c4b.jpg",
       "retailer": "야나(YARN-A)",
       "yarnIds": [
-        "tgesil-4679-소울"
+        "tgesil-4679-소울",
+        "yarn-a-2251-사만다-모헤어-samantha-20g",
+        "yarn-a-3918-소울-so-wool-50g"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -19001,7 +19053,8 @@
       "imageUrl": "https://yarn-a.com/web/product/medium/202511/fef9474e959cabc8e3be7b60147412ff.jpg",
       "retailer": "야나(YARN-A)",
       "yarnIds": [
-        "tgesil-4679-소울"
+        "tgesil-4679-소울",
+        "yarn-a-3918-소울-so-wool-50g"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -19028,7 +19081,8 @@
       "retailer": "야나(YARN-A)",
       "yarnIds": [
         "banul_10612654",
-        "tgesil-4679-소울"
+        "tgesil-4679-소울",
+        "yarn-a-3918-소울-so-wool-50g"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -19054,7 +19108,8 @@
       "imageUrl": "https://yarn-a.com/web/product/medium/202512/1e6869e992ab10b2ddec868c9d11dd53.jpg",
       "retailer": "야나(YARN-A)",
       "yarnIds": [
-        "tgesil-4717-린다-메리노"
+        "tgesil-4717-린다-메리노",
+        "yarn-a-3915-린다-메리노-linda-merino-콘사-100g"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -19080,7 +19135,8 @@
       "imageUrl": "https://yarn-a.com/web/product/medium/202510/a0eca6d75d9c49a1eedf54ea2c8f589c.jpg",
       "retailer": "야나(YARN-A)",
       "yarnIds": [
-        "tgesil-4717-린다-메리노"
+        "tgesil-4717-린다-메리노",
+        "yarn-a-3915-린다-메리노-linda-merino-콘사-100g"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -19106,7 +19162,8 @@
       "imageUrl": "https://yarn-a.com/web/product/medium/202510/f48c960deb2f5ce2fe9c7375dd2f4066.jpg",
       "retailer": "야나(YARN-A)",
       "yarnIds": [
-        "tgesil-4717-린다-메리노"
+        "tgesil-4717-린다-메리노",
+        "yarn-a-3915-린다-메리노-linda-merino-콘사-100g"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -19131,8 +19188,11 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://yarn-a.com/web/product/medium/202512/d3d6054985fba8009b8bbd1ff8d75b5a.jpg",
       "retailer": "야나(YARN-A)",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "yarn-a-3383-하이바니-hi-bunny-100g",
+        "yarn-a-2966-누볼레-nuvole-100g"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -19155,8 +19215,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://yarn-a.com/web/product/medium/202512/3ad502e5afb199758e904faa62bf0048.jpg",
       "retailer": "야나(YARN-A)",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "yarn-a-3383-하이바니-hi-bunny-100g"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -19179,8 +19241,12 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://yarn-a.com/web/product/medium/202511/f33ab89e9b9a94b15484002370a26022.jpg",
       "retailer": "야나(YARN-A)",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "yarn-a-53-10-1-해피코튼-happy-cotton-아가한테-쓰기-좋은",
+        "tgesil-2091-해피코튼",
+        "tgesil-1218-해피"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -19229,8 +19295,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://yarn-a.com/web/product/medium/202501/776dd2b67572456dc6c1a86735ce6969.jpg",
       "retailer": "야나(YARN-A)",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "yarn-a-2966-누볼레-nuvole-100g"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -19253,8 +19321,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://yarn-a.com/web/product/medium/202412/c61957f27db1df8baf5d823f01b3cd35.jpg",
       "retailer": "야나(YARN-A)",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "yarn-a-2547-보울보울-bohwool-bohwool-50g-몽글몽글한-링구사"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -19277,8 +19347,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://yarn-a.com/web/product/medium/202607/3b33dc59118d8a0be074a50cea6f15f9.jpg",
       "retailer": "야나(YARN-A)",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "yarn-a-2547-보울보울-bohwool-bohwool-50g-몽글몽글한-링구사"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -19301,8 +19373,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://yarn-a.com/web/product/medium/202412/27745293313e7a2f1965615ce48bf8c4.jpg",
       "retailer": "야나(YARN-A)",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "yarn-a-2941-슈슈-chouchou-20g"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -19325,8 +19399,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://yarn-a.com/web/product/medium/202412/7f99ec78757d31c5d47876ae7bcecb5f.jpg",
       "retailer": "야나(YARN-A)",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "yarn-a-2547-보울보울-bohwool-bohwool-50g-몽글몽글한-링구사"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -19349,8 +19425,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://yarn-a.com/web/product/medium/202412/5e9c72b97f01133f256324ca0fbe02c4.jpg",
       "retailer": "야나(YARN-A)",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "yarn-a-2966-누볼레-nuvole-100g"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -19373,8 +19451,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://yarn-a.com/web/product/medium/202412/929525082739610f19310465d378714d.jpg",
       "retailer": "야나(YARN-A)",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "yarn-a-3383-하이바니-hi-bunny-100g"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -19397,8 +19477,11 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://yarn-a.com/web/product/medium/202412/8992e63519fb3e6ca8a06af3e2d73971.jpg",
       "retailer": "야나(YARN-A)",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "yarn-a-2444-히말라야-울리-himalaya-wooly-100g",
+        "brandyarn-4976-울리-1볼"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -19422,7 +19505,10 @@
       "imageUrl": "https://yarn-a.com/web/product/medium/202608/9936c1a0a485306c6be597bf70f03433.jpg",
       "retailer": "야나(YARN-A)",
       "yarnIds": [
-        "tgesil-4679-소울"
+        "tgesil-4679-소울",
+        "yarn-a-3677-한지소울-hanji-soul-50g",
+        "yarn-a-3678-한지소울-hanji-soul-200g",
+        "yarn-a-3918-소울-so-wool-50g"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -19447,8 +19533,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://yarn-a.com/web/product/medium/202608/9f65be304107bc33e7f564c879ca3367.jpg",
       "retailer": "야나(YARN-A)",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "yarn-a-2737-애니코튼-any-cotton-50g"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -19471,8 +19559,12 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://yarn-a.com/web/product/medium/202608/a1b8eacc708fac35d3460d51f11a367b.jpg",
       "retailer": "야나(YARN-A)",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "yarn-a-53-10-1-해피코튼-happy-cotton-아가한테-쓰기-좋은",
+        "tgesil-2091-해피코튼",
+        "tgesil-1218-해피"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -19495,8 +19587,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://yarn-a.com/web/product/medium/202607/080e28edf1f13ff7ab8018fb2f2b9c0c.jpg",
       "retailer": "야나(YARN-A)",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "tgesil-1775-러브-love"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -19519,8 +19613,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://yarn-a.com/web/product/medium/202607/15f5ea06ee7140fb5eb6402b6004def1.jpg",
       "retailer": "야나(YARN-A)",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "yarn-a-2710-플레인-레더-plain-leather-250g"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -19543,8 +19639,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://yarn-a.com/web/product/medium/202607/1f91496210715b00d9f6561aa4a1179b.jpg",
       "retailer": "야나(YARN-A)",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "yarn-a-2195-코튼크림-70g-cotton-cream-100-면사"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -19617,8 +19715,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://yarn-a.com/web/product/medium/202607/37b9dab4e26375d91a71406e0efcea4d.jpg",
       "retailer": "야나(YARN-A)",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "yarn-a-1955-티파니-tiffany"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -19641,8 +19741,11 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://yarn-a.com/web/product/medium/202607/e04e86e7bdaab0e6cf3dcee7e545de94.jpg",
       "retailer": "야나(YARN-A)",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "ancalls-3654-샤블리",
+        "yarn-a-1439-샤블리-60g-chablis-면사"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -19665,8 +19768,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://yarn-a.com/web/product/medium/202605/507c51331390a61d23519ba7531e8435.jpg",
       "retailer": "야나(YARN-A)",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "yarn-a-4170-슬림-레더-slim-leather-230g"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -19741,8 +19846,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://yarn-a.com/web/product/medium/202606/5753c4de5298a719353c199bc30a4929.jpg",
       "retailer": "야나(YARN-A)",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "yarn-a-1996-뮤즈-muse-65g"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -19765,8 +19872,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://yarn-a.com/web/product/medium/202606/7942e6041d2f0ca52a287b630e5662a3.jpg",
       "retailer": "야나(YARN-A)",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "yarn-a-1996-뮤즈-muse-65g"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -19790,7 +19899,11 @@
       "imageUrl": "https://yarn-a.com/web/product/medium/202606/6e5cf441faf818aa6003e324e34b38b8.jpg",
       "retailer": "야나(YARN-A)",
       "yarnIds": [
-        "tgesil-4679-소울"
+        "tgesil-4679-소울",
+        "yarn-a-3677-한지소울-hanji-soul-50g",
+        "yarn-a-3678-한지소울-hanji-soul-200g",
+        "tgesil-4949-플로라",
+        "yarn-a-3918-소울-so-wool-50g"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -19815,8 +19928,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://yarn-a.com/web/product/medium/202605/b1a412992915153184fe937fbf953d60.jpg",
       "retailer": "야나(YARN-A)",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "yarn-a-4170-슬림-레더-slim-leather-230g"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -19839,8 +19954,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://yarn-a.com/web/product/medium/202605/dac323f83e5b8bf161a5eb5c41344c0e.jpg",
       "retailer": "야나(YARN-A)",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "yarn-a-4170-슬림-레더-slim-leather-230g"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -19864,7 +19981,10 @@
       "imageUrl": "https://yarn-a.com/web/product/medium/202605/ae5d237477eaf34ee921716c0724849c.jpg",
       "retailer": "야나(YARN-A)",
       "yarnIds": [
-        "tgesil-4679-소울"
+        "tgesil-4679-소울",
+        "yarn-a-3677-한지소울-hanji-soul-50g",
+        "yarn-a-3678-한지소울-hanji-soul-200g",
+        "yarn-a-3918-소울-so-wool-50g"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -19889,8 +20009,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://yarn-a.com/web/product/medium/202605/37977c5b8c747d1163fddca4820c5e3f.jpg",
       "retailer": "야나(YARN-A)",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "yarn-a-4143-아우라-aura-50g"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -19913,8 +20035,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://yarn-a.com/web/product/medium/202604/b7b55fc83fc13222f79d77a0395ceef7.jpg",
       "retailer": "야나(YARN-A)",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "yarn-a-3834-솜블랑-somblanc-50g"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -19937,8 +20061,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://yarn-a.com/web/product/medium/202607/72fd954432dfa57749f4371224e8cc0c.jpg",
       "retailer": "야나(YARN-A)",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "snyarn-384-샴페인-50g"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -19987,8 +20113,12 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://yarn-a.com/web/product/medium/202604/578e3106e4b03dc1827b097e26a0313b.jpg",
       "retailer": "야나(YARN-A)",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "yarn-a-53-10-1-해피코튼-happy-cotton-아가한테-쓰기-좋은",
+        "tgesil-2091-해피코튼",
+        "tgesil-1218-해피"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -20011,8 +20141,12 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://yarn-a.com/web/product/medium/202604/8ff0a636878f512e60b1f241a9c5483d.jpg",
       "retailer": "야나(YARN-A)",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "yarn-a-53-10-1-해피코튼-happy-cotton-아가한테-쓰기-좋은",
+        "tgesil-2091-해피코튼",
+        "tgesil-1218-해피"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -20035,8 +20169,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://yarn-a.com/web/product/medium/202606/66afabbbcd5c75853ad3eff7fdd29c23.jpg",
       "retailer": "야나(YARN-A)",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "yarn-a-1996-뮤즈-muse-65g"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -20059,8 +20195,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://yarn-a.com/web/product/medium/202606/6baadedcf21b7e66fc7afc0f342f733e.jpg",
       "retailer": "야나(YARN-A)",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "yarn-a-1996-뮤즈-muse-65g"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -20083,8 +20221,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://yarn-a.com/web/product/medium/202606/229aabe955f478f90d60fbb9789dd7ca.jpg",
       "retailer": "야나(YARN-A)",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "yarn-a-1996-뮤즈-muse-65g"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -20134,7 +20274,10 @@
       "imageUrl": "https://yarn-a.com/web/product/medium/202503/e858c1200f6e24f146d5bbe77a9cea31.jpg",
       "retailer": "야나(YARN-A)",
       "yarnIds": [
-        "tgesil-4679-소울"
+        "tgesil-4679-소울",
+        "yarn-a-3677-한지소울-hanji-soul-50g",
+        "yarn-a-3678-한지소울-hanji-soul-200g",
+        "yarn-a-3918-소울-so-wool-50g"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -20159,8 +20302,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://yarn-a.com/web/product/medium/202504/a085bd4a64a63a7f192990180385d0d5.jpg",
       "retailer": "야나(YARN-A)",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "yarn-a-1941-제밀리-jemilli-로프얀-500g"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -20183,8 +20328,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://yarn-a.com/web/product/medium/202412/3fd0e409c65653a02a53b51121ac0dfd.jpg",
       "retailer": "야나(YARN-A)",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "yarn-a-2737-애니코튼-any-cotton-50g"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -20207,8 +20354,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://yarn-a.com/web/product/medium/202501/2053a8074065550c131bd650d0956544.jpg",
       "retailer": "야나(YARN-A)",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "yarn-a-2737-애니코튼-any-cotton-50g"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -20231,8 +20380,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://yarn-a.com/web/product/medium/202503/19a9e2631cccf4f7a43a70b729342d99.jpg",
       "retailer": "야나(YARN-A)",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "yarn-a-2737-애니코튼-any-cotton-50g"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -20255,8 +20406,11 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://yarn-a.com/web/product/medium/202501/8683c6225151788118061dcaf133f105.jpg",
       "retailer": "야나(YARN-A)",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "ancalls-3654-샤블리",
+        "yarn-a-1439-샤블리-60g-chablis-면사"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -20279,8 +20433,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://yarn-a.com/web/product/medium/202503/4bcac018247a257af21cd1e5467e61b7.jpg",
       "retailer": "야나(YARN-A)",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "yarn-a-155-리르-lire-100-마"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -20303,8 +20459,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://yarn-a.com/web/product/medium/202502/9c60fad6f97ae8dcf8aa3e4bbdef2a7b.jpg",
       "retailer": "야나(YARN-A)",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "yarn-a-155-리르-lire-100-마"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -20327,8 +20485,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://yarn-a.com/web/product/medium/202509/2d7e237187da39700e76efb340717c76.jpg",
       "retailer": "야나(YARN-A)",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "yarn-a-2195-코튼크림-70g-cotton-cream-100-면사"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -20351,8 +20511,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://yarn-a.com/web/product/medium/202501/6e2a7ca311241823cfb324e57a6e591b.jpg",
       "retailer": "야나(YARN-A)",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "yarn-a-2195-코튼크림-70g-cotton-cream-100-면사"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -20375,8 +20537,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://yarn-a.com/web/product/medium/202502/90389eba1ce81a2bb712665036eda98a.jpg",
       "retailer": "야나(YARN-A)",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "yarn-a-2195-코튼크림-70g-cotton-cream-100-면사"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -20399,8 +20563,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://yarn-a.com/web/product/medium/202410/4d756a32108a839aad6c40542e4d96f8.jpg",
       "retailer": "야나(YARN-A)",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "yarn-a-2710-플레인-레더-plain-leather-250g"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -20423,8 +20589,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://yarn-a.com/web/product/medium/202410/eab141ac256b3c259071120fc9e0b383.jpg",
       "retailer": "야나(YARN-A)",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "yarn-a-2710-플레인-레더-plain-leather-250g"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -20447,8 +20615,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://yarn-a.com/web/product/medium/202501/10a3fb0410f0bebfec6dd70f751839b8.jpg",
       "retailer": "야나(YARN-A)",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "yarn-a-3100-써니-sunny-45g"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -20472,7 +20642,10 @@
       "imageUrl": "https://yarn-a.com/web/product/medium/202504/5e6504f9e57d0a20ef4e3d932b54b05f.jpg",
       "retailer": "야나(YARN-A)",
       "yarnIds": [
-        "tgesil-4679-소울"
+        "tgesil-4679-소울",
+        "yarn-a-3677-한지소울-hanji-soul-50g",
+        "yarn-a-3678-한지소울-hanji-soul-200g",
+        "yarn-a-3918-소울-so-wool-50g"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -20498,7 +20671,10 @@
       "imageUrl": "https://yarn-a.com/web/product/medium/202504/73d07ccdff66209868c44702d4d28fc3.jpg",
       "retailer": "야나(YARN-A)",
       "yarnIds": [
-        "tgesil-4679-소울"
+        "tgesil-4679-소울",
+        "yarn-a-3677-한지소울-hanji-soul-50g",
+        "yarn-a-3678-한지소울-hanji-soul-200g",
+        "yarn-a-3918-소울-so-wool-50g"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -20524,7 +20700,10 @@
       "imageUrl": "https://yarn-a.com/web/product/medium/202504/4e52fb67f8aa30f06c26c4cf2346d1b5.jpg",
       "retailer": "야나(YARN-A)",
       "yarnIds": [
-        "tgesil-4679-소울"
+        "tgesil-4679-소울",
+        "yarn-a-3677-한지소울-hanji-soul-50g",
+        "yarn-a-3678-한지소울-hanji-soul-200g",
+        "yarn-a-3918-소울-so-wool-50g"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -20549,8 +20728,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://yarn-a.com/web/product/medium/202504/4304e1adaa602f45c9233d1042cb447f.jpg",
       "retailer": "야나(YARN-A)",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "yarn-a-2710-플레인-레더-plain-leather-250g"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -20573,8 +20754,12 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://yarn-a.com/web/product/medium/202504/a00e2997dab6cca89f13a1613a9a69dc.jpg",
       "retailer": "야나(YARN-A)",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "yarn-a-53-10-1-해피코튼-happy-cotton-아가한테-쓰기-좋은",
+        "tgesil-2091-해피코튼",
+        "tgesil-1218-해피"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -20597,8 +20782,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://yarn-a.com/web/product/medium/202503/c232c04753c7655c7fc81e4675542653.jpg",
       "retailer": "야나(YARN-A)",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "yarn-a-2107-소이-soi-한지실-종이실-200g"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -20621,8 +20808,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://yarn-a.com/web/product/medium/202503/b84881c03045a8382d9bf84aedce17d8.jpg",
       "retailer": "야나(YARN-A)",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "yarn-a-3100-써니-sunny-45g"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -20645,8 +20834,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://brandyarn.co.kr/web/product/medium/202511/eb0c93c8509ee79cedb74f51864ae1c7.jpg",
       "retailer": "브랜드얀",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "yarn-a-1996-뮤즈-muse-65g"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -20695,8 +20886,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://brandyarn.co.kr/web/product/medium/202508/af3177ac74bc8f273bd61c6140a07b76.jpg",
       "retailer": "브랜드얀",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "ancalls-4576-앵콜스made-에어"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -20719,8 +20912,11 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://brandyarn.co.kr/web/product/medium/202508/03ff7bda52711e6c6ba2bd5319a3d2ea.jpg",
       "retailer": "브랜드얀",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "tgesil-2640-벨벳",
+        "snyarn-358-벨벳-100g"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -20769,8 +20965,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://brandyarn.co.kr/web/product/medium/202106/78b5badb14db948163bbe42672ec682d.jpg",
       "retailer": "브랜드얀",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "tgesil-4949-플로라"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -20793,8 +20991,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://brandyarn.co.kr/web/product/medium/202404/3bdda25828e6d8b7b8d827add96ed2f8.jpg",
       "retailer": "브랜드얀",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "tgesil-5007-레인보우"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -20895,8 +21095,11 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://brandyarn.co.kr/web/product/big/202210/56aa82a36156feec11e5e7187bfd8c52.jpg",
       "retailer": "브랜드얀",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "tgesil-2640-벨벳",
+        "snyarn-358-벨벳-100g"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -20919,8 +21122,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://brandyarn.co.kr/web/product/medium/202205/c931860cc936709ccfeea52e6a5e054f.jpg",
       "retailer": "브랜드얀",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "tgesil-1775-러브-love"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -20943,8 +21148,11 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://brandyarn.co.kr/web/product/big/202111/9d79504864c00508e69474b95577578a.jpg",
       "retailer": "브랜드얀",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "tgesil-2640-벨벳",
+        "snyarn-358-벨벳-100g"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -20993,8 +21201,11 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://brandyarn.co.kr/web/product/medium/202310/55cc23d4327794c2680f857bdff78a39.jpg",
       "retailer": "브랜드얀",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "tgesil-2640-벨벳",
+        "snyarn-358-벨벳-100g"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -21017,8 +21228,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://brandyarn.co.kr/web/product/big/202310/6227ca6d07fc8c673363b0e3d478c677.jpg",
       "retailer": "브랜드얀",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "ancalls-5201-앵콜스made-잔디"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -21041,8 +21254,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://ecimg.cafe24img.com/pg124b76683979067/doongx2knitting/web/product/medium/20240804/0f08af350da628cfe19efa2088b1a925.jpg",
       "retailer": "둥둥뜨개",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "linea-4719-메탈얀-실버코드-레인보우코드-등-핫한-그-메탈얀-200g-용량"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -21065,8 +21280,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://ecimg.cafe24img.com/pg124b76683979067/doongx2knitting/web/product/medium/20240630/a79c124b0fa6fa4818f4c2cf1ce964da.jpg",
       "retailer": "둥둥뜨개",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "linea-4719-메탈얀-실버코드-레인보우코드-등-핫한-그-메탈얀-200g-용량"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -21089,8 +21306,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://ecimg.cafe24img.com/pg124b76683979067/doongx2knitting/web/product/medium/20250731/a69b6c47a355b9b4c00b4c8288a4d61f.gif",
       "retailer": "둥둥뜨개",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "ancalls-4576-앵콜스made-에어"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -21113,8 +21332,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://ecimg.cafe24img.com/pg124b76683979067/doongx2knitting/web/product/medium/20230823/3fff630081b6f55b7a9ed2b64e88c459.jpg",
       "retailer": "둥둥뜨개",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "ancalls-4576-앵콜스made-에어"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -21137,8 +21358,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://ecimg.cafe24img.com/pg124b76683979067/doongx2knitting/web/product/medium/20230510/5cdc6910fd2c93279b58925980964c19.jpg",
       "retailer": "둥둥뜨개",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "ancalls-4576-앵콜스made-에어"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -21161,8 +21384,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://ecimg.cafe24img.com/pg124b76683979067/doongx2knitting/web/product/medium/20230426/ee75b076b9c78459d33c4178f8a4404b.jpg",
       "retailer": "둥둥뜨개",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "ancalls-4576-앵콜스made-에어"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -21185,8 +21410,11 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://ecimg.cafe24img.com/pg124b76683979067/doongx2knitting/web/product/medium/20240616/f181d100b5b12d1ddf2d35892f04d629.jpg",
       "retailer": "둥둥뜨개",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "tgesil-2536-클로버수세미",
+        "ancalls-2185-클로버-수세미-크리스마스-느낌의-수세미실"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -21209,8 +21437,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://ecimg.cafe24img.com/pg124b76683979067/doongx2knitting/web/product/medium/20221202/7ebfd2c86bea68644d96ebd60733c618.jpg",
       "retailer": "둥둥뜨개",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "ancalls-4576-앵콜스made-에어"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -21261,7 +21491,8 @@
       "imageUrl": "https://knitcafe.co.kr/web/product/big/20200427/290a831a34ee57bc3564455fa99b9db6.jpg",
       "retailer": "니트카페",
       "yarnIds": [
-        "tgesil-4988-헤이즈"
+        "tgesil-4988-헤이즈",
+        "ancalls-6012-lang-랑얀-수리-알파카"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -21287,8 +21518,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://knitcafe.co.kr/web/product/big/202612/f6003f188e8d13c3825d447ff181dbfa.jpg",
       "retailer": "니트카페",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "ancalls-4689-biches-buches-비슈에뷔슈-르-쁘띠-램스울"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null,
       "desc": "르쁘띠 램스울 오리지널 버전이에요!"
@@ -21393,8 +21626,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://knitcafe.co.kr/web/product/big/202204/dc80e4d6012ea5f432b6fda31599cc5e.jpg",
       "retailer": "니트카페",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "yarn-a-3316-블룸-bloom-80g"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null,
       "desc": "예민한 피부를 가진 분들을 위한 코튼 캐시미어로 변경된 블룸 가디건입니다!"
@@ -21419,7 +21654,8 @@
       "imageUrl": "https://knitcafe.co.kr/web/product/big/202012/67e84c1daf7a4658933c6620252fd170.jpg",
       "retailer": "니트카페",
       "yarnIds": [
-        "tgesil-4988-헤이즈"
+        "tgesil-4988-헤이즈",
+        "ancalls-6012-lang-랑얀-수리-알파카"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -21498,8 +21734,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://knitcafe.co.kr/web/product/big/202204/c549420648d75d047b2ec4d95f28983c.jpg",
       "retailer": "니트카페",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "yarn-a-3316-블룸-bloom-80g"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null,
       "desc": "너무 가벼워 간절기에 입기 좋은 탑다운 가디건입니다!"
@@ -21815,7 +22053,9 @@
       "retailer": "니트카페",
       "yarnIds": [
         "sevy-577-오가닉코튼",
-        "banul_3462165"
+        "banul_3462165",
+        "tgesil-440-오가닉코튼-100",
+        "ancalls-149-오가닉코튼-유기농-인증"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -21894,8 +22134,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://ecimg.cafe24img.com/pg2116b83025116081/knotsandknots/web/product/medium/20261216/a0af38492a6afe26cf5299a8f09e1e2d.jpeg",
       "retailer": "노츠앤노츠",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "brandyarn-4976-울리-1볼"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -21918,8 +22160,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://ecimg.cafe24img.com/pg2116b83025116081/knotsandknots/web/product/medium/20260330/3b88e30eccceacf48bb304373ee89ade.jpg",
       "retailer": "노츠앤노츠",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "knotsandknots-38-모후-mohoo"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -21942,8 +22186,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://ecimg.cafe24img.com/pg2116b83025116081/knotsandknots/web/product/medium/20260121/e64d74365d81ecff091fb1e970cbeab7.jpeg",
       "retailer": "노츠앤노츠",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "knotsandknots-41-고와-gowa"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -21966,8 +22212,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://ecimg.cafe24img.com/pg2116b83025116081/knotsandknots/web/product/medium/20260105/98719d0dff27cc015aaa672e32171c67.jpeg",
       "retailer": "노츠앤노츠",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "knotsandknots-39-코위-cowi"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -22016,8 +22264,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://ecimg.cafe24img.com/pg2116b83025116081/knotsandknots/web/product/medium/20251203/6db4a1bdcc33f0b9305d09a78b94447d.jpg",
       "retailer": "노츠앤노츠",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "knotsandknots-42-베로-verro"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -22040,8 +22290,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://ecimg.cafe24img.com/pg2116b83025116081/knotsandknots/web/product/medium/20251112/3bfe9222090cff9b3132f798c9989892.jpeg",
       "retailer": "노츠앤노츠",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "knotsandknots-39-코위-cowi"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -22064,8 +22316,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://ecimg.cafe24img.com/pg2116b83025116081/knotsandknots/web/product/medium/20251105/55a42efd7601f0e4cf03680f764cb4f2.jpeg",
       "retailer": "노츠앤노츠",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "yarn-a-1996-뮤즈-muse-65g"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -22089,7 +22343,8 @@
       "imageUrl": "https://isagerstrik.dk/wp-content/uploads/Driftwood_med_aermer_web.jpg",
       "retailer": "Isager (isagerstrik.dk)",
       "yarnIds": [
-        "isager-mulberry-silk"
+        "isager-mulberry-silk",
+        "isager-palet"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -22464,8 +22719,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://isagerstrik.dk/wp-content/uploads/Lyon_Jensen_Yarn_web.jpg",
       "retailer": "Isager (isagerstrik.dk)",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "isager-jensen-yarn"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -22792,7 +23049,8 @@
       "imageUrl": "https://isagerstrik.dk/wp-content/uploads/Bluebell_Cardi_sort_web.jpg",
       "retailer": "Isager (isagerstrik.dk)",
       "yarnIds": [
-        "isager-trio"
+        "isager-trio",
+        "isager-palet"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -22818,7 +23076,8 @@
       "imageUrl": "https://isagerstrik.dk/wp-content/uploads/Driftwood_web.jpg",
       "retailer": "Isager (isagerstrik.dk)",
       "yarnIds": [
-        "isager-trio"
+        "isager-trio",
+        "isager-palet"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -22870,8 +23129,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://isagerstrik.dk/wp-content/uploads/Otti_Sweater_JY_HI_web.jpg",
       "retailer": "Isager (isagerstrik.dk)",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "isager-jensen-yarn"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -23060,7 +23321,8 @@
       "retailer": "Isager (isagerstrik.dk)",
       "yarnIds": [
         "isager-silk-mohair",
-        "drops-air"
+        "drops-air",
+        "isager-jensen-yarn"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -23086,8 +23348,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://isagerstrik.dk/wp-content/uploads/Little_Inge_JY_Lene_Holme_Samsoee_Archives_web.jpg",
       "retailer": "Isager (isagerstrik.dk)",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "isager-jensen-yarn"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -23426,8 +23690,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://isagerstrik.dk/wp-content/uploads/Inge-Sweater_Lene-Holme-S_Archives_WEB.jpg",
       "retailer": "Isager (isagerstrik.dk)",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "isager-jensen-yarn"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null,
       "desc": "Buy yarn kit for Lene Holme Samsøe's Inge Sweater. The yarn used in the design is Isager Jensen Yarn. The design is part of the Isager Archives collection."
@@ -23508,8 +23774,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://isagerstrik.dk/wp-content/uploads/Esther-Jacket_PetiteKnit_Archives_WEB.jpg",
       "retailer": "Isager (isagerstrik.dk)",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "isager-jensen-yarn"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null,
       "desc": "Jakken strikkes i Isager Jensen Yarn og Isager Highland. Buy yarn kit for PetiteKnits design Esther Jacket. The yarn used in the design is Isager Jensen Yarn and Isager Highland."
@@ -23921,8 +24189,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://isagerstrik.dk/wp-content/uploads/Skagen_boern_version2_MI_web-1.jpg",
       "retailer": "Isager (isagerstrik.dk)",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "isager-jensen-yarn"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null,
       "desc": "Børnesweater designet af Marianne Isager. Skagen sweater til børn strikkes oppefra og ned i garnet Isager Highland eller Isager Jensen Yarn."
@@ -24292,7 +24562,8 @@
       "yarnIds": [
         "isager-silk-mohair",
         "isager-spinni",
-        "drops-air"
+        "drops-air",
+        "isager-jensen-yarn"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -24535,7 +24806,8 @@
       "retailer": "Isager (isagerstrik.dk)",
       "yarnIds": [
         "isager-alpaca-1",
-        "drops-alpaca"
+        "drops-alpaca",
+        "isager-jensen-yarn"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -24586,8 +24858,10 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://isagerstrik.dk/wp-content/uploads/London_Brun_HI_fk.web_.jpg",
       "retailer": "Isager (isagerstrik.dk)",
-      "yarnIds": [],
-      "yarnMatchStatus": "pending",
+      "yarnIds": [
+        "isager-jensen-yarn"
+      ],
+      "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },

@@ -465,7 +465,7 @@
     }
     #origDetails.follows-top { margin-top: 0; border-radius: 0 0 12px 12px; }
 
-    /* 기본 추천 뱃지·사진 안내 */
+    /* 유사실 뱃지·사진 안내 */
     .tier-tag.rec { background: var(--ink); color: #fff; }
     .m-status.rec-warn { color: var(--warn); }
     .photo-note {
@@ -563,6 +563,9 @@
     .s-match-badge.muted { color: var(--muted); }
     /* #469: 게이지 미확인(최대 50점) 배지는 호박색으로 100점(초록)과 한눈에 구분한다 */
     .score-pill.score-cap50, .s-match-badge.score-cap50 { background: #FEF3C7; color: #92400E; border: 1px solid #FDE68A; }
+    /* #499: specStatus=partial 실의 '확인 중' 배지 — 작은 회색·호박 톤으로 시선을 과하게 뺏지 않는다 */
+    .spec-check-badge { display: inline-block; font-size: 10.5px; font-weight: 700; line-height: 1.3; letter-spacing: -.01em; color: #8A6A2F; background: #F7F4EC; border: 1px solid #E8DFCB; border-radius: 999px; padding: 1px 6px; margin-left: 4px; vertical-align: middle; white-space: nowrap; }
+    .mtbl-tags .spec-check-badge, .m-tag-row .spec-check-badge { font-size: 10px; padding: 1px 6px; margin-left: 0; }
     .s-topbar .s-price-chip { margin-top: 0; font-size: 11.5px; padding: 3px 9px; }
     .s-topbar .s-remove { position: absolute; top: -8px; right: -6px; margin: 0; }
     .s-reason { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: #F2F4F6; border: 1px solid #E5E8EB; font-size: 13px; font-weight: 700; line-height: 1.5; overflow-wrap: anywhere; }
@@ -1147,7 +1150,7 @@ label,.direct-form label{color:var(--muted)}
 
       <h2 class="result-h2" id="resultAnchor">대체실 비교</h2>
       <div class="empty-state" id="compareEmpty">
-        <p>아직 원작실을 고르지 않았어요.<br><strong>실 찾기</strong>에서 원작실을 고르면 원작에 맞는<br><strong>기본 추천 대체실 1건</strong>을 비교해 드려요.</p>
+        <p>아직 원작실을 고르지 않았어요.<br><strong>실 찾기</strong>에서 원작실을 고르면 원작에 맞는<br><strong>유사실 대체실 1건</strong>을 비교해 드려요.</p>
         <div class="empty-actions">
           <button type="button" class="btn-primary" id="emptyGoSearch">실 찾기로 이동</button>
           <button type="button" class="btn-missing" id="emptyDirectBtn">찾으시는 실이 없으신가요?</button>
@@ -1175,7 +1178,7 @@ label,.direct-form label{color:var(--muted)}
           </div>
           <div class="mtbl-hint hidden" id="mtblHint">← 옆으로 넘겨 다른 대체실과 비교해 보세요 →</div>
           <div class="matrix-empty hidden" id="mtblEmpty">
-            <p>기본 추천 대체실을 찾지 못했어요. 다른 대체실을 추가해 비교해 보세요.</p>
+            <p>유사실 대체실을 찾지 못했어요. 다른 대체실을 추가해 비교해 보세요.</p>
             <button type="button" class="btn-ghost" data-act="stack-add">＋ 대체실 추가</button>
           </div>
         </div>
@@ -1270,7 +1273,7 @@ label,.direct-form label{color:var(--muted)}
     </div>
 
     <footer>
-      <span class="foot-brand">실타기</span> · 공개 라벨 기준 (<span id="footerUpdatedAt">2026-12-24</span> 확인)
+      <span class="foot-brand">실타기</span> · 공개 라벨 기준 (<span id="footerUpdatedAt">2026-12-25</span> 확인)
     </footer>
   </div>
 
@@ -1540,7 +1543,7 @@ label,.direct-form label{color:var(--muted)}
         </section>
         <section class="filter-section" aria-labelledby="fsBrandTitle">
           <h4 id="fsBrandTitle">브랜드 <span class="filter-section-count" id="fsBrandCount"></span></h4>
-          <input id="fsBrandSearch" type="search" inputmode="search" placeholder="브랜드 검색 (예: Isager, 쎄비)" autocomplete="off" aria-label="브랜드 검색" />
+          <input id="fsBrandSearch" type="search" inputmode="search" placeholder="브랜드 검색 (예: Isager, Alize)" autocomplete="off" aria-label="브랜드 검색" />
           <div class="filter-options" id="fsBrands" role="group" aria-label="브랜드 다중 선택"></div>
           <button type="button" class="filter-more hidden" id="fsBrandMore" aria-expanded="false">더보기</button>
         </section>
@@ -1576,7 +1579,7 @@ label,.direct-form label{color:var(--muted)}
     // 원작실 입력 영역 노출 상태: collapsed(실 목록 선택 요약 카드) | expanded(사진·직접 입력 스펙 칸)
     let origView = "collapsed";
     let origSource = "none"; // "db" | "ocr" | "manual" | "none"
-    // 기본 추천 1건: 소요 볼 수 없이 원작실 스펙만으로 먼저 선정한다.
+    // 유사실 1건: 소요 볼 수 없이 원작실 스펙만으로 먼저 선정한다.
     // enabled=false 는 사용자가 추천 열을 직접 뺐을 때(원작실을 새로 고르면 다시 켜짐)
     const recState = { enabled: true, result: null };
     const fmt = (n) => Number(n).toLocaleString("ko-KR");
@@ -1585,7 +1588,7 @@ label,.direct-form label{color:var(--muted)}
     const FIBER_LABEL = { wool: "울", wool_blend: "울혼방", acrylic: "아크릴", acrylic_blend: "아크릴혼방", mohair: "모헤어", alpaca: "알파카", cotton: "면", cotton_blend: "면혼방", poly: "폴리", other: "기타" };
     const fiberLabel = (g) => FIBER_LABEL[g] || g || "소재 정보 없음";
 
-    // 품절·단종 상태(note·availability) — 검색·대체실 후보·기본 추천 정렬에서 판매 가능한 실 뒤로 보낸다.
+    // 품절·단종 상태(note·availability) — 검색·대체실 후보·유사실 정렬에서 판매 가능한 실 뒤로 보낸다.
     // availability: partial(일부 색상 품절) | soldout(품절) | discontinued(단종). 값이 없으면 note 표기로 판별한다.
     function yarnStockState(y) {
       if (!y) return "in_stock";
@@ -1608,9 +1611,14 @@ label,.direct-form label{color:var(--muted)}
       return s === "partial" ? "일부 색상 품절" : s === "soldout" ? "품절" : s === "discontinued" ? "단종" : "";
     }
 
+    // #499: specStatus='partial' 실에만 붙이는 '확인 중' 배지. verified·기존 실에는 표시하지 않는다.
+    function yarnSpecBadge(y) {
+      return y && y.specStatus === "partial" ? '<span class="spec-check-badge">확인 중</span>' : "";
+    }
+
     // #484: 표시명에서 브랜드와 중복되는 `[브랜드]` 접두를 걷어낸다.
     // `[10+1]`·`[1팩/4볼]`처럼 실제로 다른 정보(묶음·행사·키트)인 괄호는 보존한다.
-    const BRAND_BRACKET_ALIASES = { "삼남뜨개실": ["made by samnam", "samnam"] };
+    const BRAND_BRACKET_ALIASES = { "삼남뜨개실": ["made by samnam", "samnam"], "Alize": ["알리제"], "Lang Yarns": ["lang 랑얀", "랑얀"] };
     function cleanYarnName(name, brand) {
       const raw = String(name ?? "").trim();
       const m = raw.match(/^\[([^\]]+)\]\s*(.+)$/);
@@ -1657,26 +1665,29 @@ label,.direct-form label{color:var(--muted)}
       }
       return raw;
     }
-    // #490: 브랜드 라벨 정규화 — 표기 변형을 한 브랜드로 묶고, 브랜드가 비어 있으면 판매처를 브랜드로 쓴다.
+    // #499: 브랜드 라벨 정규화 — 실제 제조/실 브랜드만 반환한다.
+    // 예전처럼 brand가 비었다고 판매처(사이트) 이름을 브랜드로 쓰지 않는다(브랜드 미확인으로 분류).
     const BRAND_ALIASES = {
-      "쎄비(필립섬유)": "쎄비 SEVY",
-      "리네아(linea)": "리네아",
-      "굿실(goodsill)": "굿실",
-      "굿실(goodsil)": "굿실",
       "fil colana 필콜라나": "Filcolana",
-      "앵콜스(ancalls)": "앵콜스",
-      "앵콜스made": "앵콜스",
+      "올림푸스 olympus": "Olympus",
+      "몬디알 lane mondial": "Lane Mondial",
+      "다루마 daruma": "Daruma",
+      "lang 랑얀": "Lang Yarns",
+      "biches & buches 비슈에뷔슈": "Biches & Buches",
     };
     function yarnBrandLabel(y) {
       const raw = String((y && y.brand) || "").trim();
-      if (!raw) return yarnSellerLabel(y);
+      if (!raw) return "";
       const key = raw.toLowerCase();
       return BRAND_ALIASES[key] || raw;
     }
-    // #490: 같은 브랜드·같은 실명 판정 키(공백·구두점 무시).
+    // #490/#499: 같은 브랜드·같은 실명 판정 키(공백·구두점 무시).
+    // 브랜드 미확인 실은 판매처까지 키에 넣어 다른 판매처의 동명 실을 잘못 묶지 않는다.
     function yarnGroupKey(y) {
       const squash = (s) => String(s || "").toLowerCase().replace(/[\s()[\]\-_/·.%&,]+/g, "");
-      return squash(yarnBrandLabel(y)) + "|" + squash(cleanYarnName(y.name, y.brand));
+      const brand = yarnBrandLabel(y);
+      if (brand) return squash(brand) + "|" + squash(cleanYarnName(y.name, y.brand));
+      return "\u0000" + squash(yarnSellerLabel(y)) + "|" + squash(cleanYarnName(y.name, y.brand));
     }
 
     // Korean-friendly fuzzy search: tense consonants collapsed (썬데이 → 선데이), spaces ignored
@@ -1809,7 +1820,7 @@ label,.direct-form label{color:var(--muted)}
       return { balls, totalG, totalCost, per100m, leftoverM, effLen };
     }
 
-    // ================= 기본 추천 1건 (소요 볼 수 없이 원작실 스펙만으로 선정) =================
+    // ================= 유사실 1건 (소요 볼 수 없이 원작실 스펙만으로 선정) =================
     // 원작실·이미 추가한 실 제외, 게이지 차이 10%·g당 길이 차이 30% 이내 후보를 우선한다.
     // 정렬: 1순위 비교 가능 항목 2개 이상 우선 & 매칭 점수, 2순위 동점(REC_NEAR_GAP=0)이면 비교 항목 수·가격 있는 실 우선.
     const REC_NEAR_GAP = 0;
@@ -1915,10 +1926,10 @@ label,.direct-form label{color:var(--muted)}
     }
     function syncRec(ctx) {
       const excluded = altList.filter((e) => e.kind === "db" && e.yarnId).map((e) => e.yarnId);
-      const meters = ctx.hasPatternTotalM ? ctx.needLen : 0;
+      const meters = ctx.hasPatternTotalM ? ctx.baseLen : 0;
       const result = rankedYarns(ctx.origSpec, meters);
       showRanking(document.getElementById('similar'),ctx.origSpec,meters);
-      ctx.bestOriginal = result.winner === result.base;
+
       const candidate = result.rows.find(r=>!excluded.includes(r.yarn.id));
       const res = recState.enabled && candidate ? {...candidate, tentative:candidate.score<75, reasons:[], fallback:false} : { yarn: null, tentative: false, fallback: false, reasons: [], score: null };
       recState.result = res;
@@ -2593,7 +2604,7 @@ label,.direct-form label{color:var(--muted)}
       hasSelection = true;
       origSource = "db";
       origView = "collapsed"; // 실 목록에서 골랐을 땐 이름·g 요약 카드만 보여요
-      recState.enabled = true; // 원작실을 새로 골랐으니 기본 추천 1건을 다시 선정
+      recState.enabled = true; // 원작실을 새로 골랐으니 유사실 1건을 다시 선정
       const bd = document.getElementById("ballDetails");
       if (bd) bd.open = false;
       render();
@@ -3193,7 +3204,7 @@ label,.direct-form label{color:var(--muted)}
 
     // ================= A안 가로 비교 매트릭스 =================
     const ALT_MAX = 3;
-    // 기본 비교 열은 '기본 추천 1건'만 자동으로 들어가고, 사용자가 더 추가·삭제할 수 있다.
+    // 기본 비교 열은 '유사실 1건'만 자동으로 들어가고, 사용자가 더 추가·삭제할 수 있다.
     let altList = [];
     let altSeq = 0;
     let selectedAltKey = null;
@@ -3470,7 +3481,7 @@ label,.direct-form label{color:var(--muted)}
       }
       const fiberWarn = ctx.origSpec.fiberGroup && a.fiberGroup && ctx.origSpec.fiberGroup !== a.fiberGroup
         ? "소재가 달라 완성 느낌은 다를 수 있어요" : "";
-      // #456: 기본 추천뿐 아니라 직접 추가한 대체실도 실제 매칭 근거로 추천 이유를 채운다.
+      // #456: 유사실뿐 아니라 직접 추가한 대체실도 실제 매칭 근거로 추천 이유를 채운다.
       // 비교 가능한 스펙이 하나도 없으면 빈 문자열(표에서 행 숨김·카드에서는 생략).
       let reason = "";
       const isRec = a.kind === "rec";
@@ -3496,11 +3507,11 @@ label,.direct-form label{color:var(--muted)}
       const res = recState.result;
       if (recState.enabled && res) {
         if (!res.yarn) {
-          bits.push(`<div class="warn-box rec-warn-box" style="margin-bottom:6px;">기본 추천 근거가 부족해요 — 원작실의 게이지·1볼 중량·소재 정보가 없어 추천을 계산하지 못했어요. ‘✍ 직접 입력’에서 스펙을 채우거나 ‘＋ 대체실 추가’로 직접 골라 보세요.</div>`);
+          bits.push(`<div class="warn-box rec-warn-box" style="margin-bottom:6px;">유사실 근거가 부족해요 — 원작실의 게이지·1볼 중량·소재 정보가 없어 추천을 계산하지 못했어요. ‘✍ 직접 입력’에서 스펙을 채우거나 ‘＋ 대체실 추가’로 직접 골라 보세요.</div>`);
         } else if (res.fallback) {
-          bits.push(`<div class="warn-box rec-warn-box" style="margin-bottom:6px;">참고 추천 — 게이지 차이 10%·g당 길이 차이 30% 이내 조건에 맞는 실이 없어 가장 가까운 후보 1건을 보여드려요. (${esc((res.reasons || []).join(", "))})</div>`);
+          bits.push(`<div class="warn-box rec-warn-box" style="margin-bottom:6px;">참고 후보 — 게이지 차이 10%·g당 길이 차이 30% 이내 조건에 맞는 실이 없어 가장 가까운 후보 1건을 보여드려요. (${esc((res.reasons || []).join(", "))})</div>`);
         } else if (res.tentative) {
-          bits.push(`<div class="warn-box rec-warn-box" style="margin-bottom:6px;">참고 추천 — 기본 추천은 일부 스펙이 미확인이라 참고용이에요. (${esc((res.reasons || []).join(", "))})</div>`);
+          bits.push(`<div class="warn-box rec-warn-box" style="margin-bottom:6px;">참고 후보 — 유사실은 일부 스펙이 미확인이라 참고용이에요. (${esc((res.reasons || []).join(", "))})</div>`);
         }
       }
       if (ctx.gaugeExcludeMsg) bits.push(`<div class="warn-box" style="margin-bottom:6px;">${esc(ctx.gaugeExcludeMsg)}</div>`);
@@ -3576,7 +3587,7 @@ label,.direct-form label{color:var(--muted)}
           <div class="mcol-head">
             <div class="m-photo-row">${photoSlotHtml(ctx.origName, ctx.origFiberGroup, { local: ctx.origPhotoLocal, remote: yarnImageUrl(ctx.origYarn), href: safeExternalUrl(ctx.origYarn) })}</div>
             <div class="m-head-meta">
-              <div class="m-tag-row"><span class="tier-tag m-tag">원작실</span>${yarnStockLabel(ctx.origYarn) ? `<span class="badge-note m-part">${esc(yarnStockLabel(ctx.origYarn))}</span>` : ""}</div>
+              <div class="m-tag-row"><span class="tier-tag m-tag">원작실</span>${yarnSpecBadge(ctx.origYarn)}${yarnStockLabel(ctx.origYarn) ? `<span class="badge-note m-part">${esc(yarnStockLabel(ctx.origYarn))}</span>` : ""}</div>
               <div class="m-name">${esc(ctx.origName)}</div>
             </div>
           </div>
@@ -3646,7 +3657,7 @@ label,.direct-form label{color:var(--muted)}
             <div class="m-photo-row">${photoSlotHtml(a.name, a.fiberGroup, { local: localPhotoUrl(a), remote: yarnImageUrl(a), href: v.url || safeExternalUrl(a) })}</div>
             <div class="m-head-meta">
               <div class="m-tag-row">
-                <span class="tier-tag m-tag ${tag.cls}">${esc(tag.label)}</span>
+                <span class="tier-tag m-tag ${tag.cls}">${esc(tag.label)}</span>${yarnSpecBadge(a)}
                 ${warnText ? `<span class="badge-note m-part">${esc(warnText)}</span>` : ""}
               </div>
               <div class="m-name">${esc(a.name)}</div>
@@ -3818,7 +3829,7 @@ label,.direct-form label{color:var(--muted)}
 
       const origTh = `<th class="mtbl-col mtbl-col-orig" scope="col">
           <div class="mtbl-head">
-            <div class="mtbl-tags"><span class="tier-tag orig-tag">원작실</span><span class="s-match-badge score-hi">기준 100점</span>${yarnStockLabel(ctx.origYarn) ? `<span class="badge-note m-part">${esc(yarnStockLabel(ctx.origYarn))}</span>` : ""}</div>
+            <div class="mtbl-tags"><span class="tier-tag orig-tag">원작실</span><span class="s-match-badge score-hi">기준 100점</span>${yarnSpecBadge(ctx.origYarn)}${yarnStockLabel(ctx.origYarn) ? `<span class="badge-note m-part">${esc(yarnStockLabel(ctx.origYarn))}</span>` : ""}</div>
             <div class="mtbl-photo">${photoSlotHtml(ctx.origName, ctx.origFiberGroup, { local: ctx.origPhotoLocal, remote: yarnImageUrl(ctx.origYarn), href: safeExternalUrl(ctx.origYarn) })}</div>
             <div class="mtbl-name">${esc(ctx.origName)}</div>
             <div class="mtbl-ball">${esc(mtblBallText(ctx.origG, ctx.origM))}</div>
@@ -3844,7 +3855,7 @@ label,.direct-form label{color:var(--muted)}
         return `<th class="mtbl-col mtbl-col-alt" scope="col" data-key="${esc(a.key)}">
           <div class="mtbl-head">
             <button type="button" class="mtbl-remove" data-act="remove" data-key="${esc(a.key)}" aria-label="${esc(a.name)} 비교에서 빼기"><span aria-hidden="true">×</span></button>
-            <div class="mtbl-tags"><span class="tier-tag ${tag.cls}">${esc(tag.label)}</span>${badge}</div>
+            <div class="mtbl-tags"><span class="tier-tag ${tag.cls}">${esc(tag.label)}</span>${yarnSpecBadge(a)}${badge}</div>
             <div class="mtbl-photo">${photoSlotHtml(a.name, a.fiberGroup, { local: localPhotoUrl(a), remote: yarnImageUrl(a), href: v.url || safeExternalUrl(a) })}</div>
             <div class="mtbl-name">${esc(a.name)}</div>
             <div class="mtbl-ball">${esc(mtblBallText(a.weightG, a.lengthM))}</div>
@@ -3948,7 +3959,7 @@ label,.direct-form label{color:var(--muted)}
       const a=ctx.origSpec, g=gaugeParts(a);
       const row=(label,value)=>`<div><span>${label}</span><strong>${esc(value || "정보 없음")}</strong></div>`;
       const money=v=>v==null?"":fmt(v)+"원";
-      return `<div class="detail-head"><div class="detail-title" id="detailModalTitle">원작실 · ${esc(ctx.origName)}</div>
+      return `<div class="detail-head"><div class="detail-title" id="detailModalTitle">원작실 · ${esc(ctx.origName)}${yarnSpecBadge(ctx.origYarn)}</div>
         <button type="button" class="detail-close" data-act="detail-close" aria-label="상세 닫기">×</button></div>
         <div class="detail-grid">
           ${row("1볼 중량",a.weightG && a.weightG+"g")}${row("1볼 길이",a.lengthM && a.lengthM+"m")}
@@ -3996,7 +4007,7 @@ label,.direct-form label{color:var(--muted)}
         ? singleLbl
         : (v.score ? `${v.score.score}점${v.score.cap50 ? " · 게이지 미확인 · 최대 50점" : ` · ${v.score.label}`}` : "정보 없음");
 
-      const recBadge = a.kind === "rec" && (a.recTentative || a.recFallback) ? ` <span class="badge-note m-part">참고 추천</span>` : "";
+      const recBadge = a.kind === "rec" && (a.recTentative || a.recFallback) ? ` <span class="badge-note m-part">참고 후보</span>` : "";
       const missingBadge = ((v.comp.partial || v.comp.missing.length) ? ` <span class="badge-note m-part">${esc(v.comp.missing.join(", ")||"일부 스펙")} 미확인</span>` : "") + recBadge;
       const inverseHtml = c
         ? `<div class="detail-inverse"><strong>${esc(needInverseText(ctx, c.balls))}</strong><span>원작 소요량 ${ctx.hasPatternTotalM ? "(도안 기준)" : `${ctx.origBalls}볼 × ${ctx.origM}m`}에 여유 ${Math.round(bufferRate * 100)}%를 더한 총 ${fmt(Math.round(ctx.needLen))}m를 이 실 ${a.lengthM}m로 나눈 올림 값이에요.</span></div>`
@@ -4008,7 +4019,7 @@ label,.direct-form label{color:var(--muted)}
       const basisNote = scoreBasisNote(ctx, a);
       if (basisNote) cautions.push(`전체 매칭도 근거: ${basisNote}`);
       if (v.score && v.score.cap50) cautions.push("게이지가 미확인(원작실 또는 대체실)이라 전체 매칭도는 최대 50점으로 계산했어요. 확인된 스펙이 모두 맞으면 50점, 어긋나는 만큼 50점 아래로 감점해요.");
-      if (a.kind === "rec" && (a.recTentative || a.recFallback)) cautions.push(`기본 추천은 조건 확인이 필요해요: ${(a.recReasons || []).join(", ") || "일부 스펙 미확인"}`);
+      if (a.kind === "rec" && (a.recTentative || a.recFallback)) cautions.push(`유사실은 조건 확인이 필요해요: ${(a.recReasons || []).join(", ") || "일부 스펙 미확인"}`);
       const fp = fiberPros(a.fiberGroup, !!(a.isDaiso || a.kind === "daiso"), a.weightG);
       if (fp && fp !== "스펙 입력값 기준 비교") cautions.push(fp);
       if (v.widthWarn) cautions.push(v.widthWarn);
@@ -4064,7 +4075,7 @@ label,.direct-form label{color:var(--muted)}
           <div class="detail-head-main">
             ${photoHtml}
             <div>
-              <div class="detail-title" id="detailModalTitle">${esc(a.name)} <span class="tier-tag m-tag ${tag.cls}">${esc(tag.label)}</span>${missingBadge}</div>
+              <div class="detail-title" id="detailModalTitle">${esc(a.name)} <span class="tier-tag m-tag ${tag.cls}">${esc(tag.label)}</span>${yarnSpecBadge(a)}${missingBadge}</div>
               <div class="detail-sub">${a.brand ? esc(a.brand) + " · " : ""}상세 정보 <span class="detail-photo-cap">· 실 사진</span></div>
             </div>
           </div>
@@ -4217,7 +4228,7 @@ label,.direct-form label{color:var(--muted)}
         origFiber: selectedOrig.fiber || (selectedOrig.fiberGroup ? (FIBER_LABEL[selectedOrig.fiberGroup] || selectedOrig.fiberGroup) : "") || "정보 없음",
       };
 
-      // 기본 추천 1건은 소요 볼 수·길이가 없어도 게이지·소재 등 스펙만으로 먼저 선정한다.
+      // 유사실 1건은 소요 볼 수·길이가 없어도 게이지·소재 등 스펙만으로 먼저 선정한다.
       syncRec(ctx);
 
       // 사용자에게 입력을 요구하지 않는다. 아는 사용자만 결과 하단 접힘 영역에서 볼 수를 넣는다.
@@ -4247,7 +4258,7 @@ label,.direct-form label{color:var(--muted)}
     function removeAlt(key) {
       altList = altList.filter((a) => a.key !== key);
       if (key === "rec") {
-        // 사용자가 기본 추천 열을 직접 뺐으면 존중해 다시 자동으로 넣지 않는다(원작실을 새로 고르면 다시 켜짐)
+        // 사용자가 유사실 열을 직접 뺐으면 존중해 다시 자동으로 넣지 않는다(원작실을 새로 고르면 다시 켜짐)
         recState.enabled = false;
         recState.result = null;
       }
@@ -4359,7 +4370,7 @@ label,.direct-form label{color:var(--muted)}
               <span class="alt-pick-name">${esc(yarnDisplayName(y))}</span>
               <span class="alt-pick-sub"><span class="tier-tag m-tag ${tag.cls}">${esc(tag.label)}</span> ${esc(w)} · ${esc(l)} · ${esc(gt)} · ${esc(fiberLabel(y.fiberGroup))}${yarnStockLabel(y) ? ` · ${esc(yarnStockLabel(y))}` : ""}</span>
             </span>
-            <span class="alt-pick-act">${isRec ? "기본 추천" : already ? "비교 중" : "＋ 추가"}</span>
+            <span class="alt-pick-act">${isRec ? "유사실" : already ? "비교 중" : "＋ 추가"}</span>
           </button>`;
         }).join("");
       }
@@ -4687,7 +4698,7 @@ label,.direct-form label{color:var(--muted)}
     init().then(()=>{
       const el=id=>document.getElementById(id),items=yarns.filter(y=>y.name);
       let pat=false,patterns=[];
-      const setCounts=()=>{el('counts').textContent='실 '+yarns.length+'종'+(Array.isArray(patterns)?' · 도안 '+patterns.length+'건':'')};
+      const setCounts=()=>{el('counts').textContent='실 '+yarns.length.toLocaleString('ko-KR')+'종'+(Array.isArray(patterns)?' · 도안 '+patterns.length.toLocaleString('ko-KR')+'건':'')};
       setCounts();
       const yarnById=new Map(items.map(y=>[y.id,y]));
       const norm=x=>String(x||'').toLowerCase().replace(/\s/g,'');
@@ -4710,10 +4721,13 @@ label,.direct-form label{color:var(--muted)}
       });
       // 판매처 칩·브랜드 개수는 묶인 실 기준으로 센다(같은 실이 여러 판매처에 있으면 각 판매처에 1종).
       const sellerCount=new Map(),brandCount=new Map();
-      GROUPS.forEach(g=>{g.sellers.forEach(s=>sellerCount.set(s,(sellerCount.get(s)||0)+1));g.brands.forEach(b=>brandCount.set(b,(brandCount.get(b)||0)+1))});
+      // #499: 브랜드가 빈 실(브랜드 미확인)은 실제 브랜드 목록과 섞지 않고 맨 아래 별도 항목 1개로만 분류한다.
+      const BRAND_UNKNOWN='브랜드 미확인';
+      let brandUnknownCount=0;
+      GROUPS.forEach(g=>{g.sellers.forEach(s=>sellerCount.set(s,(sellerCount.get(s)||0)+1));g.brands.forEach(b=>brandCount.set(b,(brandCount.get(b)||0)+1));if(!g.brands.length)brandUnknownCount++});
       const byCount=(a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'ko');
       const sellerList=[...sellerCount.entries()].sort(byCount);
-      const brandList=[...brandCount.entries()].sort(byCount);
+      const brandList=[...brandCount.entries()].sort(byCount); // 실제 실 브랜드만(판매처 이름 없음)
       const sellerLabels=sellerList.map(x=>x[0]);
       const sellerRank=new Map(sellerLabels.map((s,i)=>[s,i]));
       GROUPS.forEach(g=>g.sellers.sort((a,b)=>(sellerRank.has(a)?sellerRank.get(a):999)-(sellerRank.has(b)?sellerRank.get(b):999)));
@@ -4739,26 +4753,32 @@ label,.direct-form label{color:var(--muted)}
         // #495: 여러 판매처에 묶인 카드는 제목에 실명만 표시하고 판매처는 아래 줄에만 적는다.
         const title=grouped?cleanYarnName(y.name,y.brand):yarnDisplayName(y);
         const remote=opt.remote!==undefined?opt.remote:yarnImageUrl(y);
-        return '<'+tag+' class="pickrow" '+(quick?'data-pick="'+esc(y.id)+'"':'data-yarn="'+esc(y.id)+'"')+'>'+photoSlotHtml(cleanYarnName(y.name,y.brand),y.fiberGroup,{remote})+'<span>'+(quick?esc(title):'<button style="background:none;border:0;text-align:left;font:inherit;color:inherit;min-height:44px;padding:0">'+esc(title)+'</button>')+(quick?'<small>'+esc([y.weightG?y.weightG+'g':'',String(y.fiber||'').replace(/^\(±\)\s*\/?\s*/,'')].filter(Boolean).join(' · '))+'</small>':'')+'<small>'+matchTxt+(!quick&&y.weightG?y.weightG+'g · ':'')+(y.priceKrw?y.priceKrw.toLocaleString()+'원':'가격 미확인')+(stockLbl?' · '+esc(stockLbl):'')+'</small>'+sellerTxt+'</span>'+(quick?'':'<button class="chip" data-pick="'+esc(y.id)+'">비교하기</button>')+'</'+tag+'>';
+        return '<'+tag+' class="pickrow" '+(quick?'data-pick="'+esc(y.id)+'"':'data-yarn="'+esc(y.id)+'"')+'>'+photoSlotHtml(cleanYarnName(y.name,y.brand),y.fiberGroup,{remote})+'<span>'+(quick?esc(title):'<button style="background:none;border:0;text-align:left;font:inherit;color:inherit;min-height:44px;padding:0">'+esc(title)+'</button>')+(!quick?yarnSpecBadge(y):'')+(quick?'<small>'+esc([y.weightG?y.weightG+'g':'',String(y.fiber||'').replace(/^\(±\)\s*\/?\s*/,'')].filter(Boolean).join(' · '))+'</small>':'')+'<small>'+matchTxt+(!quick&&y.weightG?y.weightG+'g · ':'')+(y.priceKrw?y.priceKrw.toLocaleString()+'원':'가격 미확인')+(stockLbl?' · '+esc(stockLbl):'')+'</small>'+sellerTxt+'</span>'+(quick?'':'<button class="chip" data-pick="'+esc(y.id)+'">비교하기</button>')+'</'+tag+'>';
       };
       el('recent').innerHTML=items.slice(-5).reverse().map(y=>row(y,true)).join('');
       el('fast').innerHTML=['선데이','하비울','만다라 케이크','핸드다이드 헤븐','굵은 울'].map(k=>items.find(y=>y.name.includes(k))).filter(Boolean).map(y=>'<button class="chip" data-pick="'+esc(y.id)+'">'+esc(cleanYarnName(y.name,y.brand))+'</button>').join('');
 
       function activeFilterCount(){return state.sellers.size+state.brands.size}
+      function brandLabelFor(b){return b===BRAND_UNKNOWN?'브랜드 미확인':`브랜드 '${b}'`}
       function appliedConds(){
-        return [...[...state.brands].map(b=>({type:'brand',value:b,label:`브랜드 '${b}'`})),
+        return [...[...state.brands].map(b=>({type:'brand',value:b,label:brandLabelFor(b)})),
                 ...[...state.sellers].map(s=>({type:'seller',value:s,label:`판매처 '${s}'`}))];
       }
       function condsFor(rawQ,sellers,brands){
         const list=[];const t=String(rawQ||'').trim();
         if(t)list.push({type:'query',value:t,label:`검색어 '${t}'`,btn:`'${t}' 지우기`});
-        [...brands].forEach(b=>list.push({type:'brand',value:b,label:`브랜드 '${b}'`,btn:`'${b}' 해제`}));
+        [...brands].forEach(b=>list.push({type:'brand',value:b,label:brandLabelFor(b),btn:b===BRAND_UNKNOWN?'브랜드 미확인 해제':`'${b}' 해제`}));
         [...sellers].forEach(s=>list.push({type:'seller',value:s,label:`판매처 '${s}'`,btn:`'${s}' 해제`}));
         return list;
       }
+      function brandHit(g,brands){
+        if(!brands.size)return true;
+        if(brands.has(BRAND_UNKNOWN)&&!g.brands.length)return true;
+        return g.brands.some(b=>brands.has(b));
+      }
       function hitsFor(rawQ,sellers,brands,sort){
         const q=norm(rawQ);
-        const out=GROUPS.filter(g=>(!q||g.text.includes(q))&&(!sellers.size||g.sellers.some(s=>sellers.has(s)))&&(!brands.size||g.brands.some(b=>brands.has(b))));
+        const out=GROUPS.filter(g=>(!q||g.text.includes(q))&&(!sellers.size||g.sellers.some(s=>sellers.has(s)))&&brandHit(g,brands));
         if(sort==='price')out.sort((a,b)=>(a.price===null?Infinity:a.price)-(b.price===null?Infinity:b.price)||a.stockRank-b.stockRank||a.idx-b.idx);
         else if(sort==='name')out.sort((a,b)=>a.display.localeCompare(b.display,'ko')||a.stockRank-b.stockRank||a.idx-b.idx);
         else out.sort((a,b)=>a.stockRank-b.stockRank||a.idx-b.idx);
@@ -4788,7 +4808,7 @@ label,.direct-form label{color:var(--muted)}
       function renderApplied(){
         const box=el('appliedFilters');
         if(pat||activeFilterCount()===0){box.classList.add('hidden');box.innerHTML='';return}
-        box.innerHTML=appliedConds().map(c=>'<button type="button" class="chip applied-filter-chip" data-release-type="'+c.type+'" data-release="'+esc(c.value)+'" aria-label="'+esc(c.label)+' 필터 해제"><span class="af-type">'+(c.type==='brand'?'브랜드':'판매처')+'</span><span>'+esc(c.value)+'</span><span class="af-x" aria-hidden="true">×</span></button>').join('')
+        box.innerHTML=appliedConds().map(c=>'<button type="button" class="chip applied-filter-chip" data-release-type="'+c.type+'" data-release="'+esc(c.value)+'" aria-label="'+esc(c.label)+' 필터 해제"><span class="af-type">'+(c.type==='brand'?'브랜드':'판매처')+'</span><span>'+esc(c.type==='brand'&&c.value===BRAND_UNKNOWN?'미확인':c.value)+'</span><span class="af-x" aria-hidden="true">×</span></button>').join('')
           +'<button type="button" class="chip applied-reset" id="appliedReset">전체 초기화</button>';
         box.classList.remove('hidden');
       }
@@ -4806,14 +4826,17 @@ label,.direct-form label{color:var(--muted)}
         const matched=brandList.filter(([b])=>!q||norm(b).includes(q));
         const limit=(brandExpanded||q)?matched.length:Math.min(BRAND_PREVIEW,matched.length);
         const shown=matched.slice(0,limit);
-        el('fsBrands').innerHTML=shown.length?shown.map(([b,c])=>optBtn('brand',b,c,draft.brands.has(b))).join(''):'<p class="filter-empty">검색어와 맞는 브랜드가 없어요.</p>';
+        let html=shown.length?shown.map(([b,c])=>optBtn('brand',b,c,draft.brands.has(b))).join(''):'';
+        // #499: 브랜드 미확인은 실제 브랜드 목록 아래에 별도 항목 1개로만 노출한다.
+        if(brandUnknownCount>0&&(!q||norm(BRAND_UNKNOWN).includes(q)))html+=optBtn('brand',BRAND_UNKNOWN,brandUnknownCount,draft.brands.has(BRAND_UNKNOWN));
+        el('fsBrands').innerHTML=html||'<p class="filter-empty">검색어와 맞는 브랜드가 없어요.</p>';
         const more=el('fsBrandMore');
         if(!q&&matched.length>BRAND_PREVIEW){more.classList.remove('hidden');more.textContent=brandExpanded?'접기':'더보기 ('+(matched.length-BRAND_PREVIEW)+'개)';more.setAttribute('aria-expanded',String(brandExpanded))}
         else{more.classList.add('hidden');more.setAttribute('aria-expanded',String(!!brandExpanded))}
       }
       function updateSheetCounts(){
         el('fsSellerCount').textContent='판매처 '+sellerList.length+'곳 · '+draft.sellers.size+'개 선택';
-        el('fsBrandCount').textContent='브랜드 '+brandList.length+'개 · '+draft.brands.size+'개 선택';
+        el('fsBrandCount').textContent='브랜드 '+(brandList.length+(brandUnknownCount>0?1:0))+'개 · '+draft.brands.size+'개 선택';
         const n=draft.sellers.size+draft.brands.size;
         el('filterSheetCount').textContent=n?n+'개 선택 중':'';
       }
@@ -4917,7 +4940,7 @@ label,.direct-form label{color:var(--muted)}
           }).join('')||'도안을 찾지 못했습니다.':'도안 목록을 불러오지 못했습니다.';return
         }
         [...state.sellers].forEach(s=>{if(!sellerCount.has(s))state.sellers.delete(s)});
-        [...state.brands].forEach(b=>{if(!brandCount.has(b))state.brands.delete(b)});
+        [...state.brands].forEach(b=>{if(b===BRAND_UNKNOWN?brandUnknownCount===0:!brandCount.has(b))state.brands.delete(b)});
         const rawQ=el('query').value;
         const hits=hitsFor(rawQ,state.sellers,state.brands,state.sort);
         el('resultTools').classList.remove('hidden');
