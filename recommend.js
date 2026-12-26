@@ -57,6 +57,15 @@ function winnerNote(order, winner, base, cheaperUnconfirmed){
   return note+(cheaperUnconfirmed?' (게이지 미확인 저가 후보 제외)':'');
 }
 function noWinnerNote(order){ return order==='price'?'게이지 확인된 후보가 없어 최저가 표시 없음':'게이지 확인된 후보가 없어 최저가 고정 없음'; }
+// #575/#577 후속(전체 비교표 원작 가격 안내): 실 상세 요약과 전체 비교표 머리말이 같은 안내를 쓰도록 한 곳에서 정한다.
+// 원작 가격을 비교할 수 없으면(판매 중단·원화 판매가 확인 중·길이 확인 중) 후보 유무와 무관하게 원작 가격 상태를 먼저 알린다.
+function priceNote(order, ranked, orig){
+  const {base,rows,winner,cheaperUnconfirmed}=ranked;
+  if(winner) return winnerNote(order,winner,base,cheaperUnconfirmed);
+  if(!Number.isFinite(base.price)) return priceIssue(orig || base.yarn);
+  if(rows.some(r=>Number.isFinite(r.price))) return noWinnerNote(order);
+  return '비교 가능한 대체실 가격 없음';
+}
 
 function showRanking(host, orig, meters=0) {
   function paint(order) {
@@ -77,12 +86,7 @@ function showRanking(host, orig, meters=0) {
       </button>`;
     };
     const unitText=`${order==='price'?unit:orderLabel(order)}${meters?' · '+fmt(Math.ceil(meters*(1+bufferRate)))+'m · 여유 '+Math.round(bufferRate*100)+'% 포함':''}`;
-    const hasFiniteRow=rows.some(r=>Number.isFinite(r.price));
-    const priceLine=rows.length?` · ${winner
-      ? winnerNote(order,winner,base,cheaperUnconfirmed)
-      : !Number.isFinite(base.price) ? priceIssue(orig)
-      : hasFiniteRow ? noWinnerNote(order)
-      : '비교 가능한 대체실 가격 없음'}`:'';
+    const priceLine=rows.length?' · '+priceNote(order,{base,rows,winner,cheaperUnconfirmed},orig):'';
     const emptyHtml=!rows.length
       ? (emptyInfo && emptyInfo.kind==='texture'
         ? `<div class="yr-empty"><strong>같은 질감·소재(${esc(emptyInfo.label)})의 대체실 후보가 없습니다</strong><span>다른 질감의 실은 대체실로 추천하지 않아요. ‘비교하기’를 누른 뒤 ‘＋ 대체실 추가’로 직접 골라 비교해 보세요.</span></div>`
@@ -148,7 +152,7 @@ function fullComparison({base,rows,winner,order,cheaperUnconfirmed}) {
     return `<tr class="all-row${r===base?' is-orig':''}" data-yarn="${esc(y.id)}"><th scope="row"><button type="button" class="all-row-btn" title="${esc(name)} 상세 보기" aria-label="${esc(name)} 상세 보기">${photoSlotHtml(y.name,y.fiberGroup,{remote:yarnImageUrl(y)})}${r===base?'<b>원작실(고정)</b><br>':''}${esc(name)}</button></th><td>${price}</td><td>${unit}</td><td>${y.lengthM>0&&y.priceKrw>0&&!y.isPack?fmt(Math.round(y.priceKrw*100/y.lengthM))+"원":esc(priceIssue(y).replace("원작실 ",""))}</td><td>${esc(y.fiber||'미확인')}</td><td>${esc(gauge||'미확인')}</td><td>${r===base?'기준':r.score+'점'}${winner===r?r.score<50?'<br>최저가 · 매칭 낮음':'<br>최저가 추천':''}</td><td>${esc(yarnSellerLabel(y))}</td></tr>`;
   });
   // #558: 후보 0종이면 표 머리말에도 같은 질감·소재 후보가 없다는 이유를 적는다.
-  let subline = `${orderLabel(order)} · ${base.balls?'필요량 구매액':'100m당 가격'} 기준${winner?' · '+winnerNote(order,winner,base,cheaperUnconfirmed):(rows.length && rows.some(r=>Number.isFinite(r.price))?' · '+noWinnerNote(order):'')}`;
+  let subline = `${orderLabel(order)} · ${base.balls?'필요량 구매액':'100m당 가격'} 기준${rows.length?' · '+priceNote(order,{base,rows,winner,cheaperUnconfirmed},base.yarn):''}`;
   if (!rows.length) {
     const info = typeof recEmptyInfo === 'function' ? recEmptyInfo(base.yarn) : null;
     subline = info && info.kind === 'texture'
