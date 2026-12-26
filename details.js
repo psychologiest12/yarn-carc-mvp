@@ -23,16 +23,17 @@ function installDetails(items,manual) {
     const y=ys[index];
     const n=Math.max(p?.amountPerSizeG?.length||0,p?.ballsPerSize?.length||0);
     let meters=patternMeters(p,y,size);
+    const sizeLabels=patternSizeLabels(p,n);
     const specs=[y.weightG && y.weightG+'g',y.lengthM && y.lengthM+'m',y.fiber,
       y.needleMm && '바늘 '+y.needleMm+'mm', y.gaugeSts10cm && '10cm당 '+y.gaugeSts10cm+'코',
-      y.priceKrw && fmt(y.priceKrw)+'원',y.retailer,yarnStockLabel(y)].filter(Boolean);
+      y.isPack ? '1볼 가격 확인 중' : (y.priceKrw && fmt(y.priceKrw)+'원'),y.retailer,yarnStockLabel(y)].filter(Boolean);
     dlg.innerHTML=`<div class="yr-head"><strong>${p?'도안':'실'} 상세</strong><button class="chip" data-close>${stack.length?'뒤로':'닫기'}</button></div>
       ${p?patternInfo(p):''}
       ${ys.length>1?'<select aria-label="원작실" data-original>'+ys.map((a,i)=>`<option value="${i}">${esc(yarnDisplayName(a))}</option>`).join('')+'</select>':''}
       <h3>${p?'원작실 · ':''}${esc(yarnDisplayName(y))}</h3>
       <p>${esc(specs.join(' · '))}</p>
       ${p && !meters?'<p>필요 길이를 알면 실 구매액을 계산할 수 있어요.</p><label>선택 사이즈에 필요한 길이(m) <input type="number" min="1" step="any" placeholder="예: 250" data-meters></label><p>여유분을 제외한 길이를 입력하세요.</p>':''}
-      ${n>1 && ys.length===1?'<select aria-label="도안 사이즈" data-size>'+Array.from({length:n},(_,i)=>`<option value="${i}">도안 순서 ${i+1} · ${p.amountPerSizeG?.[i]?p.amountPerSizeG[i]+'g':(p.ballsPerSize?.[i]||'–')+esc(p.ballUnit||'')}</option>`).join('')+'</select>':''}
+      ${n>1 && ys.length===1?'<select aria-label="도안 사이즈" data-size>'+Array.from({length:n},(_,i)=>{const amt=p.amountPerSizeG?.[i]?p.amountPerSizeG[i]+'g':(p.ballsPerSize?.[i]||'–')+esc(p.ballUnit||'');return `<option value="${i}">${sizeLabels?esc(sizeLabels[i])+' · ':'도안 순서 '+(i+1)+' · '}${amt}</option>`;}).join('')+'</select>':''}
       ${p?'<button class="chip" data-edit>도안 정보 보완</button>':''}
       <section class="yr"></section>`;
     showRanking(dlg.querySelector('.yr'),y,meters);
@@ -83,6 +84,20 @@ function installDetails(items,manual) {
   });
   window.addEventListener('hashchange',()=>dlg.close());
   return p=>{stack=[];open((p.yarnIds||[]).map(id=>byId.get(id)).filter(Boolean),p)};
+}
+
+// #573/#574 보강: 도안 사이즈 선택 라벨. patterns.json의 sizeLabels 우선, 없으면 patterns/kit의 specFacts '사이즈'(예: "XS (S) M (L) XL (2XL) 3XL")를 파싱한다.
+// 토큰 수가 소요량 배열 길이와 정확히 같은 경우에만 적용하고, 맞지 않으면 기존처럼 '도안 순서 N'을 보여준다.
+function patternSizeLabels(p,n){
+  if(!p||!(n>1))return null;
+  if(Array.isArray(p.sizeLabels)&&p.sizeLabels.length===n)return p.sizeLabels;
+  const kit=p.kitId&&typeof patternIndex!=='undefined'?patternIndex.get(p.kitId):null;
+  const facts={...(kit&&kit.specFacts),...(p.specFacts)};
+  const raw=facts['사이즈'];
+  if(typeof raw!=='string'||!raw.trim()||raw.length>40||/cm|mm|~/.test(raw))return null;
+  const toks=raw.replace(/[()]/g,' ').split(/[\s,\/]+/).filter(Boolean);
+  if(toks.length!==n||!toks.every(t=>/^[A-Za-z0-9+.\-]+$/.test(t)))return null;
+  return toks;
 }
 
 function patternInfo(p){

@@ -1026,7 +1026,7 @@ label,.direct-form label{color:var(--muted)}
 .filter-foot-actions .btn-primary { flex: 1 1 auto; width: auto; margin: 0; min-height: 48px; }
 .filter-foot-actions .btn-primary:disabled { opacity: .45; cursor: not-allowed; }
 </style>
-<link rel="stylesheet" href="recommend.css">
+<link rel="stylesheet" href="recommend.css?v=20261226-573577d">
 </head>
 <body>
   <div class="wrap">
@@ -1561,8 +1561,8 @@ label,.direct-form label{color:var(--muted)}
   <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
-  <script src="recommend.js"></script>
-  <script src="details.js"></script>
+  <script src="recommend.js?v=20261226-573577d"></script>
+  <script src="details.js?v=20261226-573577d"></script>
   <script>
     let yarns = [];
     // 실·도안 등록 요청 Google Form — ‘입력 완료’ 시 백그라운드 formResponse 자동 전송에 쓴다.
@@ -1810,15 +1810,54 @@ label,.direct-form label{color:var(--muted)}
     function sameTexture(a, b) {
       return yarnTexture(a) === yarnTexture(b);
     }
-    // #558: 유사실 후보 0종일 때 이유 구분 — 질감 유형 가드로 같은 질감·소재 후보가 없는지, 원작 스펙이 부족한지.
+    // #575/#577: 주재료(섬유 가족) 가드 — "소재가 같은 실이 1순위 > 게이지·굵기가 맞는 실 > 그중 가장 저렴한 실".
+    // 소재가 다른 실(예: 울 원작에 면·면아크릴·린넨)과 소재 불명 실은 자동 추천·최저가 후보에서 제외한다.
+    // #575/#577 보강: 면·린넨·레이온은 서로 다른 소재이므로 각각 별도 계열로 둔다(셀룰로오스 이웃을 자동 추천에 섞지 않음).
+    // 같은 FIBER_FAMILY만 자동 추천·최저가 대상이 되어 주재료 일치 원칙이 100% 유지된다(면 원작에 린넨·레이온 0건).
+    const FIBER_FAMILY = {
+      wool: "wool", wool_merino: "wool", wool_blend: "wool", wool_cashmere: "wool", wool_alpaca: "wool", wool_mohair: "wool",
+      cashmere: "wool", mohair: "wool", alpaca: "wool", yak: "wool",
+      cotton: "cotton", cotton_blend: "cotton",
+      linen: "linen",
+      rayon: "rayon",
+      acrylic: "acrylic", acrylic_blend: "acrylic",
+      polyester: "polyester", poly: "polyester", nylon: "polyester",
+      silk: "silk", paper: "paper", fabric: "fabric",
+    };
+    const FIBER_FAMILY_LABEL = { wool: "울·캐시미어 계열", cotton: "면 계열", linen: "린넨 계열", rayon: "레이온·재생섬유 계열", acrylic: "아크릴 계열", polyester: "폴리에스터·나일론 계열", silk: "실크", paper: "종이·한지", fabric: "패브릭" };
+    function yarnFiberFamily(y) {
+      return FIBER_FAMILY[String((y && y.fiberGroup) || "")] || null;
+    }
+    function sameFiberFamily(a, b) {
+      const fa = yarnFiberFamily(a), fb = yarnFiberFamily(b);
+      return !!fa && fa === fb;
+    }
+    // 후보 자격: 소재 불명(fiberGroup 없음·unknown·other)인 후보는 항상 제외, 원작 소재가 확인됐으면 같은 계열만 허용한다.
+    // DB 원작(yarns.json 레코드, id 있음)의 소재가 불명이면 자동 추천에서 제외한다(후보 0종, 사유 fiber/unknown_fiber).
+    // 직접 입력·OCR 원작(id 없음)은 소재를 몰라도 기존처럼 게이지·굵기 조건으로만 비교한다(수동 비교 경로 유지).
+    function isManualOrig(orig) { return !!(orig && !orig.id); }
+    function isUnknownFiberDbYarn(y) { return !!(y && y.id) && !yarnFiberFamily(y); }
+    function fiberFamilyCompatible(orig, alt) {
+      const fb = yarnFiberFamily(alt);
+      if (!fb) return false;
+      const fa = yarnFiberFamily(orig);
+      if (!fa) return isManualOrig(orig);
+      return fa === fb;
+    }
+    // #558: 유사실 후보 0종일 때 이유 구분 — 질감 유형 가드 / 주재료 가드 / 원작 스펙 부족.
     function recEmptyInfo(orig) {
       if (!orig) return null;
       const textureGroup = yarnTexture(orig);
       const label = TEXTURE_GROUP_LABEL[textureGroup] || textureGroup;
-      // 질감 유형 가드 때문에 후보가 0종이 된 것인지(가드를 풀면 후보가 있는지), 원작 스펙이 부족해 계산 자체가 안 되는지 구분한다.
+      const fiberFamily = yarnFiberFamily(orig);
+      const fiberLabel = fiberFamily ? (FIBER_FAMILY_LABEL[fiberFamily] || fiberFamily) : "";
+      // 가드를 하나씩 풀었을 때 후보가 생기는지로 0종의 원인을 구분한다.
       const zero = !(suggestOne(orig, [], true) || []).length;
       const textureBlocked = zero && (suggestOne(orig, [], true, true) || []).length > 0;
-      return { kind: textureBlocked ? "texture" : "spec", textureGroup, label };
+      // 소재 불명 DB 원작은 자동 추천 제외(unknown_fiber). 직접 입력·OCR 원작은 소재를 모를 수 있어 spec으로 둔다.
+      const unknownFiber = zero && !textureBlocked && isUnknownFiberDbYarn(orig);
+      const fiberBlocked = zero && !textureBlocked && !unknownFiber && !!fiberFamily && (suggestOne(orig, [], true, false, true) || []).length > 0;
+      return { kind: textureBlocked ? "texture" : unknownFiber ? "unknown_fiber" : fiberBlocked ? "fiber" : "spec", textureGroup, label, fiberFamily, fiberLabel };
     }
     function recEmptyCopy(orig) {
       const info = recEmptyInfo(orig);
@@ -1831,6 +1870,24 @@ label,.direct-form label{color:var(--muted)}
           bar: `같은 질감(${info.label}) 후보 없음`,
           empty: `같은 질감·소재(${esc(info.label)})의 대체실 후보가 없습니다.<br>다른 질감의 실은 대체실로 추천하지 않아요. ‘＋ 대체실 추가’로 직접 골라 비교해 보세요.`,
           notice: `같은 질감·소재(${esc(info.label)})의 대체실 후보가 없습니다 — 다른 질감의 실은 대체실로 추천하지 않아요. ‘＋ 대체실 추가’로 직접 골라 보세요.`,
+        };
+      }
+      if (!hasCandidates && info && info.kind === "unknown_fiber") {
+        return {
+          kind: "unknown_fiber", label: "",
+          headline: `원작 기준 · 소재 불명 자동 추천 제외`,
+          bar: `소재 불명 자동 추천 제외`,
+          empty: `원작실의 소재 정보가 확인되지 않아 자동 추천에서 제외했어요.<br>‘＋ 대체실 추가’로 직접 골라 비교해 보세요.`,
+          notice: `원작실의 소재 정보가 없어 자동 추천하지 않았어요 — ‘＋ 대체실 추가’로 직접 골라 보세요.`,
+        };
+      }
+      if (!hasCandidates && info && info.kind === "fiber") {
+        return {
+          kind: "fiber", label: info.fiberLabel,
+          headline: `원작 기준 · 같은 주재료(${info.fiberLabel}) 후보 없음`,
+          bar: `같은 소재(${info.fiberLabel}) 후보 없음`,
+          empty: `같은 주재료(${esc(info.fiberLabel)})이면서 게이지·굵기가 맞는 대체실 후보가 없습니다.<br>다른 소재의 실은 대체실로 자동 추천하지 않아요. ‘＋ 대체실 추가’로 직접 골라 비교해 보세요.`,
+          notice: `같은 주재료(${esc(info.fiberLabel)})의 대체실 후보가 없습니다 — 다른 소재의 실은 자동 추천하지 않아요. ‘＋ 대체실 추가’로 직접 골라 보세요.`,
         };
       }
       if (!hasCandidates) {
@@ -1969,17 +2026,19 @@ label,.direct-form label{color:var(--muted)}
       const pool = comparable.length ? comparable : priced;
       return pool[0];
     }
-    function suggestOne(orig, excludedIds, all=false, ignoreTexture=false) {
+    function suggestOne(orig, excludedIds, all=false, ignoreTexture=false, ignoreFiber=false) {
       const positive = (n) => Number.isFinite(n) && n > 0;
       const blocked = new Set([orig && orig.id, ...(excludedIds || [])].filter(Boolean));
       const options = [];
       for (const y of yarns) {
         if (!y.id || blocked.has(y.id) || !yarnDensity(y) || !y.fiberGroup) continue;
+        if (y.isPack) continue; // 팩/묶음/세트 가격은 1볼 가격이 아니므로 자동 추천·최저가 후보에서 제외
         if (!ignoreTexture && !sameTexture(orig, y)) continue; // 질감 유형 가드: 레더·수면사·수세미 등 다른 질감은 대체 후보에서 제외
+        if (!ignoreFiber && !fiberFamilyCompatible(orig, y)) continue; // #575/#577: 주재료 가드 — 같은 주재료 계열만, 소재 불명 실은 제외
         const gauge = positive(orig.gaugeSts10cm) && positive(y.gaugeSts10cm);
         const ratio = yarnDensity(orig) ? Math.abs(yarnDensity(y) / yarnDensity(orig) - 1) : null;
         const gap = gauge ? Math.abs(y.gaugeSts10cm / orig.gaugeSts10cm - 1) : null;
-        const fiber = fiberScore(orig.fiberGroup, y.fiberGroup).score > 0;
+        const fiber = sameFiberFamily(orig, y) || (!yarnFiberFamily(orig) && fiberScore(orig.fiberGroup, y.fiberGroup).score > 0);
         const needle = needleScore(orig.needleMm, y.needleMm).score === 10;
         if ((gap !== null && gap > 0.100001) || (ratio !== null && ratio > 0.300001)) continue;
         if (!(gauge && (ratio !== null || fiber || needle)) && !(ratio !== null && ratio <= 0.15 && fiber && needle)) continue;
@@ -1990,7 +2049,7 @@ label,.direct-form label{color:var(--muted)}
         if (ratio === null) reasons.push("g당 길이 미확인");
         if (orig.partial) reasons.push("원작실 일부 스펙 미확인");
         if (y.partial) reasons.push("후보 실 일부 스펙 미확인");
-        if (!fiber) reasons.push(orig.fiberGroup ? "소재 다름" : "원작 소재 미확인");
+        if (!fiber) reasons.push(yarnFiberFamily(orig) ? "소재 다름" : "원작 소재 미확인");
         if (score.score < 75 && !score.cap50) reasons.push(`전체 매칭도 ${score.score}점`);
         options.push({ yarn: y, tentative: reasons.length > 0, reasons, score: score.score, gaugeGap: gap, densityGap: ratio });
       }
@@ -1998,17 +2057,20 @@ label,.direct-form label{color:var(--muted)}
       // g당 길이 차이 30% 이내 + 같은 소재군인 실을 '게이지 미확인 · 최대 50점' 예비 후보로 찾는다.
       // 엄격 후보가 있는 실은 여기까지 오지 않으므로 기존 추천 결과는 그대로다.
       // 질감 유형 가드: 완화 폴백에서도 같은 질감 유형(sameTexture)만 찾는다(넥스트 레더 → 레더 계열만).
+      // #575/#577: 예비(fallback) 추천도 같은 주재료·질감인 실만 후보로 삼는다.
       if (!options.length) {
         const od = yarnDensity(orig);
         if (od) {
           for (const y of yarns) {
             if (!y.id || blocked.has(y.id) || !y.fiberGroup) continue;
+            if (y.isPack) continue; // 팩/묶음/세트 가격 제외
             if (!ignoreTexture && !sameTexture(orig, y)) continue;
+            if (!ignoreFiber && !fiberFamilyCompatible(orig, y)) continue;
             const yd = yarnDensity(y);
             if (!yd) continue;
             const ratio = Math.abs(yd / od - 1);
             if (ratio > 0.300001) continue;
-            if (fiberScore(orig.fiberGroup, y.fiberGroup).score <= 0) continue;
+            if (!ignoreFiber && !sameFiberFamily(orig, y)) continue;
             const gauge = positive(orig.gaugeSts10cm) && positive(y.gaugeSts10cm);
             const gap = gauge ? Math.abs(y.gaugeSts10cm / orig.gaugeSts10cm - 1) : null;
             if (gap !== null && gap > 0.100001) continue;
@@ -2031,10 +2093,17 @@ label,.direct-form label{color:var(--muted)}
       const cands = [];
       for (const y of yarns) {
         if (!y.id || blocked.has(y.id)) continue;
+        if (y.isPack) continue; // 팩/묶음/세트 가격 제외
         if (!sameTexture(orig, y)) continue; // 질감 유형 가드: 가장 가까운 후보에서도 다른 질감은 제외
+        if (!fiberFamilyCompatible(orig, y)) continue; // #575/#577: 가장 가까운 후보에서도 같은 주재료만
+        const yd = yarnDensity(y);
+        // #575/#577: 게이지·굵기(g당 길이·바늘)가 모두 미확인인 실은 최저가·예비 후보에서 제외한다.
+        const hasGauge = orig.gaugeSts10cm > 0 && y.gaugeSts10cm > 0;
+        const hasDensity = !!(od && yd);
+        const hasNeedle = !!(orig.needleMm && y.needleMm);
+        if (!hasGauge && !hasDensity && !hasNeedle) continue;
         const m = calcMatchScore(orig, y);
         if (!m) continue;
-        const yd = yarnDensity(y);
         const gaugeGap = (orig.gaugeSts10cm > 0 && y.gaugeSts10cm > 0) ? Math.abs(y.gaugeSts10cm / orig.gaugeSts10cm - 1) : null;
         const densityGap = (od && yd) ? Math.abs(yd / od - 1) : null;
         cands.push({ yarn: y, score: m.score, gaugeGap, densityGap });
@@ -2700,7 +2769,7 @@ label,.direct-form label{color:var(--muted)}
       document.getElementById("origName").value = yarnDisplayName(y);
       document.getElementById("origM").value = y.lengthM ?? "";
       document.getElementById("origG").value = y.weightG ?? "";
-      document.getElementById("origPrice").value = y.priceKrw ?? "";
+      document.getElementById("origPrice").value = y.isPack ? "" : (y.priceKrw ?? "");
       const gEl = document.getElementById("origGauge");
       const bw = document.getElementById("origGaugeBasisW");
       const bh = document.getElementById("origGaugeBasisH");
@@ -3124,7 +3193,7 @@ label,.direct-form label{color:var(--muted)}
     }
 
     async function init() {
-      const res = await fetch("./yarns.json");
+      const res = await fetch("./yarns.json?v=20261226-573577d");
       const data = await res.json();
       yarns = data.yarns;
       const footerUpdatedEl = document.getElementById("footerUpdatedAt");
@@ -3548,6 +3617,7 @@ label,.direct-form label{color:var(--muted)}
         return {
           ...y,
           key: entry.key, kind: entry.kind,
+          priceKrw: y.isPack ? null : y.priceKrw, // 팩/묶음 가격은 1볼 단가가 아니므로 금액 계산에서 비운다
           name: (() => { const clean = cleanYarnName(y.name, y.brand); return ((y.tier === "original" && y.brand) ? `${y.brand} ${clean}` : (clean || "대체실")); })(),
           gaugeBasisW: y.gaugeSts10cm ? 10 : null,
           gaugeBasisH: y.gaugeSts10cm ? 10 : null,
@@ -4894,7 +4964,7 @@ label,.direct-form label{color:var(--muted)}
         // #495: 여러 판매처에 묶인 카드는 제목에 실명만 표시하고 판매처는 아래 줄에만 적는다.
         const title=grouped?cleanYarnName(y.name,y.brand):yarnDisplayName(y);
         const remote=opt.remote!==undefined?opt.remote:yarnImageUrl(y);
-        return '<'+tag+' class="pickrow" '+(quick?'data-pick="'+esc(y.id)+'"':'data-yarn="'+esc(y.id)+'"')+'>'+photoSlotHtml(cleanYarnName(y.name,y.brand),y.fiberGroup,{remote})+'<span>'+(quick?esc(title):'<button style="background:none;border:0;text-align:left;font:inherit;color:inherit;min-height:44px;padding:0">'+esc(title)+'</button>')+(!quick?yarnSpecBadge(y):'')+(quick?'<small>'+esc([y.weightG?y.weightG+'g':'',String(y.fiber||'').replace(/^\(±\)\s*\/?\s*/,'')].filter(Boolean).join(' · '))+'</small>':'')+'<small>'+matchTxt+(!quick&&y.weightG?y.weightG+'g · ':'')+(y.priceKrw?y.priceKrw.toLocaleString()+'원':'가격 미확인')+(stockLbl?' · '+esc(stockLbl):'')+'</small>'+sellerTxt+'</span>'+(quick?'':'<button class="chip" data-pick="'+esc(y.id)+'">비교하기</button>')+'</'+tag+'>';
+        return '<'+tag+' class="pickrow" '+(quick?'data-pick="'+esc(y.id)+'"':'data-yarn="'+esc(y.id)+'"')+'>'+photoSlotHtml(cleanYarnName(y.name,y.brand),y.fiberGroup,{remote})+'<span>'+(quick?esc(title):'<button style="background:none;border:0;text-align:left;font:inherit;color:inherit;min-height:44px;padding:0">'+esc(title)+'</button>')+(!quick?yarnSpecBadge(y):'')+(quick?'<small>'+esc([y.weightG?y.weightG+'g':'',String(y.fiber||'').replace(/^\(±\)\s*\/?\s*/,'')].filter(Boolean).join(' · '))+'</small>':'')+'<small>'+matchTxt+(!quick&&y.weightG?y.weightG+'g · ':'')+(y.isPack?'1볼 가격 확인 중':(y.priceKrw?y.priceKrw.toLocaleString()+'원':'가격 미확인'))+(stockLbl?' · '+esc(stockLbl):'')+'</small>'+sellerTxt+'</span>'+(quick?'':'<button class="chip" data-pick="'+esc(y.id)+'">비교하기</button>')+'</'+tag+'>';
       };
       el('recent').innerHTML=items.slice(-5).reverse().map(y=>row(y,true)).join('');
       el('fast').innerHTML=['선데이','하비울','만다라 케이크','핸드다이드 헤븐','굵은 울'].map(k=>items.find(y=>y.name.includes(k))).filter(Boolean).map(y=>'<button class="chip" data-pick="'+esc(y.id)+'">'+esc(cleanYarnName(y.name,y.brand))+'</button>').join('');
@@ -5054,7 +5124,7 @@ label,.direct-form label{color:var(--muted)}
       }
       mode(false);
       document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>mode(b.dataset.mode==='p'));
-      fetch('./patterns.json').then(r=>r.json()).then(d=>{patterns=d.patterns;patterns.forEach(p=>patternIndex.set(p.id,p));setCounts();if(pat&&location.hash==='#search')list()}).catch(()=>{patterns=null;if(pat)list()});
+      fetch('./patterns.json?v=20261226-573577d').then(r=>r.json()).then(d=>{patterns=d.patterns;patterns.forEach(p=>patternIndex.set(p.id,p));setCounts();if(pat&&location.hash==='#search')list()}).catch(()=>{patterns=null;if(pat)list()});
       function manual(x){
         if(!x){openDirectModal({kind:pat?'도안':'실'});return}
         location.hash='search';

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.1.0",
-  "updatedAt": "2026-12-25",
-  "note": "기존 506종 + 2026-12-25 2차 확장 725종(specStatus verified 208·partial 517, 총 1,231종). unverified 213종은 미반영 보류. #499 브랜드·판매처 분리: brand는 제조/실 브랜드(정규화, 미확인은 빈 값)만, retailer는 판매처(사이트) 이름으로 정리. 앵콜스made·MADE BY SAMNAM·LINEA만 자체 PB 브랜드. partial 실은 UI에서 확인 중 배지로 표시. 2026-12-25 질감 유형(textureGroup) 필드 추가: 제품명·소재·설명 기준으로 레더/수면사·벨벳·셔닐/퍼·밍크·날개사/모헤어·브러시드/라피아·종이·마/패브릭·리본·마크라메/스팽글·메탈릭/부클/수세미 유형을 구분해 다른 질감끼리 대체 추천되지 않게 한다.",
+  "updatedAt": "2026-12-26",
+  "note": "기존 506종 + 2026-12-25 2차 확장 725종(specStatus verified 208·partial 517, 총 1,231종). unverified 213종은 미반영 보류. #499 브랜드·판매처 분리: brand는 제조/실 브랜드(정규화, 미확인은 빈 값)만, retailer는 판매처(사이트) 이름으로 정리. 앵콜스made·MADE BY SAMNAM·LINEA만 자체 PB 브랜드. partial 실은 UI에서 확인 중 배지로 표시. 2026-12-25 질감 유형(textureGroup) 필드 추가: 제품명·소재·설명 기준으로 레더/수면사·벨벳·셔닐/퍼·밍크·날개사/모헤어·브러시드/라피아·종이·마/패브릭·리본·마크라메/스팽글·메탈릭/부클/수세미 유형을 구분해 다른 질감끼리 대체 추천되지 않게 한다. / 2026-12-26 PR #2 보강: 소재 불명 핵심 5종(kfo-pure-silk=silk, DMC 울리 3종=wool_merino+성분, banul_10700762=polyester) 보정, fiberGroup 불일치 27종 정정(성분 % 근거), 팩/묶음 18종 1볼 단가 환산·11종 isPack(자동 추천 제외), daiso-mix-color-50g 등 미분류는 그대로.",
   "yarns": [
     {
       "id": "sandnes-sunday",
@@ -391,7 +391,7 @@
       "gaugeRows10cm": 23,
       "needleMm": "6-8",
       "fiber": "아크릴 50% · 울 30% · 폴리에스터 20%",
-      "fiberGroup": "wool_blend",
+      "fiberGroup": "acrylic_blend",
       "textureGroup": "standard",
       "priceKrw": 1000,
       "priceNote": "다이소몰 판매가(m 표기 없음 · 실물 라벨 확인 필요)",
@@ -607,7 +607,7 @@
       "gaugeBasisH": 10,
       "needleMm": "3",
       "fiber": "실크 100% (bourette silk, Oeko-Tex 100)",
-      "fiberGroup": "other",
+      "fiberGroup": "silk",
       "textureGroup": "standard",
       "priceKrw": null,
       "priceNote": null,
@@ -1677,7 +1677,7 @@
       "gaugeRows10cm": 33.0,
       "needleMm": "4.0",
       "fiber": "Linen 20%, Acrylic 80%",
-      "fiberGroup": "linen",
+      "fiberGroup": "acrylic_blend",
       "textureGroup": "standard",
       "priceKrw": 8500,
       "priceNote": "1볼",
@@ -2001,7 +2001,7 @@
       "gaugeRows10cm": null,
       "needleMm": "3.0",
       "fiber": "Rayon 70%, Nylon 13%, Linen 17%",
-      "fiberGroup": "linen",
+      "fiberGroup": "rayon",
       "textureGroup": "standard",
       "priceKrw": 8000,
       "priceNote": "1볼",
@@ -2113,7 +2113,7 @@
       "gaugeRows10cm": null,
       "needleMm": null,
       "fiber": "Wool 24%, Acrylic 39%, Poly 19%, Nylon 17%, Span 1%",
-      "fiberGroup": "wool",
+      "fiberGroup": "acrylic_blend",
       "textureGroup": "mohair_lace",
       "priceKrw": 3900,
       "priceNote": "1볼",
@@ -2183,7 +2183,7 @@
       "gaugeRows10cm": null,
       "needleMm": "10.0",
       "fiber": "Acrylic 65%, Wool 25%, Nylon 10%",
-      "fiberGroup": "wool",
+      "fiberGroup": "acrylic_blend",
       "textureGroup": "standard",
       "priceKrw": 10000,
       "priceNote": "1볼",
@@ -2301,7 +2301,7 @@
       "gaugeRows10cm": 20.0,
       "needleMm": "7.0",
       "fiber": "Acrylic 70%, Wool 30%",
-      "fiberGroup": "wool",
+      "fiberGroup": "acrylic_blend",
       "textureGroup": "standard",
       "priceKrw": 7500,
       "priceNote": "1볼",
@@ -2773,7 +2773,7 @@
       "gaugeRows10cm": 16.0,
       "needleMm": "6.0",
       "fiber": "Acrylic 55%, Mohair 17%, Wool 17%, Polyester 11%",
-      "fiberGroup": "wool_mohair",
+      "fiberGroup": "acrylic_blend",
       "textureGroup": "mohair_lace",
       "priceKrw": 11500,
       "priceNote": "1볼",
@@ -2821,7 +2821,7 @@
       "gaugeRows10cm": 18.0,
       "needleMm": "7.0",
       "fiber": "Poly 100%",
-      "fiberGroup": "other",
+      "fiberGroup": "polyester",
       "textureGroup": "standard",
       "priceKrw": 15000,
       "priceNote": "1볼",
@@ -2891,7 +2891,7 @@
       "gaugeRows10cm": 12.0,
       "needleMm": "9.0",
       "fiber": "Alpaca 20%, Wool 20%, Acrylic 60%",
-      "fiberGroup": "wool_alpaca",
+      "fiberGroup": "acrylic_blend",
       "textureGroup": "standard",
       "priceKrw": 10500,
       "priceNote": "1볼",
@@ -3201,7 +3201,7 @@
       "gaugeRows10cm": 30.0,
       "needleMm": "4.0",
       "fiber": "Wool 33%, Alpaca 15%, Polyamide 52%",
-      "fiberGroup": "wool_alpaca",
+      "fiberGroup": "nylon",
       "textureGroup": "standard",
       "priceKrw": 11200,
       "priceNote": "1볼",
@@ -3346,7 +3346,7 @@
       "gaugeRows10cm": 28.0,
       "needleMm": "4.0",
       "fiber": "프리미엄 아크릭 69%, 코튼 25%, 울 6%",
-      "fiberGroup": "wool",
+      "fiberGroup": "acrylic_blend",
       "textureGroup": "standard",
       "priceKrw": 11000,
       "priceNote": "1볼",
@@ -3525,7 +3525,7 @@
     {
       "id": "banul_10700451",
       "brand": "Schachenmayr",
-      "name": "카타니아(Catania)(1볼/50g±5g) 팩단위(1팩/5볼)",
+      "name": "카타니아(Catania)(1볼/50g±5g)",
       "tier": "original",
       "weightG": 50.0,
       "lengthM": null,
@@ -3535,8 +3535,8 @@
       "fiber": "Cotton 100%",
       "fiberGroup": "cotton",
       "textureGroup": "standard",
-      "priceKrw": 21000,
-      "priceNote": "1볼",
+      "priceKrw": 4200,
+      "priceNote": "1볼 / 1팩 21,000원(카타니아(1볼/50g) 1팩/5볼) → 볼 수 5로 나눈 1볼 환산가 4,200원",
       "retailer": "바늘이야기",
       "source": "https://www.banul.co.kr/shop/shopdetail.html?branduid=10700451",
       "checkedAt": "2026-12-24",
@@ -3544,7 +3544,12 @@
       "daisoCode": null,
       "gaugeBasisW": 10,
       "gaugeBasisH": 10,
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1240010000693.jpg?r=20260813084833"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1240010000693.jpg?r=20260813084833",
+      "packNormalized": {
+        "packPriceKrw": 21000,
+        "balls": 5,
+        "ballPriceKrw": 4200
+      }
     },
     {
       "id": "banul_10701433",
@@ -3723,7 +3728,7 @@
       "gaugeRows10cm": 30.0,
       "needleMm": "4.5",
       "fiber": "Acrylic 43%, Nylon 27%, Mohair 25%, Polyester 5%",
-      "fiberGroup": "wool_mohair",
+      "fiberGroup": "acrylic_blend",
       "textureGroup": "mohair_lace",
       "priceKrw": 6300,
       "priceNote": "1볼",
@@ -3880,7 +3885,7 @@
     {
       "id": "banul_10701389",
       "brand": "",
-      "name": "트렌드 파트 1(Trend Part 1)(1볼/100g±5g) x 5볼, 팩단위(1팩/5볼)",
+      "name": "트렌드 파트 1(Trend Part 1)(1볼/100g±5g)",
       "tier": "original",
       "weightG": 100.0,
       "lengthM": 170.0,
@@ -3890,8 +3895,8 @@
       "fiber": "Acrylic 100%",
       "fiberGroup": "acrylic",
       "textureGroup": "standard",
-      "priceKrw": 19500,
-      "priceNote": "1볼",
+      "priceKrw": 3900,
+      "priceNote": "1볼 / 1팩 19,500원(트렌드 파트 1 x5볼, 1팩/5볼) → 볼 수 5로 나눈 1볼 환산가 3,900원",
       "retailer": "바늘이야기",
       "source": "https://www.banul.co.kr/shop/shopdetail.html?branduid=10701389",
       "checkedAt": "2026-12-24",
@@ -3899,12 +3904,17 @@
       "daisoCode": null,
       "gaugeBasisW": 10,
       "gaugeBasisH": 10,
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1240010001203.jpg?r=20261105181324"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1240010001203.jpg?r=20261105181324",
+      "packNormalized": {
+        "packPriceKrw": 19500,
+        "balls": 5,
+        "ballPriceKrw": 3900
+      }
     },
     {
       "id": "banul_10701388",
       "brand": "",
-      "name": "트렌드 파트 2(Trend Part 2)(1볼/100g±5g) x 5볼, 팩단위(1팩/5볼)",
+      "name": "트렌드 파트 2(Trend Part 2)(1볼/100g±5g)",
       "tier": "original",
       "weightG": 100.0,
       "lengthM": 175.0,
@@ -3914,8 +3924,8 @@
       "fiber": "Acrylic 100%",
       "fiberGroup": "acrylic",
       "textureGroup": "standard",
-      "priceKrw": 19500,
-      "priceNote": "1볼",
+      "priceKrw": 3900,
+      "priceNote": "1볼 / 1팩 19,500원(트렌드 파트 2 x5볼, 1팩/5볼) → 볼 수 5로 나눈 1볼 환산가 3,900원",
       "retailer": "바늘이야기",
       "source": "https://www.banul.co.kr/shop/shopdetail.html?branduid=10701388",
       "checkedAt": "2026-12-24",
@@ -3923,12 +3933,17 @@
       "daisoCode": null,
       "gaugeBasisW": 10,
       "gaugeBasisH": 10,
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1240010001193.jpg?r=20261105181407"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1240010001193.jpg?r=20261105181407",
+      "packNormalized": {
+        "packPriceKrw": 19500,
+        "balls": 5,
+        "ballPriceKrw": 3900
+      }
     },
     {
       "id": "banul_10701387",
       "brand": "",
-      "name": "트렌드 파트 3(Trend Part 3)(1볼/100g±5g) x 5볼, 팩단위(1팩/5볼)",
+      "name": "트렌드 파트 3(Trend Part 3)(1볼/100g±5g)",
       "tier": "original",
       "weightG": 100.0,
       "lengthM": 170.0,
@@ -3938,8 +3953,8 @@
       "fiber": "Acrylic 100%",
       "fiberGroup": "acrylic",
       "textureGroup": "standard",
-      "priceKrw": 19500,
-      "priceNote": "1볼",
+      "priceKrw": 3900,
+      "priceNote": "1볼 / 1팩 19,500원(트렌드 파트 3 x5볼, 1팩/5볼) → 볼 수 5로 나눈 1볼 환산가 3,900원",
       "retailer": "바늘이야기",
       "source": "https://www.banul.co.kr/shop/shopdetail.html?branduid=10701387",
       "checkedAt": "2026-12-24",
@@ -3947,12 +3962,17 @@
       "daisoCode": null,
       "gaugeBasisW": 10,
       "gaugeBasisH": 10,
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1240010001183.jpg?r=20261105181528"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1240010001183.jpg?r=20261105181528",
+      "packNormalized": {
+        "packPriceKrw": 19500,
+        "balls": 5,
+        "ballPriceKrw": 3900
+      }
     },
     {
       "id": "banul_10701369",
       "brand": "",
-      "name": "오슬로울(OSLO WOOL)(70g±7g) 팩단위(1팩/4볼)",
+      "name": "오슬로울(OSLO WOOL)(70g±7g)",
       "tier": "original",
       "weightG": 70.0,
       "lengthM": 115.0,
@@ -3962,8 +3982,8 @@
       "fiber": "Wool 87%, Arcylic 13%",
       "fiberGroup": "wool",
       "textureGroup": "standard",
-      "priceKrw": 19600,
-      "priceNote": "1볼",
+      "priceKrw": 4900,
+      "priceNote": "1볼 / 1팩 19,600원(오슬로울 1팩/4볼) → 볼 수 4로 나눈 1볼 환산가 4,900원",
       "retailer": "바늘이야기",
       "source": "https://www.banul.co.kr/shop/shopdetail.html?branduid=10701369",
       "checkedAt": "2026-12-24",
@@ -3971,7 +3991,12 @@
       "daisoCode": null,
       "gaugeBasisW": 10,
       "gaugeBasisH": 10,
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1240010001173.jpg?r=20261008084237"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1240010001173.jpg?r=20261008084237",
+      "packNormalized": {
+        "packPriceKrw": 19600,
+        "balls": 4,
+        "ballPriceKrw": 4900
+      }
     },
     {
       "id": "banul_10701311",
@@ -4008,7 +4033,7 @@
       "gaugeRows10cm": 34.0,
       "needleMm": "6.0",
       "fiber": "울 5%, 아크릴 60%, 나일론 35%",
-      "fiberGroup": "wool",
+      "fiberGroup": "acrylic_blend",
       "textureGroup": "boucle",
       "priceKrw": 15600,
       "priceNote": "1볼",
@@ -4072,7 +4097,7 @@
     {
       "id": "banul_10701248",
       "brand": "",
-      "name": "블랙키드모헤어(1볼/25g±2.5g) x 5볼, 팩단위(1팩/5볼)",
+      "name": "블랙키드모헤어(1볼/25g±2.5g)",
       "tier": "original",
       "weightG": 25.0,
       "lengthM": null,
@@ -4082,14 +4107,19 @@
       "fiber": "Kid Mohair 70%, Nylon 30%",
       "fiberGroup": "wool_mohair",
       "textureGroup": "mohair_lace",
-      "priceKrw": 39000,
-      "priceNote": "1볼",
+      "priceKrw": 7800,
+      "priceNote": "1볼 / 1팩 39,000원(블랙키드모헤어 x5볼, 1팩/5볼) → 볼 수 5로 나눈 1볼 환산가 7,800원",
       "retailer": "바늘이야기",
       "source": "https://www.banul.co.kr/shop/shopdetail.html?branduid=10701248",
       "checkedAt": "2026-12-24",
       "isDaiso": false,
       "daisoCode": null,
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1240010000973.jpg?r=20260528101736"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1240010000973.jpg?r=20260528101736",
+      "packNormalized": {
+        "packPriceKrw": 39000,
+        "balls": 5,
+        "ballPriceKrw": 7800
+      }
     },
     {
       "id": "banul_10701244",
@@ -4140,7 +4170,7 @@
     {
       "id": "banul_10701171",
       "brand": "",
-      "name": "알제리(Algeri)(1볼/50g±5g) x 10볼, 팩단위(1팩/10볼)",
+      "name": "알제리(Algeri)(1볼/50g±5g)",
       "tier": "original",
       "weightG": 50.0,
       "lengthM": 80.0,
@@ -4150,19 +4180,24 @@
       "fiber": "Merino Wool 50%, Acrylic 50%",
       "fiberGroup": "wool_merino",
       "textureGroup": "standard",
-      "priceKrw": 69000,
-      "priceNote": "1볼",
+      "priceKrw": 6900,
+      "priceNote": "1볼 / 1팩 69,000원(알제리 x10볼, 1팩/10볼) → 볼 수 10로 나눈 1볼 환산가 6,900원",
       "retailer": "바늘이야기",
       "source": "https://www.banul.co.kr/shop/shopdetail.html?branduid=10701171",
       "checkedAt": "2026-12-24",
       "isDaiso": false,
       "daisoCode": null,
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1240010000883.jpg?r=20260312091158"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1240010000883.jpg?r=20260312091158",
+      "packNormalized": {
+        "packPriceKrw": 69000,
+        "balls": 10,
+        "ballPriceKrw": 6900
+      }
     },
     {
       "id": "banul_10701170",
       "brand": "",
-      "name": "캘리포니아(California)(1볼/50g±5g) x 10볼, 팩단위(1팩/10볼)",
+      "name": "캘리포니아(California)(1볼/50g±5g)",
       "tier": "original",
       "weightG": 50.0,
       "lengthM": 90.0,
@@ -4172,14 +4207,19 @@
       "fiber": "Wool 53%, Acrylic 47%",
       "fiberGroup": "wool",
       "textureGroup": "standard",
-      "priceKrw": 48000,
-      "priceNote": "1볼",
+      "priceKrw": 4800,
+      "priceNote": "1볼 / 1팩 48,000원(캘리포니아 x10볼, 1팩/10볼) → 볼 수 10로 나눈 1볼 환산가 4,800원",
       "retailer": "바늘이야기",
       "source": "https://www.banul.co.kr/shop/shopdetail.html?branduid=10701170",
       "checkedAt": "2026-12-24",
       "isDaiso": false,
       "daisoCode": null,
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1240010000873.jpg?r=20260312091302"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1240010000873.jpg?r=20260312091302",
+      "packNormalized": {
+        "packPriceKrw": 48000,
+        "balls": 10,
+        "ballPriceKrw": 4800
+      }
     },
     {
       "id": "banul_10701164",
@@ -4214,7 +4254,7 @@
       "gaugeRows10cm": null,
       "needleMm": "6.0",
       "fiber": "Acrylic 70%, Wool 30%",
-      "fiberGroup": "wool",
+      "fiberGroup": "acrylic_blend",
       "textureGroup": "standard",
       "priceKrw": 13300,
       "priceNote": "1볼",
@@ -4275,7 +4315,7 @@
     {
       "id": "banul_10701074",
       "brand": "",
-      "name": "코튼마크라메(Cotton Macrame)(1볼/250g±10g) 팩단위(1팩/2볼) 코튼 100%",
+      "name": "코튼마크라메(Cotton Macrame)(1볼/250g±10g) 코튼 100%",
       "tier": "original",
       "weightG": 250.0,
       "lengthM": null,
@@ -4285,14 +4325,19 @@
       "fiber": "Cotton 100%",
       "fiberGroup": "cotton",
       "textureGroup": "tape_ribbon_fabric",
-      "priceKrw": 16800,
-      "priceNote": "1볼",
+      "priceKrw": 8400,
+      "priceNote": "1볼 / 1팩 16,800원(코튼마크라메 1팩/2볼) → 볼 수 2로 나눈 1볼 환산가 8,400원",
       "retailer": "바늘이야기",
       "source": "https://www.banul.co.kr/shop/shopdetail.html?branduid=10701074",
       "checkedAt": "2026-12-24",
       "isDaiso": false,
       "daisoCode": null,
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1240010001073.jpg?r=20260813084647"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1240010001073.jpg?r=20260813084647",
+      "packNormalized": {
+        "packPriceKrw": 16800,
+        "balls": 2,
+        "ballPriceKrw": 8400
+      }
     },
     {
       "id": "banul_10700852",
@@ -4568,7 +4613,7 @@
     {
       "id": "banul_10701317",
       "brand": "",
-      "name": "울통사 60(100g±5g) 팩단위(1팩/3볼) Wool 60%, Arcylic 40%",
+      "name": "울통사 60(100g±5g) Wool 60%, Arcylic 40%",
       "tier": "original",
       "weightG": 100.0,
       "lengthM": null,
@@ -4578,8 +4623,8 @@
       "fiber": "울60%, 아크릴 40%",
       "fiberGroup": "wool",
       "textureGroup": "standard",
-      "priceKrw": 14700,
-      "priceNote": "1볼",
+      "priceKrw": 4900,
+      "priceNote": "1볼 / 1팩 14,700원(울통사 60 1팩/3볼) → 볼 수 3로 나눈 1볼 환산가 4,900원",
       "retailer": "바늘이야기",
       "source": "https://www.banul.co.kr/shop/shopdetail.html?branduid=10701317",
       "checkedAt": "2026-12-24",
@@ -4587,7 +4632,12 @@
       "daisoCode": null,
       "gaugeBasisW": 10,
       "gaugeBasisH": 10,
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1240010001123.jpg?r=20261008084448"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1240010001123.jpg?r=20261008084448",
+      "packNormalized": {
+        "packPriceKrw": 14700,
+        "balls": 3,
+        "ballPriceKrw": 4900
+      }
     },
     {
       "id": "sevy-26-파빠르",
@@ -6657,7 +6707,8 @@
         ],
         "firstVariantDescription": "30g(±2g),폴리100%,1팩 (10볼), 세트종류 4가지"
       },
-      "imageUrl": "https://sevy.co.kr/web/product/big/shop1_512785c5c4c28a020e024c5f1c0fe672.jpg"
+      "imageUrl": "https://sevy.co.kr/web/product/big/shop1_512785c5c4c28a020e024c5f1c0fe672.jpg",
+      "isPack": true
     },
     {
       "id": "sevy-605-메리노-코튼",
@@ -6670,7 +6721,7 @@
       "gaugeRows10cm": null,
       "needleMm": null,
       "fiber": "(±) / 메리노울 30%, 면 70%",
-      "fiberGroup": "wool",
+      "fiberGroup": "cotton_blend",
       "textureGroup": "standard",
       "priceKrw": 9000,
       "priceNote": "쎄비 공식몰 1볼 판매가(JSON-LD offers 기준)",
@@ -7061,7 +7112,7 @@
       "gaugeRows10cm": null,
       "needleMm": null,
       "fiber": "베이비알파카 11%, 울 17%, 코튼 72%",
-      "fiberGroup": "wool",
+      "fiberGroup": "cotton_blend",
       "textureGroup": "standard",
       "priceKrw": 12000,
       "priceNote": "쎄비 공식몰 1볼 판매가(JSON-LD offers 기준)",
@@ -7091,7 +7142,7 @@
       "gaugeRows10cm": null,
       "needleMm": null,
       "fiber": "메리노울 30%, 면70%",
-      "fiberGroup": "wool",
+      "fiberGroup": "cotton_blend",
       "textureGroup": "standard",
       "priceKrw": 10000,
       "priceNote": "쎄비 공식몰 1볼 판매가(JSON-LD offers 기준)",
@@ -7512,7 +7563,7 @@
       "gaugeRows10cm": null,
       "needleMm": null,
       "fiber": "아크릴 70%, 울 30%",
-      "fiberGroup": "wool",
+      "fiberGroup": "acrylic_blend",
       "textureGroup": "standard",
       "priceKrw": 7000,
       "priceNote": "쎄비 공식몰 1볼 판매가(JSON-LD offers 기준)",
@@ -8352,7 +8403,7 @@
       "gaugeRows10cm": null,
       "needleMm": null,
       "fiber": "메리노 울 33%, 폴리아마이드 67%",
-      "fiberGroup": "wool",
+      "fiberGroup": "nylon",
       "textureGroup": "standard",
       "priceKrw": 9000,
       "priceNote": "쎄비 공식몰 1볼 판매가(JSON-LD offers 기준)",
@@ -8592,7 +8643,7 @@
       "gaugeRows10cm": null,
       "needleMm": null,
       "fiber": "(±)/메리노 울 30%, 코튼 70%",
-      "fiberGroup": "wool",
+      "fiberGroup": "cotton_blend",
       "textureGroup": "standard",
       "priceKrw": 10000,
       "priceNote": "쎄비 공식몰 1볼 판매가(JSON-LD offers 기준)",
@@ -13690,7 +13741,7 @@
       "gaugeRows10cm": null,
       "needleMm": "2.5-3.5",
       "fiber": "알파카 25%, RWS 울 25%, 비스코스 20%, 나일론 27%, 스판덱스 3%",
-      "fiberGroup": "nylon",
+      "fiberGroup": "wool_blend",
       "textureGroup": "standard",
       "priceKrw": 12740,
       "priceNote": "공식몰 할인가 12,740원(정가 13,000원, 2026-12-25)",
@@ -15735,7 +15786,7 @@
     {
       "id": "knitt-2173635-1팩-4볼-코지코트니-50g",
       "brand": "",
-      "name": "[1팩/4볼] 코지코트니(50g)",
+      "name": "코지코트니(50g)",
       "tier": "original",
       "weightG": 50,
       "lengthM": 120,
@@ -15745,8 +15796,8 @@
       "fiber": "코튼 65%, 아크릴 35%",
       "fiberGroup": "cotton_blend",
       "textureGroup": "standard",
-      "priceKrw": 14040,
-      "priceNote": "공식몰 표시가 14,040원(2026-12-25)",
+      "priceKrw": 3510,
+      "priceNote": "공식몰 표시가 14,040원(2026-12-25) / 1팩 14,040원([1팩/4볼] 코지코트니(50g)) → 볼 수 4로 나눈 1볼 환산가 3,510원",
       "retailer": "니뜨",
       "source": "https://knitt.co.kr/shop/shopdetail.html?branduid=2173635",
       "checkedAt": "2026-12-25",
@@ -15754,7 +15805,12 @@
       "daisoCode": null,
       "imageUrl": "https://knitt.co.kr/shopimages/knitt/0010000008482.jpg?1700548817",
       "texture": "· 소재: 코튼65%, 아크릴35% · 중량 및 길이: 50±5g / 약 120m · 권장바늘: 코바늘 4/0~5/0호 / 대바늘 3.5~4.5mm",
-      "verificationStatus": "verified"
+      "verificationStatus": "verified",
+      "packNormalized": {
+        "packPriceKrw": 14040,
+        "balls": 4,
+        "ballPriceKrw": 3510
+      }
     },
     {
       "id": "knitt-2173086-10-1-모드케이크실-100g",
@@ -15879,7 +15935,7 @@
     {
       "id": "knitt-2173906-1팩-4볼-허니-패브릭-100g",
       "brand": "",
-      "name": "[1팩/4볼] 허니 패브릭(100g)",
+      "name": "허니 패브릭(100g)",
       "tier": "original",
       "weightG": 100,
       "lengthM": 30,
@@ -15889,8 +15945,8 @@
       "fiber": "폴리 100%",
       "fiberGroup": "polyester",
       "textureGroup": "tape_ribbon_fabric",
-      "priceKrw": 14820,
-      "priceNote": "공식몰 표시가 14,820원(2026-12-25)",
+      "priceKrw": 3705,
+      "priceNote": "공식몰 표시가 14,820원(2026-12-25) / 1팩 14,820원([1팩/4볼] 허니 패브릭(100g)) → 볼 수 4로 나눈 1볼 환산가 3,705원",
       "retailer": "니뜨",
       "source": "https://knitt.co.kr/shop/shopdetail.html?branduid=2173906",
       "checkedAt": "2026-12-25",
@@ -15898,7 +15954,12 @@
       "daisoCode": null,
       "imageUrl": "https://knitt.co.kr/shopimages/knitt/0010000009172.jpg?1788770825",
       "texture": "· 소재: 폴리 100% · 중량 및 길이: 100±5g / 30m · 권장바늘: 코바늘 8/0~9/0호, 대바늘 8~10mm",
-      "verificationStatus": "verified"
+      "verificationStatus": "verified",
+      "packNormalized": {
+        "packPriceKrw": 14820,
+        "balls": 4,
+        "ballPriceKrw": 3705
+      }
     },
     {
       "id": "knitt-2173905-10-1-허니-패브릭-100g",
@@ -17752,7 +17813,8 @@
       "availability": "in_stock",
       "specStatus": "partial",
       "imageOk": true,
-      "imageStatus": 206
+      "imageStatus": 206,
+      "isPack": true
     },
     {
       "id": "ancalls-4215-예고은-삼베실-수세미-소품뜨는-천연실",
@@ -18886,7 +18948,8 @@
       "availability": "in_stock",
       "specStatus": "partial",
       "imageOk": true,
-      "imageStatus": 206
+      "imageStatus": 206,
+      "isPack": true
     },
     {
       "id": "ancalls-2706-아사태사-린넨-실켓-면사",
@@ -19358,7 +19421,8 @@
       "availability": "in_stock",
       "specStatus": "partial",
       "imageOk": true,
-      "imageStatus": 206
+      "imageStatus": 206,
+      "isPack": true
     },
     {
       "id": "ancalls-2185-클로버-수세미-크리스마스-느낌의-수세미실",
@@ -22619,7 +22683,8 @@
       "availability": "in_stock",
       "specStatus": "partial",
       "imageOk": true,
-      "imageStatus": 206
+      "imageStatus": 206,
+      "isPack": true
     },
     {
       "id": "ancalls-42-소프트베베-soft-bebe-부들부들",
@@ -23448,7 +23513,8 @@
       "availability": "in_stock",
       "specStatus": "partial",
       "imageOk": true,
-      "imageStatus": 206
+      "imageStatus": 206,
+      "isPack": true
     },
     {
       "id": "ancalls-5739-체이니-코튼-플러스-체이니코튼의-3mm-플러스버전",
@@ -23604,7 +23670,8 @@
       "availability": "in_stock",
       "specStatus": "partial",
       "imageOk": true,
-      "imageStatus": 206
+      "imageStatus": 206,
+      "isPack": true
     },
     {
       "id": "ancalls-5670-알파카-트위드-alpaca-tweed",
@@ -24625,7 +24692,8 @@
       "availability": "partial",
       "specStatus": "partial",
       "imageOk": true,
-      "imageStatus": 206
+      "imageStatus": 206,
+      "isPack": true
     },
     {
       "id": "ancalls-5398-앵콜스made-롤리코튼-컬러표",
@@ -24816,7 +24884,8 @@
       "availability": "in_stock",
       "specStatus": "partial",
       "imageOk": true,
-      "imageStatus": 206
+      "imageStatus": 206,
+      "isPack": true
     },
     {
       "id": "ancalls-5367-앵콜스made-롤리코튼5ply-10볼묶음",
@@ -24928,7 +24997,8 @@
       "availability": "partial",
       "specStatus": "partial",
       "imageOk": true,
-      "imageStatus": 206
+      "imageStatus": 206,
+      "isPack": true
     },
     {
       "id": "ancalls-5365-앵콜스made-블렌딩-울알파카-콘사",
@@ -25393,7 +25463,8 @@
       "availability": "in_stock",
       "specStatus": "partial",
       "imageOk": true,
-      "imageStatus": 206
+      "imageStatus": 206,
+      "isPack": true
     },
     {
       "id": "ancalls-5245-fonty-퐁티-사퍼리포펫",
@@ -34274,7 +34345,7 @@
       "gaugeRows10cm": null,
       "needleMm": "3.0-3.5",
       "fiber": "한지 90% · 면 10%",
-      "fiberGroup": "cotton",
+      "fiberGroup": "paper",
       "textureGroup": "raffia_paper",
       "priceKrw": 32000,
       "priceNote": "공식몰 표시가 32,000원(2026-12-25)",
@@ -34922,7 +34993,7 @@
       "gaugeRows10cm": null,
       "needleMm": null,
       "fiber": "한지 90% · 면 10%",
-      "fiberGroup": "cotton",
+      "fiberGroup": "paper",
       "textureGroup": "raffia_paper",
       "priceKrw": 8000,
       "priceNote": "공식몰 표시가 8,000원(2026-12-25)",
@@ -41512,7 +41583,7 @@
     {
       "id": "knitt-2173632-1팩-4볼-울러버-100g",
       "brand": "",
-      "name": "[1팩/4볼] 울러버(100g)",
+      "name": "울러버(100g)",
       "tier": "original",
       "weightG": 100,
       "lengthM": null,
@@ -41522,8 +41593,8 @@
       "fiber": null,
       "fiberGroup": null,
       "textureGroup": "standard",
-      "priceKrw": 18620,
-      "priceNote": "공식몰 표시가 18,620원(2026-12-25)",
+      "priceKrw": 4655,
+      "priceNote": "공식몰 표시가 18,620원(2026-12-25) / 1팩 18,620원([1팩/4볼] 울러버(100g)) → 볼 수 4로 나눈 1볼 환산가 4,655원",
       "retailer": "니뜨",
       "source": "https://knitt.co.kr/shop/shopdetail.html?branduid=2173632",
       "checkedAt": "2026-12-25",
@@ -41535,12 +41606,17 @@
       "availability": "in_stock",
       "specStatus": "partial",
       "imageOk": true,
-      "imageStatus": 206
+      "imageStatus": 206,
+      "packNormalized": {
+        "packPriceKrw": 18620,
+        "balls": 4,
+        "ballPriceKrw": 4655
+      }
     },
     {
       "id": "knitt-2173736-1팩-10볼-페어리-모헤어-25g",
       "brand": "",
-      "name": "[1팩/10볼] 페어리 모헤어 (25g)",
+      "name": "페어리 모헤어 (25g)",
       "tier": "original",
       "weightG": 25,
       "lengthM": null,
@@ -41550,8 +41626,8 @@
       "fiber": null,
       "fiberGroup": null,
       "textureGroup": "mohair_lace",
-      "priceKrw": 33250,
-      "priceNote": "공식몰 표시가 33,250원(2026-12-25)",
+      "priceKrw": 3325,
+      "priceNote": "공식몰 표시가 33,250원(2026-12-25) / 1팩 33,250원([1팩/10볼] 페어리 모헤어(25g)) → 볼 수 10로 나눈 1볼 환산가 3,325원",
       "retailer": "니뜨",
       "source": "https://knitt.co.kr/shop/shopdetail.html?branduid=2173736",
       "checkedAt": "2026-12-25",
@@ -41563,7 +41639,12 @@
       "availability": "in_stock",
       "specStatus": "partial",
       "imageOk": true,
-      "imageStatus": 206
+      "imageStatus": 206,
+      "packNormalized": {
+        "packPriceKrw": 33250,
+        "balls": 10,
+        "ballPriceKrw": 3325
+      }
     },
     {
       "id": "knitt-2172969-10-1-허니-레인보우-코튼-100g-레",
@@ -41880,7 +41961,7 @@
     {
       "id": "knitt-2173634-1팩-4볼-울모드-100g",
       "brand": "",
-      "name": "[1팩/4볼] 울모드(100g)",
+      "name": "울모드(100g)",
       "tier": "original",
       "weightG": 100,
       "lengthM": null,
@@ -41890,8 +41971,8 @@
       "fiber": null,
       "fiberGroup": null,
       "textureGroup": "standard",
-      "priceKrw": 23400,
-      "priceNote": "공식몰 표시가 23,400원(2026-12-25)",
+      "priceKrw": 5850,
+      "priceNote": "공식몰 표시가 23,400원(2026-12-25) / 1팩 23,400원([1팩/4볼] 울모드(100g)) → 볼 수 4로 나눈 1볼 환산가 5,850원",
       "retailer": "니뜨",
       "source": "https://knitt.co.kr/shop/shopdetail.html?branduid=2173634",
       "checkedAt": "2026-12-25",
@@ -41903,7 +41984,12 @@
       "availability": "in_stock",
       "specStatus": "partial",
       "imageOk": true,
-      "imageStatus": 206
+      "imageStatus": 206,
+      "packNormalized": {
+        "packPriceKrw": 23400,
+        "balls": 4,
+        "ballPriceKrw": 5850
+      }
     },
     {
       "id": "knitt-2173653-5-1-빅푸들-100g",
@@ -42025,7 +42111,7 @@
     {
       "id": "knitt-2173902-1팩-4볼-허니버블수세미-80g",
       "brand": "",
-      "name": "[1팩/4볼] 허니버블수세미 (80g)",
+      "name": "허니버블수세미 (80g)",
       "tier": "original",
       "weightG": 80,
       "lengthM": null,
@@ -42035,8 +42121,8 @@
       "fiber": "폴리 100%",
       "fiberGroup": "polyester",
       "textureGroup": "scrub",
-      "priceKrw": 9500,
-      "priceNote": "공식몰 표시가 9,500원(2026-12-25)",
+      "priceKrw": 2375,
+      "priceNote": "공식몰 표시가 9,500원(2026-12-25) / 1팩 9,500원([1팩/4볼] 허니버블수세미(80g)) → 볼 수 4로 나눈 1볼 환산가 2,375원",
       "retailer": "니뜨",
       "source": "https://knitt.co.kr/shop/shopdetail.html?branduid=2173902",
       "checkedAt": "2026-12-25",
@@ -42049,7 +42135,12 @@
       "availability": "in_stock",
       "specStatus": "partial",
       "imageOk": true,
-      "imageStatus": 206
+      "imageStatus": 206,
+      "packNormalized": {
+        "packPriceKrw": 9500,
+        "balls": 4,
+        "ballPriceKrw": 2375
+      }
     },
     {
       "id": "knitt-2173876-색상추가-샤인-마크라메-100g-샤인",
@@ -42112,7 +42203,7 @@
     {
       "id": "knitt-2173633-1팩-4볼-실키얀-100g",
       "brand": "",
-      "name": "[1팩/4볼] 실키얀(100g)",
+      "name": "실키얀(100g)",
       "tier": "original",
       "weightG": 100,
       "lengthM": null,
@@ -42122,8 +42213,8 @@
       "fiber": null,
       "fiberGroup": null,
       "textureGroup": "standard",
-      "priceKrw": 18620,
-      "priceNote": "공식몰 표시가 18,620원(2026-12-25)",
+      "priceKrw": 4655,
+      "priceNote": "공식몰 표시가 18,620원(2026-12-25) / 1팩 18,620원([1팩/4볼] 실키얀(100g)) → 볼 수 4로 나눈 1볼 환산가 4,655원",
       "retailer": "니뜨",
       "source": "https://knitt.co.kr/shop/shopdetail.html?branduid=2173633",
       "checkedAt": "2026-12-25",
@@ -42135,12 +42226,17 @@
       "availability": "in_stock",
       "specStatus": "partial",
       "imageOk": true,
-      "imageStatus": 206
+      "imageStatus": 206,
+      "packNormalized": {
+        "packPriceKrw": 18620,
+        "balls": 4,
+        "ballPriceKrw": 4655
+      }
     },
     {
       "id": "knitt-2172984-1팩-4볼-허니-레인보우-코튼-100g",
       "brand": "",
-      "name": "[1팩/4볼] 허니 레인보우 코튼 (100g)",
+      "name": "허니 레인보우 코튼 (100g)",
       "tier": "original",
       "weightG": 100,
       "lengthM": null,
@@ -42150,8 +42246,8 @@
       "fiber": null,
       "fiberGroup": null,
       "textureGroup": "standard",
-      "priceKrw": 26420,
-      "priceNote": "공식몰 표시가 26,420원(2026-12-25)",
+      "priceKrw": 6605,
+      "priceNote": "공식몰 표시가 26,420원(2026-12-25) / 1팩 26,420원([1팩/4볼] 허니 레인보우 코튼(100g)) → 볼 수 4로 나눈 1볼 환산가 6,605원",
       "retailer": "니뜨",
       "source": "https://knitt.co.kr/shop/shopdetail.html?branduid=2172984",
       "checkedAt": "2026-12-25",
@@ -42164,7 +42260,12 @@
       "availability": "in_stock",
       "specStatus": "partial",
       "imageOk": true,
-      "imageStatus": 206
+      "imageStatus": 206,
+      "packNormalized": {
+        "packPriceKrw": 26420,
+        "balls": 4,
+        "ballPriceKrw": 6605
+      }
     },
     {
       "id": "knitt-2173001-단종예정-허니버블수세미실-90g",
@@ -45340,8 +45441,8 @@
       "gaugeSts10cm": 16,
       "gaugeRows10cm": 23,
       "needleMm": "5-5.5",
-      "fiber": null,
-      "fiberGroup": null,
+      "fiber": "메리노 울(수퍼워시) 100%",
+      "fiberGroup": "wool_merino",
       "textureGroup": "standard",
       "priceKrw": 11000,
       "priceNote": "공식몰 표시가 11,000원(2026-12-25)",
@@ -45401,8 +45502,8 @@
       "gaugeSts10cm": 23,
       "gaugeRows10cm": 25,
       "needleMm": null,
-      "fiber": null,
-      "fiberGroup": null,
+      "fiber": "메리노 울(수퍼워시) 100%",
+      "fiberGroup": "wool_merino",
       "textureGroup": "standard",
       "priceKrw": 11000,
       "priceNote": "공식몰 표시가 11,000원(2026-12-25)",
@@ -45510,8 +45611,8 @@
       "gaugeSts10cm": 23,
       "gaugeRows10cm": 25,
       "needleMm": "3.5-4",
-      "fiber": null,
-      "fiberGroup": null,
+      "fiber": "메리노 울(수퍼워시) 100%",
+      "fiberGroup": "wool_merino",
       "textureGroup": "standard",
       "priceKrw": 11000,
       "priceNote": "공식몰 표시가 11,000원(2026-12-25)",
@@ -47825,7 +47926,7 @@
       "gaugeRows10cm": null,
       "needleMm": null,
       "fiber": "모달 60% · 면 40%",
-      "fiberGroup": "cotton",
+      "fiberGroup": "rayon",
       "textureGroup": "standard",
       "priceKrw": 34000,
       "priceNote": "공식몰 표시가 34,000원(2026-12-25)",
@@ -47879,7 +47980,7 @@
       "gaugeRows10cm": null,
       "needleMm": null,
       "fiber": "알파카 30% · 울 30% · 나일론 40%",
-      "fiberGroup": "nylon",
+      "fiberGroup": "wool_alpaca",
       "textureGroup": "standard",
       "priceKrw": 27000,
       "priceNote": "공식몰 표시가 27,000원(2026-12-25)",
@@ -48284,7 +48385,7 @@
       "gaugeRows10cm": null,
       "needleMm": null,
       "fiber": "베이비 알파카 30% · 울 30% · 나일론 40%",
-      "fiberGroup": "nylon",
+      "fiberGroup": "wool_alpaca",
       "textureGroup": "standard",
       "priceKrw": 11000,
       "priceNote": "공식몰 표시가 11,000원(2026-12-25)",
@@ -48609,7 +48710,7 @@
       "gaugeRows10cm": null,
       "needleMm": null,
       "fiber": "알파카 30% · 울 30% · 나일론 40%",
-      "fiberGroup": "nylon",
+      "fiberGroup": "wool_alpaca",
       "textureGroup": "standard",
       "priceKrw": 20000,
       "priceNote": "공식몰 표시가 20,000원(2026-12-25)",
@@ -48636,7 +48737,7 @@
       "gaugeRows10cm": null,
       "needleMm": null,
       "fiber": "울 26% · 모헤어 26% · 나일론 36% · 메탈 12%",
-      "fiberGroup": "nylon",
+      "fiberGroup": "wool_mohair",
       "textureGroup": "mohair_lace",
       "priceKrw": 25000,
       "priceNote": "공식몰 표시가 25,000원(2026-12-25)",
