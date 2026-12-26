@@ -331,6 +331,9 @@
       min-height: 48px; padding: 12px 16px; font-size: 15px; font-weight: 700; cursor: pointer; width: 100%; margin-top: 10px;
     }
     footer { margin-top: 18px; font-size: 12px; color: var(--muted); }
+    footer .foot-links { display: flex; flex-wrap: wrap; gap: 0 18px; margin-top: 2px; }
+    footer .foot-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); font-size: var(--fs-caption); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+    footer .foot-links a:hover { color: var(--ink); }
 
     .mobile-bar { display: none; }
     @media (max-width: 700px) {
@@ -1274,6 +1277,7 @@ label,.direct-form label{color:var(--muted)}
 
     <footer>
       <span class="foot-brand">실타기</span> · 공개 라벨 기준 (<span id="footerUpdatedAt">2026-12-25</span> 확인)
+      <nav class="foot-links" aria-label="안내 페이지"><a href="about.html">서비스 소개</a><a href="guide.html">대체실 가이드</a><a href="privacy.html">개인정보처리방침</a></nav>
     </footer>
   </div>
 
