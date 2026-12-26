@@ -16,6 +16,8 @@ function rankedYarns(orig, meters = 0, order = 'price') {
   for (const {yarn,score,tentative,reasons,relaxed} of similarCache.get(orig)) {
     // 질감 유형 가드(이중 확인): suggestOne이 이미 걸러내지만, 다른 질감 유형은 유사실 목록에 넣지 않는다.
     if (typeof sameTexture === 'function' && !sameTexture(orig, yarn)) continue;
+    // #575/#577: 주재료 가드(이중 확인) — 같은 주재료 계열이 아닌 실·소재 불명 실은 유사실 목록에서 뺀다.
+    if (typeof fiberFamilyCompatible === 'function' && !fiberFamilyCompatible(orig, yarn)) continue;
     const key = yarnGroupKey(yarn);
     if (key === origKey) continue;
     const row = quote(yarn,score,{tentative,reasons,relaxed});
@@ -57,6 +59,8 @@ function showRanking(host, orig, meters=0) {
     const emptyHtml=!rows.length
       ? (emptyInfo && emptyInfo.kind==='texture'
         ? `<div class="yr-empty"><strong>같은 질감·소재(${esc(emptyInfo.label)})의 대체실 후보가 없습니다</strong><span>다른 질감의 실은 대체실로 추천하지 않아요. ‘비교하기’를 누른 뒤 ‘＋ 대체실 추가’로 직접 골라 비교해 보세요.</span></div>`
+        : emptyInfo && emptyInfo.kind==='fiber'
+        ? `<div class="yr-empty"><strong>같은 주재료(${esc(emptyInfo.fiberLabel)})이면서 게이지·굵기가 맞는 대체실 후보가 없습니다</strong><span>다른 소재의 실은 대체실로 자동 추천하지 않아요. ‘비교하기’를 누른 뒤 ‘＋ 대체실 추가’로 직접 골라 비교해 보세요.</span></div>`
         : `<div class="yr-empty"><strong>대체실 후보를 찾지 못했어요</strong><span>원작실의 게이지·1볼 길이·소재 정보가 부족하면 유사실을 계산할 수 없어요. ‘비교하기’를 누른 뒤 ‘＋ 대체실 추가’로 직접 골라 비교해 보세요.</span></div>`)
       : '';
     host.innerHTML=`<div class="yr-head"><strong>유사실 ${rows.length}종</strong><button class="chip" data-pick="${esc(orig.id)}">비교하기</button></div><div class="yr-head">
@@ -118,6 +122,8 @@ function fullComparison({base,rows,winner,order}) {
     const info = typeof recEmptyInfo === 'function' ? recEmptyInfo(base.yarn) : null;
     subline = info && info.kind === 'texture'
       ? `같은 질감·소재(${esc(info.label)})의 대체실 후보가 없습니다 — 다른 질감의 실은 추천하지 않아요.`
+      : info && info.kind === 'fiber'
+      ? `같은 주재료(${esc(info.fiberLabel)})이면서 게이지·굵기가 맞는 대체실 후보가 없습니다 — 다른 소재의 실은 자동 추천하지 않아요.`
       : '원작실의 게이지·1볼 길이·소재 정보가 부족해 유사실을 계산하지 못했어요.';
   }
   return `<h3>전체 추천실 비교 · ${rows.length}종</h3><p>${subline}</p><div class="all-scroll" tabindex="0"><table><thead><tr>${['사진 · 실명','가격','100g당','100m당','소재','굵기 · 게이지','매칭','판매처'].map(t=>'<th>'+t+'</th>').join('')}</tr></thead><tbody>${lines.join('')}</tbody></table></div><h3>선택 실 상세 비교</h3>`;

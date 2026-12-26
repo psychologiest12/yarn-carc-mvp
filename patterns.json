@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.1.0",
-  "updatedAt": "2026-12-25",
-  "note": "바늘이야기 전수 수집본 2차 파싱 공개본. 게이지·실 사용량·길이·사이즈 구조화. sizesWorn은 착용 예시(색상 포함), sizeCount는 수량·길이 시퀀스 길이에서 유도. isBundle=true이면 묶음 상품이므로 pricePerUnitKrw는 null(단가 보류). 가격은 공식몰 기준. / 2026-12-25 1차 확장: 실타기 실 DB 확장 후보 중 사용실 매칭 도안 250건 추가(yarnIds는 이번 yarns.json에 존재하는 실 ID만 유지, 2차 partial/unverified 실만 참조하던 도안은 yarnIds=[]·yarnMatchStatus=pending). / 2026-12-25 2차 확장(#499): 2차 후보와 도안 재연결 132건 반영(추가 yarnIds 중 unverified 제외분 7개 인용(5개 ID)은 제외).",
+  "updatedAt": "2026-12-26",
+  "note": "바늘이야기 전수 수집본 2차 파싱 공개본. 게이지·실 사용량·길이·사이즈 구조화. sizesWorn은 착용 예시(색상 포함), sizeCount는 수량·길이 시퀀스 길이에서 유도. isBundle=true이면 묶음 상품이므로 pricePerUnitKrw는 null(단가 보류). 가격은 공식몰 기준. / 2026-12-25 1차 확장: 실타기 실 DB 확장 후보 중 사용실 매칭 도안 250건 추가(yarnIds는 이번 yarns.json에 존재하는 실 ID만 유지, 2차 partial/unverified 실만 참조하던 도안은 yarnIds=[]·yarnMatchStatus=pending). / 2026-12-25 2차 확장(#499): 2차 후보와 도안 재연결 132건 반영(추가 yarnIds 중 unverified 제외분 7개 인용(5개 ID)은 제외). / 2026-12-26 #573·#574: 제품구성·작품색상에 실이 확인된 banul 도안 22건과 kitId PDF 쌍 16건(yarnIds 누락 38건)에 yarnIds 연결. XS 기준 콘 수는 다른 사이즈에 일괄 적용하지 않음.",
   "patterns": [
     {
       "id": "banul-pattern-10701444",
@@ -54,6 +54,9 @@
         64
       ],
       "sizeCount": 7,
+      "yarnIds": [
+        "banul_10701379"
+      ],
       "offer": "kit",
       "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010013543.jpg?r=20261218163353",
       "specFacts": {
@@ -266,6 +269,9 @@
         61
       ],
       "sizeCount": 5,
+      "yarnIds": [
+        "banul_10701312"
+      ],
       "offer": "kit",
       "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010013473.jpg?r=20261214091445",
       "specFacts": {
@@ -323,6 +329,9 @@
         59
       ],
       "sizeCount": 5,
+      "yarnIds": [
+        "banul_10701312"
+      ],
       "offer": "kit",
       "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010013463.jpg?r=20261214090751",
       "specFacts": {
@@ -394,6 +403,9 @@
       "gaugeSts10cm": 18.0,
       "gaugeRows10cm": 10.0,
       "sizeCount": 1,
+      "yarnIds": [
+        "banul_10700963"
+      ],
       "offer": "kit",
       "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010013443.jpg?r=20261019172559",
       "specFacts": {
@@ -431,6 +443,9 @@
         58
       ],
       "sizeCount": 5,
+      "yarnIds": [
+        "banul_10612624"
+      ],
       "offer": "kit",
       "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010013433.jpg?r=20261013111552",
       "specFacts": {
@@ -1999,6 +2014,9 @@
       "gaugeNeedleMm": 4.5,
       "gaugeTechnique": "고무뜨기",
       "lengthCm": 40,
+      "yarnIds": [
+        "banul_10612658"
+      ],
       "offer": "kit",
       "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010012813.jpg?r=20260120151457",
       "specFacts": {
@@ -2121,6 +2139,9 @@
         65
       ],
       "sizeCount": 7,
+      "yarnIds": [
+        "banul_10700595"
+      ],
       "offer": "kit",
       "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010012783.jpg?r=20251230105356",
       "specFacts": {
@@ -2176,6 +2197,9 @@
         60
       ],
       "sizeCount": 7,
+      "yarnIds": [
+        "banul_10700595"
+      ],
       "offer": "kit",
       "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010012773.jpg?r=20251230102759",
       "specFacts": {
@@ -2351,6 +2375,9 @@
       "gaugeTechnique": "메리야스뜨기",
       "lengthCm": 208,
       "sizeCount": 1,
+      "yarnIds": [
+        "banul_10700984"
+      ],
       "offer": "kit",
       "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010012693.jpg?r=20251202142001",
       "specFacts": {
@@ -2380,6 +2407,9 @@
       "gaugeRows10cm": 19.0,
       "gaugeNeedleMm": 7.0,
       "gaugeTechnique": "가터뜨기",
+      "yarnIds": [
+        "banul_10700430"
+      ],
       "offer": "kit",
       "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010012683.jpg?r=20251125131200",
       "specFacts": {
@@ -2527,6 +2557,9 @@
         54
       ],
       "sizeCount": 7,
+      "yarnIds": [
+        "banul_10700735"
+      ],
       "offer": "kit",
       "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010012623.jpg?r=20251103110417",
       "specFacts": {
@@ -2665,6 +2698,9 @@
         54
       ],
       "sizeCount": 6,
+      "yarnIds": [
+        "banul_10612624"
+      ],
       "offer": "kit",
       "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010012583.jpg?r=20251010165100",
       "specFacts": {
@@ -2710,6 +2746,9 @@
         62
       ],
       "sizeCount": 7,
+      "yarnIds": [
+        "banul_10700984"
+      ],
       "offer": "kit",
       "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010012573.jpg?r=20250930112104",
       "specFacts": {
@@ -3767,6 +3806,9 @@
         70
       ],
       "sizeCount": 10,
+      "yarnIds": [
+        "banul_10700744"
+      ],
       "offer": "kit",
       "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010012163.jpg?r=20250422104730",
       "specFacts": {
@@ -3972,6 +4014,9 @@
         109
       ],
       "sizeCount": 2,
+      "yarnIds": [
+        "banul_10700735"
+      ],
       "offer": "kit",
       "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010012063.jpg?r=20250310094500",
       "specFacts": {
@@ -4052,6 +4097,9 @@
         60
       ],
       "sizeCount": 7,
+      "yarnIds": [
+        "banul_10700595"
+      ],
       "offer": "kit",
       "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010012033.jpg?r=20250224134229",
       "specFacts": {
@@ -4214,6 +4262,9 @@
         54.5
       ],
       "sizeCount": 7,
+      "yarnIds": [
+        "banul_10700744"
+      ],
       "offer": "kit",
       "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010011923.jpg?r=20241220095102",
       "specFacts": {
@@ -4243,6 +4294,9 @@
       "sku": "118001001191",
       "checkedAt": "2026-12-24",
       "lengthCm": 200,
+      "yarnIds": [
+        "banul_10700430"
+      ],
       "offer": "kit",
       "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010011913.jpg?r=20241216133824",
       "specFacts": {
@@ -4298,6 +4352,9 @@
       "checkedAt": "2026-12-24",
       "lengthCm": 132,
       "sizeCount": 1,
+      "yarnIds": [
+        "banul_10700430"
+      ],
       "offer": "kit",
       "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010011893.jpg?r=20241203161332",
       "specFacts": {
@@ -4523,6 +4580,9 @@
         66
       ],
       "sizeCount": 3,
+      "yarnIds": [
+        "banul_10700744"
+      ],
       "offer": "kit",
       "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010011803.jpg?r=20241023135431",
       "specFacts": {
@@ -4552,6 +4612,9 @@
       "sku": "118001001179",
       "checkedAt": "2026-12-24",
       "lengthCm": 190,
+      "yarnIds": [
+        "banul_10700735"
+      ],
       "offer": "kit",
       "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010011793.jpg?r=20241101115345",
       "specFacts": {
@@ -4910,6 +4973,9 @@
         51
       ],
       "sizeCount": 7,
+      "yarnIds": [
+        "banul_10700595"
+      ],
       "offer": "kit",
       "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010011653.jpg?r=20240813163425",
       "specFacts": {
@@ -10117,6 +10183,9 @@
       "gaugeRows10cm": 10.0,
       "sizeCount": 1,
       "kitId": "banul-pattern-10701377",
+      "yarnIds": [
+        "banul_10700963"
+      ],
       "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000006353.jpg"
     },
     {
@@ -10148,6 +10217,9 @@
       ],
       "sizeCount": 5,
       "kitId": "banul-pattern-10701375",
+      "yarnIds": [
+        "banul_10612624"
+      ],
       "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000006343.jpg"
     },
     {
@@ -11456,6 +11528,9 @@
       "gaugeTechnique": "고무뜨기",
       "lengthCm": 40,
       "kitId": "banul-pattern-10701138",
+      "yarnIds": [
+        "banul_10612658"
+      ],
       "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005853.jpg"
     },
     {
@@ -11582,6 +11657,9 @@
       ],
       "sizeCount": 7,
       "kitId": "banul-pattern-10701125",
+      "yarnIds": [
+        "banul_10700595"
+      ],
       "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005813.jpg"
     },
     {
@@ -11625,6 +11703,9 @@
       ],
       "sizeCount": 7,
       "kitId": "banul-pattern-10701123",
+      "yarnIds": [
+        "banul_10700595"
+      ],
       "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005803.jpg"
     },
     {
@@ -11756,6 +11837,9 @@
       "gaugeNeedleMm": 7.0,
       "gaugeTechnique": "가터뜨기",
       "kitId": "banul-pattern-10701095",
+      "yarnIds": [
+        "banul_10700430"
+      ],
       "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005723.jpg"
     },
     {
@@ -11868,6 +11952,9 @@
       ],
       "sizeCount": 7,
       "kitId": "banul-pattern-10701078",
+      "yarnIds": [
+        "banul_10700735"
+      ],
       "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005683.jpg"
     },
     {
@@ -11975,6 +12062,9 @@
       ],
       "sizeCount": 6,
       "kitId": "banul-pattern-10701065",
+      "yarnIds": [
+        "banul_10612624"
+      ],
       "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005643.jpg"
     },
     {
@@ -12010,6 +12100,9 @@
       ],
       "sizeCount": 7,
       "kitId": "banul-pattern-10701058",
+      "yarnIds": [
+        "banul_10700984"
+      ],
       "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005763.jpg"
     },
     {
@@ -12927,6 +13020,9 @@
       ],
       "sizeCount": 2,
       "kitId": "banul-pattern-10700859",
+      "yarnIds": [
+        "banul_10700735"
+      ],
       "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005243.jpg"
     },
     {
@@ -12992,6 +13088,9 @@
       ],
       "sizeCount": 7,
       "kitId": "banul-pattern-10700840",
+      "yarnIds": [
+        "banul_10700595"
+      ],
       "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005223.jpg"
     },
     {
@@ -13162,6 +13261,9 @@
       ],
       "sizeCount": 7,
       "kitId": "banul-pattern-10700795",
+      "yarnIds": [
+        "banul_10700744"
+      ],
       "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005153.jpg"
     },
     {
@@ -13181,6 +13283,9 @@
       "checkedAt": "2026-12-24",
       "lengthCm": 200,
       "kitId": "banul-pattern-10700793",
+      "yarnIds": [
+        "banul_10700430"
+      ],
       "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005143.jpg"
     },
     {
@@ -13224,6 +13329,9 @@
       "lengthCm": 132,
       "sizeCount": 1,
       "kitId": "banul-pattern-10700789",
+      "yarnIds": [
+        "banul_10700430"
+      ],
       "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005123.jpg"
     },
     {
@@ -13463,6 +13571,9 @@
       ],
       "sizeCount": 3,
       "kitId": "banul-pattern-10700760",
+      "yarnIds": [
+        "banul_10700744"
+      ],
       "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005033.jpg"
     },
     {
@@ -13482,6 +13593,9 @@
       "checkedAt": "2026-12-24",
       "lengthCm": 190,
       "kitId": "banul-pattern-10700757",
+      "yarnIds": [
+        "banul_10700735"
+      ],
       "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005023.jpg"
     },
     {
