@@ -1029,7 +1029,7 @@ label,.direct-form label{color:var(--muted)}
 .filter-foot-actions .btn-primary { flex: 1 1 auto; width: auto; margin: 0; min-height: 48px; }
 .filter-foot-actions .btn-primary:disabled { opacity: .45; cursor: not-allowed; }
 </style>
-<link rel="stylesheet" href="recommend.css?v=20261226-595">
+<link rel="stylesheet" href="recommend.css?v=20261226-609">
 </head>
 <body>
   <div class="wrap">
@@ -1565,8 +1565,8 @@ label,.direct-form label{color:var(--muted)}
   <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
-  <script src="recommend.js?v=20261226-595"></script>
-  <script src="details.js?v=20261226-595"></script>
+  <script src="recommend.js?v=20261226-609"></script>
+  <script src="details.js?v=20261226-609"></script>
   <script>
     let yarns = [];
     // 실·도안 등록 요청 Google Form — ‘입력 완료’ 시 백그라운드 formResponse 자동 전송에 쓴다.
@@ -3197,7 +3197,7 @@ label,.direct-form label{color:var(--muted)}
     }
 
     async function init() {
-      const res = await fetch("./yarns.json?v=20261226-595");
+      const res = await fetch("./yarns.json?v=20261226-609");
       const data = await res.json();
       yarns = data.yarns;
       const footerUpdatedEl = document.getElementById("footerUpdatedAt");
@@ -5128,7 +5128,7 @@ label,.direct-form label{color:var(--muted)}
       }
       mode(false);
       document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>mode(b.dataset.mode==='p'));
-      fetch('./patterns.json?v=20261226-595').then(r=>r.json()).then(d=>{patterns=d.patterns;patterns.forEach(p=>patternIndex.set(p.id,p));setCounts();if(pat&&location.hash==='#search')list()}).catch(()=>{patterns=null;if(pat)list()});
+      fetch('./patterns.json?v=20261226-609').then(r=>r.json()).then(d=>{patterns=d.patterns;patterns.forEach(p=>patternIndex.set(p.id,p));setCounts();if(pat&&location.hash==='#search')list()}).catch(()=>{patterns=null;if(pat)list()});
       function manual(x){
         if(!x){openDirectModal({kind:pat?'도안':'실'});return}
         location.hash='search';

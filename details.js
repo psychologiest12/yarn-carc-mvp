@@ -21,7 +21,8 @@ function installDetails(items,manual) {
       return;
     }
     const y=ys[index];
-    const n=Math.max(p?.amountPerSizeG?.length||0,p?.ballsPerSize?.length||0);
+    const amounts=p?.gramsByYarn?.[y.id] || p?.amountPerSizeG;
+    const n=Math.max(amounts?.length||0,p?.ballsPerSize?.length||0);
     let meters=patternMeters(p,y,size);
     const sizeLabels=patternSizeLabels(p,n);
     const specs=[y.weightG && y.weightG+'g',y.lengthM && y.lengthM+'m',y.fiber,
@@ -33,7 +34,7 @@ function installDetails(items,manual) {
       <h3>${p?'원작실 · ':''}${esc(yarnDisplayName(y))}</h3>
       <p>${esc(specs.join(' · '))}</p>
       ${p && !meters?'<p>필요 길이를 알면 실 구매액을 계산할 수 있어요.</p><label>선택 사이즈에 필요한 길이(m) <input type="number" min="1" step="any" placeholder="예: 250" data-meters></label><p>여유분을 제외한 길이를 입력하세요.</p>':''}
-      ${n>1 && ys.length===1?'<select aria-label="도안 사이즈" data-size>'+Array.from({length:n},(_,i)=>{const amt=p.amountPerSizeG?.[i]?p.amountPerSizeG[i]+'g':(p.ballsPerSize?.[i]||'–')+esc(p.ballUnit||'');return `<option value="${i}">${sizeLabels?esc(sizeLabels[i])+' · ':'도안 순서 '+(i+1)+' · '}${amt}</option>`;}).join('')+'</select>':''}
+      ${n>1 && (ys.length===1 || p?.gramsByYarn?.[y.id])?'<select aria-label="도안 사이즈" data-size>'+Array.from({length:n},(_,i)=>{const amt=amounts?.[i]?amounts[i]+'g':(p.ballsPerSize?.[i]||'–')+esc(p.ballUnit||'');return `<option value="${i}">${sizeLabels?esc(sizeLabels[i])+' · ':'도안 순서 '+(i+1)+' · '}${amt}</option>`;}).join('')+'</select>':''}
       ${p?'<button class="chip" data-edit>도안 정보 보완</button>':''}
       <section class="yr"></section>`;
     showRanking(dlg.querySelector('.yr'),y,meters);

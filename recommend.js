@@ -112,6 +112,10 @@ function showRanking(host, orig, meters=0) {
 }
 
 function patternMeters(p,y,i=0) {
+  if (p?.gramsByYarn) {
+    const grams=p.gramsByYarn[y.id]?.[i];
+    return grams>0 && y.lengthM>0 && y.weightG>0 ? grams*y.lengthM/y.weightG : 0;
+  }
   if (!p || p.yarnIds?.length!==1 || !y.lengthM) return 0;
   const grams=p.amountPerSizeG?.[i];
   if(grams>0 && y.weightG>0) return grams*y.lengthM/y.weightG;

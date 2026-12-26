@@ -144,7 +144,8 @@
         "제품구성": "포크울(색상선택) 3볼(메인2볼+배색 1볼) + 도안",
         "사용바늘": "6mm, 8mm 둘레바늘(40cm), 단수표시링, 마커(코수표시링), 돗바늘, 손바느질 실과 바늘",
         "게이지": "12.5코 × 18단 (8mm 바늘 10×10cm, 메리야스뜨기, 펠팅 전)",
-        "사이즈": "펠팅 전 - 몸판 너비 33cm×높이 34cm(바닥에 펼쳤을 때), 손잡이 길이 42cm×너비 5cm / 펠팅 후 - 몸판 너비 29cm×높이 23cm(바닥에 펼쳤을 때), 손잡이 길이 32.5cm×너비 3.5cm"
+        "사이즈": "펠팅 전 - 몸판 너비 33cm×높이 34cm(바닥에 펼쳤을 때), 손잡이 길이 42cm×너비 5cm / 펠팅 후 - 몸판 너비 29cm×높이 23cm(바닥에 펼쳤을 때), 손잡이 길이 32.5cm×너비 3.5cm",
+        "실사용량": "메인 2볼, 배색 1볼"
       }
     },
     {
@@ -405,7 +406,8 @@
         "게이지": "14.5코×21단(5mm 바늘 가로 10cm×세로 10cm, 메리야스 무늬) *배색 부분도 메리야스 무늬이지만 더 작게 떠지기 때문에 6mm로 작업",
         "사이즈": "XS (S) M (L) XL (2XL) 3XL",
         "가슴둘레": "113 (115) 120 (122) 125 (131) 134 cm",
-        "옷길이": "57 (57) 57 (57) 58 (58) 59 cm"
+        "옷길이": "57 (57) 57 (57) 58 (58) 59 cm",
+        "실사용량": "메인 색상 7 (7) 7 (8) 8 (8) 9 볼, 약 320 (330) 350 (360) 375 (400) 420 g / 배색A 색상 1 (1) 1 (1) 1 (2) 2 볼, 약 48 (48) 50 (50) 50 (55) 55 g / 배색B 색상 1 (1) 1 (1) 1 (1) 1 볼, 약 38 (38) 40 (40) 40 (45) 45 g"
       }
     },
     {
@@ -435,7 +437,8 @@
         "제품구성": "피마100 3볼 + 도안",
         "사용바늘 (별도구매)": "모사용 코바늘 5/0호, 단수표시링, 돗바늘",
         "게이지": "18코 × 10단(5/0호 코바늘, 10×10cm 몸판 무늬) *한길긴뜨기를 뜰 경우 실을 한 번 감고 코에 넣은 후 실을 걸어서 빼낼 때 너무 길게 빼내면 높이가 높아지면서 실 소요량이 많아지게",
-        "사이즈": "너비 39cm × 높이 27.5cm (손잡이 포함 높이- 54cm), 손잡이 너비 4.5cm"
+        "사이즈": "너비 39cm × 높이 27.5cm (손잡이 포함 높이- 54cm), 손잡이 너비 4.5cm",
+        "실사용량": "피마100 3볼"
       }
     },
     {
@@ -479,7 +482,8 @@
         "게이지": "무늬A - 29코×32단(4.5mm 바늘, 가로 13.5cm×세로 10cm), 무늬B - 28코×32단(4.5mm 바늘, 가로 9cm×세로 10cm), 무늬C - 20코×29단(4.5mm 바늘, 가로 10cm×세로 10cm)",
         "사이즈": "S (M) L (XL) 2XL",
         "가슴둘레": "102 (106) 110 (113) 120 cm",
-        "옷길이": "58 (58) 58 (58) 58 cm (뒷목 중심부터 쟀을 때)"
+        "옷길이": "58 (58) 58 (58) 58 cm (뒷목 중심부터 쟀을 때)",
+        "실사용량": "7 (7) 7 (8) 8 볼, 650 (670) 700 (720) 760 g"
       }
     },
     {
@@ -513,7 +517,8 @@
         "제품구성": "포크울(색상선택) 7볼 + 도안",
         "사용바늘": "5mm, 8mm 줄바늘(80cm), 단수표시링, 돗바늘, 손바느질 실과 바늘",
         "게이지": "12.5코 × 16.5단 (8mm 바늘 10×10cm, 메리야스뜨기, 펠팅 전)",
-        "사이즈": "펠팅 전 - 가방 너비 54cm×높이 51cm(손잡이 제외), 펠팅 후 - 가방 너비 34cm×높이 36cm(손잡이 제외) / 펠팅 전 - 손잡이 너비 5.5cm×길이 175cm, 펠팅 후 - 손잡이 너비 4cm×길이 120cm"
+        "사이즈": "펠팅 전 - 가방 너비 54cm×높이 51cm(손잡이 제외), 펠팅 후 - 가방 너비 34cm×높이 36cm(손잡이 제외) / 펠팅 전 - 손잡이 너비 5.5cm×길이 175cm, 펠팅 후 - 손잡이 너비 4cm×길이 120cm",
+        "실사용량": "메인 4볼, 배색 3볼"
       }
     },
     {
@@ -1024,7 +1029,8 @@
         "게이지": "23코×33단 (4mm 바늘 10×10cm, 메리야스뜨기)",
         "사이즈": "XS (S) M (L) XL (2XL) 3XL",
         "가슴둘레": "103 (106) 109 (113) 116 (120) 123 cm",
-        "옷길이": "57 (57) 57 (57) 57 (57) 57 cm (뒤판 중심부터 쟀을 때)"
+        "옷길이": "57 (57) 57 (57) 57 (57) 57 cm (뒤판 중심부터 쟀을 때)",
+        "실사용량": "3 (3) 3 (4) 4 (4) 4 볼, 약 260 (275) 290 (305) 315 (330) 345 g"
       }
     },
     {
@@ -1703,7 +1709,8 @@
         "사이즈": "small (medium) large",
         "너비": "대략 80 (97) 132 cm",
         "높이": "대략 35 (45) 60 cm",
-        "게이지": "세탁 및 블로킹 전- 26 코 x 37 단 (2겹, 3.5 mm 대바늘, 10 x 10 cm 메리야스뜨기) / 세탁 및 블로킹 후- 24 코 x 39 단 (2겹, 3.5 mm 대바늘, 10 x 10 cm 메리야스뜨기)"
+        "게이지": "세탁 및 블로킹 전- 26 코 x 37 단 (2겹, 3.5 mm 대바늘, 10 x 10 cm 메리야스뜨기) / 세탁 및 블로킹 후- 24 코 x 39 단 (2겹, 3.5 mm 대바늘, 10 x 10 cm 메리야스뜨기)",
+        "실사용량": "2 (2) 3 볼"
       }
     },
     {
@@ -1926,7 +1933,8 @@
         "게이지": "18코 × 26단 (5mm 바늘, 10×10cm 메리야스뜨기)",
         "사이즈": "XS (S) M (L) XL (2XL) 3XL",
         "가슴둘레": "95 (100) 105 (110) 117 (125) 134 cm",
-        "옷길이": "55 (55) 57 (57) 59 (59) 61 cm"
+        "옷길이": "55 (55) 57 (57) 59 (59) 61 cm",
+        "실사용량": "2 (2) 2 (2) 2 (2) 3 콘, 약 355 (370) 405 (430) 480 (515) 550 g"
       }
     },
     {
@@ -1958,7 +1966,8 @@
         "제품구성(사이즈 S 기준)": "포크울(색상선택) 2볼 + 모먼트 라벨 1개 + 도안",
         "사용바늘": "8mm 줄바늘(80cm), 단수 표시링, 마커, 돗바늘, 8mm 보다 작은 바늘이 있다면 1개 준비",
         "게이지": "13코 × 17.5단 (8mm 바늘 10×10cm, 메리야스뜨기, 펠팅 전)",
-        "사이즈": "S - 펠팅 전 - 너비 36cm × 높이 52cm(손잡이 포함), 펠팅 후 - 너비 30cm × 높이 36cm(손잡이 포함) / L - 펠팅 전 - 너비 70cm × 높이 120cm(손잡이 포함), 펠팅 후 - 너비 58cm × 높이 73cm(손잡이 포함)"
+        "사이즈": "S - 펠팅 전 - 너비 36cm × 높이 52cm(손잡이 포함), 펠팅 후 - 너비 30cm × 높이 36cm(손잡이 포함) / L - 펠팅 전 - 너비 70cm × 높이 120cm(손잡이 포함), 펠팅 후 - 너비 58cm × 높이 73cm(손잡이 포함)",
+        "실사용량": "S- 2볼 / L- 7볼"
       }
     },
     {
@@ -2005,7 +2014,8 @@
         "게이지": "12.5코 × 19단 (6mm 바늘, 10×10cm 메리야스뜨기)",
         "사이즈": "XS (S) M (L) XL (2XL) 3XL",
         "가슴둘레": "100 (105) 110 (116) 123 (129) 135 cm",
-        "옷길이": "54 (55) 55 (57) 57 (59) 59 cm"
+        "옷길이": "54 (55) 55 (57) 57 (59) 59 cm",
+        "실사용량": "7 (8) 8 (8) 9 (9) 10 볼"
       }
     },
     {
@@ -2177,7 +2187,8 @@
         "사용바늘(별도구매)": "3.0mm 조립식 바늘, 80cm 케이블, 돗바늘, 단수표시링",
         "게이지": "31코×45단(3mm 바늘, 10×10cm 메리야스뜨기)",
         "사이즈": "S-225~240mm, 발둘레 19cm (M-240~255mm, 발둘레 20cm) L-255~270mm,발둘레 21cm",
-        "완성사이즈": "발 둘레 18 (19) 20 cm, 발목 길이 14.5 (14.5) 14.5 cm"
+        "완성사이즈": "발 둘레 18 (19) 20 cm, 발목 길이 14.5 (14.5) 14.5 cm",
+        "실 사용량": "1 (1) 1 볼"
       }
     },
     {
@@ -2235,7 +2246,8 @@
         "가슴둘레": "96 (102) 108 (114) 120 (126) 132 cm",
         "옷길이": "57 (57) 61 (61) 61 (65) 65 cm (카라 아래 뒷목 중심부터 쟀을 때)",
         "어깨너비": "40 (40) 43 (43) 43 (46) 46 cm",
-        "실 소요량 무게": "약 500 (520) 560 (580) 600 (630) 670 g"
+        "실 소요량 무게": "약 500 (520) 560 (580) 600 (630) 670 g",
+        "실 사용량": "2 (2) 3 (3) 3 (3) 3 콘"
       },
       "sizeLabels": [
         "XS",
@@ -2302,7 +2314,8 @@
         "가슴둘레": "90 (98) 102 (106) 114 (122) 132 cm",
         "옷길이": "56 (56) 56 (58) 58 (60) 60 cm (뒷목 중심부터 쟀을 때)",
         "어깨너비": "34 (34) 34 (36) 36 (38) 38 cm",
-        "실 소요량 무게": "약 410 (430) 450 (480) 520 (550) 600 g"
+        "실 소요량 무게": "약 410 (430) 450 (480) 520 (550) 600 g",
+        "실 사용량": "2 (2) 2 (2) 2 (3) 3 콘"
       },
       "sizeLabels": [
         "XS",
@@ -2359,7 +2372,8 @@
         "게이지": "12.5코 × 19단 (6mm 바늘, 10×10cm 메리야스뜨기)",
         "사이즈": "XS (S) M (L) XL (2XL) 3XL",
         "가슴둘레": "99 (104) 108 (115) 122 (128) 134 cm",
-        "옷길이": "58 (58) 58 (60) 60 (62) 62 cm"
+        "옷길이": "58 (58) 58 (60) 60 (62) 62 cm",
+        "실사용량": "8 (8) 8 (9) 9 (10) 10 볼"
       }
     },
     {
@@ -2484,7 +2498,8 @@
         "제품구성": "로바울튜브 2콘 + 도안",
         "사용바늘": "7mm 조립식 바늘 + 60cm 케이블(스카프), 6mm 조립식 바늘 + 60 혹은 80cm 케이블(술부분), 12/0호 코바늘과 별실 코잡기를 위한 자투리실, 마커, 돗바늘, 자투리실",
         "게이지": "16.5코 x 19.5단(2겹, 7mm 바늘, 메리야스뜨기 10cm×10cm)",
-        "사이즈": "너비- 24cm x 길이 : 208cm(술포함) / 술 너비- 1.5cm x 길이 : 14cm"
+        "사이즈": "너비- 24cm x 길이 : 208cm(술포함) / 술 너비- 1.5cm x 길이 : 14cm",
+        "실사용량": "2콘(색상A, 색상B 각 1콘씩)"
       }
     },
     {
@@ -2622,7 +2637,8 @@
         "사이즈": "XS (S) M (L) XL (2XL) 3XL",
         "가슴둘레": "94 (98) 103 (108) 112 (122) 131 cm",
         "옷길이": "55 (55) 55 (55) 60 (60) 60 cm (뒷목 중심부터 쟀을 때)",
-        "어깨너비": "37 (37) 37 (40) 40 (40) 40 cm"
+        "어깨너비": "37 (37) 37 (40) 40 (40) 40 cm",
+        "실사용량": "5 (6) 6 (6) 6 (7) 7 볼 / 약 500 (510) 530 (550) 600 (620) 650 g"
       }
     },
     {
@@ -2669,7 +2685,8 @@
         "게이지": "11.5코 17단 (7mm 바늘, 10×10cm 메리야스뜨기)",
         "사이즈": "XS (S) M (L) XL (2XL) 3XL",
         "가슴둘레": "88 (95) 99 (102) 108 (116) 126cm",
-        "옷 길이": "48 (48) 48 (48) 50 (52) 54cm"
+        "옷 길이": "48 (48) 48 (48) 50 (52) 54cm",
+        "실 사용량": "1 (1) 1 (1) 1 (1) 2 콘 / 270 (285) 300 (315) 330 (360) 390g (*2XL 사이즈는 손땀에 따라 한콘으로 모자르실 수 있습니다.)"
       }
     },
     {
@@ -2810,7 +2827,8 @@
         "게이지": "30코 24단(4.5mm바늘, 12.5cm×10cm, 4코교차+안2+4코교차+안2+6코교차+안2+4코교차+안2+4코교차 무늬) / 13코 8단(4.5mm바늘, 6cm×3.5cm(1무늬), 안2+9코 꽈배기+안2)",
         "사이즈": "XS (S) M (L) XL (2XL)",
         "가슴둘레": "99 (102) 104 (108) 112 (116) cm",
-        "옷길이": "51 (51) 52 (52) 53 (54) cm"
+        "옷길이": "51 (51) 52 (52) 53 (54) cm",
+        "실사용량": "5 (5) 6 (6) 6 (6) 볼 / 약 485 (500) 520 (545) 570 (600) g"
       }
     },
     {
@@ -2858,7 +2876,8 @@
         "게이지": "23코×32단 (4mm 바늘 10×10cm, 메리야스뜨기)",
         "사이즈": "XS (S) M (L) XL (2XL) 3XL",
         "가슴둘레": "86 (92) 97 (100) 106 (114) 125 cm",
-        "옷길이": "56 (56) 58 (58) 60 (60) 62 cm (뒷목 중심부터 쟀을 때)"
+        "옷길이": "56 (56) 58 (58) 60 (60) 62 cm (뒷목 중심부터 쟀을 때)",
+        "실사용량": "1 (1) 1 (1) 1 (1) 1 콘 / 약 240 (260) 270 (280) 300 (320) 355 g"
       }
     },
     {
@@ -2944,7 +2963,8 @@
         "작품색상": "큐프로 라피아 01번(베이지), 큐프로 라피아 02번(커피), 큐프로 라피아 05번(블랙)",
         "패키지 구성(사이즈 S 기준)": "큐프로 라피아(색상선택) 3볼 + 도안",
         "사용바늘 (별도구매)": "모사용 코바늘 7/0호, 단수표시링, 돗바늘",
-        "사이즈": "S사이즈 - 가로 22cm, 세로 20cm, 높이 40cm (끈포함) / L사이즈 - 가로 33cm, 세로 30cm, 높이 55cm (끈포함)"
+        "사이즈": "S사이즈 - 가로 22cm, 세로 20cm, 높이 40cm (끈포함) / L사이즈 - 가로 33cm, 세로 30cm, 높이 55cm (끈포함)",
+        "실사용량": "S 사이즈 3볼 - 배색할 경우 색상A 2볼 + 색상B 1볼 / L사이즈 5볼 - 배색할 경우 색상A 4볼 + 색상B 1볼"
       }
     },
     {
@@ -3024,7 +3044,8 @@
         "게이지": "23코×32단 (4mm 바늘 10×10cm, 메리야스뜨기)",
         "사이즈": "XS (S) M (L) XL (2XL) 3XL",
         "가슴둘레": "86 (92) 97 (100) 106 (114) 125 cm",
-        "옷길이": "50 (50) 52 (52) 54 (54) 56 cm (뒷목 중심부터 쟀을 때)"
+        "옷길이": "50 (50) 52 (52) 54 (54) 56 cm (뒷목 중심부터 쟀을 때)",
+        "실사용량": "3 (3) 3 (4) 4 (4) 5 볼 (약 230 (260) 290 (320) 350 (390) 420 g) / 긴팔버전 작업 시 4 (4) 5 (5) 5 (6) 6 볼 (약 370 (400) 430 (470) 500 (530) 560 g"
       }
     },
     {
@@ -3362,7 +3383,8 @@
         "게이지": "22코 x 32단 (4mm 바늘 10cm x 10cm, 메리야스뜨기)",
         "사이즈": "XS (S) M (L) XL (2XL) 3XL",
         "가슴둘레": "90 (95) 100 (105) 110 (120) 130 cm",
-        "옷길이": "45 (45) 45 (47) 47 (50) 50 cm"
+        "옷길이": "45 (45) 45 (47) 47 (50) 50 cm",
+        "실사용량": "3 (3) 3 (3) 4 (4) 4 볼 (약 230 (245) 265 (290) 310 (340) 365 g )"
       }
     },
     {
@@ -3588,7 +3610,8 @@
         "사용바늘(별도구매)": "7mm 줄바늘(80cm 케이블), 모사용 코바늘 7/0호, 돗바늘",
         "사이즈": "S (L)",
         "가방 너비": "33 (36) cm",
-        "가방 높이": "끈 포함 44 (68) cm"
+        "가방 높이": "끈 포함 44 (68) cm",
+        "실 사용량": "1 (2) 볼"
       }
     },
     {
@@ -3712,7 +3735,8 @@
         "게이지": "13.5코 21단 (7mm 바늘 10x10cm, 메리야스뜨기)",
         "사이즈": "S (M) L",
         "가슴둘레": "103 (115) 133 cm",
-        "옷길이": "50 (52) 54 cm"
+        "옷길이": "50 (52) 54 cm",
+        "실사용량": "6 (7) 8 볼"
       }
     },
     {
@@ -3812,7 +3836,8 @@
         "게이지": "1. 16코 25단 (5mm 바늘, 10cm × 10cm 두코 멍석 무늬) / 2. 20코 25단 (5mm 바늘, 10cm × 10cm 중앙 허니콤 무늬) / 3. 16코 25단 (5mm 바늘, 7.5cm × 10cm 겉1 + 안1 + 겉12 + 안1 + 겉1 = 16코중 앙 옆 교차무늬 부분)",
         "사이즈": "M (L) XL",
         "가슴둘레": "114 (118) 122 cm",
-        "옷길이": "58 (58) 58 cm"
+        "옷길이": "58 (58) 58 cm",
+        "실 사용량": "7 (7) 7 볼"
       }
     },
     {
@@ -3917,7 +3942,8 @@
         "게이지": "20 코 x 30 단 = 4.5mm 대바늘, 10 x 10 cm, 메리야스 무늬",
         "사이즈": "XXS (XS) S (M) L (XL) 2XL (3XL) 4XL (5XL)",
         "가슴둘레": "103 (108) 114 (118) 123 (131) 141 (149) 157 (165) cm",
-        "옷길이": "52 (53) 54 (56) 58 (60) 62 (66) 68 (70) cm"
+        "옷길이": "52 (53) 54 (56) 58 (60) 62 (66) 68 (70) cm",
+        "실사용량": "메인 색상 1 (1) 1 (1) 1 (1) 1 (2) 2 (2) 콘 / 배색 색상 1 (1) 1 (1) 1 (1) 1 (1) 1 (2) 콘"
       }
     },
     {
@@ -4021,7 +4047,8 @@
         "게이지": "22 코 30단 (4mm 바늘, 10×10cm 메리야스뜨기)",
         "사이즈": "S (M) L (XL) 2XL (3XL)",
         "가슴둘레": "98 (104) 111 (121) 129 (137) cm",
-        "옷길이": "57 (59) 61 (62) 64 (64) cm (목둘레 고무단 제외)"
+        "옷길이": "57 (59) 61 (62) 64 (64) cm (목둘레 고무단 제외)",
+        "실 사용량": "3 (3) 3 (4) 4 (4) 볼"
       }
     },
     {
@@ -4125,7 +4152,8 @@
         "게이지": "12.5코 17단(7mm 바늘, 10X 10cm 메리야스뜨기)",
         "사이즈": "M (L)",
         "등 너비": "46 (51) cm",
-        "전체 길이": "106 (109) cm, 소매 제외 42 (45) cm"
+        "전체 길이": "106 (109) cm, 소매 제외 42 (45) cm",
+        "실 사용량": "1 (1) 콘"
       }
     },
     {
@@ -4209,7 +4237,8 @@
         "사이즈": "XS (S) M (L) XL (2XL) 3XL",
         "가슴둘레": "96 (100) 104 (111) 118 (127) 133 cm",
         "옷길이": "54 (54) 54 (56) 56 (58) 60 cm",
-        "실 소요량 무게": "400 (420) 450 (490) 520 (560) 600 g"
+        "실 소요량 무게": "400 (420) 450 (490) 520 (560) 600 g",
+        "실 사용량": "2 (2) 2 (2) 2 (3) 3 콘"
       },
       "sizeLabels": [
         "XS",
@@ -4252,7 +4281,8 @@
         "사이즈": "10세 (성인)",
         "완성 둘레": "50 (55) cm",
         "샘플사이즈": "성인",
-        "게이지": "18코 24단(4.5mm바늘, 10X10cm 메리야스 뜨기)"
+        "게이지": "18코 24단(4.5mm바늘, 10X10cm 메리야스 뜨기)",
+        "실사용량": "1 (1) 볼"
       }
     },
     {
@@ -4382,7 +4412,8 @@
         "게이지": "27.5코 32단 (4.5mm 바늘, 10×10cm 무늬뜨기, 세탁 후 블로킹 작업 필수)",
         "사이즈": "XS (S) M (L) XL (2XL) 3XL",
         "가슴둘레": "87 (95) 102 (109) 116 (123) 130 cm",
-        "옷길이": "49.5 (49.5) 52 (52) 54.5 (54.5) 54.5 cm"
+        "옷길이": "49.5 (49.5) 52 (52) 54.5 (54.5) 54.5 cm",
+        "실사용량": "1 (1) 2 (2) 2 (2) 2 콘"
       }
     },
     {
@@ -4859,7 +4890,8 @@
         "게이지": "18.5코 28단 (5mm 바늘 10x10cm, 메리야스뜨기)",
         "사이즈": "XS (S) M (L) XL (2XL) 3XL",
         "가슴둘레": "86 (91) 95 (102) 108 (114) 121 cm",
-        "옷길이": "46 (47) 48 (50) 52 (54) 55 cm (카라 부분 제외, 뒷목 중심에서 쟀을 때)"
+        "옷길이": "46 (47) 48 (50) 52 (54) 55 cm (카라 부분 제외, 뒷목 중심에서 쟀을 때)",
+        "실사용량": "1 (1) 1 (2) 2 (2) 2 콘"
       }
     },
     {
@@ -5498,7 +5530,10 @@
         "banul_10341052"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010011483.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010011483.jpg",
+      "specFacts": {
+        "제품구성": "몽실이 17번(잔디) 1볼 + 위아힙이너프 라벨 1개 + 쪼꼬미 라벨 1개 + QR코드로 확인되는 작은 도안 (1볼로 슬림 티코스터 약 8개 또는 도톰 티코스터 약 4개 완성)"
+      }
     },
     {
       "id": "banul-pattern-10700639",
@@ -5523,7 +5558,10 @@
         "banul_10700573"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010011473.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010011473.jpg",
+      "specFacts": {
+        "제품구성(사이즈 S 기준)": "초한지(색상선택) 1볼 + 도안"
+      }
     },
     {
       "id": "banul-pattern-10700634",
@@ -5544,7 +5582,10 @@
         "banul_10700533"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010011453.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010011453.jpg",
+      "specFacts": {
+        "제품구성(대략 8개 분량)": "뉴하이소프트 4ply 415번(딸기우유) 2볼 + 409번(크림옐로우) 1볼 + 도안"
+      }
     },
     {
       "id": "banul-pattern-10700630",
@@ -5577,7 +5618,10 @@
         "banul_3469103"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010011443.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010011443.jpg",
+      "specFacts": {
+        "제품구성(사이즈 XS 기준)": "새틴 알파카 모헤어(색상선택) 4볼 + 도안"
+      }
     },
     {
       "id": "banul-pattern-10700623",
@@ -5724,7 +5768,10 @@
         "banul_10700593"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010011383.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010011383.jpg",
+      "specFacts": {
+        "제품구성(사이즈 XS 기준)": "아크린넨(색상선택) 2볼 + 도안"
+      }
     },
     {
       "id": "banul-pattern-10700603",
@@ -5749,7 +5796,10 @@
         "banul_10700573"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010011363.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010011363.jpg",
+      "specFacts": {
+        "제품구성": "초한지(색상선택) 1볼 + 도안"
+      }
     },
     {
       "id": "banul-pattern-10700598",
@@ -5772,7 +5822,10 @@
         "banul_3444672"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010011353.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010011353.jpg",
+      "specFacts": {
+        "제품구성": "필 모헤어 수아 럭스(색상선택) 1볼 + 도안"
+      }
     },
     {
       "id": "banul-pattern-10700591",
@@ -5794,7 +5847,10 @@
         "banul_10700448"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010011333.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010011333.jpg",
+      "specFacts": {
+        "제품구성": "아임울4(색상선택) 1볼 + 도안"
+      }
     },
     {
       "id": "banul-pattern-10700585",
@@ -5816,7 +5872,10 @@
         "banul_10700532"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010011323.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010011323.jpg",
+      "specFacts": {
+        "제품구성(대략 6개 분량)": "하이소프트 25번(라이트 올리브) 1볼 + 28번(포레스트그린) 1볼 + 열쇠 키고리(실버) 3개 + 도안"
+      }
     },
     {
       "id": "banul-pattern-10700583",
@@ -5850,7 +5909,11 @@
         "banul_10700532"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010011313.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010011313.jpg",
+      "specFacts": {
+        "제품구성": "뉴하이소프트(색상선택) 2볼 + 광목 모어스티치플리즈 라벨 1개 + 도안",
+        "실 사용량": "2 (2) 2 (3) 볼"
+      }
     },
     {
       "id": "banul-pattern-10700578",
@@ -5894,7 +5957,10 @@
         "banul_3469103"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010011283.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010011283.jpg",
+      "specFacts": {
+        "제품구성": "새틴 알파카 모헤어(색상선택) 1볼 + 도안"
+      }
     },
     {
       "id": "banul-pattern-10700569",
@@ -5928,7 +5994,14 @@
       ],
       "sizeCount": 7,
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010011273.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010011273.jpg",
+      "yarnIds": [
+        "banul_10339916"
+      ],
+      "specFacts": {
+        "제품구성(사이즈 XS 기준)": "메리노블렌드(색상선택) 2볼 + 도안"
+      },
+      "yarnMatchStatus": "matched"
     },
     {
       "id": "banul-pattern-10700561",
@@ -5950,7 +6023,10 @@
         "banul_10338279"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010011253.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010011253.jpg",
+      "specFacts": {
+        "제품구성": "에어리코튼(색상선택) 2볼 + 도안"
+      }
     },
     {
       "id": "banul-pattern-10700543",
@@ -5980,7 +6056,14 @@
       ],
       "sizeCount": 3,
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010011193.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010011193.jpg",
+      "yarnIds": [
+        "banul_10612658"
+      ],
+      "specFacts": {
+        "제품구성(사이즈 XL 기준)": "울 아란(색상선택) 9볼(메인색상 6볼, 배색 3볼) + 토글 단추 4개 + 도안"
+      },
+      "yarnMatchStatus": "matched"
     },
     {
       "id": "banul-pattern-10700538",
@@ -6001,7 +6084,10 @@
         "banul_10338104"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010011163.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010011163.jpg",
+      "specFacts": {
+        "제품구성": "아임낫레더(색상선택) 1볼 + 도안"
+      }
     },
     {
       "id": "banul-pattern-10700525",
@@ -6039,7 +6125,11 @@
         "banul_10612659"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010011153.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010011153.jpg",
+      "specFacts": {
+        "제품구성(XS기준)": "메리노블렌드 DK 트위드(색상선택) 8볼 + 도안",
+        "실 사용량": "8 (8) 9 (9) 10 (10) 11 볼"
+      }
     },
     {
       "id": "banul-pattern-10700518",
@@ -6078,7 +6168,11 @@
         "banul-creme-cashmere-wool"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010011123.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010011123.jpg",
+      "specFacts": {
+        "제품구성(XS기준)": "크렘캐시울(색상선택) 2콘 + 오목 엔틱 단추(21mm) 4개 + 도안",
+        "실사용량": "2 (2) 2 (2) 2 (3) 3 (3) 3 콘"
+      }
     },
     {
       "id": "banul-pattern-10700510",
@@ -6100,7 +6194,10 @@
         "banul_10612634"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010011113.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010011113.jpg",
+      "specFacts": {
+        "제품구성": "도톰부클(색상선택) 2볼 + 도안"
+      }
     },
     {
       "id": "banul-pattern-10700495",
@@ -6119,7 +6216,14 @@
       "checkedAt": "2026-12-24",
       "sizeCount": 1,
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010011103.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010011103.jpg",
+      "yarnIds": [
+        "banul_10612623"
+      ],
+      "specFacts": {
+        "제품구성": "익스플로러 슈퍼 청키(색상선택) 2볼 + 도안"
+      },
+      "yarnMatchStatus": "matched"
     },
     {
       "id": "banul-pattern-10700481",
@@ -6143,7 +6247,11 @@
         "banul_3486047"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010011093.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010011093.jpg",
+      "specFacts": {
+        "제품구성": "새틴 메리노 울(색상선택) 2볼 + 도안",
+        "실 사용량": "2볼 Slyo, Brk, Brp, 브리오쉬 코늘림, 브리오쉬 패턴대로 뜨기 (기초뜨는 방법은 바늘이야기 유튜브 참고)장갑바늘로 뜨는 브리오쉬 핸드워머 패키지입니다. 매직루프로 뜰 때보다 덜 헷갈리게 안정적으로 뜨실 수 있으며, 줄이 걸리적거리지 않아 편리합니다. 장갑바늘 사용을 위해 만들어진 도안과 동영상으로, 작품을 완성하고 나면 장갑바늘 사용이 익숙해져 있으실 거랍니다. 장갑바늘을 사용하는 전체동영상이 제공됩니다.패키지 1개로 아이용 1쌍과 성인용 1쌍을 모두 제작하실 수 있습니다."
+      }
     },
     {
       "id": "banul-pattern-10700478",
@@ -6177,7 +6285,14 @@
       ],
       "sizeCount": 7,
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010011083.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010011083.jpg",
+      "yarnIds": [
+        "banul_10700430"
+      ],
+      "specFacts": {
+        "제품구성(사이즈 XS 기준)": "하이랜드 알파카 부클(색상선택) 3볼 + 토글 단추 3개 + 도안"
+      },
+      "yarnMatchStatus": "matched"
     },
     {
       "id": "banul-pattern-10700452",
@@ -6199,7 +6314,10 @@
         "banul_10612634"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010011073.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010011073.jpg",
+      "specFacts": {
+        "제품구성": "도톰부클(색상선택) 2볼(몸판색 1볼, 손잡이색 1볼) + 도안"
+      }
     },
     {
       "id": "banul-pattern-10700443",
@@ -6228,7 +6346,11 @@
         "banul_10338279"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010011063.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010011063.jpg",
+      "specFacts": {
+        "제품구성": "에어리코튼(색상선택) 2볼 + 도안",
+        "실사용량": "2 (2) 2"
+      }
     },
     {
       "id": "banul-pattern-10700440",
@@ -6262,7 +6384,14 @@
       ],
       "sizeCount": 7,
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010011053.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010011053.jpg",
+      "yarnIds": [
+        "banul_10612624"
+      ],
+      "specFacts": {
+        "제품구성(사이즈 XS 기준)": "리티(색상선택) 6볼(메인4볼, 배색2볼) + 도안"
+      },
+      "yarnMatchStatus": "matched"
     },
     {
       "id": "banul-pattern-10700437",
@@ -6289,7 +6418,15 @@
       ],
       "sizeCount": 2,
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010011043.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010011043.jpg",
+      "yarnIds": [
+        "banul_10700430"
+      ],
+      "specFacts": {
+        "제품구성": "하이랜드 알파카 부클(색상선택) 2볼 + 떡볶이 단추(진베이지/55mm) 2개 + 도안",
+        "실 사용량": "하이랜드 알파카 부클 2볼"
+      },
+      "yarnMatchStatus": "matched"
     },
     {
       "id": "banul-pattern-10700428",
@@ -6312,7 +6449,14 @@
       "gaugeTechnique": "고무뜨기",
       "lengthCm": 10,
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010011023.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010011023.jpg",
+      "yarnIds": [
+        "banul_10612624"
+      ],
+      "specFacts": {
+        "제품구성(사이즈 3~5세 기준)": "리티(색상선택) 1볼 + 도안"
+      },
+      "yarnMatchStatus": "matched"
     },
     {
       "id": "banul-pattern-10700424",
@@ -6337,7 +6481,10 @@
         "banul_2250730"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010011013.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010011013.jpg",
+      "specFacts": {
+        "제품구성(사이즈 S 기준)": "돌핀 솔리드(색상선택) 4볼 + 도안"
+      }
     },
     {
       "id": "banul-pattern-10612687",
@@ -6395,7 +6542,11 @@
         "banul_10701069"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010993.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010993.jpg",
+      "specFacts": {
+        "제품구성(사이즈 XS 기준)": "테디울30(색상선택) 4볼 + 도안",
+        "실사용량": "4 (4) 4 (4) 5 (5) 5 볼"
+      }
     },
     {
       "id": "banul-pattern-10612671",
@@ -6420,7 +6571,10 @@
         "banul_10341052"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010983.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010983.jpg",
+      "specFacts": {
+        "제품구성(사이즈 3~5세 기준)": "리티(색상선택) 1볼 + 몽실이(색상선택) 1볼 + 도안"
+      }
     },
     {
       "id": "banul-pattern-10612661",
@@ -6452,7 +6606,14 @@
       ],
       "sizeCount": 5,
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010973.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010973.jpg",
+      "specFacts": {
+        "제품구성(사이즈 XS 기준)": "익스플로러 슈퍼 청키(색상선택) 4볼 + 도안"
+      },
+      "yarnIds": [
+        "banul_10612623"
+      ],
+      "yarnMatchStatus": "matched"
     },
     {
       "id": "banul-pattern-10612660",
@@ -6489,7 +6650,11 @@
         "banul_10701069"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010963.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010963.jpg",
+      "specFacts": {
+        "제품구성(사이즈 XS 기준)": "테디울30(색상선택) 6볼 + 오리엔탈 볼록 4구 단추(25mm, 다크브라운) 6개 + 도안",
+        "실사용량": "6 (7) 7 (8) 8 (9) 9 볼"
+      }
     },
     {
       "id": "banul-pattern-10612657",
@@ -6521,7 +6686,11 @@
         "banul_3469103"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010953.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010953.jpg",
+      "specFacts": {
+        "제품구성(사이즈 만 1세 기준)": "새틴 알파카 모헤어(색상선택) 2볼 + 도안",
+        "실 사용량": "2 (2) 2 (2) 볼"
+      }
     },
     {
       "id": "banul-pattern-10612656",
@@ -6543,7 +6712,10 @@
         "banul_10612634"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010943.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010943.jpg",
+      "specFacts": {
+        "제품구성": "도톰부클(색상선택) 1볼, 양 세 마리 빈티지 라벨 1개, 지퍼 20cm(베이지) 1개, 링 지퍼 고리(엔틱) 1개 + 도안"
+      }
     },
     {
       "id": "banul-pattern-10612652",
@@ -6568,7 +6740,10 @@
         "banul_10612634"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010923.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010923.jpg",
+      "specFacts": {
+        "제품구성": "도톰부클(색상선택) 1볼 + 3mm 면끈(갈색) 3마 1개 + 도안"
+      }
     },
     {
       "id": "banul-pattern-10612650",
@@ -6600,7 +6775,14 @@
       ],
       "sizeCount": 5,
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010903.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010903.jpg",
+      "yarnIds": [
+        "banul_10339916"
+      ],
+      "specFacts": {
+        "제품구성(사이즈 S 기준)": "메리노블렌드(색상선택) 8볼 + 도안"
+      },
+      "yarnMatchStatus": "matched"
     },
     {
       "id": "banul-pattern-10612644",
@@ -6635,7 +6817,10 @@
         "banul_10701069"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010883.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010883.jpg",
+      "specFacts": {
+        "제품구성": "테디울30(색상선택) 4볼 + 도안"
+      }
     },
     {
       "id": "banul-pattern-10612638",
@@ -6658,7 +6843,10 @@
         "banul_3461234"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010863.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010863.jpg",
+      "specFacts": {
+        "제품구성": "뉴하이소프트 04번(오트밀) 2볼 + 세븐이지 705번(멜란지커피) 1볼 + 열쇠 키고리(실버) 5개 + 도안"
+      }
     },
     {
       "id": "banul-pattern-10612635",
@@ -6701,7 +6889,10 @@
         "banul_10700641"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010823.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010823.jpg",
+      "specFacts": {
+        "제품구성": "뉴코튼네프코드(색상선택) 1콘 + 도안 (사진 속 광목파우치(대형)는 구성품이 아닙니다. 필요하신 분은 별도로 구매해 주세요.)"
+      }
     },
     {
       "id": "banul-pattern-10612621",
@@ -6740,7 +6931,10 @@
         "banul_10700641"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010813.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010813.jpg",
+      "specFacts": {
+        "제품구성": "뉴코튼네프코드(색상선택) 1콘 + 도안 (사진 속 광목파우치(대형)는 구성품이 아닙니다. 필요하신 분은 별도로 구매해 주세요.)"
+      }
     },
     {
       "id": "banul-pattern-10612615",
@@ -6777,7 +6971,11 @@
         "banul-vegetable"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010803.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010803.jpg",
+      "specFacts": {
+        "제품구성(XS기준)": "베지터블(색상선택) 2볼 + 도안",
+        "실사용량": "2 (2) 3 (3) 3 (3) 3 볼 / (S사이즈는 실 사용량보다 약간 더 필요하기 때문에 옷 길이를 줄여서 실 사용량만큼 뜨시는 걸 추천드립니다)"
+      }
     },
     {
       "id": "banul-pattern-10612605",
@@ -6851,7 +7049,11 @@
         "banul_3486046"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010773.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010773.jpg",
+      "specFacts": {
+        "제품구성(1~2세 기준)": "새틴 메리노 울 플러스(색상선택) 4볼 + 도안",
+        "실사용량": "메인 색상 3 (3) 3 (3) 3 (3) 4 (4) 4 (5) 5 (5) 6 볼 / 배색 색상 1 (1) 1 (1) 1 (2) 2 (2) 2 (2) 2 (3) 3 볼"
+      }
     },
     {
       "id": "banul-pattern-10612600",
@@ -6912,7 +7114,11 @@
         "banul_10338920"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010753.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010753.jpg",
+      "specFacts": {
+        "제품구성(XS기준)": "멀버리 실크 모헤어(색상선택) 6볼 + 도안",
+        "실사용량": "6 (7) 7 (7) 8 (9) 9 (10) 11 볼 (XS, L, 3XL 는 실 사용량보다 약간 더 필요하기 때문에 옷 길이를 줄여서 실 사용량만큼 뜨시는 걸 추천드립니다.)"
+      }
     },
     {
       "id": "banul-pattern-10612589",
@@ -6933,7 +7139,10 @@
         "banul_3490916"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010733.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010733.jpg",
+      "specFacts": {
+        "제품구성": "브레이드500(색상선택) 1볼 + 도안"
+      }
     },
     {
       "id": "banul-pattern-10612583",
@@ -6994,7 +7203,11 @@
         "banul-vegetable"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010703.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010703.jpg",
+      "specFacts": {
+        "제품구성(XS기준)": "베지터블(색상선택) 3볼 + 도안",
+        "실사용량": "3 (3) 3 (3) 3 (4) 4 (4) 4 볼"
+      }
     },
     {
       "id": "banul-pattern-10612580",
@@ -7191,7 +7404,10 @@
         "banul_10338104"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010603.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010603.jpg",
+      "specFacts": {
+        "제품구성": "아임낫레더(색상선택) 1볼 + 도안"
+      }
     },
     {
       "id": "banul-pattern-10341346",
@@ -7213,7 +7429,10 @@
         "banul_10338279"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010583.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010583.jpg",
+      "specFacts": {
+        "제품구성": "에어리코튼(색상선택) 5볼 + 도안"
+      }
     },
     {
       "id": "banul-pattern-10341342",
@@ -7268,7 +7487,10 @@
         "banul_3490916"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010563.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010563.jpg",
+      "specFacts": {
+        "제품구성": "브레이드500(색상선택) 1볼 + 도안"
+      }
     },
     {
       "id": "banul-pattern-10341329",
@@ -7290,7 +7512,10 @@
         "banul_10338279"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010553.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010553.jpg",
+      "specFacts": {
+        "제품구성": "에어리코튼(색상선택) 5볼(배색1 4볼 + 배색2 1볼) + 도안"
+      }
     },
     {
       "id": "banul-pattern-10341315",
@@ -7365,7 +7590,10 @@
         "banul_10700641"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010383.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010383.jpg",
+      "specFacts": {
+        "제품구성": "뉴코튼네프코드(색상선택) 1콘 + 도안"
+      }
     },
     {
       "id": "banul-pattern-10341221",
@@ -7396,7 +7624,10 @@
         "banul_2145287"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010363.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010363.jpg",
+      "specFacts": {
+        "제품구성(사이즈 S 기준)": "필 카레스(색상선택) 1볼 + 도안"
+      }
     },
     {
       "id": "banul-pattern-10341186",
@@ -7428,7 +7659,14 @@
       ],
       "sizeCount": 5,
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010353.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010353.jpg",
+      "yarnIds": [
+        "banul_10339916"
+      ],
+      "specFacts": {
+        "제품구성(사이즈 XS 기준)": "메리노블렌드(색상선택) 7볼 + 레트로 오목 나무단추(11mm) 7개 + 도안"
+      },
+      "yarnMatchStatus": "matched"
     },
     {
       "id": "banul-pattern-10341169",
@@ -7466,7 +7704,10 @@
         "banul_3486047"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010343.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010343.jpg",
+      "specFacts": {
+        "제품구성(사이즈 XS 기준)": "새틴 메리노 울(색상선택) 5볼 + 새틴 알파카 모헤어(색상선택) 4볼 + 샹들리에 단추(15mm) 3개 + 도안"
+      }
     },
     {
       "id": "banul-pattern-10340976",
@@ -7503,7 +7744,10 @@
         "banul_3377994"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010313.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010313.jpg",
+      "specFacts": {
+        "제품구성(사이즈 XS 기준)": "마제스틱(색상선택) 10 볼 + 밀티 단추(18mm) 3개 + 도안"
+      }
     },
     {
       "id": "banul-pattern-10340563",
@@ -7529,7 +7773,10 @@
         "banul_10338279"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010273.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010273.jpg",
+      "specFacts": {
+        "제품구성": "에어리코튼(색상선택) 2볼 + 3mm 면 끈(갈색) 6마 + 위아힙이너프 라벨 1개 + 도안"
+      }
     },
     {
       "id": "banul-pattern-10340552",
@@ -7561,7 +7808,10 @@
         "banul_10339580"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010263.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010263.jpg",
+      "specFacts": {
+        "제품구성(사이즈 만1세 기준)": "홈스펀(색상선택) 1볼 + 글랫투닛츄 라벨 1개 + 도안"
+      }
     },
     {
       "id": "banul-pattern-10340470",
@@ -7587,7 +7837,14 @@
       "gaugeTechnique": "메리야스뜨기",
       "sizeCount": 2,
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010243.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010243.jpg",
+      "yarnIds": [
+        "banul_10339916"
+      ],
+      "specFacts": {
+        "제품구성(사이즈 S 기준)": "메리노블렌드(색상선택) 2볼 + 삼각모양 떡볶이 단추(20mm) 2개 + 도안"
+      },
+      "yarnMatchStatus": "matched"
     },
     {
       "id": "banul-pattern-10340469",
@@ -7616,7 +7873,10 @@
         "banul_10338279"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010233.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010233.jpg",
+      "specFacts": {
+        "제품구성(사이즈 S 기준)": "에어리코튼 1볼 + 멀버리 실크 모헤어 1볼 + 도안"
+      }
     },
     {
       "id": "banul-pattern-10340327",
@@ -7637,7 +7897,10 @@
         "banul_10338920"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010213.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010213.jpg",
+      "specFacts": {
+        "제품구성": "메리노블렌드 2볼 + 멀버리 실크 모헤어 1볼 + 도안"
+      }
     },
     {
       "id": "banul-pattern-10340155",
@@ -7668,7 +7931,10 @@
         "banul_3462141"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010183.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010183.jpg",
+      "specFacts": {
+        "제품구성(사이즈 S 기준)": "솔로캐시미어(색상선택) 1볼 + 도안"
+      }
     },
     {
       "id": "banul-pattern-10340048",
@@ -7690,7 +7956,10 @@
         "banul_10338104"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010153.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010153.jpg",
+      "specFacts": {
+        "제품구성": "아임낫레더(색상선택) 4볼 + 도안"
+      }
     },
     {
       "id": "banul-pattern-10339954",
@@ -7720,7 +7989,10 @@
         "banul_10339493"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010143.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010143.jpg",
+      "specFacts": {
+        "제품구성": "슬로우스텝(색상선택) 1볼 + 도안"
+      }
     },
     {
       "id": "banul-pattern-10339905",
@@ -7759,7 +8031,10 @@
         "banul_10338279"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010133.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010133.jpg",
+      "specFacts": {
+        "제품구성(사이즈 XS 기준)": "에어리코튼 2볼 + 새틴 알파카 모헤어 5볼 + 도안"
+      }
     },
     {
       "id": "banul-pattern-10339900",
@@ -7791,7 +8066,10 @@
         "banul_10338279"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010123.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010123.jpg",
+      "specFacts": {
+        "제품구성": "에어리코튼(색상선택) 4볼 + 아커 단추(18mm) 5개 + 도안"
+      }
     },
     {
       "id": "banul-pattern-10339643",
@@ -7827,7 +8105,10 @@
         "banul_3486047"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010103.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010103.jpg",
+      "specFacts": {
+        "제품구성(사이즈 XS 기준)": "새틴 메리노 울 5볼 + 멀버리 실크 모헤어 5볼 + 도안"
+      }
     },
     {
       "id": "banul-pattern-10339547",
@@ -7858,7 +8139,10 @@
         "banul_3486047"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010093.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010093.jpg",
+      "specFacts": {
+        "제품구성": "새틴 메리노 울(색상선택) 3볼 + 도안"
+      }
     },
     {
       "id": "banul-pattern-10339461",
@@ -7893,7 +8177,10 @@
         "banul_10338279"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010073.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010073.jpg",
+      "specFacts": {
+        "제품구성(사이즈 XS 기준)": "에어리코튼(색상선택) 2볼 + 도안"
+      }
     },
     {
       "id": "banul-pattern-10339429",
@@ -7922,7 +8209,10 @@
         "banul_2145287"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010063.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010063.jpg",
+      "specFacts": {
+        "제품구성(사이즈 XS 기준)": "필 카레스(색상선택) 6볼 + 도안"
+      }
     },
     {
       "id": "banul-pattern-10339362",
@@ -7955,7 +8245,10 @@
         "banul_10338920"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010033.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010033.jpg",
+      "specFacts": {
+        "제품구성(사이즈 S 기준)": "멀버리 실크 모헤어(색상선택) 5볼 + 밀티단추(18mm) 4개 + 도안"
+      }
     },
     {
       "id": "banul-pattern-10339331",
@@ -7986,7 +8279,10 @@
         "banul_3461234"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010023.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010023.jpg",
+      "specFacts": {
+        "제품구성(사이즈 S 기준)": "세븐이지(색상선택) 6볼 + 라떼단추(18mm) 6개 + 도안"
+      }
     },
     {
       "id": "banul-pattern-10339299",
@@ -8017,7 +8313,10 @@
         "banul_3486047"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010013.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010013.jpg",
+      "specFacts": {
+        "제품구성": "새틴 메리노 울(색상선택) 2볼 + 도안"
+      }
     },
     {
       "id": "banul-pattern-10339268",
@@ -8039,7 +8338,10 @@
         "banul_10338279"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010003.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010003.jpg",
+      "specFacts": {
+        "제품구성": "에어리코튼 5볼 + 도안"
+      }
     },
     {
       "id": "banul-pattern-10338923",
@@ -8081,7 +8383,10 @@
         "banul_10338104"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009943.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009943.jpg",
+      "specFacts": {
+        "제품구성": "아임낫레더(색상선택) 2볼 + 도안"
+      }
     },
     {
       "id": "banul-pattern-10338736",
@@ -8109,7 +8414,10 @@
         "banul_3461234"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009933.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009933.jpg",
+      "specFacts": {
+        "제품구성(사이즈 2XL 기준)": "세븐이지(색상선택) 3볼 + 도안"
+      }
     },
     {
       "id": "banul-pattern-10338735",
@@ -8140,7 +8448,10 @@
         "banul_3486046"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009923.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009923.jpg",
+      "specFacts": {
+        "제품구성(사이즈 S 기준)": "새틴 메리노 울 플러스(색상선택) 1볼 + 도안"
+      }
     },
     {
       "id": "banul-pattern-10338446",
@@ -8162,7 +8473,10 @@
         "banul_10338104"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009913.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009913.jpg",
+      "specFacts": {
+        "제품구성": "아임낫레더(색상선택) 1볼 + 도안"
+      }
     },
     {
       "id": "banul-pattern-10338360",
@@ -8205,7 +8519,10 @@
         "banul_10338104"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009883.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009883.jpg",
+      "specFacts": {
+        "제품구성": "아임낫레더(색상선택) 1볼 + 솔트레지 8mm(색상선택) 1개 + 도안"
+      }
     },
     {
       "id": "banul-pattern-10338146",
@@ -8227,7 +8544,10 @@
         "banul_10338104"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009873.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009873.jpg",
+      "specFacts": {
+        "제품구성": "아임낫레더(색상선택) 2볼 + 솔트레지 14mm(색상선택) 1개 + 도안"
+      }
     },
     {
       "id": "banul-pattern-10338111",
@@ -8249,7 +8569,10 @@
         "banul_3490916"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009863.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009863.jpg",
+      "specFacts": {
+        "제품구성": "브레이드500(색상선택) 1볼 + 도안"
+      }
     },
     {
       "id": "banul-pattern-10338034",
@@ -8284,7 +8607,10 @@
         "banul_3491059"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009843.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009843.jpg",
+      "specFacts": {
+        "제품구성(사이즈 XS 기준)": "디어린넨(색상선택) 8볼 + 도안"
+      }
     },
     {
       "id": "banul-pattern-10337722",
@@ -8326,7 +8652,10 @@
         "banul_3490916"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009783.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009783.jpg",
+      "specFacts": {
+        "제품구성": "브레이드500(색상선택) 1볼 + 도안"
+      }
     },
     {
       "id": "banul-pattern-10337573",
@@ -8369,7 +8698,10 @@
         "banul_3490916"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009763.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009763.jpg",
+      "specFacts": {
+        "제품구성": "브레이드500(색상선택) 1볼 + 도안"
+      }
     },
     {
       "id": "banul-pattern-10337367",
@@ -8397,7 +8729,10 @@
         "banul_10700751"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009753.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009753.jpg",
+      "specFacts": {
+        "제품구성(사이즈 XS 기준)": "코튼3(색상선택) 5볼 + 라떼단추 15mm 6개 + 도안"
+      }
     },
     {
       "id": "banul-pattern-10337289",
@@ -8454,7 +8789,10 @@
         "banul_3491059"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009653.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009653.jpg",
+      "specFacts": {
+        "제품구성(사이즈 S 기준)": "디어린넨(색상선택) 7볼 + 도안"
+      }
     },
     {
       "id": "banul-pattern-10336928",
@@ -8476,7 +8814,10 @@
         "banul_3490916"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009633.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009633.jpg",
+      "specFacts": {
+        "제품구성": "브레이드500(색상선택) 1볼 + 금속키링(오픈형 오링)(실버/29mm) 2개 + 도안"
+      }
     },
     {
       "id": "banul-pattern-10336687",
@@ -8520,7 +8861,10 @@
         "banul_3490916"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009593.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009593.jpg",
+      "specFacts": {
+        "제품구성": "브레이드500(색상선택) 1볼 + 도안"
+      }
     },
     {
       "id": "banul-pattern-3491256",
@@ -8542,7 +8886,10 @@
         "banul_3490916"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009553.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009553.jpg",
+      "specFacts": {
+        "제품구성": "브레이드500 1볼 + 도안"
+      }
     },
     {
       "id": "banul-pattern-3491255",
@@ -8563,7 +8910,10 @@
         "banul_3462164"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009543.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009543.jpg",
+      "specFacts": {
+        "제품구성": "하이버블 4볼 + 도안 (S사이즈 한 개와 L사이즈 한 개, 총 두개의 가방을 만드실 수 있습니다.)"
+      }
     },
     {
       "id": "banul-pattern-3491070",
@@ -8585,7 +8935,10 @@
         "banul_3490916"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009533.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009533.jpg",
+      "specFacts": {
+        "제품구성": "브레이드500 1볼 + 도안"
+      }
     },
     {
       "id": "banul-pattern-3490026",
@@ -8619,7 +8972,10 @@
         "banul_3469103"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009513.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009513.jpg",
+      "specFacts": {
+        "제품구성(사이즈 XS 기준)": "새틴 알파카 모헤어(색상선택) 4볼 + 도안"
+      }
     },
     {
       "id": "banul-pattern-3490012",
@@ -8652,7 +9008,10 @@
         "banul_3486047"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009493.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009493.jpg",
+      "specFacts": {
+        "제품구성(사이즈 XS 기준)": "새틴 메리노 울(색상선택) 6볼 + 새틴 알파카 모헤어(색상선택) 5볼 + 도안"
+      }
     },
     {
       "id": "banul-pattern-3487507",
@@ -8703,7 +9062,10 @@
         "banul_3377995"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009433.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009433.jpg",
+      "specFacts": {
+        "제품구성": "패션아란(색상선택) 2볼 + 지퍼 25cm(색상선택) 1개 + 미니사각 금속 참(흑니켈) 1개 + 도안"
+      }
     },
     {
       "id": "banul-pattern-3487192",
@@ -8732,7 +9094,10 @@
         "banul_3486046"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009423.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009423.jpg",
+      "specFacts": {
+        "제품구성(사이즈 S 기준)": "새틴 메리노 울 플러스(색상선택) 7볼 + 지퍼 25cm(색상선택) 1개 + 미니사각 금속 참(흑니켈) 1개 + 도안"
+      }
     },
     {
       "id": "banul-pattern-3487035",
@@ -8754,7 +9119,10 @@
         "banul_3486046"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009403.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009403.jpg",
+      "specFacts": {
+        "제품구성(유아용 기준)": "새틴 메리노 울 플러스(색상선택) 1볼 + 도안"
+      }
     },
     {
       "id": "banul-pattern-3486246",
@@ -8776,7 +9144,10 @@
         "banul_3486046"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009383.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009383.jpg",
+      "specFacts": {
+        "제품구성": "새틴 메리노 울 플러스(색상선택) + 파스텔젤리단추(화이트 15mm) 2개 + 도안"
+      }
     },
     {
       "id": "banul-pattern-3486225",
@@ -8798,7 +9169,10 @@
         "banul_3486046"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009373.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009373.jpg",
+      "specFacts": {
+        "제품구성": "새틴 메리노 울 플러스(색상선택) 성인용 2볼 또는 어린이용 1볼 + 도안"
+      }
     },
     {
       "id": "banul-pattern-3486197",
@@ -8843,7 +9217,10 @@
         "banul_3486047"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009963.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009963.jpg",
+      "specFacts": {
+        "제품구성": "새틴 메리노 울(색상선택) 4볼 + 도안(동영상)"
+      }
     },
     {
       "id": "banul-pattern-3485589",
@@ -8865,7 +9242,10 @@
         "banul_3461234"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009323.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009323.jpg",
+      "specFacts": {
+        "제품구성": "세븐이지(색상선택) 3볼 + 도안 + 동영상"
+      }
     },
     {
       "id": "banul-pattern-3485442",
@@ -8886,7 +9266,10 @@
         "banul_10701069"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009313.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009313.jpg",
+      "specFacts": {
+        "제품구성": "테디울30(색상선택) 3볼 + 도안 + 동영상"
+      }
     },
     {
       "id": "banul-pattern-3485382",
@@ -8908,7 +9291,10 @@
         "banul_3482619"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009303.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009303.jpg",
+      "specFacts": {
+        "제품구성": "버터6(색상선택) 2볼 + 도안"
+      }
     },
     {
       "id": "banul-pattern-3485302",
@@ -8941,7 +9327,10 @@
         "banul_3469103"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180020006473.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180020006473.jpg",
+      "specFacts": {
+        "제품구성(사이즈 XS 기준)": "새틴 알파카 모헤어(색상선택) 10볼 + 도안"
+      }
     },
     {
       "id": "banul-pattern-3485006",
@@ -8969,7 +9358,10 @@
         "banul_3486047"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009293.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009293.jpg",
+      "specFacts": {
+        "제품구성": "새틴 메리노 울 6볼 + 새틴 알파카 모헤어 6볼 + 토비 단추(11mm) 6개 + 도안"
+      }
     },
     {
       "id": "banul-pattern-3484910",
@@ -8996,7 +9388,11 @@
         "banul_10701069"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009283.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009283.jpg",
+      "specFacts": {
+        "제품구성": "테디울30(색상선택) 2볼 + 도안 + 동영상",
+        "실 사용량": "1 (2) 2 볼"
+      }
     },
     {
       "id": "banul-pattern-3484818",
@@ -9018,7 +9414,10 @@
         "banul_3486047"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009953.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009953.jpg",
+      "specFacts": {
+        "제품구성": "새틴 메리노 울(색상선택) 6볼 + 도안 + 동영상"
+      }
     },
     {
       "id": "banul-pattern-3483186",
@@ -9039,7 +9438,10 @@
         "banul_3482619"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009243.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009243.jpg",
+      "specFacts": {
+        "제품구성": "버터6(색상선택) 2볼 + 도안"
+      }
     },
     {
       "id": "banul-pattern-3473632",
@@ -9064,7 +9466,10 @@
         "banul_3462141"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009223.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009223.jpg",
+      "specFacts": {
+        "제품구성": "솔로 캐시미어 2볼 + 도안"
+      }
     },
     {
       "id": "banul-pattern-3473395",
@@ -9089,7 +9494,10 @@
         "banul_3396031"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009203.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009203.jpg",
+      "specFacts": {
+        "제품구성": "서틀 드리프터 6볼 + 도안"
+      }
     },
     {
       "id": "banul-pattern-3472769",
@@ -9112,7 +9520,10 @@
         "banul_3486047"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009193.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009193.jpg",
+      "specFacts": {
+        "제품구성": "새틴 메리노 울 3볼 + 새틴 알파카 모헤어 3볼 + 도안"
+      }
     },
     {
       "id": "banul-pattern-3470045",
@@ -9188,7 +9599,10 @@
         "banul_3396031"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009153.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009153.jpg",
+      "specFacts": {
+        "제품구성(사이즈 XS 기준)": "서틀 드리프터 2볼 + 도안"
+      }
     },
     {
       "id": "banul-pattern-3468075",
@@ -9302,7 +9716,10 @@
         "banul_10700751"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010008973.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010008973.jpg",
+      "specFacts": {
+        "제품구성(사이즈 XS 기준)": "코튼3(색상선택) 5볼 + 도안"
+      }
     },
     {
       "id": "banul-pattern-3466325",
@@ -9392,7 +9809,10 @@
         "banul_10700751"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010008923.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010008923.jpg",
+      "specFacts": {
+        "제품구성(사이즈 XS 기준)": "코튼3(색상선택) 6볼 + 라떼단추 15mm 5개 + 도안"
+      }
     },
     {
       "id": "banul-pattern-3465227",
@@ -9505,7 +9925,10 @@
         "banul_3461234"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010008663.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010008663.jpg",
+      "specFacts": {
+        "제품구성": "세븐이지 9볼 + 새틴알파카모헤어 5볼 + 30cm 지퍼 1개 + 링 지퍼고리(엔틱) 1개 + 도안"
+      }
     },
     {
       "id": "banul-pattern-3457919",
@@ -9529,7 +9952,10 @@
         "banul_3444672"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010008613.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010008613.jpg",
+      "specFacts": {
+        "제품구성(사이즈 XS 기준)": "필 모헤어 수아 럭스(색상선택) 10볼 + 15mm 4구단추 9개 + 도안"
+      }
     },
     {
       "id": "banul-pattern-3447814",
@@ -9550,7 +9976,10 @@
         "banul_10701069"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010008583.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010008583.jpg",
+      "specFacts": {
+        "제품구성": "테디울30(색상선택) 4볼 + 도안 + 동영상"
+      }
     },
     {
       "id": "banul-pattern-3446980",
@@ -9572,7 +10001,10 @@
         "banul_10701069"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010008543.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010008543.jpg",
+      "specFacts": {
+        "제품구성": "테디울30(색상선택) 1볼 + 도안 + 동영상"
+      }
     },
     {
       "id": "banul-pattern-3445064",
@@ -9608,7 +10040,10 @@
         "banul_3377994"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010008413.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010008413.jpg",
+      "specFacts": {
+        "제품구성(사이즈 XXS 기준)": "마제스틱(색상선택) 8볼 + 도안"
+      }
     },
     {
       "id": "banul-pattern-3445041",
@@ -9632,7 +10067,10 @@
         "banul_3377995"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010008403.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010008403.jpg",
+      "specFacts": {
+        "제품구성": "패션아란(색상선택) 1볼 + 도안"
+      }
     },
     {
       "id": "banul-pattern-3444963",
@@ -9656,7 +10094,10 @@
         "banul_3377995"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010008393.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010008393.jpg",
+      "specFacts": {
+        "제품구성": "패션아란(색상선택) 1볼 + 도안"
+      }
     },
     {
       "id": "banul-pattern-3444825",
@@ -9678,7 +10119,10 @@
         "banul_3377995"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010008383.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010008383.jpg",
+      "specFacts": {
+        "제품구성": "패션아란(색상선택) 1볼 + 도안"
+      }
     },
     {
       "id": "banul-pattern-3444676",
@@ -9718,7 +10162,10 @@
         "banul_3486047"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009673.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009673.jpg",
+      "specFacts": {
+        "제품구성(사이즈 XS 기준)": "새틴 알파카 모헤어 5볼 + 새틴 메리노 울 5볼 + 샹들리에 단추(15mm) 4개 + 도안"
+      }
     },
     {
       "id": "banul-pattern-3438207",
@@ -9742,7 +10189,10 @@
         "banul_3469103"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180020006333.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180020006333.jpg",
+      "specFacts": {
+        "제품구성(사이즈 XS 기준)": "새틴 알파카 모헤어(색상선택) 7볼 + 도안"
+      }
     },
     {
       "id": "banul-pattern-3434874",
@@ -9807,7 +10257,10 @@
         "banul_3396031"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010007973.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010007973.jpg",
+      "specFacts": {
+        "제품구성": "서틀 드리프터 3볼 + 도안"
+      }
     },
     {
       "id": "banul-pattern-3390701",
@@ -9887,7 +10340,10 @@
         "banul_3469103"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180020006313.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180020006313.jpg",
+      "specFacts": {
+        "제품구성": "새틴 알파카 모헤어(색상선택) 11볼 + 도안"
+      }
     },
     {
       "id": "banul-pattern-3379283",
@@ -9909,7 +10365,10 @@
         "banul_3377995"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010007643.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010007643.jpg",
+      "specFacts": {
+        "제품구성": "패션아란(색상선택) 1볼 + 도안"
+      }
     },
     {
       "id": "banul-pattern-3378782",
@@ -9931,7 +10390,10 @@
         "banul_3462141"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010007563.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010007563.jpg",
+      "specFacts": {
+        "제품구성": "솔로캐시미어 1볼 (색상선택) + 캐시미어100% 라벨 1장 + 도안"
+      }
     },
     {
       "id": "banul-pattern-2260502",
@@ -9975,7 +10437,10 @@
         "banul_2250730"
       ],
       "offer": "kit",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010006853.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010006853.jpg",
+      "specFacts": {
+        "제품구성": "히말라야 돌핀(색상선택) 2볼 + 건빵나무단추(35mm) 1개( 색상선택) + 도안(동영상) * 블랙 건빵나무단추30mm의 품절로 35mm로 변경되었습니다.*"
+      }
     },
     {
       "id": "banul-pattern-2184799",
@@ -10114,7 +10579,10 @@
       "yarnIds": [
         "banul_10701075"
       ],
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000006423.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000006423.jpg",
+      "specFacts": {
+        "실사용량": "4 (4) 5 (5) 6 (6) 7 볼, 약 170 (185) 205 (230) 255 (280) 315 g"
+      }
     },
     {
       "id": "banul-pattern-10701427",
@@ -10141,7 +10609,10 @@
         "banul_10701081"
       ],
       "kitId": "banul-pattern-10701426",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000006413.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000006413.jpg",
+      "specFacts": {
+        "실사용량": "메인 2볼, 배색 1볼"
+      }
     },
     {
       "id": "banul-pattern-10701423",
@@ -10239,7 +10710,10 @@
       "yarnIds": [
         "banul_10701104"
       ],
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000006373.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000006373.jpg",
+      "specFacts": {
+        "실사용량": "메인 색상 7 (7) 7 (8) 8 (8) 9 볼, 약 320 (330) 350 (360) 375 (400) 420 g / 배색A 색상 1 (1) 1 (1) 1 (2) 2 볼, 약 48 (48) 50 (50) 50 (55) 55 g / 배색B 색상 1 (1) 1 (1) 1 (1) 1 볼, 약 38 (38) 40 (40) 40 (45) 45 g"
+      }
     },
     {
       "id": "banul-pattern-10701380",
@@ -10285,7 +10759,10 @@
       "yarnIds": [
         "banul_10700963"
       ],
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000006353.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000006353.jpg",
+      "specFacts": {
+        "실사용량": "피마100 3볼"
+      }
     },
     {
       "id": "banul-pattern-10701376",
@@ -10319,7 +10796,10 @@
       "yarnIds": [
         "banul_10612624"
       ],
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000006343.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000006343.jpg",
+      "specFacts": {
+        "실사용량": "7 (7) 7 (8) 8 볼, 650 (670) 700 (720) 760 g"
+      }
     },
     {
       "id": "banul-pattern-10701368",
@@ -10346,7 +10826,10 @@
         "banul_10701081"
       ],
       "kitId": "banul-pattern-10701367",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000006333.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000006333.jpg",
+      "specFacts": {
+        "실사용량": "메인 4볼, 배색 3볼"
+      }
     },
     {
       "id": "banul-pattern-10701363",
@@ -10418,7 +10901,10 @@
         62
       ],
       "sizeCount": 7,
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000006303.gif"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000006303.gif",
+      "specFacts": {
+        "실소요량": "7 (7) 7 (7) 8 (8) 8 볼, 약 610 (630) 670 (690) 710 (740) 770g"
+      }
     },
     {
       "id": "banul-pattern-10701340",
@@ -10501,7 +10987,10 @@
       "yarnIds": [
         "banul_10701075"
       ],
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000006253.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000006253.jpg",
+      "specFacts": {
+        "실사용량": "3 (3) 3 (3) 4 (4) 5 볼, 약 110 (120) 125 (140) 155 (180) 205 g"
+      }
     },
     {
       "id": "banul-pattern-10701310",
@@ -10586,7 +11075,10 @@
         "XL",
         "2XL",
         "3XL"
-      ]
+      ],
+      "specFacts": {
+        "실소요량": "3 (4) 4 (4) 4 (4) 5 볼, 대략 145 (155) 165 (175) 190 (200) 210 g"
+      }
     },
     {
       "id": "banul-pattern-10701302",
@@ -10685,7 +11177,10 @@
         "M",
         "L",
         "XL"
-      ]
+      ],
+      "specFacts": {
+        "실소요량": "2 (2) 3 (3) 3 볼, 약 80 (90) 105 (115) 130 g"
+      }
     },
     {
       "id": "banul-pattern-10701291",
@@ -10745,7 +11240,10 @@
         "banul_10700593"
       ],
       "kitId": "banul-pattern-10701287",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000006173.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000006173.jpg",
+      "specFacts": {
+        "실사용량": "3 (3) 3 (4) 4 (4) 4 볼, 약 260 (275) 290 (305) 315 (330) 345 g"
+      }
     },
     {
       "id": "banul-pattern-10701285",
@@ -10803,7 +11301,10 @@
         "banul_10701257"
       ],
       "kitId": "banul-pattern-10701282",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000006153.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000006153.jpg",
+      "specFacts": {
+        "실소요량": "2 (3) 3 (4) 볼"
+      }
     },
     {
       "id": "banul-pattern-10701281",
@@ -10858,7 +11359,10 @@
         "L",
         "XL",
         "2XL"
-      ]
+      ],
+      "specFacts": {
+        "실소요량": "3 (3) 3 (3) 3 콘, 약 450 (480) 520 (555) 600 g"
+      }
     },
     {
       "id": "banul-pattern-10701275",
@@ -10970,7 +11474,10 @@
         "XL",
         "2XL",
         "3XL"
-      ]
+      ],
+      "specFacts": {
+        "실소요량": "2 (2) 3 (3) 3 (3) 3 콘, 약 360 (380) 410 (435) 490 (535) 585 g"
+      }
     },
     {
       "id": "banul-pattern-10701256",
@@ -11104,7 +11611,10 @@
         "XL",
         "2XL",
         "3XL"
-      ]
+      ],
+      "specFacts": {
+        "실소요량": "아크린넨 2 (3) 3 (3) 3 (3) 3 볼, 약 185 (205) 220 (235) 255 (280) 300 g / 베지터블 2 (2) 3 (3) 3 (3) 3 볼, 약 170 (190) 210 (225) 245 (270) 290 g"
+      }
     },
     {
       "id": "banul-pattern-10701234",
@@ -11139,7 +11649,10 @@
       "yarnIds": [
         "banul_10701075"
       ],
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000006063.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000006063.jpg",
+      "specFacts": {
+        "실사용량": "1 (2) 2 (2) 3 볼, 대략 40 (52) 65 (85) 110 g"
+      }
     },
     {
       "id": "banul-pattern-10701231",
@@ -11171,7 +11684,10 @@
         65
       ],
       "sizeCount": 10,
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000006043.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000006043.jpg",
+      "specFacts": {
+        "실사용량": "200 (250) 250 (300) 300 (350) 350 (350-400) 400 (400) g 산네스간 선데이 (50 g = 235 m [257 yds]) 또는 필콜라나 아르웨타 (50 g = 210 m [230 yds]) 또는 이사거 트비니 (50 g = 255 m [279 yds]) 합사: 125 (125) 125 (150) 150 (175) 175 (175-200) 200 (200) g 산네스간 프리모 튄 실크 모헤어 (25 g = 212m [232 yds]) 또는 필콜라나 틸리아 (25 g = 210 m [230 yds]) 또는 이사거 실크 모헤어 (25 g = 212 m [232 yds])"
+      }
     },
     {
       "id": "banul-pattern-10701230",
@@ -11334,7 +11850,10 @@
         "XL",
         "2XL",
         "3XL"
-      ]
+      ],
+      "specFacts": {
+        "실소요량": "로바울튜브- 1 (1) 1 (1) 1 (1) 2 콘, 약 275 (290) 300 (315) 335 (355) 380 g / 티스푼모헤어- 1 (1) 1 (1) 1 (1) 2 콘, 약 88 (92) 95 (100) 106 (110) 120 g"
+      }
     },
     {
       "id": "banul-pattern-10701205",
@@ -11507,7 +12026,11 @@
         "banul-creme-cashmere-wool"
       ],
       "kitId": "banul-pattern-10701168",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005913.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005913.jpg",
+      "specFacts": {
+        "제품구성(XS기준)": "크렘캐시울(준비할 볼 수는 아래 실 사용량 참고)",
+        "실사용량": "2 (2) 2 (2) 2 (2) 3 콘, 약 355 (370) 405 (430) 480 (515) 550 g"
+      }
     },
     {
       "id": "banul-pattern-10701163",
@@ -11538,7 +12061,10 @@
       "yarnIds": [
         "banul_10701075"
       ],
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005903.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005903.jpg",
+      "specFacts": {
+        "실사용량": "4 (4) 4 (5) 볼"
+      }
     },
     {
       "id": "banul-pattern-10701159",
@@ -11564,7 +12090,10 @@
         "banul_10701081"
       ],
       "kitId": "banul-pattern-10701161",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005893.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005893.jpg",
+      "specFacts": {
+        "실사용량": "S- 2볼 / L- 7볼"
+      }
     },
     {
       "id": "banul-pattern-10701151",
@@ -11601,7 +12130,10 @@
         "banul_10701069"
       ],
       "kitId": "banul-pattern-10701150",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005883.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005883.jpg",
+      "specFacts": {
+        "실사용량": "7 (8) 8 (8) 9 (9) 10 볼"
+      }
     },
     {
       "id": "banul-pattern-10701145",
@@ -11735,7 +12267,10 @@
         "banul_10701088"
       ],
       "kitId": "banul-pattern-10701130",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005833.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005833.jpg",
+      "specFacts": {
+        "실 사용량": "1 (1) 1 볼"
+      }
     },
     {
       "id": "banul-pattern-10701131",
@@ -11762,7 +12297,10 @@
         60
       ],
       "sizeCount": 3,
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005823.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005823.jpg",
+      "specFacts": {
+        "실사용량": "50 (75) 125 g Cashmere by Sandnes Garn (25 g = 110 m) 또는 Cashmere Classic by Cardiff (25 g = 112 m) 또는 Cashmere Premium by Lang Yarn (25 g = 115 m) 또는 Cashmere Klassik by Gepard (25 g = 105 m) 그리고 테두리에 사용할 캐시미어 배색실 대략 3-5 g"
+      }
     },
     {
       "id": "banul-pattern-10701126",
@@ -11817,7 +12355,11 @@
         "XL",
         "2XL",
         "3XL"
-      ]
+      ],
+      "specFacts": {
+        "제품구성(사이즈 XS 기준)": "피그먼트울(색상선택) 2콘 + 도안",
+        "실 사용량": "2 (2) 3 (3) 3 (3) 3 콘"
+      }
     },
     {
       "id": "banul-pattern-10701124",
@@ -11872,7 +12414,10 @@
         "XL",
         "2XL",
         "3XL"
-      ]
+      ],
+      "specFacts": {
+        "실 사용량": "2 (2) 2 (2) 2 (3) 3 콘"
+      }
     },
     {
       "id": "banul-pattern-10701118",
@@ -11909,7 +12454,10 @@
       "yarnIds": [
         "banul_10701069"
       ],
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005793.gif"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005793.gif",
+      "specFacts": {
+        "실사용량": "8 (8) 8 (9) 9 (10) 10 볼"
+      }
     },
     {
       "id": "banul-pattern-10701112",
@@ -11981,7 +12529,38 @@
         154
       ],
       "sizeCount": 3,
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005753.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005753.jpg",
+      "yarnIds": [
+        "sandnes-alpakka-ull",
+        "isager-isager-soft"
+      ],
+      "sizeLabels": [
+        "S",
+        "M",
+        "L"
+      ],
+      "gramsByYarn": {
+        "sandnes-alpakka-ull": [
+          200,
+          250,
+          350
+        ],
+        "isager-isager-soft": [
+          200,
+          250,
+          300
+        ]
+      },
+      "specFacts": {
+        "사이즈": "S / M / L",
+        "사용실 (택 1)": "아래 다섯 종류 중 한 종류를 사용합니다. 비교 가능한 실은 Alpakka Ull과 Isager Soft입니다.",
+        "Eco Cashmere Vintage · Gepard": "150 / 200 / 250g (50g당 150m)",
+        "Alpakka Ull · Sandnes Garn": "200 / 250 / 350g (50g당 100m)",
+        "Cashmere Charis · Pascuali": "200 / 250 / 300g (50g당 110m)",
+        "Snefnug · CaMaRose": "200 / 250 / 300g (50g당 110m)",
+        "Isager Soft · Isager Yarn": "200 / 250 / 300g (50g당 125m)"
+      },
+      "yarnMatchStatus": "matched"
     },
     {
       "id": "banul-pattern-10701096",
@@ -12006,7 +12585,10 @@
       "yarnIds": [
         "banul_10700430"
       ],
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005723.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005723.jpg",
+      "specFacts": {
+        "실소요량": "(1) 1 볼"
+      }
     },
     {
       "id": "banul-pattern-10701094",
@@ -12084,7 +12666,10 @@
         "banul_10700850"
       ],
       "kitId": "banul-pattern-10701086",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005693.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005693.jpg",
+      "specFacts": {
+        "실사용량": "5 (6) 6 (6) 6 (7) 7 볼 / 약 500 (510) 530 (550) 600 (620) 650 g"
+      }
     },
     {
       "id": "banul-pattern-10701079",
@@ -12121,7 +12706,10 @@
       "yarnIds": [
         "banul_10700735"
       ],
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005683.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005683.jpg",
+      "specFacts": {
+        "실 사용량": "1 (1) 1 (1) 1 (1) 2 콘 / 270 (285) 300 (315) 330 (360) 390g (*2XL 사이즈는 손땀에 따라 한콘으로 모자르실 수 있습니다.)"
+      }
     },
     {
       "id": "banul-pattern-10701073",
@@ -12168,7 +12756,10 @@
         "banul_10700532"
       ],
       "kitId": "banul-pattern-10701070",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005663.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005663.jpg",
+      "specFacts": {
+        "제품구성(대략 12개 분량)": "뉴하이소프트 4볼(11번(머스타드), 13번(당근), 25번(라이트올리브), 28번(포레스트그린)) + 열쇠 키고리(실버) 5개 + 군번줄 실버 1set(5개)"
+      }
     },
     {
       "id": "banul-pattern-10701068",
@@ -12231,7 +12822,10 @@
       "yarnIds": [
         "banul_10612624"
       ],
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005643.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005643.jpg",
+      "specFacts": {
+        "실사용량": "5 (5) 6 (6) 6 (6) 볼 / 약 485 (500) 520 (545) 570 (600) g"
+      }
     },
     {
       "id": "banul-pattern-10701059",
@@ -12269,7 +12863,10 @@
       "yarnIds": [
         "banul_10700984"
       ],
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005763.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005763.jpg",
+      "specFacts": {
+        "실사용량": "1 (1) 1 (1) 1 (1) 1 콘 / 약 240 (260) 270 (280) 300 (320) 355 g"
+      }
     },
     {
       "id": "banul-pattern-10701053",
@@ -12336,7 +12933,10 @@
         "banul_10700993"
       ],
       "kitId": "banul-pattern-10701040",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005603.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005603.jpg",
+      "specFacts": {
+        "실사용량": "S 사이즈 3볼 - 배색할 경우 색상A 2볼 + 색상B 1볼 / L사이즈 5볼 - 배색할 경우 색상A 4볼 + 색상B 1볼"
+      }
     },
     {
       "id": "banul-pattern-10701039",
@@ -12395,7 +12995,10 @@
         "banul_10700593"
       ],
       "kitId": "banul-pattern-10701036",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005583.gif"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005583.gif",
+      "specFacts": {
+        "실사용량": "3 (3) 3 (4) 4 (4) 5 볼 (약 230 (260) 290 (320) 350 (390) 420 g) / 긴팔버전 작업 시 4 (4) 5 (5) 5 (6) 6 볼 (약 370 (400) 430 (470) 500 (530) 560 g"
+      }
     },
     {
       "id": "banul-pattern-10701035",
@@ -12668,7 +13271,10 @@
         "banul_10700593"
       ],
       "kitId": "banul-pattern-10700991",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005453.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005453.jpg",
+      "specFacts": {
+        "실사용량": "3 (3) 3 (3) 4 (4) 4 볼 (약 230 (245) 265 (290) 310 (340) 365 g )"
+      }
     },
     {
       "id": "banul-pattern-10700990",
@@ -12842,7 +13448,10 @@
       "yarnIds": [
         "banul_10700573"
       ],
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005373.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005373.jpg",
+      "specFacts": {
+        "실 사용량": "1 (2) 볼"
+      }
     },
     {
       "id": "banul-pattern-10700953",
@@ -12899,7 +13508,10 @@
         "banul_10700880"
       ],
       "kitId": "banul-pattern-10700948",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005353.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005353.jpg",
+      "specFacts": {
+        "실사용량": "6 (7) 8 볼"
+      }
     },
     {
       "id": "banul-pattern-10700947",
@@ -13027,7 +13639,10 @@
         70
       ],
       "sizeCount": 10,
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005303.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005303.jpg",
+      "specFacts": {
+        "실 사용량": "색상 1 (어두운색): 300 (300) 300-350 (350) 400 (400) 400-450 (450) 450 (500) g Peer Gynt by Sandnes Garn (50 g = 91 m)색상 2 (연한색): 250 (250-300) 300 (300) 350 (350) 350 (400) 400 (450) g Peer Gynt by SandnesGarn (50 g = 91 m)"
+      }
     },
     {
       "id": "banul-pattern-10700891",
@@ -13108,7 +13723,10 @@
       "yarnIds": [
         "banul_10700740"
       ],
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005273.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005273.jpg",
+      "specFacts": {
+        "실 사용량": "3 (3) 3 (4) 4 (4) 볼"
+      }
     },
     {
       "id": "banul-pattern-10700872",
@@ -13188,7 +13806,10 @@
       "yarnIds": [
         "banul_10700735"
       ],
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005243.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005243.jpg",
+      "specFacts": {
+        "실 사용량": "1 (1) 콘"
+      }
     },
     {
       "id": "banul-pattern-10700855",
@@ -13265,7 +13886,10 @@
         "XL",
         "2XL",
         "3XL"
-      ]
+      ],
+      "specFacts": {
+        "실 사용량": "2 (2) 2 (2) 2 (3) 3 콘"
+      }
     },
     {
       "id": "banul-pattern-10700838",
@@ -13290,7 +13914,10 @@
         "banul_10700755"
       ],
       "kitId": "banul-pattern-10700837",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005213.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005213.jpg",
+      "specFacts": {
+        "실 사용량": "1 (1) 볼"
+      }
     },
     {
       "id": "banul-pattern-10700835",
@@ -13438,7 +14065,10 @@
       "yarnIds": [
         "banul_10700744"
       ],
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005153.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005153.jpg",
+      "specFacts": {
+        "실사용량": "1 (1) 2 (2) 2 (2) 2 콘"
+      }
     },
     {
       "id": "banul-pattern-10700794",
@@ -13552,7 +14182,10 @@
         "banul_10700741"
       ],
       "kitId": "banul-pattern-10700774",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005103.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005103.jpg",
+      "specFacts": {
+        "실 사용량": "2볼 (3볼)"
+      }
     },
     {
       "id": "banul-pattern-10700782",
@@ -13648,7 +14281,10 @@
         "banul_3377995"
       ],
       "kitId": "banul-pattern-10700775",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005073.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005073.jpg",
+      "specFacts": {
+        "실 사용량": "2 (2) 2 (2) 3 볼"
+      }
     },
     {
       "id": "banul-pattern-10700771",
@@ -13748,7 +14384,10 @@
       "yarnIds": [
         "banul_10700744"
       ],
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005033.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005033.jpg",
+      "specFacts": {
+        "실사용량": "2 (2) 3 콘"
+      }
     },
     {
       "id": "banul-pattern-10700759",
@@ -13878,7 +14517,10 @@
         "banul-creme-cashmere-wool"
       ],
       "kitId": "banul-pattern-10700736",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004983.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004983.jpg",
+      "specFacts": {
+        "실사용량": "1 (1) 1 (2) 2 (2) 2 콘 = 약 210 (230) 250 (280) 305 (330) 360 g"
+      }
     },
     {
       "id": "banul-pattern-10700734",
@@ -13952,7 +14594,10 @@
         "banul-vegetable"
       ],
       "kitId": "banul-pattern-10700724",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004953.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004953.jpg",
+      "specFacts": {
+        "실 사용량": "4 (5)"
+      }
     },
     {
       "id": "banul-pattern-10700723",
@@ -13978,7 +14623,10 @@
       "gaugeNeedleMm": 2.5,
       "gaugeTechnique": "메리야스뜨기",
       "sizeCount": 3,
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004943.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004943.jpg",
+      "specFacts": {
+        "실사용량": "1 (1) 1 볼"
+      }
     },
     {
       "id": "banul-pattern-10700721",
@@ -14098,7 +14746,10 @@
         51
       ],
       "sizeCount": 7,
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004903.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004903.jpg",
+      "specFacts": {
+        "실 소요량": "멀버리 실크 모헤어- 8 (8) 8 (8) 9 (9) 10볼, 약 180 (185) 190g (200) 210 (220) 230 g / 피그먼트울- 2 (2) 2 (2) 2 (2) 2콘, 약 380 (390) 410 (430) 450 (480) 520g"
+      }
     },
     {
       "id": "banul-pattern-10700682",
@@ -14428,7 +15079,10 @@
         "banul_10341242"
       ],
       "kitId": "banul-pattern-10700644",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004773.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004773.jpg",
+      "specFacts": {
+        "실 사용량": "2 (3) 3 (3) 3 (3) 4 볼"
+      }
     },
     {
       "id": "banul-pattern-10700640",
@@ -14453,7 +15107,10 @@
         "banul_10700573"
       ],
       "kitId": "banul-pattern-10700639",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004763.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004763.jpg",
+      "specFacts": {
+        "실 사용량": "1 (2) 볼"
+      }
     },
     {
       "id": "banul-pattern-10700638",
@@ -14551,7 +15208,10 @@
         "banul_3469103"
       ],
       "kitId": "banul-pattern-10700630",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004733.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004733.jpg",
+      "specFacts": {
+        "실 사용량": "4 (5) 5 (5) 6 볼"
+      }
     },
     {
       "id": "banul-pattern-10700627",
@@ -14580,7 +15240,10 @@
         "banul_10341244"
       ],
       "kitId": "banul-pattern-10700623",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004713.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004713.jpg",
+      "specFacts": {
+        "실 사용량": "2 (3)"
+      }
     },
     {
       "id": "banul-pattern-10700622",
@@ -14623,7 +15286,10 @@
         "banul-vegetable"
       ],
       "kitId": "banul-pattern-10700621",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004703.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004703.jpg",
+      "specFacts": {
+        "실 사용량": "4 (4) 4 (5) 5 (5) 5 볼"
+      }
     },
     {
       "id": "banul-pattern-10700620",
@@ -14688,7 +15354,10 @@
         "banul_10700593"
       ],
       "kitId": "banul-pattern-10700614",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004683.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004683.jpg",
+      "specFacts": {
+        "실 사용량": "2 (2) 3 (3) 3 (3) 3 볼"
+      }
     },
     {
       "id": "banul-pattern-10700610",
@@ -14730,7 +15399,10 @@
         "banul_10700573"
       ],
       "kitId": "banul-pattern-10700603",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004663.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004663.jpg",
+      "specFacts": {
+        "실 사용량": "1 (2) 볼"
+      }
     },
     {
       "id": "banul-pattern-10700602",
@@ -14941,7 +15613,10 @@
         "banul_10700532"
       ],
       "kitId": "banul-pattern-10700583",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004563.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004563.jpg",
+      "specFacts": {
+        "실 사용량": "2 (2) 2 (3) 볼"
+      }
     },
     {
       "id": "banul-pattern-10700579",
@@ -15010,7 +15685,10 @@
       "yarnIds": [
         "banul_1189580"
       ],
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004543.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004543.jpg",
+      "specFacts": {
+        "실사용량": "Kos / Sandnes Garn 제품 300 (300) 300 (350) 350 (400) 400 (450) 450 (500) g (50g = 150m)"
+      }
     },
     {
       "id": "banul-pattern-10700570",
@@ -15050,7 +15728,14 @@
       ],
       "sizeCount": 7,
       "kitId": "banul-pattern-10700569",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004523.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004523.jpg",
+      "specFacts": {
+        "실소요량": "2 (2) 2 (2) 2 (2) 2 볼"
+      },
+      "yarnIds": [
+        "banul_10339916"
+      ],
+      "yarnMatchStatus": "matched"
     },
     {
       "id": "banul-pattern-10700563",
@@ -15098,7 +15783,10 @@
       "gaugeNeedleMm": 4.0,
       "gaugeTechnique": "무늬뜨기",
       "sizeCount": 3,
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004503.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004503.jpg",
+      "specFacts": {
+        "실 소요량": "5 (6) 6 볼"
+      }
     },
     {
       "id": "banul-pattern-10700556",
@@ -15131,7 +15819,10 @@
         55
       ],
       "sizeCount": 6,
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004493.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004493.jpg",
+      "specFacts": {
+        "실 소요량": "6 (6) 6 (7) 7 (7) 볼"
+      }
     },
     {
       "id": "banul-pattern-10700555",
@@ -15164,7 +15855,10 @@
         52
       ],
       "sizeCount": 6,
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004483.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004483.jpg",
+      "specFacts": {
+        "실 소요량": "카타니아로 뜨실 경우 - 5 (5) 6 (6) 6 (7) 볼 / 코튼3로 뜨실 경우 - 5 (5) 6 (6) 7 (8) 볼"
+      }
     },
     {
       "id": "banul-pattern-10700554",
@@ -15191,7 +15885,10 @@
       "gaugeTechnique": "메리야스뜨기",
       "amountPerSizeG": null,
       "sizeCount": 3,
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004473.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004473.jpg",
+      "specFacts": {
+        "실소요량": "울아란(100g/1볼) 총 무게 820 g (915 g) 950 g, 총 길이 1480 m (1650 m) 1710 m"
+      }
     },
     {
       "id": "banul-pattern-10700549",
@@ -15244,7 +15941,14 @@
       ],
       "sizeCount": 3,
       "kitId": "banul-pattern-10700543",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004453.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004453.jpg",
+      "specFacts": {
+        "실사용량": "메인색상 6 (7) 7 볼 / 배색색상 3 (3) 3 볼"
+      },
+      "yarnIds": [
+        "banul_10612658"
+      ],
+      "yarnMatchStatus": "matched"
     },
     {
       "id": "banul-pattern-10700541",
@@ -15283,7 +15987,10 @@
         62
       ],
       "sizeCount": 7,
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004443.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004443.jpg",
+      "specFacts": {
+        "실사용량": "2 (2) 2 (2) 2 (2) 2 콘 / 267g (283g) 300g (310g) 320g (337g) 353g"
+      }
     },
     {
       "id": "banul-pattern-10700539",
@@ -15342,7 +16049,10 @@
         "banul_10612659"
       ],
       "kitId": "banul-pattern-10700525",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004423.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004423.jpg",
+      "specFacts": {
+        "실 사용량": "8 (8) 9 (9) 10 (10) 11 볼"
+      }
     },
     {
       "id": "banul-pattern-10700511",
@@ -15383,7 +16093,11 @@
       "checkedAt": "2026-12-24",
       "sizeCount": 1,
       "kitId": "banul-pattern-10700495",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004403.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004403.jpg",
+      "yarnIds": [
+        "banul_10612623"
+      ],
+      "yarnMatchStatus": "matched"
     },
     {
       "id": "banul-pattern-10700489",
@@ -15471,7 +16185,10 @@
         72
       ],
       "sizeCount": 10,
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004383.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004383.jpg",
+      "specFacts": {
+        "실사용량": "550-600 (600) 600 (650) 650 (700) 750 (800) 850 (900) g 산네스간 피어긴트 (50 g = 91 m [98 yds]), 단추 4 개 (Ø = 25-28 mm)"
+      }
     },
     {
       "id": "banul-pattern-10700485",
@@ -15513,7 +16230,14 @@
         72
       ],
       "sizeCount": 9,
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004373.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004373.jpg",
+      "specFacts": {
+        "실사용량": "Double Sunday / Sandnes Garn 제품 500-550 (550) 600 (600) 600 (650) 700 (750) 750 g (50g = 108m) (2511 Almond 색상)"
+      },
+      "yarnIds": [
+        "sandnes-double-sunday"
+      ],
+      "yarnMatchStatus": "matched"
     },
     {
       "id": "banul-pattern-10700484",
@@ -15555,7 +16279,10 @@
         68
       ],
       "sizeCount": 9,
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004363.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004363.jpg",
+      "specFacts": {
+        "실사용량": "Pelsuld 8/2 / Hjelholt Uldspinderi 제품 (100g = 400m) 또는 Merino Singles / Sysleriget 제품 (100g = 366m) 300 (300) 300 (300-400) 400 (400) 400 (500) 500 사용 또는 Sunday / Sandnes Garn 제품 (50g = 235m) 250 (250) 250-300 (300) 300 (350) 350 (350-400) 400 g 사용 또는 Tynn Peer Gynt / Sandnes Garn 제품 (50g = 205m) 250 (250) 300 (300) 300-350 (350) 400 (400) 400-450 g 사용"
+      }
     },
     {
       "id": "banul-pattern-10700483",
@@ -15616,7 +16343,10 @@
       "yarnIds": [
         "banul_3486047"
       ],
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004343.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004343.jpg",
+      "specFacts": {
+        "실 사용량": "2볼"
+      }
     },
     {
       "id": "banul-pattern-10700479",
@@ -15656,7 +16386,14 @@
       ],
       "sizeCount": 7,
       "kitId": "banul-pattern-10700478",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004333.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004333.jpg",
+      "specFacts": {
+        "실사용량": "3 (3) 3 (3) 3 (4) 4 볼"
+      },
+      "yarnIds": [
+        "banul_10700430"
+      ],
+      "yarnMatchStatus": "matched"
     },
     {
       "id": "banul-pattern-10700475",
@@ -15729,7 +16466,10 @@
         "banul_10338279"
       ],
       "kitId": "banul-pattern-10700443",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004303.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004303.jpg",
+      "specFacts": {
+        "실사용량": "2 (2) 2"
+      }
     },
     {
       "id": "banul-pattern-10700441",
@@ -15769,7 +16509,14 @@
       ],
       "sizeCount": 7,
       "kitId": "banul-pattern-10700440",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004283.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004283.jpg",
+      "specFacts": {
+        "실사용량": "메인색상 4 (4) 4 (4) 5 (5) 6 볼 / 배색 2 (2) 2 (2) 2 (2) 2 볼"
+      },
+      "yarnIds": [
+        "banul_10612624"
+      ],
+      "yarnMatchStatus": "matched"
     },
     {
       "id": "banul-pattern-10700438",
@@ -15796,7 +16543,14 @@
       ],
       "sizeCount": 2,
       "kitId": "banul-pattern-10700437",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004273.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004273.jpg",
+      "specFacts": {
+        "실 사용량": "하이랜드 알파카 부클 2볼"
+      },
+      "yarnIds": [
+        "banul_10700430"
+      ],
+      "yarnMatchStatus": "matched"
     },
     {
       "id": "banul-pattern-10700434",
@@ -15848,7 +16602,11 @@
       "gaugeTechnique": "고무뜨기",
       "lengthCm": 10,
       "kitId": "banul-pattern-10700428",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004243.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004243.jpg",
+      "yarnIds": [
+        "banul_10612624"
+      ],
+      "yarnMatchStatus": "matched"
     },
     {
       "id": "banul-pattern-10700425",
@@ -15868,7 +16626,10 @@
       "sku": "153000000423",
       "checkedAt": "2026-12-24",
       "sizeCount": 1,
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004233.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004233.jpg",
+      "specFacts": {
+        "실 사용량": "4 (6) 볼"
+      }
     },
     {
       "id": "banul-pattern-10700423",
@@ -15889,7 +16650,10 @@
         "banul_3482619"
       ],
       "kitId": "banul-pattern-10612687",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004223.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004223.jpg",
+      "specFacts": {
+        "실 사용량": "3볼"
+      }
     },
     {
       "id": "banul-pattern-10700422",
@@ -15926,7 +16690,10 @@
         "banul_10701069"
       ],
       "kitId": "banul-pattern-10612673",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003643.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003643.jpg",
+      "specFacts": {
+        "실사용량": "4 (4) 4 (4) 5 (5) 5 볼"
+      }
     },
     {
       "id": "banul-pattern-10700421",
@@ -15951,7 +16718,10 @@
         "banul_10341052"
       ],
       "kitId": "banul-pattern-10612671",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004213.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004213.jpg",
+      "specFacts": {
+        "실사용량": "리티 1 (1) 1 (1) 1 볼, 몽실이 1 (1) 1 (1) 1 볼"
+      }
     },
     {
       "id": "banul-pattern-10700419",
@@ -15994,7 +16764,10 @@
         "banul_10701069"
       ],
       "kitId": "banul-pattern-10612660",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004193.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004193.jpg",
+      "specFacts": {
+        "실사용량": "6 (7) 7 (8) 8 (9) 9 볼"
+      }
     },
     {
       "id": "banul-pattern-10700417",
@@ -16026,7 +16799,10 @@
         "banul_3469103"
       ],
       "kitId": "banul-pattern-10612657",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004183.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004183.jpg",
+      "specFacts": {
+        "실 사용량": "2 (2) 2 (2) 볼"
+      }
     },
     {
       "id": "banul-pattern-10700418",
@@ -16083,7 +16859,10 @@
         61
       ],
       "sizeCount": 5,
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004163.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004163.jpg",
+      "specFacts": {
+        "실사용량": "1 (1) 1 (1) 1 콘"
+      }
     },
     {
       "id": "banul-pattern-10700415",
@@ -16134,7 +16913,10 @@
       "gaugeNeedleMm": 2.5,
       "gaugeTechnique": "메리야스뜨기",
       "sizeCount": 3,
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004143.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004143.jpg",
+      "specFacts": {
+        "실사용량": "1 (1) 1 볼"
+      }
     },
     {
       "id": "banul-pattern-10700413",
@@ -16170,7 +16952,14 @@
       ],
       "sizeCount": 5,
       "kitId": "banul-pattern-10612650",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004133.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004133.jpg",
+      "specFacts": {
+        "실사용량": "메인 색상 6 (7) 7 (8) 8 볼 / 배색 색상 2 (2) 2 (2) 2 볼"
+      },
+      "yarnIds": [
+        "banul_10339916"
+      ],
+      "yarnMatchStatus": "matched"
     },
     {
       "id": "banul-pattern-10700412",
@@ -16198,7 +16987,10 @@
         19
       ],
       "sizeCount": 4,
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004123.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004123.jpg",
+      "specFacts": {
+        "실 사용량": "2 볼"
+      }
     },
     {
       "id": "banul-pattern-10700411",
@@ -16233,7 +17025,10 @@
         "banul_10701069"
       ],
       "kitId": "banul-pattern-10612644",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004113.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004113.jpg",
+      "specFacts": {
+        "실사용량": "4 (4) 4 (4) 5 볼"
+      }
     },
     {
       "id": "banul-pattern-10700409",
@@ -16286,7 +17081,10 @@
         66
       ],
       "sizeCount": 3,
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004093.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004093.jpg",
+      "specFacts": {
+        "실사용량": "1 (2) 2 콘"
+      }
     },
     {
       "id": "banul-pattern-10700407",
@@ -16372,7 +17170,10 @@
         "banul-vegetable"
       ],
       "kitId": "banul-pattern-10612615",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004043.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004043.jpg",
+      "specFacts": {
+        "실사용량": "2 (2) 3 (3) 3 (3) 3 볼 / (S사이즈는 실 사용량보다 약간 더 필요하기 때문에 옷 길이를 줄여서 실 사용량만큼 뜨시는 걸 추천드립니다)"
+      }
     },
     {
       "id": "banul-pattern-10700402",
@@ -16407,7 +17208,10 @@
         "banul-vegetable"
       ],
       "kitId": "banul-pattern-10612605",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004033.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004033.jpg",
+      "specFacts": {
+        "실사용량": "3 (3) 4 볼"
+      }
     },
     {
       "id": "banul-pattern-10700401",
@@ -16448,7 +17252,10 @@
         "banul_3486046"
       ],
       "kitId": "banul-pattern-10612602",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004013.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004013.jpg",
+      "specFacts": {
+        "실사용량": "메인 색상 3 (3) 3 (3) 3 (3) 4 (4) 4 (5) 5 (5) 6 볼 / 배색 색상 1 (1) 1 (1) 1 (2) 2 (2) 2 (2) 2 (3) 3 볼"
+      }
     },
     {
       "id": "banul-pattern-10700400",
@@ -16578,7 +17385,10 @@
         "banul-vegetable"
       ],
       "kitId": "banul-pattern-10612581",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003943.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003943.jpg",
+      "specFacts": {
+        "실사용량": "3 (3) 3 (3) 3 (4) 4 (4) 4 볼"
+      }
     },
     {
       "id": "banul-pattern-10700392",
@@ -16665,7 +17475,10 @@
         57
       ],
       "sizeCount": 7,
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003933.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003933.jpg",
+      "specFacts": {
+        "실사용량": "5 (5) 6 (6) 6 (7) 7 볼"
+      }
     },
     {
       "id": "banul-pattern-10700389",
@@ -16700,7 +17513,10 @@
         "banul-vegetable"
       ],
       "kitId": "banul-pattern-10612575",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003903.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003903.jpg",
+      "specFacts": {
+        "실사용량": "3 (4) 4 볼"
+      }
     },
     {
       "id": "banul-pattern-10700388",
@@ -16801,7 +17617,10 @@
         "banul_10341242"
       ],
       "kitId": "banul-pattern-10612551",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003863.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003863.jpg",
+      "specFacts": {
+        "실사용량": "2 (3) 3 볼"
+      }
     },
     {
       "id": "banul-pattern-10700385",
@@ -16906,7 +17725,10 @@
         "banul_10341242"
       ],
       "kitId": "banul-pattern-10341342",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003823.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003823.jpg",
+      "specFacts": {
+        "실사용량": "4 (4) 4 (5) 5 (5) 6 볼"
+      }
     },
     {
       "id": "banul-pattern-10700381",
@@ -16989,7 +17811,10 @@
       "finishedDimensions": null,
       "sku": "153000000378",
       "checkedAt": "2026-12-24",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003783.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003783.jpg",
+      "specFacts": {
+        "실사용량": "1 (2) 3 볼"
+      }
     },
     {
       "id": "banul-pattern-10700000",
@@ -17042,7 +17867,10 @@
         "banul_3482619"
       ],
       "kitId": "banul-pattern-10341249",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003773.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003773.jpg",
+      "specFacts": {
+        "실 사용량": "4 (4) 5 (5) 5 볼"
+      }
     },
     {
       "id": "banul-pattern-10700003",
@@ -17106,7 +17934,10 @@
         60
       ],
       "sizeCount": 9,
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003753.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003753.jpg",
+      "specFacts": {
+        "실사용량": "1 (1) 1 (1) 1 (1) 2 (2) 2 콘"
+      }
     },
     {
       "id": "banul-pattern-10700007",
@@ -17144,7 +17975,10 @@
         "banul_3486047"
       ],
       "kitId": "banul-pattern-10341169",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003723.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003723.jpg",
+      "specFacts": {
+        "실사용량": "새틴 메리노 울 5 (6) 6 (6) 6 (7) 7 (8) 9 볼 / 새틴 알파카 모헤어 4 (5) 5 (5) 6 (6) 7 (7) 8 볼"
+      }
     },
     {
       "id": "banul-pattern-10700008",
@@ -17190,7 +18024,10 @@
         51
       ],
       "sizeCount": 2,
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003703.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003703.jpg",
+      "specFacts": {
+        "실사용량": "2 (2) 콘"
+      }
     },
     {
       "id": "banul-pattern-10700010",
@@ -17233,7 +18070,10 @@
         "banul_3377994"
       ],
       "kitId": "banul-pattern-10340976",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003693.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003693.jpg",
+      "specFacts": {
+        "실 사용량": "10 (10) 11 (11) 12 (12) 13 볼"
+      }
     },
     {
       "id": "banul-pattern-10700011",
@@ -17303,7 +18143,11 @@
       "gaugeTechnique": "메리야스뜨기",
       "sizeCount": 2,
       "kitId": "banul-pattern-10340470",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000001233.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000001233.jpg",
+      "yarnIds": [
+        "banul_10339916"
+      ],
+      "yarnMatchStatus": "matched"
     },
     {
       "id": "banul-pattern-10700018",
@@ -17358,7 +18202,10 @@
       "gaugeTechnique": "메리야스뜨기",
       "lengthCm": 40,
       "sizeCount": 1,
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003623.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003623.jpg",
+      "specFacts": {
+        "실 사용량": "8 (8) 8 (9) 9 (9) 9 볼"
+      }
     },
     {
       "id": "banul-pattern-10700020",
@@ -17404,7 +18251,10 @@
       "gaugeTechnique": "메리야스뜨기",
       "lengthCm": 40,
       "sizeCount": 1,
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003603.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003603.jpg",
+      "specFacts": {
+        "실 사용량": "7 (7) 8 (8) 8 볼"
+      }
     },
     {
       "id": "banul-pattern-10700023",
@@ -17436,7 +18286,10 @@
         "banul_3462141"
       ],
       "kitId": "banul-pattern-10340155",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003583.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003583.jpg",
+      "specFacts": {
+        "실 사용량": "1 (2) 볼"
+      }
     },
     {
       "id": "banul-pattern-10700024",
@@ -17465,7 +18318,10 @@
         53
       ],
       "sizeCount": 2,
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003573.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003573.jpg",
+      "specFacts": {
+        "실사용량": "1 (1) 콘 ("
+      }
     },
     {
       "id": "banul-pattern-10700025",
@@ -17500,7 +18356,10 @@
         50
       ],
       "sizeCount": 5,
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000002963.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000002963.jpg",
+      "specFacts": {
+        "실 사용량": "1 (1) 2 (2) 2 콘"
+      }
     },
     {
       "id": "banul-pattern-10700026",
@@ -17552,7 +18411,10 @@
         "banul_10339493"
       ],
       "kitId": "banul-pattern-10339954",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003553.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003553.jpg",
+      "specFacts": {
+        "실 사용량": "1 (2) 2 볼"
+      }
     },
     {
       "id": "banul-pattern-10700028",
@@ -17591,7 +18453,10 @@
         "banul_10338279"
       ],
       "kitId": "banul-pattern-10339905",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003543.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003543.jpg",
+      "specFacts": {
+        "실사용량": "에어리코튼 2 (2) 3 (3) 3 (4) 4 볼 / 새틴 알파카 모헤어 5 (5) 6 (6) 6 (7) 7 볼"
+      }
     },
     {
       "id": "banul-pattern-10700029",
@@ -17648,7 +18513,10 @@
         38
       ],
       "sizeCount": 3,
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000000923.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000000923.jpg",
+      "specFacts": {
+        "실 사용량": "5 (6) 7 볼"
+      }
     },
     {
       "id": "banul-pattern-10700031",
@@ -17690,7 +18558,10 @@
         "banul_3486047"
       ],
       "kitId": "banul-pattern-10339643",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003523.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003523.jpg",
+      "specFacts": {
+        "실 사용량": "새틴 메리노 울 5 (6) 6 (7) 8 (8) 9 볼 / 멀버리 실크 모헤어 5 (5) 5 (6) 7 (7) 8 볼"
+      }
     },
     {
       "id": "banul-pattern-10700032",
@@ -17749,7 +18620,10 @@
         60
       ],
       "sizeCount": 2,
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003503.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003503.jpg",
+      "specFacts": {
+        "실사용량": "1 (1) 콘"
+      }
     },
     {
       "id": "banul-pattern-10700034",
@@ -17788,7 +18662,10 @@
         "banul_10338279"
       ],
       "kitId": "banul-pattern-10339461",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003493.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003493.jpg",
+      "specFacts": {
+        "실 사용량": "2 (2) 2 (3) 3 볼"
+      }
     },
     {
       "id": "banul-pattern-10700035",
@@ -17818,7 +18695,10 @@
         "banul_2145287"
       ],
       "kitId": "banul-pattern-10339429",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003483.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003483.jpg",
+      "specFacts": {
+        "실 사용량": "6 (8) 볼"
+      }
     },
     {
       "id": "banul-pattern-10700036",
@@ -17874,7 +18754,11 @@
         "banul_10338920"
       ],
       "kitId": "banul-pattern-10339362",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003453.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003453.jpg",
+      "specFacts": {
+        "제품구성": "멀버리 실크 모헤어(준비할 볼 수는 아래 실 사용량 참고) + 밀티단추(18mm) 4개",
+        "실사용량": "5 (6) 6 볼"
+      }
     },
     {
       "id": "banul-pattern-10700039",
@@ -17909,7 +18793,10 @@
         "banul_3461234"
       ],
       "kitId": "banul-pattern-10339331",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003443.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003443.jpg",
+      "specFacts": {
+        "실 사용량": "6 (6) 7 (8) 9 볼"
+      }
     },
     {
       "id": "banul-pattern-10700040",
@@ -17999,7 +18886,10 @@
         67
       ],
       "sizeCount": 10,
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000002903.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000002903.jpg",
+      "specFacts": {
+        "실 사용량": "200 (200) 200 (250) 250 (300) 300 (300-350) 350 (350) g Tynn Line by Sandnes Garn (50 g =220 m) 또는 Sunday by Sandnes Yarn (50 g = 235 m) 또는 200 (200) 250 (250) 300 (300) 350 (350) 350 (400) g Merci by Filcolana (50 g = 200 m)"
+      }
     },
     {
       "id": "banul-pattern-10700043",
@@ -18028,7 +18918,10 @@
         45
       ],
       "sizeCount": 9,
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003423.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003423.jpg",
+      "specFacts": {
+        "실 소요량": "3 (4) 4 (5) 5 (5) 5 (6) 6 볼"
+      }
     },
     {
       "id": "banul-pattern-10700044",
@@ -18100,7 +18993,10 @@
         "banul_3461234"
       ],
       "kitId": "banul-pattern-10338736",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003393.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003393.jpg",
+      "specFacts": {
+        "실 사용량": "3 (4) 볼"
+      }
     },
     {
       "id": "banul-pattern-10700047",
@@ -18133,7 +19029,10 @@
         "banul_3486046"
       ],
       "kitId": "banul-pattern-10338735",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003383.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003383.jpg",
+      "specFacts": {
+        "실 소요량": "1 (2) 2 (2) 볼"
+      }
     },
     {
       "id": "banul-pattern-10700048",
@@ -18262,7 +19161,10 @@
         "banul_3491059"
       ],
       "kitId": "banul-pattern-10338034",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003323.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003323.jpg",
+      "specFacts": {
+        "실 사용량": "8 (9) 9 (10) 10 (11) 12 볼"
+      }
     },
     {
       "id": "banul-pattern-10700057",
@@ -18296,7 +19198,10 @@
         52
       ],
       "sizeCount": 5,
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003313.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003313.jpg",
+      "specFacts": {
+        "실 사용량": "4 (5) 5 (6) 7 볼"
+      }
     },
     {
       "id": "banul-pattern-10700058",
@@ -18324,7 +19229,10 @@
         40
       ],
       "sizeCount": 2,
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003303.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003303.jpg",
+      "specFacts": {
+        "실 소요량": "6 (7) 볼 / 린넨 100 (1볼당 약 45g / 약 147m)"
+      }
     },
     {
       "id": "banul-pattern-10700060",
@@ -18356,7 +19264,10 @@
         60
       ],
       "sizeCount": 3,
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003283.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003283.jpg",
+      "specFacts": {
+        "실 소요량": "6 (7) 8 볼 / 린넨 100 (1볼당 약 45g / 약 147m)"
+      }
     },
     {
       "id": "banul-pattern-10700061",
@@ -18474,7 +19385,10 @@
         "banul_10700751"
       ],
       "kitId": "banul-pattern-10337367",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003233.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003233.jpg",
+      "specFacts": {
+        "실 사용량": "5 (6) 7 볼"
+      }
     },
     {
       "id": "banul-pattern-10700066",
@@ -18562,7 +19476,10 @@
         50
       ],
       "sizeCount": 3,
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003173.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003173.jpg",
+      "specFacts": {
+        "실 소요량": "5 (6) 6 볼 / 린넨 100 (1볼당 약 45g / 약 147m)"
+      }
     },
     {
       "id": "banul-pattern-10700074",
@@ -18602,7 +19519,10 @@
         "banul_3491059"
       ],
       "kitId": "banul-pattern-10337065",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003153.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003153.jpg",
+      "specFacts": {
+        "실 사용량": "7 (7) 8 (8) 9 (9) 볼 (+ 배색 실 1볼 혹은 자투리 실은 별도 준비)"
+      }
     },
     {
       "id": "banul-pattern-10700076",
@@ -18658,7 +19578,10 @@
         52
       ],
       "sizeCount": 5,
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003123.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003123.jpg",
+      "specFacts": {
+        "실사용량": "10 (12) 12 (14) 15 (16) 16볼 / 린넨 100 (1볼당 약 45g / 약 147m)"
+      }
     },
     {
       "id": "banul-pattern-10700078",
@@ -18877,7 +19800,10 @@
       "gaugeNeedleMm": 6.0,
       "gaugeTechnique": "메리야스뜨기",
       "sizeCount": 7,
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000002993.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000002993.jpg",
+      "specFacts": {
+        "실 사용량": "2 (2) 2 (2) 2 (2) 2 콘 (원피스 기장에 따라 다릅니다)(*실제 사용량 : 3XL사이즈 린 색상 미니 원피스-450g, S사이즈 미네랄 색상 롱 원피스-430g)"
+      }
     },
     {
       "id": "banul-pattern-10700089",
@@ -18916,7 +19842,10 @@
         "banul_3469103"
       ],
       "kitId": "banul-pattern-3490026",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000002983.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000002983.jpg",
+      "specFacts": {
+        "실 사용량": "4 (4) 4 (4) 4 (5) 5 볼"
+      }
     },
     {
       "id": "banul-pattern-10700090",
@@ -18949,7 +19878,10 @@
         "banul_3486047"
       ],
       "kitId": "banul-pattern-3490012",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000000903.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000000903.jpg",
+      "specFacts": {
+        "실사용량": "새틴 메리노 울 6 (7) 7 (8) 9 볼 / 새틴 알파카 모헤어 5 (6) 6 (7) 8 볼"
+      }
     },
     {
       "id": "banul-pattern-10700091",
@@ -19015,7 +19947,10 @@
         60
       ],
       "sizeCount": 4,
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000002933.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000002933.jpg",
+      "specFacts": {
+        "실소요량": "4 (5) 5 (5)볼"
+      }
     },
     {
       "id": "banul-pattern-10700094",
@@ -19086,7 +20021,10 @@
         "banul_3486046"
       ],
       "kitId": "banul-pattern-3487192",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000002883.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000002883.jpg",
+      "specFacts": {
+        "실 사용량": "7 (8) 9 볼"
+      }
     },
     {
       "id": "banul-pattern-10700100",
@@ -19108,7 +20046,10 @@
         "banul_3486046"
       ],
       "kitId": "banul-pattern-3487035",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000002853.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000002853.jpg",
+      "specFacts": {
+        "실 사용량": "새틴 메리노울 플러스 유아-1볼, 성인-2볼, 유아+성인-3볼"
+      }
     },
     {
       "id": "banul-pattern-10700102",
@@ -19151,7 +20092,10 @@
         "banul_3486046"
       ],
       "kitId": "banul-pattern-3486225",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000002823.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000002823.jpg",
+      "specFacts": {
+        "실 사용량": "성인용-2볼, 아이용-1볼"
+      }
     },
     {
       "id": "banul-pattern-10700104",
@@ -19320,7 +20264,10 @@
         "banul_3469103"
       ],
       "kitId": "banul-pattern-3485302",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000002713.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000002713.jpg",
+      "specFacts": {
+        "실사용량": "10 (12) 12 (14) 15 (16) 16볼 - 모헤어 2겹으로 뜹니다."
+      }
     },
     {
       "id": "banul-pattern-10700114",
@@ -19375,7 +20322,10 @@
         "banul_10701069"
       ],
       "kitId": "banul-pattern-3484910",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000002693.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000002693.jpg",
+      "specFacts": {
+        "실사용량": "1 (2) 2볼"
+      }
     },
     {
       "id": "banul-pattern-10700116",
@@ -19545,7 +20495,10 @@
       "yarnIds": [
         "banul_1189580"
       ],
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000002553.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000002553.jpg",
+      "specFacts": {
+        "실 사용량": "5 (6) 6 (7) 7볼"
+      }
     },
     {
       "id": "banul-pattern-10700130",
@@ -19608,7 +20561,10 @@
         "banul_3396031"
       ],
       "kitId": "banul-pattern-3469025",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000002523.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000002523.jpg",
+      "specFacts": {
+        "실사용량": "2 (2) 3 (3) 3 (4) 4 볼"
+      }
     },
     {
       "id": "banul-pattern-10700136",
@@ -19633,7 +20589,10 @@
         "banul_2263437"
       ],
       "kitId": "banul-pattern-3468075",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000002483.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000002483.jpg",
+      "specFacts": {
+        "실 사용량": "S( 8볼), M( 9볼 )"
+      }
     },
     {
       "id": "banul-pattern-10700138",
@@ -19734,7 +20693,10 @@
         "banul_2263437"
       ],
       "kitId": "banul-pattern-3466325",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000002353.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000002353.jpg",
+      "specFacts": {
+        "실 사용량": "S( 7볼 ), M( 8볼 )"
+      }
     },
     {
       "id": "banul-pattern-10700153",
@@ -19793,7 +20755,10 @@
         "banul_10700751"
       ],
       "kitId": "banul-pattern-3466102",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000002313.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000002313.jpg",
+      "specFacts": {
+        "실사용량": "6 (6) 7 (7) 8 (8) 볼"
+      }
     },
     {
       "id": "banul-pattern-10700155",
@@ -19831,7 +20796,10 @@
       "sku": "153000000226",
       "checkedAt": "2026-12-24",
       "sizeCount": 1,
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000002263.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000002263.jpg",
+      "specFacts": {
+        "실 사용량": "2 (2) 2 (3) 3 (3) 4"
+      }
     },
     {
       "id": "banul-pattern-10700162",
@@ -19910,7 +20878,10 @@
       "checkedAt": "2026-12-24",
       "gaugeNeedleMm": 3.0,
       "sizeCount": 1,
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000002173.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000002173.jpg",
+      "specFacts": {
+        "실 사용량": "150-200 (200) 200 (200-250) 250 (250) 250 (300) 300 (300) g Tynn Line by Sandnes Garn (50 g = 220 m) 혹은 150 (200) 200 (200-250) 250 (250) 250 (300) 300 (300) g Pure Silk by Knitting for Olive (50 g = 250 m)"
+      }
     },
     {
       "id": "banul-pattern-10700175",
@@ -19941,7 +20912,10 @@
       "yarnIds": [
         "banul_3444672"
       ],
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000002093.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000002093.jpg",
+      "specFacts": {
+        "실 소요량": "필 모헤어 수아럭스 2겹 - 12 (13) 14 (15) 16 볼"
+      }
     },
     {
       "id": "banul-pattern-10700177",
@@ -19976,7 +20950,11 @@
         52
       ],
       "sizeCount": 13,
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000002073.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000002073.jpg",
+      "specFacts": {
+        "제품구성": "실(준비할 볼 수는 아래 실 사용량 참고) + 단추 6개 (12mm)",
+        "실 사용량": "50 (100) 100 (100) 100 (100) 100 (100) 150 (150) 150 (150) 150 g Alpaca 2 from Isager Yarn (50g =250m) 과 함께 50 (50) 50 (50) 50 (75) 75 (75) 75 (100) 100 (100) 100 g Silk Mohair from Isager Yarn (25g = 212m)"
+      }
     },
     {
       "id": "banul-pattern-10700182",
@@ -20012,7 +20990,10 @@
         "banul_3461234"
       ],
       "kitId": "banul-pattern-3461235",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000000053.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000000053.jpg",
+      "specFacts": {
+        "실 사용량": "세븐이지 9 (9) 10 (10) 10 (11) 11 (12) 13 볼, 새틴 알파카 모헤어 5 (6) 6 (7) 7 (8) 8 (9) 9"
+      }
     },
     {
       "id": "banul-pattern-10700187",
@@ -20047,7 +21028,10 @@
         "banul_3444672"
       ],
       "kitId": "banul-pattern-3457919",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000000073.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000000073.jpg",
+      "specFacts": {
+        "실 사용량": "10 (10) 11 (12) 12 (13) 13 (14) 14볼"
+      }
     },
     {
       "id": "banul-pattern-10700190",
@@ -20105,7 +21089,10 @@
       "yarnIds": [
         "banul_3469103"
       ],
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000000163.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000000163.jpg",
+      "specFacts": {
+        "실 사용량": "필누아지 5 (6) 6 (7) 7 (8) 9 (9) 10 볼 / 새틴알파카모헤어2 (2) 2 (2) 2 (2) 3 (3) 3 볼"
+      }
     },
     {
       "id": "banul-pattern-10700200",
@@ -20193,7 +21180,10 @@
         "banul_3486047"
       ],
       "kitId": "banul-pattern-3444676",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000000263.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000000263.jpg",
+      "specFacts": {
+        "실사용량": "새틴 메리노 울 5 (6) 7 (7) 8 (8) 8 (9) 9볼 / 새틴 알파카 모헤어 5 (5 ) 7 (7 ) 8 (8 ) 8 (8) 8볼"
+      }
     },
     {
       "id": "banul-pattern-10700207",
@@ -20224,7 +21214,10 @@
         31
       ],
       "sizeCount": 9,
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000000283.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000000283.jpg",
+      "specFacts": {
+        "실 사용량": "필 소프트 25g - 8 (8) 9 (9) 10 (12) 13 (14) 16 볼"
+      }
     },
     {
       "id": "banul-pattern-10700208",
@@ -20255,7 +21248,10 @@
         33
       ],
       "sizeCount": 9,
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000000293.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000000293.jpg",
+      "specFacts": {
+        "실 사용량": "8 (9) 10 (11) 12 (13) 14 (16) 17볼"
+      }
     },
     {
       "id": "banul-pattern-10700209",
@@ -20281,7 +21277,10 @@
       "sku": "153000000030",
       "checkedAt": "2026-12-24",
       "sizeCount": 7,
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000000303.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000000303.jpg",
+      "specFacts": {
+        "실 소요량": "8 (8) 9 (9) 10 (10) 11 볼"
+      }
     },
     {
       "id": "banul-pattern-10700211",
@@ -20316,7 +21315,10 @@
         "banul_3469103"
       ],
       "kitId": "banul-pattern-3438207",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000000323.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000000323.jpg",
+      "specFacts": {
+        "실사용량": "7 (8) 8 (8) 9 볼"
+      }
     },
     {
       "id": "banul-pattern-10700215",
@@ -20358,7 +21360,10 @@
       "sku": "153000000040",
       "checkedAt": "2026-12-24",
       "sizeCount": 2,
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000000403.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000000403.jpg",
+      "specFacts": {
+        "실 사용량": "3 (4) 볼"
+      }
     },
     {
       "id": "banul-pattern-10700218",
@@ -20397,7 +21402,10 @@
       "sku": "153000000041",
       "checkedAt": "2026-12-24",
       "sizeCount": 2,
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000000413.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000000413.jpg",
+      "specFacts": {
+        "실 사용량": "3 (4) 5 볼"
+      }
     },
     {
       "id": "banul-pattern-10700224",
@@ -20534,7 +21542,10 @@
         48
       ],
       "sizeCount": 5,
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000000623.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000000623.jpg",
+      "specFacts": {
+        "실 사용량": "6 (6) 6 (6) 8볼 - 2겹으로 진행"
+      }
     },
     {
       "id": "banul-pattern-10700249",
@@ -20576,7 +21587,10 @@
         "banul_3469103"
       ],
       "kitId": "banul-pattern-3379662",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000000713.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000000713.jpg",
+      "specFacts": {
+        "실 사용량": "11 (12) 13 (15) 16 (17) 18볼"
+      }
     },
     {
       "id": "banul-pattern-10700258",
@@ -20611,7 +21625,10 @@
         56
       ],
       "sizeCount": 5,
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000000783.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000000783.jpg",
+      "specFacts": {
+        "실사용량": "3 (4) 4 (5) 5볼"
+      }
     },
     {
       "id": "banul-pattern-10700259",
@@ -20686,7 +21703,10 @@
         64
       ],
       "sizeCount": 6,
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000000843.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000000843.jpg",
+      "specFacts": {
+        "실소요량": "5 (5) 6 (6) 7 (7)볼 + 작품 사이즈 M, 사진모델 사이즈 55사이즈"
+      }
     },
     {
       "id": "banul-pattern-10700280",
@@ -24158,14 +25178,15 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://knitcafe.co.kr/web/product/big/202610/9324285950728d0e6fc1b5b621202a48.jpg",
       "retailer": "니트카페",
-      "yarnIds": [
-        "drops-alpaca"
-      ],
-      "yarnMatchStatus": "matched",
+      "yarnIds": [],
+      "yarnMatchStatus": "pending",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null,
       "desc": "사쿠라님의 와인 컬러 5차 재입고 완료!",
-      "offer": "kit"
+      "offer": "kit",
+      "specFacts": {
+        "사용실": "Alpaca Classic (키트 상품명 기준)"
+      }
     },
     {
       "id": "knitcafe-pattern-1406",
