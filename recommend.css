@@ -1,8 +1,10 @@
-.yr-dialog{width:min(660px,96vw);max-height:90dvh;margin:auto;border:none;border-radius:22px;padding:20px;color:#253731;overflow:auto;overscroll-behavior:contain}
+.yr-dialog{width:min(660px,96vw);max-height:90dvh;margin:auto;border:none;border-radius:22px;padding:0 20px 20px;color:#253731;overflow:auto;overscroll-behavior:contain}
 .yr-dialog::backdrop{background:#12282277}
 .yr-dialog h2,.yr-dialog h3{margin:18px 0 8px;line-height:1.4}
 .yr-dialog p,.yr p{font-size:13px;color:#53675f;margin:8px 0 14px;line-height:1.6}
 .yr-head{display:flex;align-items:center;justify-content:space-between;gap:6px}
+/* #595: 실·도안 상세 팝업 헤더(첫 자식)만 스크롤해도 상단에 고정한다. 유사실 정렬 영역(.yr 내부 .yr-head)은 제외. */
+.yr-dialog>.yr-head:first-child{position:sticky;top:0;z-index:10;margin:0 -20px;padding:12px 20px;background:#fff;border-bottom:1px solid #e4e9e7}
 .yr-dialog select,.yr select{min-height:44px;max-width:100%;width:auto;border:1px solid #d4dfd9;border-radius:12px;background:white;padding:8px;color:inherit}
 .yr{margin:20px 0;min-width:0}
 .yr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(125px,48%),1fr));gap:8px;max-height:52vh;overflow:auto}
