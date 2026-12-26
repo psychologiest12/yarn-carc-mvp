@@ -62,6 +62,8 @@
 
 - **전체 추천실 비교표 고정 행·행 클릭(#543)**: `#allCompare`의 `.all-scroll`(내부 세로 스크롤, `max-height:60vh`) 안에서 `thead th`는 `position:sticky; top:0`, 첫 `tbody tr.is-orig`(원작실 고정)의 모든 셀은 `position:sticky; top:var(--all-head-h)`로 헤더 바로 아래에 붙어 고정된다. `--all-head-h`는 `syncAllCompareSticky()`가 헤더 높이를 측정해 설정하고 `route()`·`resize`·폰트 로드 뒤 갱신한다. 고정 셀 배경은 불투명 `#edf6ef`(+ `box-shadow:0 1px 0 #c9ddd1`), 첫 칸은 `left:0`+`z-index:4`로 가로 스크롤에서도 유지한다. 표의 각 행(`tr.all-row[data-yarn]`)은 클릭 시 해당 실 상세(`details.js` yr-dialog)가 열리고, 첫 칸 안 `button.all-row-btn`(최소 44px, `aria-label="… 상세 보기"`)으로 키보드 접근하며 호버 `#F4F9F5`·눌림 `#E9F3EC`(원작 행 `#E3F1E7`·`#D9EBDD`) 피드백을 준다. 닫기 후에는 비교 화면과 표·스크롤 상태가 그대로 유지된다.
 
+- **실·도안 상세 팝업 헤더 고정(#595)**: `dialog.yr-dialog`는 `padding:0 20px 20px`(상단 패딩 제거)로 두고, 첫 자식 헤더 `.yr-dialog > .yr-head:first-child`만 `position:sticky; top:0; z-index:10; margin:0 -20px; padding:12px 20px; background:#fff; border-bottom:1px solid #e4e9e7`로 상단에 고정한다. 헤더가 다이얼로그 상단(둥근 모서리 안쪽)까지 닿아 스크롤된 본문이 헤더 위·뒤로 비치지 않는다. 유사실 정렬 영역(`.yr` 내부의 `.yr-head`)은 같은 클래스를 쓰지만 직계 첫 자식이 아니므로 고정되지 않는다.
+
 ## 새 화면 적용 원칙
 
 새 페이지에서도 index.html의 공통 CSS 변수와 기존 컴포넌트를 우선 사용한다. 새 색상·폰트 크기를 도입할 때는 이 문서와 공통 변수를 함께 변경한다. 
