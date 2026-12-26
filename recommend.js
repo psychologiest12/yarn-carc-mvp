@@ -47,6 +47,17 @@ function rankedYarns(orig, meters = 0, order = 'price') {
   return {base,rows,winner,cheaperUnconfirmed};
 }
 
+// #575/#577 후속(문구 정합성): 가격순은 오름차순을 그대로 유지해 최저가 후보를 1순위로 끌어올리지 않는다.
+// 그래서 가격순에서는 '고정' 대신 '게이지 확인 후보 중 최저가'로 표시하고, 매칭률순·퀄리티순(실제 1순위 고정)에서만 '고정' 문구를 쓴다.
+function orderLabel(order){ return order==='match'?'매칭률순':order==='quality'?'퀄리티순':'가격순'; }
+function winnerNote(order, winner, base, cheaperUnconfirmed){
+  const note=order==='price'
+    ? (winner===base?'원작실이 최저가':(winner.score<50?'게이지 확인 후보 중 최저가 · 매칭 낮음':'게이지 확인 후보 중 최저가'))
+    : (winner.score<50?'최저가 고정 · 매칭 낮음':'최저가 추천 고정');
+  return note+(cheaperUnconfirmed?' (게이지 미확인 저가 후보 제외)':'');
+}
+function noWinnerNote(order){ return order==='price'?'게이지 확인된 후보가 없어 최저가 표시 없음':'게이지 확인된 후보가 없어 최저가 고정 없음'; }
+
 function showRanking(host, orig, meters=0) {
   function paint(order) {
     const {base,rows,winner,cheaperUnconfirmed}=rankedYarns(orig,meters,order);
@@ -65,12 +76,12 @@ function showRanking(host, orig, meters=0) {
         <small class="yr-match"><span>${r===base?'원작실':'매칭 '+r.score+'점'}</span>${winner===r?r.score<50?'<b class="low">최저가 · 매칭 낮음</b>':'<b>최저가 추천</b>':''}</small>
       </button>`;
     };
-    const unitText=`${order==='match'?'매칭률순':unit}${meters?' · '+fmt(Math.ceil(meters*(1+bufferRate)))+'m · 여유 '+Math.round(bufferRate*100)+'% 포함':''}`;
+    const unitText=`${order==='price'?unit:orderLabel(order)}${meters?' · '+fmt(Math.ceil(meters*(1+bufferRate)))+'m · 여유 '+Math.round(bufferRate*100)+'% 포함':''}`;
     const hasFiniteRow=rows.some(r=>Number.isFinite(r.price));
     const priceLine=rows.length?` · ${winner
-      ? (winner.score<50?'최저가 고정 · 매칭 낮음':'최저가 추천 고정')+(cheaperUnconfirmed?' (게이지 미확인 저가 후보 제외)':'')
+      ? winnerNote(order,winner,base,cheaperUnconfirmed)
       : !Number.isFinite(base.price) ? priceIssue(orig)
-      : hasFiniteRow ? '게이지 확인된 후보가 없어 최저가 고정 없음'
+      : hasFiniteRow ? noWinnerNote(order)
       : '비교 가능한 대체실 가격 없음'}`:'';
     const emptyHtml=!rows.length
       ? (emptyInfo && emptyInfo.kind==='texture'
@@ -126,7 +137,7 @@ function patternPreview(p,y) {
     <small class="alt-preview">${!alt?'대체실':winnerCand&&Number.isFinite(alt.price)?'최저가 대체실':'대체실'} · ${alt?esc(yarnDisplayName(alt.yarn))+" · 매칭 "+alt.score+"점":'조건에 맞는 실 없음'}</small>`;
 }
 
-function fullComparison({base,rows,winner,order}) {
+function fullComparison({base,rows,winner,order,cheaperUnconfirmed}) {
   const lines=[base,...rows].map(r=>{
     const y=r.yarn;
     const price=y.isPack?'1볼 가격 확인 중':(y.priceKrw>0?fmt(y.priceKrw)+'원':'미확인');
@@ -137,7 +148,7 @@ function fullComparison({base,rows,winner,order}) {
     return `<tr class="all-row${r===base?' is-orig':''}" data-yarn="${esc(y.id)}"><th scope="row"><button type="button" class="all-row-btn" title="${esc(name)} 상세 보기" aria-label="${esc(name)} 상세 보기">${photoSlotHtml(y.name,y.fiberGroup,{remote:yarnImageUrl(y)})}${r===base?'<b>원작실(고정)</b><br>':''}${esc(name)}</button></th><td>${price}</td><td>${unit}</td><td>${y.lengthM>0&&y.priceKrw>0&&!y.isPack?fmt(Math.round(y.priceKrw*100/y.lengthM))+"원":esc(priceIssue(y).replace("원작실 ",""))}</td><td>${esc(y.fiber||'미확인')}</td><td>${esc(gauge||'미확인')}</td><td>${r===base?'기준':r.score+'점'}${winner===r?r.score<50?'<br>최저가 · 매칭 낮음':'<br>최저가 추천':''}</td><td>${esc(yarnSellerLabel(y))}</td></tr>`;
   });
   // #558: 후보 0종이면 표 머리말에도 같은 질감·소재 후보가 없다는 이유를 적는다.
-  let subline = `${order==='match'?'매칭률순':'가격순'} · ${base.balls?'필요량 구매액':'100m당 가격'} 기준${winner?' · 최저가 고정':(rows.length && rows.some(r=>Number.isFinite(r.price))?' · 게이지 확인된 후보 없어 최저가 고정 없음':'')}`;
+  let subline = `${orderLabel(order)} · ${base.balls?'필요량 구매액':'100m당 가격'} 기준${winner?' · '+winnerNote(order,winner,base,cheaperUnconfirmed):(rows.length && rows.some(r=>Number.isFinite(r.price))?' · '+noWinnerNote(order):'')}`;
   if (!rows.length) {
     const info = typeof recEmptyInfo === 'function' ? recEmptyInfo(base.yarn) : null;
     subline = info && info.kind === 'texture'
