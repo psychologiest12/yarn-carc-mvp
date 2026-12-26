@@ -1566,7 +1566,7 @@ label,.direct-form label{color:var(--muted)}
 
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
   <script src="recommend.js?v=20261226-609"></script>
-  <script src="details.js?v=20261226-609"></script>
+  <script src="details.js?v=652"></script>
   <script>
     let yarns = [];
     // 실·도안 등록 요청 Google Form — ‘입력 완료’ 시 백그라운드 formResponse 자동 전송에 쓴다.
@@ -5128,7 +5128,12 @@ label,.direct-form label{color:var(--muted)}
       }
       mode(false);
       document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>mode(b.dataset.mode==='p'));
-      fetch('./patterns.json?v=20261226-609').then(r=>r.json()).then(d=>{patterns=d.patterns;patterns.forEach(p=>patternIndex.set(p.id,p));setCounts();if(pat&&location.hash==='#search')list()}).catch(()=>{patterns=null;if(pat)list()});
+      fetch('./patterns.json?v=20261226-609').then(r=>r.json()).then(d=>{patterns=d.patterns;patterns.forEach(p=>patternIndex.set(p.id,p));setCounts();if(pat&&location.hash==='#search')list();
+        const selected=patternIndex.get(new URLSearchParams(location.search).get('pattern'));
+        if(selected){
+          openPattern(selected);
+          if(location.hash==='#scarf-ad') document.getElementById('scarf-ad')?.scrollIntoView();
+        }}).catch(()=>{patterns=null;if(pat)list()});
       function manual(x){
         if(!x){openDirectModal({kind:pat?'도안':'실'});return}
         location.hash='search';

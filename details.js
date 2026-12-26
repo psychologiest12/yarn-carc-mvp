@@ -1,3 +1,12 @@
+function scarfAd(p){
+  if(!p?.name.includes('목도리')) return '';
+  return `<aside id="scarf-ad" style="margin-top:20px;padding:16px;background:#f6f3ed;color:#372e25;border-radius:14px;font-size:14px;line-height:1.6">
+    <strong>실타기 · 제휴 광고</strong>
+    <p>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    <p>위 도안의 원작실과 별개인 상품입니다.</p>
+    <a href="https://link.coupang.com/a/jOgHiSYCPY" target="_blank" rel="sponsored noopener noreferrer" style="display:inline-block;background:#394f41;color:white;padding:10px 14px;border-radius:10px">쿠팡에서 핸즈온 목도리 상품 보기 ↗</a>
+  </aside>`;
+}
 function installDetails(items,manual) {
   const dlg=document.createElement('dialog');
   dlg.className='yr-dialog';
@@ -11,7 +20,7 @@ function installDetails(items,manual) {
         ${patternInfo(p)}
         <h3>사용실 정보 확인 중</h3>
         <p>원작실이 확인되면 대체실과 예상 비용을 비교할 수 있어요.</p>
-        <button class="chip" data-edit>도안 정보 보완하기</button>`;
+        <button class="chip" data-edit>도안 정보 보완하기</button>${scarfAd(p)}`;
       dlg.onclick=e=>{
         if(e.target.closest('[data-close]'))dlg.close();
         if(e.target.closest('[data-edit]')){dlg.close();manual(p)}
@@ -36,7 +45,7 @@ function installDetails(items,manual) {
       ${p && !meters?'<p>필요 길이를 알면 실 구매액을 계산할 수 있어요.</p><label>선택 사이즈에 필요한 길이(m) <input type="number" min="1" step="any" placeholder="예: 250" data-meters></label><p>여유분을 제외한 길이를 입력하세요.</p>':''}
       ${n>1 && (ys.length===1 || p?.gramsByYarn?.[y.id])?'<select aria-label="도안 사이즈" data-size>'+Array.from({length:n},(_,i)=>{const amt=amounts?.[i]?amounts[i]+'g':(p.ballsPerSize?.[i]||'–')+esc(p.ballUnit||'');return `<option value="${i}">${sizeLabels?esc(sizeLabels[i])+' · ':'도안 순서 '+(i+1)+' · '}${amt}</option>`;}).join('')+'</select>':''}
       ${p?'<button class="chip" data-edit>도안 정보 보완</button>':''}
-      <section class="yr"></section>`;
+      <section class="yr"></section>${scarfAd(p)}`;
     showRanking(dlg.querySelector('.yr'),y,meters);
     const input=dlg.querySelector('[data-meters]');
     if(input)input.oninput=()=>{
