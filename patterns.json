@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.1.0",
   "updatedAt": "2026-12-26",
-  "note": "바늘이야기 전수 수집본 2차 파싱 공개본. 게이지·실 사용량·길이·사이즈 구조화. sizesWorn은 착용 예시(색상 포함), sizeCount는 수량·길이 시퀀스 길이에서 유도. isBundle=true이면 묶음 상품이므로 pricePerUnitKrw는 null(단가 보류). 가격은 공식몰 기준. / 2026-12-25 1차 확장: 실타기 실 DB 확장 후보 중 사용실 매칭 도안 250건 추가(yarnIds는 이번 yarns.json에 존재하는 실 ID만 유지, 2차 partial/unverified 실만 참조하던 도안은 yarnIds=[]·yarnMatchStatus=pending). / 2026-12-25 2차 확장(#499): 2차 후보와 도안 재연결 132건 반영(추가 yarnIds 중 unverified 제외분 7개 인용(5개 ID)은 제외). / 2026-12-26 #573·#574: 제품구성·작품색상에 실이 확인된 banul 도안 22건과 kitId PDF 쌍 16건(yarnIds 누락 38건)에 yarnIds 연결. XS 기준 콘 수는 다른 사이즈에 일괄 적용하지 않음.",
+  "note": "바늘이야기 전수 수집본 2차 파싱 공개본. 게이지·실 사용량·길이·사이즈 구조화. sizesWorn은 착용 예시(색상 포함), sizeCount는 수량·길이 시퀀스 길이에서 유도. isBundle=true이면 묶음 상품이므로 pricePerUnitKrw는 null(단가 보류). 가격은 공식몰 기준. / 2026-12-25 1차 확장: 실타기 실 DB 확장 후보 중 사용실 매칭 도안 250건 추가(yarnIds는 이번 yarns.json에 존재하는 실 ID만 유지, 2차 partial/unverified 실만 참조하던 도안은 yarnIds=[]·yarnMatchStatus=pending). / 2026-12-25 2차 확장(#499): 2차 후보와 도안 재연결 132건 반영(추가 yarnIds 중 unverified 제외분 7개 인용(5개 ID)은 제외). / 2026-12-26 #573·#574: 제품구성·작품색상에 실이 확인된 banul 도안 22건과 kitId PDF 쌍 16건(yarnIds 누락 38건)에 yarnIds 연결. XS 기준 콘 수는 다른 사이즈에 일괄 적용하지 않음. / 2026-12-26 PR #2 보강: 잘못·과잉 연결 yarnIds 140링크/108패턴 정정(isager→drops 48, 에어팟→에어 6, 한지소울·소울 플러스 과잉 링크 등; 앙고라뮤즈→brandyarn-4955, isager-pattern-alpaca/fair-isle/bluebell-highland는 Isager 실로 재연결), 소요량 원작실 순서 2건(+PDF 쌍 2건) 정정(10701210→로바울튜브 1순위, 10701236→아크린넨 1순위), 소요량 배열 도안 31건에 sizeLabels 추가(10701358·10700703은 라벨 출처 없음).",
   "patterns": [
     {
       "id": "banul-pattern-10701444",
@@ -69,7 +69,16 @@
         "옷길이": "64 (64) 64 (64) 64 (64) 64 cm",
         "실소요량": "4 (4) 4 (4) 4 (4) 4 콘, 대략 685 (700) 720 (730) 740 (755) 775 g",
         "게이지": "18코×26단 (4.5mm 바늘 10×10cm, 메리야스뜨기)"
-      }
+      },
+      "sizeLabels": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL"
+      ]
     },
     {
       "id": "banul-pattern-10701439",
@@ -284,7 +293,14 @@
         "옷길이": "59 (59) 59 (60) 61 cm",
         "실소요량": "8 (8) 8 (9) 9 볼, 약 705 (735) 770 (805) 840 g",
         "게이지": "무늬A - 36코×26단(5mm 바늘, 가로 15cm×세로 10cm) / 무늬B - 21코×26단(5mm 바늘, 가로 9cm×세로 10cm) / 무늬C - 20코×26단(5mm 바늘, 가로 8.5cm×세로 10cm)"
-      }
+      },
+      "sizeLabels": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL"
+      ]
     },
     {
       "id": "banul-pattern-10701384",
@@ -344,7 +360,14 @@
         "옷길이": "57 (57) 57 (58) 59 cm",
         "실소요량": "8 (8) 9 (9) 9 볼, 약 755 (780) 805 (835) 865 g",
         "게이지": "무늬A - 36코×26단(5mm 바늘, 가로 15cm×세로 10cm) / 무늬B - 21코×26단(5mm 바늘, 가로 9cm×세로 10cm) / 무늬C - 20코×26단(5mm 바늘, 가로 8.5cm×세로 10cm)"
-      }
+      },
+      "sizeLabels": [
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL"
+      ]
     },
     {
       "id": "banul-pattern-10701381",
@@ -584,7 +607,16 @@
         "옷길이": "62 (62) 62 (62) 62 (62) 62 cm",
         "실소요량": "7 (7) 7 (7) 8 (8) 8 볼, 약 610 (630) 670 (690) 710 (740) 770g",
         "게이지": "20코×27단 (4.5mm 바늘 10×10cm, 메리야스뜨기)"
-      }
+      },
+      "sizeLabels": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL"
+      ]
     },
     {
       "id": "banul-pattern-10701348",
@@ -786,7 +818,16 @@
         "옷길이": "109 (109) 109 (109) 111 (111) 111 cm (끈길이 포함)",
         "실소요량": "3 (4) 4 (4) 4 (4) 5 볼, 대략 145 (155) 165 (175) 190 (200) 210 g",
         "게이지": "23코 × 32단 (2겹, 4mm 바늘 10×10cm, 메리야스무늬)"
-      }
+      },
+      "sizeLabels": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL"
+      ]
     },
     {
       "id": "banul-pattern-10701301",
@@ -901,7 +942,14 @@
         "옷길이": "49 (51) 52 (52.5) 53 cm",
         "실소요량": "2 (2) 3 (3) 3 볼, 약 80 (90) 105 (115) 130 g",
         "게이지": "16.5코 x 42단 (10cm x 10cm, 4mm 대바늘 브리오쉬 뜨기)"
-      }
+      },
+      "sizeLabels": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ]
     },
     {
       "id": "banul-pattern-10701290",
@@ -1112,7 +1160,14 @@
         "옷길이": "58 (60) 62 (64) 64 cm(뒷목 중심에서 쟀을 때) *상세사이즈는 아래 그림 참조",
         "실소요량": "3 (3) 3 (3) 3 콘, 약 450 (480) 520 (555) 600 g",
         "게이지": "17코×26단(5mm바늘, 10cm×10cm, 무늬뜨기, 세탁후)"
-      }
+      },
+      "sizeLabels": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL"
+      ]
     },
     {
       "id": "banul-pattern-10701274",
@@ -1235,7 +1290,16 @@
         "옷길이": "50 (50) 50 (50) 57 (57) 57 cm *상세사이즈는 아래 그림 참조",
         "실소요량": "2 (2) 3 (3) 3 (3) 3 콘, 약 360 (380) 410 (435) 490 (535) 585 g",
         "게이지": "21코×31단 (5mm 바늘, 10cm×10cm 메리야스 무늬, 세탁후) / 22코×31단 (5mm 바늘, 7.5cm×10cm 앞판 꽈배기 무늬, 세탁후)"
-      }
+      },
+      "sizeLabels": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL"
+      ]
     },
     {
       "id": "banul-pattern-10701255",
@@ -1375,8 +1439,8 @@
       ],
       "sizeCount": 7,
       "yarnIds": [
-        "banul-vegetable",
-        "banul_10700593"
+        "banul_10700593",
+        "banul-vegetable"
       ],
       "offer": "kit",
       "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010013063.jpg?r=20260519110308",
@@ -1391,7 +1455,16 @@
         "옷길이": "44 (44) 46 (46) 48 (48) 50 cm (뒷목 중심부터 쟀을 때)",
         "실소요량": "아크린넨 2 (3) 3 (3) 3 (3) 3 볼, 약 185 (205) 220 (235) 255 (280) 300 g / 베지터블 2 (2) 3 (3) 3 (3) 3 볼, 약 170 (190) 210 (225) 245 (270) 290 g",
         "게이지": "23코×32단 (4mm 바늘 10×10cm, 메리야스뜨기)"
-      }
+      },
+      "sizeLabels": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL"
+      ]
     },
     {
       "id": "banul-pattern-10701229",
@@ -1412,8 +1485,7 @@
       "gaugeRows10cm": 19.0,
       "sizeCount": 1,
       "yarnIds": [
-        "banul_10701063",
-        "banul_10700993"
+        "banul_10701063"
       ],
       "offer": "kit",
       "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010013043.jpg?r=20260507090003",
@@ -1506,8 +1578,7 @@
       "gaugeRows10cm": 9.5,
       "sizeCount": 1,
       "yarnIds": [
-        "banul_10701063",
-        "banul_10700993"
+        "banul_10701063"
       ],
       "offer": "kit",
       "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010013013.jpg?r=20260421103931",
@@ -1570,6 +1641,7 @@
       ],
       "sizeCount": 7,
       "yarnIds": [
+        "banul_10700984",
         "banul_10701148"
       ],
       "offer": "kit",
@@ -1585,7 +1657,16 @@
         "옷길이": "56 (56) 58 (58) 58 (58) 60 cm (뒷목 중심부터 쟀을 때)",
         "실소요량": "로바울튜브- 1 (1) 1 (1) 1 (1) 2 콘, 약 275 (290) 300 (315) 335 (355) 380 g / 티스푼모헤어- 1 (1) 1 (1) 1 (1) 2 콘, 약 88 (92) 95 (100) 106 (110) 120 g",
         "게이지": "21코×34단 (2겹, 4mm, 10cm×10cm 메리야스 무늬)"
-      }
+      },
+      "sizeLabels": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL"
+      ]
     },
     {
       "id": "banul-pattern-10701207",
@@ -2155,7 +2236,16 @@
         "옷길이": "57 (57) 61 (61) 61 (65) 65 cm (카라 아래 뒷목 중심부터 쟀을 때)",
         "어깨너비": "40 (40) 43 (43) 43 (46) 46 cm",
         "실 소요량 무게": "약 500 (520) 560 (580) 600 (630) 670 g"
-      }
+      },
+      "sizeLabels": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL"
+      ]
     },
     {
       "id": "banul-pattern-10701123",
@@ -2213,7 +2303,16 @@
         "옷길이": "56 (56) 56 (58) 58 (60) 60 cm (뒷목 중심부터 쟀을 때)",
         "어깨너비": "34 (34) 34 (36) 36 (38) 38 cm",
         "실 소요량 무게": "약 410 (430) 450 (480) 520 (550) 600 g"
-      }
+      },
+      "sizeLabels": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL"
+      ]
     },
     {
       "id": "banul-pattern-10701117",
@@ -2779,8 +2878,7 @@
       "checkedAt": "2026-12-24",
       "lengthCm": 8,
       "yarnIds": [
-        "banul_10700533",
-        "banul_10700532"
+        "banul_10700533"
       ],
       "offer": "kit",
       "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010012563.jpg?r=20250922144320",
@@ -4112,7 +4210,16 @@
         "가슴둘레": "96 (100) 104 (111) 118 (127) 133 cm",
         "옷길이": "54 (54) 54 (56) 56 (58) 60 cm",
         "실 소요량 무게": "400 (420) 450 (490) 520 (560) 600 g"
-      }
+      },
+      "sizeLabels": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL"
+      ]
     },
     {
       "id": "banul-pattern-10700837",
@@ -5434,8 +5541,7 @@
       "sku": "118001001145",
       "checkedAt": "2026-12-24",
       "yarnIds": [
-        "banul_10700533",
-        "banul_10700532"
+        "banul_10700533"
       ],
       "offer": "kit",
       "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010011453.jpg"
@@ -5556,8 +5662,7 @@
       "checkedAt": "2026-12-24",
       "lengthCm": 45,
       "yarnIds": [
-        "banul_10700533",
-        "banul_10700532"
+        "banul_10700533"
       ],
       "offer": "kit",
       "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010011403.jpg"
@@ -6743,8 +6848,7 @@
       ],
       "sizeCount": 13,
       "yarnIds": [
-        "banul_3486046",
-        "banul_3486047"
+        "banul_3486046"
       ],
       "offer": "kit",
       "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010010773.jpg"
@@ -8033,8 +8137,7 @@
       ],
       "sizeCount": 4,
       "yarnIds": [
-        "banul_3486046",
-        "banul_3486047"
+        "banul_3486046"
       ],
       "offer": "kit",
       "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009923.jpg"
@@ -8626,8 +8729,7 @@
       ],
       "sizeCount": 3,
       "yarnIds": [
-        "banul_3486046",
-        "banul_3486047"
+        "banul_3486046"
       ],
       "offer": "kit",
       "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009423.jpg"
@@ -8649,8 +8751,7 @@
       "checkedAt": "2026-12-24",
       "lengthCm": 32,
       "yarnIds": [
-        "banul_3486046",
-        "banul_3486047"
+        "banul_3486046"
       ],
       "offer": "kit",
       "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009403.jpg"
@@ -8672,8 +8773,7 @@
       "checkedAt": "2026-12-24",
       "lengthCm": 70,
       "yarnIds": [
-        "banul_3486046",
-        "banul_3486047"
+        "banul_3486046"
       ],
       "offer": "kit",
       "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009383.jpg"
@@ -8695,8 +8795,7 @@
       "checkedAt": "2026-12-24",
       "lengthCm": 9,
       "yarnIds": [
-        "banul_3486046",
-        "banul_3486047"
+        "banul_3486046"
       ],
       "offer": "kit",
       "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1180010009373.jpg"
@@ -10478,7 +10577,16 @@
         "banul_10701257"
       ],
       "kitId": "banul-pattern-10701303",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000006223.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000006223.jpg",
+      "sizeLabels": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL"
+      ]
     },
     {
       "id": "banul-pattern-10701302",
@@ -10570,7 +10678,14 @@
         "banul_10701257"
       ],
       "kitId": "banul-pattern-10701294",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000006193.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000006193.jpg",
+      "sizeLabels": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ]
     },
     {
       "id": "banul-pattern-10701291",
@@ -10736,7 +10851,14 @@
         "banul_10701218"
       ],
       "kitId": "banul-pattern-10701280",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000006143.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000006143.jpg",
+      "sizeLabels": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL"
+      ]
     },
     {
       "id": "banul-pattern-10701275",
@@ -10839,7 +10961,16 @@
         "banul_10701218"
       ],
       "kitId": "banul-pattern-10701265",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000006113.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000006113.jpg",
+      "sizeLabels": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL"
+      ]
     },
     {
       "id": "banul-pattern-10701256",
@@ -10960,11 +11091,20 @@
       ],
       "sizeCount": 7,
       "yarnIds": [
-        "banul-vegetable",
-        "banul_10700593"
+        "banul_10700593",
+        "banul-vegetable"
       ],
       "kitId": "banul-pattern-10701236",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000006073.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000006073.jpg",
+      "sizeLabels": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL"
+      ]
     },
     {
       "id": "banul-pattern-10701234",
@@ -11052,8 +11192,7 @@
       "gaugeRows10cm": 19.0,
       "sizeCount": 1,
       "yarnIds": [
-        "banul_10701063",
-        "banul_10700993"
+        "banul_10701063"
       ],
       "kitId": "banul-pattern-10701229",
       "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000006033.jpg"
@@ -11126,8 +11265,7 @@
       "gaugeRows10cm": 9.5,
       "sizeCount": 1,
       "yarnIds": [
-        "banul_10701063",
-        "banul_10700993"
+        "banul_10701063"
       ],
       "kitId": "banul-pattern-10701212",
       "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000006003.jpg"
@@ -11183,10 +11321,20 @@
       ],
       "sizeCount": 7,
       "yarnIds": [
+        "banul_10700984",
         "banul_10701148"
       ],
       "kitId": "banul-pattern-10701210",
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005993.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005993.jpg",
+      "sizeLabels": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL"
+      ]
     },
     {
       "id": "banul-pattern-10701205",
@@ -11660,7 +11808,16 @@
       "yarnIds": [
         "banul_10700595"
       ],
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005813.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005813.jpg",
+      "sizeLabels": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL"
+      ]
     },
     {
       "id": "banul-pattern-10701124",
@@ -11706,7 +11863,16 @@
       "yarnIds": [
         "banul_10700595"
       ],
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005803.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005803.jpg",
+      "sizeLabels": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL"
+      ]
     },
     {
       "id": "banul-pattern-10701118",
@@ -12122,8 +12288,7 @@
       "checkedAt": "2026-12-24",
       "lengthCm": 8,
       "yarnIds": [
-        "banul_10700533",
-        "banul_10700532"
+        "banul_10700533"
       ],
       "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005623.jpg"
     },
@@ -13091,7 +13256,16 @@
       "yarnIds": [
         "banul_10700595"
       ],
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005223.jpg"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000005223.jpg",
+      "sizeLabels": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL"
+      ]
     },
     {
       "id": "banul-pattern-10700838",
@@ -14337,8 +14511,7 @@
       "sku": "153000000474",
       "checkedAt": "2026-12-24",
       "yarnIds": [
-        "banul_10700533",
-        "banul_10700532"
+        "banul_10700533"
       ],
       "kitId": "banul-pattern-10700634",
       "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004743.jpg"
@@ -16272,8 +16445,7 @@
       ],
       "sizeCount": 13,
       "yarnIds": [
-        "banul_3486046",
-        "banul_3486047"
+        "banul_3486046"
       ],
       "kitId": "banul-pattern-10612602",
       "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000004013.jpg"
@@ -17958,8 +18130,7 @@
       ],
       "sizeCount": 4,
       "yarnIds": [
-        "banul_3486046",
-        "banul_3486047"
+        "banul_3486046"
       ],
       "kitId": "banul-pattern-10338735",
       "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000003383.jpg"
@@ -18912,8 +19083,7 @@
       ],
       "sizeCount": 3,
       "yarnIds": [
-        "banul_3486046",
-        "banul_3486047"
+        "banul_3486046"
       ],
       "kitId": "banul-pattern-3487192",
       "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000002883.jpg"
@@ -18935,8 +19105,7 @@
       "checkedAt": "2026-12-24",
       "lengthCm": 32,
       "yarnIds": [
-        "banul_3486046",
-        "banul_3486047"
+        "banul_3486046"
       ],
       "kitId": "banul-pattern-3487035",
       "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000002853.jpg"
@@ -18958,8 +19127,7 @@
       "checkedAt": "2026-12-24",
       "lengthCm": 70,
       "yarnIds": [
-        "banul_3486046",
-        "banul_3486047"
+        "banul_3486046"
       ],
       "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000002833.jpg"
     },
@@ -18980,8 +19148,7 @@
       "checkedAt": "2026-12-24",
       "lengthCm": 9,
       "yarnIds": [
-        "banul_3486046",
-        "banul_3486047"
+        "banul_3486046"
       ],
       "kitId": "banul-pattern-3486225",
       "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1530000002823.jpg"
@@ -20761,10 +20928,8 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://tgesil.com/web/product/medium/tgesilcom_1811.jpg",
       "retailer": "청송뜨개실",
-      "yarnIds": [
-        "banul_3415214"
-      ],
-      "yarnMatchStatus": "matched",
+      "yarnIds": [],
+      "yarnMatchStatus": "pending",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -20842,10 +21007,7 @@
       "imageUrl": "https://yarn-a.com/web/product/medium/202612/0d6e83bb0f51d9fdda1b09d2dbcf9d3a.jpg",
       "retailer": "야나(YARN-A)",
       "yarnIds": [
-        "sevy-1265-울-플러스",
-        "tgesil-4679-소울",
-        "yarn-a-4375-소울-플러스-so-wool-100g",
-        "yarn-a-3918-소울-so-wool-50g"
+        "yarn-a-4375-소울-플러스-so-wool-100g"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -20871,11 +21033,7 @@
       "imageUrl": "https://yarn-a.com/web/product/medium/202612/28144ad4f2a90edb04e41c6dd06c5756.jpg",
       "retailer": "야나(YARN-A)",
       "yarnIds": [
-        "banul_10701429",
-        "tgesil-4679-소울",
-        "yarn-a-4443-소울-실크-모헤어-so-wool-silk-mohair-20g",
-        "tgesil-833-실크모헤어",
-        "yarn-a-3918-소울-so-wool-50g"
+        "yarn-a-4443-소울-실크-모헤어-so-wool-silk-mohair-20g"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -20928,10 +21086,7 @@
       "imageUrl": "https://yarn-a.com/web/product/medium/202612/5a5b00aec80527b757f890ca2f761625.jpg",
       "retailer": "야나(YARN-A)",
       "yarnIds": [
-        "sevy-1265-울-플러스",
-        "tgesil-4679-소울",
-        "yarn-a-4375-소울-플러스-so-wool-100g",
-        "yarn-a-3918-소울-so-wool-50g"
+        "yarn-a-4375-소울-플러스-so-wool-100g"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -20957,10 +21112,7 @@
       "imageUrl": "https://yarn-a.com/web/product/medium/202612/b87136ca26f334be8b254ad8d47198a5.jpg",
       "retailer": "야나(YARN-A)",
       "yarnIds": [
-        "sevy-1265-울-플러스",
-        "tgesil-4679-소울",
-        "yarn-a-4375-소울-플러스-so-wool-100g",
-        "yarn-a-3918-소울-so-wool-50g"
+        "yarn-a-4375-소울-플러스-so-wool-100g"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -21013,10 +21165,7 @@
       "imageUrl": "https://yarn-a.com/web/product/medium/202612/b0dea221447268e880d8410805b14935.jpg",
       "retailer": "야나(YARN-A)",
       "yarnIds": [
-        "sevy-1265-울-플러스",
-        "tgesil-4679-소울",
-        "yarn-a-4375-소울-플러스-so-wool-100g",
-        "yarn-a-3918-소울-so-wool-50g"
+        "yarn-a-4375-소울-플러스-so-wool-100g"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -21042,10 +21191,7 @@
       "imageUrl": "https://yarn-a.com/web/product/big/202612/3215eddab1a0f3f77feeac0f1c0d5115.jpg",
       "retailer": "야나(YARN-A)",
       "yarnIds": [
-        "sevy-1265-울-플러스",
-        "tgesil-4679-소울",
-        "yarn-a-4375-소울-플러스-so-wool-100g",
-        "yarn-a-3918-소울-so-wool-50g"
+        "yarn-a-4375-소울-플러스-so-wool-100g"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -21098,8 +21244,7 @@
       "retailer": "야나(YARN-A)",
       "yarnIds": [
         "yarn-a-53-10-1-해피코튼-happy-cotton-아가한테-쓰기-좋은",
-        "tgesil-2091-해피코튼",
-        "tgesil-1218-해피"
+        "tgesil-2091-해피코튼"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -21125,10 +21270,7 @@
       "imageUrl": "https://yarn-a.com/web/product/medium/202611/22bba52088fb05c466c8272fdc3760bc.jpg",
       "retailer": "야나(YARN-A)",
       "yarnIds": [
-        "sevy-1265-울-플러스",
-        "tgesil-4679-소울",
-        "yarn-a-4375-소울-플러스-so-wool-100g",
-        "yarn-a-3918-소울-so-wool-50g"
+        "yarn-a-4375-소울-플러스-so-wool-100g"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -21235,8 +21377,7 @@
       "retailer": "야나(YARN-A)",
       "yarnIds": [
         "yarn-a-53-10-1-해피코튼-happy-cotton-아가한테-쓰기-좋은",
-        "tgesil-2091-해피코튼",
-        "tgesil-1218-해피"
+        "tgesil-2091-해피코튼"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -21262,10 +21403,7 @@
       "imageUrl": "https://yarn-a.com/web/product/medium/202610/721304766b93fdbcb7f57c7fca10ca87.jpg",
       "retailer": "야나(YARN-A)",
       "yarnIds": [
-        "sevy-1265-울-플러스",
-        "tgesil-4679-소울",
-        "yarn-a-4375-소울-플러스-so-wool-100g",
-        "yarn-a-3918-소울-so-wool-50g"
+        "yarn-a-4375-소울-플러스-so-wool-100g"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -21291,10 +21429,7 @@
       "imageUrl": "https://yarn-a.com/web/product/medium/202610/da24e2d1a47514623154080c4bafecd9.jpg",
       "retailer": "야나(YARN-A)",
       "yarnIds": [
-        "sevy-1265-울-플러스",
-        "tgesil-4679-소울",
-        "yarn-a-4375-소울-플러스-so-wool-100g",
-        "yarn-a-3918-소울-so-wool-50g"
+        "yarn-a-4375-소울-플러스-so-wool-100g"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -21320,10 +21455,7 @@
       "imageUrl": "https://yarn-a.com/web/product/medium/202610/2c11627b1e85544cd5f1c4aca17c2854.jpg",
       "retailer": "야나(YARN-A)",
       "yarnIds": [
-        "sevy-1265-울-플러스",
-        "tgesil-4679-소울",
-        "yarn-a-4375-소울-플러스-so-wool-100g",
-        "yarn-a-3918-소울-so-wool-50g"
+        "yarn-a-4375-소울-플러스-so-wool-100g"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -21349,10 +21481,8 @@
       "imageUrl": "https://yarn-a.com/web/product/medium/202610/bf1c7c1f5313b507376f0ee637b2c76b.jpg",
       "retailer": "야나(YARN-A)",
       "yarnIds": [
-        "tgesil-4679-소울",
         "yarn-a-3677-한지소울-hanji-soul-50g",
-        "yarn-a-3678-한지소울-hanji-soul-200g",
-        "yarn-a-3918-소울-so-wool-50g"
+        "yarn-a-3678-한지소울-hanji-soul-200g"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -21487,7 +21617,6 @@
       "yarnIds": [
         "tgesil-4679-소울",
         "yarn-a-2258-nako-나코-모헤어-엘리트-mohair-elite",
-        "yarn-a-28-엘리트-elite-fine-wool-100",
         "yarn-a-3918-소울-so-wool-50g"
       ],
       "yarnMatchStatus": "matched",
@@ -21732,8 +21861,7 @@
       "retailer": "야나(YARN-A)",
       "yarnIds": [
         "yarn-a-53-10-1-해피코튼-happy-cotton-아가한테-쓰기-좋은",
-        "tgesil-2091-해피코튼",
-        "tgesil-1218-해피"
+        "tgesil-2091-해피코튼"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -21967,8 +22095,7 @@
       "imageUrl": "https://yarn-a.com/web/product/medium/202412/8992e63519fb3e6ca8a06af3e2d73971.jpg",
       "retailer": "야나(YARN-A)",
       "yarnIds": [
-        "yarn-a-2444-히말라야-울리-himalaya-wooly-100g",
-        "brandyarn-4976-울리-1볼"
+        "yarn-a-2444-히말라야-울리-himalaya-wooly-100g"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -21994,10 +22121,8 @@
       "imageUrl": "https://yarn-a.com/web/product/medium/202608/9936c1a0a485306c6be597bf70f03433.jpg",
       "retailer": "야나(YARN-A)",
       "yarnIds": [
-        "tgesil-4679-소울",
         "yarn-a-3677-한지소울-hanji-soul-50g",
-        "yarn-a-3678-한지소울-hanji-soul-200g",
-        "yarn-a-3918-소울-so-wool-50g"
+        "yarn-a-3678-한지소울-hanji-soul-200g"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -22050,8 +22175,7 @@
       "retailer": "야나(YARN-A)",
       "yarnIds": [
         "yarn-a-53-10-1-해피코튼-happy-cotton-아가한테-쓰기-좋은",
-        "tgesil-2091-해피코튼",
-        "tgesil-1218-해피"
+        "tgesil-2091-해피코튼"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -22388,11 +22512,8 @@
       "imageUrl": "https://yarn-a.com/web/product/medium/202606/6e5cf441faf818aa6003e324e34b38b8.jpg",
       "retailer": "야나(YARN-A)",
       "yarnIds": [
-        "tgesil-4679-소울",
         "yarn-a-3677-한지소울-hanji-soul-50g",
-        "yarn-a-3678-한지소울-hanji-soul-200g",
-        "tgesil-4949-플로라",
-        "yarn-a-3918-소울-so-wool-50g"
+        "yarn-a-3678-한지소울-hanji-soul-200g"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -22470,10 +22591,8 @@
       "imageUrl": "https://yarn-a.com/web/product/medium/202605/ae5d237477eaf34ee921716c0724849c.jpg",
       "retailer": "야나(YARN-A)",
       "yarnIds": [
-        "tgesil-4679-소울",
         "yarn-a-3677-한지소울-hanji-soul-50g",
-        "yarn-a-3678-한지소울-hanji-soul-200g",
-        "yarn-a-3918-소울-so-wool-50g"
+        "yarn-a-3678-한지소울-hanji-soul-200g"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -22604,8 +22723,7 @@
       "retailer": "야나(YARN-A)",
       "yarnIds": [
         "yarn-a-53-10-1-해피코튼-happy-cotton-아가한테-쓰기-좋은",
-        "tgesil-2091-해피코튼",
-        "tgesil-1218-해피"
+        "tgesil-2091-해피코튼"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -22632,8 +22750,7 @@
       "retailer": "야나(YARN-A)",
       "yarnIds": [
         "yarn-a-53-10-1-해피코튼-happy-cotton-아가한테-쓰기-좋은",
-        "tgesil-2091-해피코튼",
-        "tgesil-1218-해피"
+        "tgesil-2091-해피코튼"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -22763,10 +22880,8 @@
       "imageUrl": "https://yarn-a.com/web/product/medium/202503/e858c1200f6e24f146d5bbe77a9cea31.jpg",
       "retailer": "야나(YARN-A)",
       "yarnIds": [
-        "tgesil-4679-소울",
         "yarn-a-3677-한지소울-hanji-soul-50g",
-        "yarn-a-3678-한지소울-hanji-soul-200g",
-        "yarn-a-3918-소울-so-wool-50g"
+        "yarn-a-3678-한지소울-hanji-soul-200g"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -23131,10 +23246,8 @@
       "imageUrl": "https://yarn-a.com/web/product/medium/202504/5e6504f9e57d0a20ef4e3d932b54b05f.jpg",
       "retailer": "야나(YARN-A)",
       "yarnIds": [
-        "tgesil-4679-소울",
         "yarn-a-3677-한지소울-hanji-soul-50g",
-        "yarn-a-3678-한지소울-hanji-soul-200g",
-        "yarn-a-3918-소울-so-wool-50g"
+        "yarn-a-3678-한지소울-hanji-soul-200g"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -23160,10 +23273,8 @@
       "imageUrl": "https://yarn-a.com/web/product/medium/202504/73d07ccdff66209868c44702d4d28fc3.jpg",
       "retailer": "야나(YARN-A)",
       "yarnIds": [
-        "tgesil-4679-소울",
         "yarn-a-3677-한지소울-hanji-soul-50g",
-        "yarn-a-3678-한지소울-hanji-soul-200g",
-        "yarn-a-3918-소울-so-wool-50g"
+        "yarn-a-3678-한지소울-hanji-soul-200g"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -23189,10 +23300,8 @@
       "imageUrl": "https://yarn-a.com/web/product/medium/202504/4e52fb67f8aa30f06c26c4cf2346d1b5.jpg",
       "retailer": "야나(YARN-A)",
       "yarnIds": [
-        "tgesil-4679-소울",
         "yarn-a-3677-한지소울-hanji-soul-50g",
-        "yarn-a-3678-한지소울-hanji-soul-200g",
-        "yarn-a-3918-소울-so-wool-50g"
+        "yarn-a-3678-한지소울-hanji-soul-200g"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -23245,8 +23354,7 @@
       "retailer": "야나(YARN-A)",
       "yarnIds": [
         "yarn-a-53-10-1-해피코튼-happy-cotton-아가한테-쓰기-좋은",
-        "tgesil-2091-해피코튼",
-        "tgesil-1218-해피"
+        "tgesil-2091-해피코튼"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -23324,7 +23432,7 @@
       "imageUrl": "https://brandyarn.co.kr/web/product/medium/202511/eb0c93c8509ee79cedb74f51864ae1c7.jpg",
       "retailer": "브랜드얀",
       "yarnIds": [
-        "yarn-a-1996-뮤즈-muse-65g"
+        "brandyarn-4955-앙고라뮤즈-angora-muse-1볼"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -23375,10 +23483,8 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://brandyarn.co.kr/web/product/medium/202508/af3177ac74bc8f273bd61c6140a07b76.jpg",
       "retailer": "브랜드얀",
-      "yarnIds": [
-        "ancalls-4576-앵콜스made-에어"
-      ],
-      "yarnMatchStatus": "matched",
+      "yarnIds": [],
+      "yarnMatchStatus": "pending",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -23402,8 +23508,7 @@
       "imageUrl": "https://brandyarn.co.kr/web/product/medium/202508/03ff7bda52711e6c6ba2bd5319a3d2ea.jpg",
       "retailer": "브랜드얀",
       "yarnIds": [
-        "tgesil-2640-벨벳",
-        "snyarn-358-벨벳-100g"
+        "tgesil-2640-벨벳"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -23585,8 +23690,7 @@
       "imageUrl": "https://brandyarn.co.kr/web/product/big/202210/56aa82a36156feec11e5e7187bfd8c52.jpg",
       "retailer": "브랜드얀",
       "yarnIds": [
-        "tgesil-2640-벨벳",
-        "snyarn-358-벨벳-100g"
+        "tgesil-2640-벨벳"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -23638,8 +23742,7 @@
       "imageUrl": "https://brandyarn.co.kr/web/product/big/202111/9d79504864c00508e69474b95577578a.jpg",
       "retailer": "브랜드얀",
       "yarnIds": [
-        "tgesil-2640-벨벳",
-        "snyarn-358-벨벳-100g"
+        "tgesil-2640-벨벳"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -23691,8 +23794,7 @@
       "imageUrl": "https://brandyarn.co.kr/web/product/medium/202310/55cc23d4327794c2680f857bdff78a39.jpg",
       "retailer": "브랜드얀",
       "yarnIds": [
-        "tgesil-2640-벨벳",
-        "snyarn-358-벨벳-100g"
+        "tgesil-2640-벨벳"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -23796,10 +23898,8 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://ecimg.cafe24img.com/pg124b76683979067/doongx2knitting/web/product/medium/20250731/a69b6c47a355b9b4c00b4c8288a4d61f.gif",
       "retailer": "둥둥뜨개",
-      "yarnIds": [
-        "ancalls-4576-앵콜스made-에어"
-      ],
-      "yarnMatchStatus": "matched",
+      "yarnIds": [],
+      "yarnMatchStatus": "pending",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -23822,10 +23922,8 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://ecimg.cafe24img.com/pg124b76683979067/doongx2knitting/web/product/medium/20230823/3fff630081b6f55b7a9ed2b64e88c459.jpg",
       "retailer": "둥둥뜨개",
-      "yarnIds": [
-        "ancalls-4576-앵콜스made-에어"
-      ],
-      "yarnMatchStatus": "matched",
+      "yarnIds": [],
+      "yarnMatchStatus": "pending",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -23848,10 +23946,8 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://ecimg.cafe24img.com/pg124b76683979067/doongx2knitting/web/product/medium/20230510/5cdc6910fd2c93279b58925980964c19.jpg",
       "retailer": "둥둥뜨개",
-      "yarnIds": [
-        "ancalls-4576-앵콜스made-에어"
-      ],
-      "yarnMatchStatus": "matched",
+      "yarnIds": [],
+      "yarnMatchStatus": "pending",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -23874,10 +23970,8 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://ecimg.cafe24img.com/pg124b76683979067/doongx2knitting/web/product/medium/20230426/ee75b076b9c78459d33c4178f8a4404b.jpg",
       "retailer": "둥둥뜨개",
-      "yarnIds": [
-        "ancalls-4576-앵콜스made-에어"
-      ],
-      "yarnMatchStatus": "matched",
+      "yarnIds": [],
+      "yarnMatchStatus": "pending",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -23927,10 +24021,8 @@
       "checkedAt": "2026-12-25",
       "imageUrl": "https://ecimg.cafe24img.com/pg124b76683979067/doongx2knitting/web/product/medium/20221202/7ebfd2c86bea68644d96ebd60733c618.jpg",
       "retailer": "둥둥뜨개",
-      "yarnIds": [
-        "ancalls-4576-앵콜스made-에어"
-      ],
-      "yarnMatchStatus": "matched",
+      "yarnIds": [],
+      "yarnMatchStatus": "pending",
       "gaugeSts10cm": null,
       "gaugeRows10cm": null
     },
@@ -24901,8 +24993,7 @@
       "retailer": "Isager (isagerstrik.dk)",
       "yarnIds": [
         "isager-silk-mohair",
-        "isager-merilin",
-        "drops-air"
+        "isager-merilin"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -24969,8 +25060,7 @@
       "retailer": "Isager (isagerstrik.dk)",
       "yarnIds": [
         "isager-silk-mohair",
-        "isager-kamgarn-1",
-        "drops-air"
+        "isager-kamgarn-1"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -25132,8 +25222,7 @@
       "imageUrl": "https://isagerstrik.dk/wp-content/uploads/Willo-Scarf-S_web.jpg",
       "retailer": "Isager (isagerstrik.dk)",
       "yarnIds": [
-        "isager-isager-soft-fine",
-        "isager-isager-soft"
+        "isager-isager-soft-fine"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -25229,8 +25318,7 @@
       "retailer": "Isager (isagerstrik.dk)",
       "yarnIds": [
         "isager-silk-mohair",
-        "isager-uld-2",
-        "drops-air"
+        "isager-uld-2"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -25364,8 +25452,7 @@
       "yarnIds": [
         "isager-silk-mohair",
         "isager-tversted",
-        "isager-uld-2",
-        "drops-air"
+        "isager-uld-2"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -25500,9 +25587,7 @@
       "yarnIds": [
         "isager-silk-mohair",
         "isager-tversted",
-        "isager-alpaca-1",
-        "drops-alpaca",
-        "drops-air"
+        "isager-alpaca-1"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -25604,8 +25689,7 @@
       "yarnIds": [
         "isager-isager-tweed",
         "isager-silk-mohair",
-        "isager-spinni",
-        "drops-air"
+        "isager-spinni"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -25703,8 +25787,7 @@
       "retailer": "Isager (isagerstrik.dk)",
       "yarnIds": [
         "isager-silk-mohair",
-        "isager-trio-2-2",
-        "drops-air"
+        "isager-trio-2-2"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -25802,7 +25885,7 @@
       "retailer": "Isager (isagerstrik.dk)",
       "yarnIds": [
         "isager-silk-mohair",
-        "drops-air"
+        "isager-highland"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -25864,8 +25947,7 @@
       "imageUrl": "https://isagerstrik.dk/wp-content/uploads/Otti_Sweater_Alp3_HI_web.jpg",
       "retailer": "Isager (isagerstrik.dk)",
       "yarnIds": [
-        "isager-alpaca-3",
-        "drops-alpaca"
+        "isager-alpaca-3"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -25896,8 +25978,7 @@
       "imageUrl": "https://isagerstrik.dk/wp-content/uploads/Gunta_Sweater_HI_web.jpg",
       "retailer": "Isager (isagerstrik.dk)",
       "yarnIds": [
-        "isager-alpaca-3",
-        "drops-alpaca"
+        "isager-alpaca-3"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -25992,8 +26073,7 @@
       "retailer": "Isager (isagerstrik.dk)",
       "yarnIds": [
         "isager-merilin",
-        "isager-alpaca-1",
-        "drops-alpaca"
+        "isager-alpaca-1"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -26025,8 +26105,7 @@
       "retailer": "Isager (isagerstrik.dk)",
       "yarnIds": [
         "isager-silk-mohair",
-        "isager-tvinni",
-        "drops-air"
+        "isager-tvinni"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -26059,7 +26138,6 @@
       "retailer": "Isager (isagerstrik.dk)",
       "yarnIds": [
         "isager-silk-mohair",
-        "drops-air",
         "isager-jensen-yarn"
       ],
       "yarnMatchStatus": "matched",
@@ -26124,9 +26202,7 @@
       "yarnIds": [
         "isager-silk-mohair",
         "isager-alpaca-2",
-        "drops-alpaca",
-        "isager-boucle",
-        "drops-air"
+        "isager-boucle"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -26159,8 +26235,7 @@
       "retailer": "Isager (isagerstrik.dk)",
       "yarnIds": [
         "isager-alpaca-1",
-        "isager-spinni",
-        "drops-alpaca"
+        "isager-spinni"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -26192,8 +26267,7 @@
       "imageUrl": "https://isagerstrik.dk/wp-content/uploads/Bluebell_SRS_web.jpg",
       "retailer": "Isager (isagerstrik.dk)",
       "yarnIds": [
-        "isager-isager-soft-fine",
-        "isager-isager-soft"
+        "isager-isager-soft-fine"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -26228,8 +26302,7 @@
       "retailer": "Isager (isagerstrik.dk)",
       "yarnIds": [
         "isager-silk-mohair",
-        "isager-tvinni",
-        "drops-air"
+        "isager-tvinni"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -26295,7 +26368,6 @@
       "retailer": "Isager (isagerstrik.dk)",
       "yarnIds": [
         "isager-alpaca-1",
-        "drops-alpaca",
         "isager-trio-2-2"
       ],
       "yarnMatchStatus": "matched",
@@ -26329,8 +26401,7 @@
       "retailer": "Isager (isagerstrik.dk)",
       "yarnIds": [
         "isager-silk-mohair",
-        "isager-spinni",
-        "drops-air"
+        "isager-spinni"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -26363,8 +26434,7 @@
       "retailer": "Isager (isagerstrik.dk)",
       "yarnIds": [
         "isager-isager-tweed",
-        "isager-silk-mohair",
-        "drops-air"
+        "isager-silk-mohair"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -26396,8 +26466,7 @@
       "retailer": "Isager (isagerstrik.dk)",
       "yarnIds": [
         "isager-silk-mohair",
-        "isager-spinni",
-        "drops-air"
+        "isager-spinni"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -26462,8 +26531,7 @@
       "imageUrl": "https://isagerstrik.dk/wp-content/uploads/Ret-Rib-Patent-I-MI.jpg",
       "retailer": "Isager (isagerstrik.dk)",
       "yarnIds": [
-        "isager-alpaca-3",
-        "drops-alpaca"
+        "isager-alpaca-3"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -26527,8 +26595,7 @@
       "yarnIds": [
         "isager-isager-tweed",
         "isager-silk-mohair",
-        "isager-tvinni",
-        "drops-air"
+        "isager-tvinni"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -26625,8 +26692,7 @@
       "retailer": "Isager (isagerstrik.dk)",
       "yarnIds": [
         "isager-silk-mohair",
-        "isager-spinni",
-        "drops-air"
+        "isager-spinni"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -26658,7 +26724,8 @@
       "imageUrl": "https://isagerstrik.dk/wp-content/uploads/Alpaca_sweater_web.jpg",
       "retailer": "Isager (isagerstrik.dk)",
       "yarnIds": [
-        "drops-alpaca"
+        "isager-eco-melange",
+        "isager-spinni"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -26724,7 +26791,6 @@
       "retailer": "Isager (isagerstrik.dk)",
       "yarnIds": [
         "isager-alpaca-1",
-        "drops-alpaca",
         "isager-trio-2-2"
       ],
       "yarnMatchStatus": "matched",
@@ -26888,7 +26954,6 @@
       "retailer": "Isager (isagerstrik.dk)",
       "yarnIds": [
         "isager-alpaca-1",
-        "drops-alpaca",
         "isager-trio-2-2"
       ],
       "yarnMatchStatus": "matched",
@@ -27113,8 +27178,7 @@
       "retailer": "Isager (isagerstrik.dk)",
       "yarnIds": [
         "isager-silk-mohair",
-        "isager-tvinni",
-        "drops-air"
+        "isager-tvinni"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -27148,8 +27212,7 @@
       "retailer": "Isager (isagerstrik.dk)",
       "yarnIds": [
         "isager-alpaca-1",
-        "isager-tvinni",
-        "drops-alpaca"
+        "isager-tvinni"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -27183,8 +27246,7 @@
       "retailer": "Isager (isagerstrik.dk)",
       "yarnIds": [
         "isager-isager-tweed",
-        "isager-alpaca-1",
-        "drops-alpaca"
+        "isager-alpaca-1"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -27217,8 +27279,7 @@
       "retailer": "Isager (isagerstrik.dk)",
       "yarnIds": [
         "isager-alpaca-3",
-        "isager-alpaca-1",
-        "drops-alpaca"
+        "isager-alpaca-1"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -27281,8 +27342,7 @@
       "retailer": "Isager (isagerstrik.dk)",
       "yarnIds": [
         "isager-silk-mohair",
-        "isager-spinni",
-        "drops-air"
+        "isager-spinni"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -27314,8 +27374,7 @@
       "retailer": "Isager (isagerstrik.dk)",
       "yarnIds": [
         "isager-isager-tweed",
-        "isager-alpaca-2",
-        "drops-alpaca"
+        "isager-alpaca-2"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -27346,8 +27405,7 @@
       "imageUrl": "https://isagerstrik.dk/wp-content/uploads/Bloom_cv_web.jpg",
       "retailer": "Isager (isagerstrik.dk)",
       "yarnIds": [
-        "isager-silk-mohair",
-        "drops-air"
+        "isager-silk-mohair"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -27380,8 +27438,7 @@
       "yarnIds": [
         "isager-isager-tweed",
         "isager-silk-mohair",
-        "isager-tvinni",
-        "drops-air"
+        "isager-tvinni"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -27413,8 +27470,7 @@
       "retailer": "Isager (isagerstrik.dk)",
       "yarnIds": [
         "isager-silk-mohair",
-        "isager-merilin",
-        "drops-air"
+        "isager-merilin"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -27447,7 +27503,6 @@
       "retailer": "Isager (isagerstrik.dk)",
       "yarnIds": [
         "isager-alpaca-1",
-        "drops-alpaca",
         "isager-trio-2-2"
       ],
       "yarnMatchStatus": "matched",
@@ -27480,8 +27535,7 @@
       "retailer": "Isager (isagerstrik.dk)",
       "yarnIds": [
         "isager-merilin",
-        "isager-alpaca-2",
-        "drops-alpaca"
+        "isager-alpaca-2"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -27513,7 +27567,6 @@
       "yarnIds": [
         "isager-silk-mohair",
         "isager-spinni",
-        "drops-air",
         "isager-jensen-yarn"
       ],
       "yarnMatchStatus": "matched",
@@ -27606,8 +27659,7 @@
       "retailer": "Isager (isagerstrik.dk)",
       "yarnIds": [
         "isager-silk-mohair",
-        "isager-aran-tweed",
-        "drops-air"
+        "isager-aran-tweed"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -27640,8 +27692,7 @@
       "imageUrl": "https://isagerstrik.dk/wp-content/uploads/Aaret-rundt-vinter.jpg",
       "retailer": "Isager (isagerstrik.dk)",
       "yarnIds": [
-        "isager-alpaca-1",
-        "drops-alpaca"
+        "isager-alpaca-1"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -27671,8 +27722,7 @@
       "imageUrl": "https://isagerstrik.dk/wp-content/uploads/Aarstiderne_web.jpg",
       "retailer": "Isager (isagerstrik.dk)",
       "yarnIds": [
-        "isager-alpaca-2",
-        "drops-alpaca"
+        "isager-alpaca-2"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -27733,8 +27783,7 @@
       "imageUrl": "https://isagerstrik.dk/wp-content/uploads/Palermo-hoerMI.jpg",
       "retailer": "Isager (isagerstrik.dk)",
       "yarnIds": [
-        "isager-alpaca-2",
-        "drops-alpaca"
+        "isager-alpaca-2"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -27795,7 +27844,6 @@
       "retailer": "Isager (isagerstrik.dk)",
       "yarnIds": [
         "isager-alpaca-1",
-        "drops-alpaca",
         "isager-jensen-yarn"
       ],
       "yarnMatchStatus": "matched",
@@ -27891,8 +27939,7 @@
       "retailer": "Isager (isagerstrik.dk)",
       "yarnIds": [
         "isager-isager-tweed",
-        "isager-alpaca-1",
-        "drops-alpaca"
+        "isager-alpaca-1"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
@@ -27924,7 +27971,6 @@
       "retailer": "Isager (isagerstrik.dk)",
       "yarnIds": [
         "isager-alpaca-1",
-        "drops-alpaca",
         "isager-trio"
       ],
       "yarnMatchStatus": "matched",
@@ -27955,7 +28001,7 @@
       "imageUrl": "https://isagerstrik.dk/wp-content/uploads/MOeNSTERSTRIKKET_CARDIGAN.web_-1.jpg",
       "retailer": "Isager (isagerstrik.dk)",
       "yarnIds": [
-        "drops-air"
+        "isager-tvinni"
       ],
       "yarnMatchStatus": "matched",
       "gaugeSts10cm": null,
