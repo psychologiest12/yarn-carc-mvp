@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://psychologiest12.github.io/yarn-carc-mvp/sitemap.xml
