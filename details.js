@@ -14,6 +14,10 @@ function scarfAd(p){
     <a href="https://link.coupang.com/a/jOgHiSYCPY" target="_blank" rel="sponsored noopener noreferrer" style="display:inline-block;background:#394f41;color:white;padding:10px 14px;border-radius:10px">쿠팡에서 핸즈온 목도리 상품 보기 ↗</a>
   </aside>`;
 }
+function colorDetails(y){
+  const colors=Array.isArray(y.colors)?y.colors.filter(c=>typeof c==='string'&&c.trim()):[];
+  return colors.length?'<details><summary>색상 목록 · '+colors.length+'개</summary><p>'+colors.map(c=>esc(c)).join(' · ')+'</p></details>':'';
+}
 function installDetails(items,manual) {
   const dlg=document.createElement('dialog');
   dlg.className='yr-dialog';
@@ -62,6 +66,7 @@ function installDetails(items,manual) {
       ${ys.length>1?'<select aria-label="원작실" data-original>'+ys.map((a,i)=>`<option value="${i}">${esc(yarnDisplayName(a))}</option>`).join('')+'</select>':''}
       <h3>${p?'원작실 · ':''}${esc(yarnDisplayName(y))}</h3>
       ${chips}<p>${esc(specs.join(' · '))}</p>
+      ${colorDetails(y)}
       ${p && !meters?'<p>필요 길이를 알면 실 구매액을 계산할 수 있어요.</p><label>선택 사이즈에 필요한 길이(m) <input type="number" min="1" step="any" placeholder="예: 250" data-meters></label><p>여유분을 제외한 길이를 입력하세요.</p>':''}
       ${n>1 && (ys.length===1 || p?.gramsByYarn?.[y.id])?'<select aria-label="도안 사이즈" data-size>'+Array.from({length:n},(_,i)=>{const amt=amounts?.[i]?amounts[i]+'g':(p.ballsPerSize?.[i]||'–')+esc(p.ballUnit||'');return `<option value="${i}">${sizeLabels?esc(sizeLabels[i])+' · ':'도안 순서 '+(i+1)+' · '}${amt}</option>`;}).join('')+'</select>':''}
       ${p?'<button class="chip" data-edit>도안 정보 보완</button>':''}
