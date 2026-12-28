@@ -1636,7 +1636,7 @@ label,.direct-form label{color:var(--muted)}
       return dup ? m[2].trim() : raw;
     }
     function yarnDisplayName(y) {
-      if(y?.productNo==='5572882056')return y.retailer+' · '+y.name;
+      if(y?.productNo==='5572882056')return y.retailer+' · '+y.name+' (모즈필라티)';
       if (!y) return "";
       const brand = String(y.brand || "").trim();
       const name = cleanYarnName(y.name, brand);
@@ -4929,7 +4929,7 @@ label,.direct-form label{color:var(--muted)}
         });
         const members=list.map(x=>x.y);
         const sellers=[...new Set(members.map(m=>yarnSellerLabel(m)).filter(Boolean))];
-        const brands=[...new Set(members.map(m=>yarnBrandLabel(m)).filter(Boolean))];
+        const brands=[...new Set(members.flatMap(m=>[yarnBrandLabel(m),m.retailer==='니팅뜨데이'?'니팅뜨데이 (판매처)':'']).filter(Boolean))];
         const prices=members.map(m=>Number(m.priceKrw)||0).filter(n=>n>0);
         const imageUrl=ordered.map(x=>yarnImageUrl(x.y)).find(Boolean)||"";
         return {key,rep:ordered[0].y,members,sellers,brands,imageUrl,text:norm(members.map(m=>[m.brand,m.name,m.retailer,m.fiber,m.id].join(' ')).join(' ')),display:yarnDisplayName(ordered[0].y),price:prices.length?Math.min(...prices):null,stockRank:Math.min(...members.map(m=>yarnStockRank(m))),idx:ordered[0].idx};
