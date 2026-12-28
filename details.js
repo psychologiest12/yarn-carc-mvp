@@ -1,3 +1,10 @@
+function expandPlyOptions(rows){
+  return rows.flatMap(y=>{
+    if(!y.plyOptions)return [y];
+    const {plyOptions,...common}=y;
+    return plyOptions.map(o=>({...common,...o,parentId:y.id,name:y.name+' '+o.ply+'합'}));
+  });
+}
 function scarfAd(p){
   if(!p?.name.includes('목도리')) return '';
   return `<aside id="scarf-ad" style="margin-top:20px;padding:16px;background:#f6f3ed;color:#372e25;border-radius:14px;font-size:14px;line-height:1.6">
@@ -23,13 +30,26 @@ function installDetails(items,manual) {
         <button class="chip" data-edit>도안 정보 보완하기</button>${scarfAd(p)}`;
       dlg.onclick=e=>{
         if(e.target.closest('[data-close]'))dlg.close();
-        if(e.target.closest('[data-edit]')){dlg.close();manual(p)}
+      if(e.target.closest('[data-edit]')){dlg.close();manual(p)}
       };
       dlg.showModal();
       dlg.scrollTop=0;
       return;
     }
     const y=ys[index];
+    const parent=y.parentId?byId.get(y.parentId):y.plyOptions?y:null;
+    const chips=parent&&!p?'<div role="group" aria-label="합수 선택">'+parent.plyOptions.map(o=>
+      '<button type="button" class="chip'+(o.id===y.id?' active':'')+'" aria-pressed="'+(o.id===y.id)+'" data-ply="'+esc(o.id)+'">'+o.ply+'합</button>').join(' ')+'</div><small>'+esc(parent.plyNote)+'</small>':'';
+    if(y.plyOptions){
+      dlg.innerHTML='<div class="yr-head"><strong>실 상세</strong><button class="chip" data-close>닫기</button></div><h3>'+esc(yarnDisplayName(y))+'</h3><p>비교할 합수를 선택하세요.</p>'+chips;
+      dlg.onclick=e=>{
+        if(e.target.closest('[data-close]'))dlg.close();
+        const chip=e.target.closest('[data-ply]');
+        if(chip)open([byId.get(chip.dataset.ply)]);
+      };
+      if(!dlg.open)dlg.showModal();
+      return;
+    }
     const amounts=p?.gramsByYarn?.[y.id] || p?.amountPerSizeG;
     const n=Math.max(amounts?.length||0,p?.ballsPerSize?.length||0);
     let meters=patternMeters(p,y,size);
@@ -41,7 +61,7 @@ function installDetails(items,manual) {
       ${p?patternInfo(p):''}
       ${ys.length>1?'<select aria-label="원작실" data-original>'+ys.map((a,i)=>`<option value="${i}">${esc(yarnDisplayName(a))}</option>`).join('')+'</select>':''}
       <h3>${p?'원작실 · ':''}${esc(yarnDisplayName(y))}</h3>
-      <p>${esc(specs.join(' · '))}</p>
+      ${chips}<p>${esc(specs.join(' · '))}</p>
       ${p && !meters?'<p>필요 길이를 알면 실 구매액을 계산할 수 있어요.</p><label>선택 사이즈에 필요한 길이(m) <input type="number" min="1" step="any" placeholder="예: 250" data-meters></label><p>여유분을 제외한 길이를 입력하세요.</p>':''}
       ${n>1 && (ys.length===1 || p?.gramsByYarn?.[y.id])?'<select aria-label="도안 사이즈" data-size>'+Array.from({length:n},(_,i)=>{const amt=amounts?.[i]?amounts[i]+'g':(p.ballsPerSize?.[i]||'–')+esc(p.ballUnit||'');return `<option value="${i}">${sizeLabels?esc(sizeLabels[i])+' · ':'도안 순서 '+(i+1)+' · '}${amt}</option>`;}).join('')+'</select>':''}
       ${p?'<button class="chip" data-edit>도안 정보 보완</button>':''}
@@ -58,6 +78,8 @@ function installDetails(items,manual) {
     }
     dlg.onclick=e=>{
       if(e.target.closest('[data-close]')){if(stack.length)stack.pop()();else dlg.close()}
+        const option=e.target.closest('[data-ply]');
+      if(option){open([byId.get(option.dataset.ply)]);return;}
       if(e.target.closest('[data-edit]')){dlg.close();manual(p)}
       if(e.target.closest('[data-pick]')){
         e.stopPropagation();dlg.close();location.hash='compare';
@@ -93,7 +115,7 @@ function installDetails(items,manual) {
     if(y){if(!dlg.open)stack=[];open([y])}
   });
   window.addEventListener('hashchange',()=>dlg.close());
-  return p=>{stack=[];open((p.yarnIds||[]).map(id=>byId.get(id)).filter(Boolean),p)};
+  return p=>{stack=[];open((p.yarnIds||[]).map(id=>byId.get(id)).filter(y=>y&&!y.plyOptions),p)};
 }
 
 // #573/#574 보강: 도안 사이즈 선택 라벨. patterns.json의 sizeLabels 우선, 없으면 patterns/kit의 specFacts '사이즈'(예: "XS (S) M (L) XL (2XL) 3XL")를 파싱한다.

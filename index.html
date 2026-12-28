@@ -1566,9 +1566,9 @@ label,.direct-form label{color:var(--muted)}
 
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
   <script src="recommend.js?v=20261226-609"></script>
-  <script src="details.js?v=652"></script>
+  <script src="details.js?v=721"></script>
   <script>
-    let yarns = [];
+    let yarns = [], catalogRows=[];
     // 실·도안 등록 요청 Google Form — ‘입력 완료’ 시 백그라운드 formResponse 자동 전송에 쓴다.
     const REGISTER_FORM = {
       action: "https://docs.google.com/forms/d/e/1FAIpQLSe0n_TwWV61riNel9xP6n3C49niAs-hNGuDxewgRdbe_I-YvQ/formResponse",
@@ -3197,9 +3197,9 @@ label,.direct-form label{color:var(--muted)}
     }
 
     async function init() {
-      const res = await fetch("./yarns.json?v=20261228-711");
+      const res = await fetch("./yarns.json?v=721");
       const data = await res.json();
-      yarns = data.yarns;
+      catalogRows=data.yarns; yarns=expandPlyOptions(catalogRows);
       const footerUpdatedEl = document.getElementById("footerUpdatedAt");
       if (footerUpdatedEl && data.updatedAt) footerUpdatedEl.textContent = data.updatedAt;
       buildSearchIndex();
@@ -4911,10 +4911,10 @@ label,.direct-form label{color:var(--muted)}
 
 
     init().then(()=>{
-      const el=id=>document.getElementById(id),items=yarns.filter(y=>y.name);
+      const el=id=>document.getElementById(id),items=catalogRows.filter(y=>y.name);
       let pat=false,patterns=[];
       const setCounts=()=>{el('counts').textContent='실 '+GROUPS.length.toLocaleString('ko-KR')+'종'+(Array.isArray(patterns)?' · 도안 '+patterns.length.toLocaleString('ko-KR')+'건':'')};
-      const yarnById=new Map(items.map(y=>[y.id,y]));
+      const yarnById=new Map(yarns.map(y=>[y.id,y]));
       const norm=x=>String(x||'').toLowerCase().replace(/\s/g,'');
 
       // #490: 같은 브랜드·같은 실명의 실은 표시 계층에서 카드 1개로 묶는다(원본 ID·비교 로직은 그대로).
@@ -4968,7 +4968,8 @@ label,.direct-form label{color:var(--muted)}
         // #495: 여러 판매처에 묶인 카드는 제목에 실명만 표시하고 판매처는 아래 줄에만 적는다.
         const title=grouped?cleanYarnName(y.name,y.brand):yarnDisplayName(y);
         const remote=opt.remote!==undefined?opt.remote:yarnImageUrl(y);
-        return '<'+tag+' class="pickrow" '+(quick?'data-pick="'+esc(y.id)+'"':'data-yarn="'+esc(y.id)+'"')+'>'+photoSlotHtml(cleanYarnName(y.name,y.brand),y.fiberGroup,{remote})+'<span>'+(quick?esc(title):'<button style="background:none;border:0;text-align:left;font:inherit;color:inherit;min-height:44px;padding:0">'+esc(title)+'</button>')+(!quick?yarnSpecBadge(y):'')+(quick?'<small>'+esc([y.weightG?y.weightG+'g':'',String(y.fiber||'').replace(/^\(±\)\s*\/?\s*/,'')].filter(Boolean).join(' · '))+'</small>':'')+'<small>'+matchTxt+(!quick&&y.weightG?y.weightG+'g · ':'')+(y.isPack?'1볼 가격 확인 중':(y.priceKrw?y.priceKrw.toLocaleString()+'원':'가격 미확인'))+(stockLbl?' · '+esc(stockLbl):'')+'</small>'+sellerTxt+'</span>'+(quick?'':'<button class="chip" data-pick="'+esc(y.id)+'">비교하기</button>')+'</'+tag+'>';
+        if(y.plyOptions)return '<button type="button" class="pickrow" data-yarn="'+esc(y.id)+'">'+photoSlotHtml(y.name,y.fiberGroup,{remote})+'<span>'+esc(title)+'<small>'+esc(y.retailer)+'</small></span><span class="chip">'+y.plyOptions.map(o=>o.ply).join('·')+'합 선택</span></button>';
+        return '<'+tag+' class="pickrow"  '+(quick?'data-pick="'+esc(y.id)+'"':'data-yarn="'+esc(y.id)+'"')+'>'+photoSlotHtml(cleanYarnName(y.name,y.brand),y.fiberGroup,{remote})+'<span>'+(quick?esc(title):'<button style="background:none;border:0;text-align:left;font:inherit;color:inherit;min-height:44px;padding:0">'+esc(title)+'</button>')+(!quick?yarnSpecBadge(y):'')+(quick?'<small>'+esc([y.weightG?y.weightG+'g':'',String(y.fiber||'').replace(/^\(±\)\s*\/?\s*/,'')].filter(Boolean).join(' · '))+'</small>':'')+'<small>'+matchTxt+(!quick&&y.weightG?y.weightG+'g · ':'')+(y.isPack?'1볼 가격 확인 중':(y.priceKrw?y.priceKrw.toLocaleString()+'원':'가격 미확인'))+(stockLbl?' · '+esc(stockLbl):'')+'</small>'+sellerTxt+'</span>'+(quick?'':'<button class="chip" data-pick="'+esc(y.id)+'">비교하기</button>')+'</'+tag+'>';
       };
       el('recent').innerHTML=items.slice(-5).reverse().map(y=>row(y,true)).join('');
       el('fast').innerHTML=['선데이','하비울','만다라 케이크','핸드다이드 헤븐','굵은 울'].map(k=>items.find(y=>y.name.includes(k))).filter(Boolean).map(y=>'<button class="chip" data-pick="'+esc(y.id)+'">'+esc(cleanYarnName(y.name,y.brand))+'</button>').join('');
@@ -5148,7 +5149,7 @@ label,.direct-form label{color:var(--muted)}
         };el('pn').focus()
       }
       el('directHome').onclick=el('manualEntry').onclick=()=>manual();
-      const openPattern=installDetails(items,manual);
+      const openPattern=installDetails([...items,...yarns],manual);
       function list(){
         if(pat){
           el('resultTools').classList.add('hidden');el('appliedFilters').classList.add('hidden');
@@ -5209,7 +5210,7 @@ label,.direct-form label{color:var(--muted)}
           if(!k)state.sellers.clear();else if(state.sellers.has(k))state.sellers.delete(k);else state.sellers.add(k);
           list();return
         }
-        const y=items.find(y=>y.id===b.dataset.pick);
+        const y=yarnById.get(b.dataset.pick);
         if(y){location.hash='compare';applyOrigYarn(y)}
       });
       document.addEventListener('keydown',e=>{

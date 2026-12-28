@@ -51537,6 +51537,42 @@
       "daisoCode": null,
       "note": "1합 콘사(Meringue). 표기 게이지 5mm 20코×29단 · 5.5mm 18코×28단 · 6mm 17코×26단. 권장 바늘 대바늘 5–5.5mm.",
       "imageUrl": null
+    },
+    {
+      "id": "knittingtoday-5572882056",
+      "brand": "모즈필라티",
+      "name": "캐시미어 콘사 뜨개실",
+      "retailer": "니팅뜨데이",
+      "tier": "original",
+      "weightG": 100,
+      "priceKrw": null,
+      "source": "",
+      "fiber": "캐시미어 5% 슈퍼파인 울 60% 나일론 35%",
+      "fiberGroup": "wool",
+      "textureGroup": "standard",
+      "specStatus": "partial",
+      "plyNote": "100g 단위 주문 · 2합·3합은 판매자 톡톡 문의",
+      "plyOptions": [
+        {
+          "id": "knittingtoday-5572882056-4ply",
+          "ply": 4,
+          "lengthM": 400,
+          "needleMm": "3.5~4"
+        },
+        {
+          "id": "knittingtoday-5572882056-5ply",
+          "ply": 5,
+          "lengthM": 320,
+          "needleMm": "4~4.5"
+        },
+        {
+          "id": "knittingtoday-5572882056-6ply",
+          "ply": 6,
+          "lengthM": 260,
+          "needleMm": "4.5~5"
+        }
+      ],
+      "productNo": "5572882056"
     }
   ]
 }
