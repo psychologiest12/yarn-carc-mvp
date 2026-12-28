@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.1.0",
-  "updatedAt": "2026-12-26",
-  "note": "바늘이야기 전수 수집본 2차 파싱 공개본. 게이지·실 사용량·길이·사이즈 구조화. sizesWorn은 착용 예시(색상 포함), sizeCount는 수량·길이 시퀀스 길이에서 유도. isBundle=true이면 묶음 상품이므로 pricePerUnitKrw는 null(단가 보류). 가격은 공식몰 기준. / 2026-12-25 1차 확장: 실타기 실 DB 확장 후보 중 사용실 매칭 도안 250건 추가(yarnIds는 이번 yarns.json에 존재하는 실 ID만 유지, 2차 partial/unverified 실만 참조하던 도안은 yarnIds=[]·yarnMatchStatus=pending). / 2026-12-25 2차 확장(#499): 2차 후보와 도안 재연결 132건 반영(추가 yarnIds 중 unverified 제외분 7개 인용(5개 ID)은 제외). / 2026-12-26 #573·#574: 제품구성·작품색상에 실이 확인된 banul 도안 22건과 kitId PDF 쌍 16건(yarnIds 누락 38건)에 yarnIds 연결. XS 기준 콘 수는 다른 사이즈에 일괄 적용하지 않음. / 2026-12-26 PR #2 보강: 잘못·과잉 연결 yarnIds 140링크/108패턴 정정(isager→drops 48, 에어팟→에어 6, 한지소울·소울 플러스 과잉 링크 등; 앙고라뮤즈→brandyarn-4955, isager-pattern-alpaca/fair-isle/bluebell-highland는 Isager 실로 재연결), 소요량 원작실 순서 2건(+PDF 쌍 2건) 정정(10701210→로바울튜브 1순위, 10701236→아크린넨 1순위), 소요량 배열 도안 31건에 sizeLabels 추가(10701358·10700703은 라벨 출처 없음).",
+  "updatedAt": "2026-12-28",
+  "note": "바늘이야기 전수 수집본 2차 파싱 공개본. 게이지·실 사용량·길이·사이즈 구조화. sizesWorn은 착용 예시(색상 포함), sizeCount는 수량·길이 시퀀스 길이에서 유도. isBundle=true이면 묶음 상품이므로 pricePerUnitKrw는 null(단가 보류). 가격은 공식몰 기준. / 2026-12-25 1차 확장: 실타기 실 DB 확장 후보 중 사용실 매칭 도안 250건 추가(yarnIds는 이번 yarns.json에 존재하는 실 ID만 유지, 2차 partial/unverified 실만 참조하던 도안은 yarnIds=[]·yarnMatchStatus=pending). / 2026-12-25 2차 확장(#499): 2차 후보와 도안 재연결 132건 반영(추가 yarnIds 중 unverified 제외분 7개 인용(5개 ID)은 제외). / 2026-12-26 #573·#574: 제품구성·작품색상에 실이 확인된 banul 도안 22건과 kitId PDF 쌍 16건(yarnIds 누락 38건)에 yarnIds 연결. XS 기준 콘 수는 다른 사이즈에 일괄 적용하지 않음. / 2026-12-26 PR #2 보강: 잘못·과잉 연결 yarnIds 140링크/108패턴 정정(isager→drops 48, 에어팟→에어 6, 한지소울·소울 플러스 과잉 링크 등; 앙고라뮤즈→brandyarn-4955, isager-pattern-alpaca/fair-isle/bluebell-highland는 Isager 실로 재연결), 소요량 원작실 순서 2건(+PDF 쌍 2건) 정정(10701210→로바울튜브 1순위, 10701236→아크린넨 1순위), 소요량 배열 도안 31건에 sizeLabels 추가(10701358·10700703은 라벨 출처 없음). / 2026-12-28 도아니티 \"스노우 코티지 스웨터\"(호호수 hohosu) 1건 추가 — 원작실 솜솜뜨개 머랭 연결, amountPerSizeG [400,440,500,520]·sizeLabels S/M/L/XL.",
   "patterns": [
     {
       "id": "banul-pattern-10701444",
@@ -29030,6 +29030,68 @@
       "specFacts": {
         "소재·치수": "MEASUREMENTS Chest width: Approx. 120 (120) cm. Length: Approx. 67 (76) cm. YARN Tvinni – approx. 250 g off white col 0, approx. 150 g grey col 23s, approx. 50 g red col 32s, approx. 100 g dark grey col 47, approx. 50 g salmon col 39s, approx. 50 g russet col 33s. PLEASE NOTE: The amounts given above cover both lengths. BUTTONS 9 (10) – approx. 2 cm in diameter",
         "바늘": "2.5 and 3 mm, spare needle for shoulders. Optional: 2.5 and 3 mm circular needles (for working in the round and cutting open). Optional: Short 2.5 and 3 mm circular needles for sleeves."
+      }
+    },
+    {
+      "id": "doanity-pattern-snow-cottage-sweater",
+      "source": "doanity.com",
+      "sourceUrl": "https://www.doanity.com/products/cm6drrw3y002q686dwrhlxvjb",
+      "name": "스노우 코티지 스웨터 (Snow cottage Sweater)",
+      "nameClean": "스노우 코티지 스웨터 (Snow cottage Sweater)",
+      "category": "의류긴소매 스웨터",
+      "patternType": "pattern",
+      "priceKrw": 10000,
+      "pricePerUnitKrw": 10000,
+      "priceNote": "도아니티 표시가 10,000원(2026-12-28) · PDF 디지털 도안",
+      "isBundle": false,
+      "needleMm": 5.0,
+      "sizesWorn": [
+        "L",
+        "M"
+      ],
+      "finishedDimensions": null,
+      "sku": null,
+      "checkedAt": "2026-12-28",
+      "gaugeSts10cm": 23.0,
+      "gaugeRows10cm": 27.0,
+      "gaugeNeedleMm": 5.0,
+      "gaugeTechnique": "무늬뜨기",
+      "amountPerSizeG": [
+        400,
+        440,
+        500,
+        520
+      ],
+      "lengthPerSizeCm": [
+        52,
+        52,
+        55,
+        55
+      ],
+      "sizeCount": 4,
+      "sizeLabels": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "yarnIds": [
+        "somsom-meringue"
+      ],
+      "yarnMatchStatus": "matched",
+      "retailer": "도아니티",
+      "imageUrl": "https://cdn.doanity.com/public/optimized/cm6drs7dg0000rmphu5h5onct__opt-1200.webp",
+      "specFacts": {
+        "디자이너": "호호수 hohosu",
+        "사이즈": "S (M) L (XL)",
+        "가슴단면": "52 (56) 60 (64) cm",
+        "총길이": "52 (52) 55 (55) cm",
+        "실소요량": "솜솜뜨개 머랭 (1합, 100g 당 280m) 400 (440) 500 (520) g",
+        "게이지": "23코 27단 (대바늘 5mm, 10×10 cm, 가로×세로, 세탁 후, 무늬 게이지)",
+        "사용바늘": "5mm, 4.5mm, 4mm (케이블 40cm, 80cm)",
+        "기법": "케이블",
+        "도안 페이지 수": "패드용 18p / 인쇄용 39p",
+        "착용 사이즈": "L(바닐라) · M(브라운베이지)"
       }
     }
   ]
