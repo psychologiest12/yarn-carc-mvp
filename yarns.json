@@ -51536,7 +51536,239 @@
       "isDaiso": false,
       "daisoCode": null,
       "note": "1합 콘사(Meringue). 표기 게이지 5mm 20코×29단 · 5.5mm 18코×28단 · 6mm 17코×26단. 권장 바늘 대바늘 5–5.5mm.",
-      "imageUrl": null
+      "imageUrl": null,
+      "productNo": "10609130865",
+      "referenceUrl": "https://ssuessueknits.com/ko/product/f18353fe-f249-4586-866d-2d6928ebb42f",
+      "colors": [
+        "01 아이보리",
+        "02 밀크라떼",
+        "03 에그쉘",
+        "04 쿨그레이",
+        "05 브라운베이지",
+        "06 블루그레이",
+        "07 바닐라",
+        "08 옐로우카멜",
+        "09 피스타치오",
+        "10 애플그린",
+        "11 올리브",
+        "12 세이지카키",
+        "13 카푸치노",
+        "14 초코칩",
+        "15 딥브라운",
+        "16 클라우드",
+        "17 딥포레스트",
+        "18 다크네이비",
+        "19 라이트블루",
+        "20 스웨트블루",
+        "21 오션블루",
+        "22 코발트블루",
+        "23 바이올렛",
+        "24 레드",
+        "25 워터멜론",
+        "26 베이비핑크",
+        "27 소프트핑크",
+        "28 라임소르베",
+        "29 커스터드",
+        "30 팬지퍼플",
+        "31 밀크라벤더",
+        "32 토마토",
+        "33 트리그린",
+        "34 오트밀그레이",
+        "35 토프베이지",
+        "36 레몬푸딩",
+        "37 써니",
+        "38 카라멜브라운",
+        "39 밀키핑크",
+        "40 완두콩",
+        "41 쑥라떼",
+        "42 에어블루",
+        "43 소다",
+        "44 블루밍퍼플",
+        "45 스틸차콜"
+      ],
+      "colorCount": 45,
+      "colorOptions": [
+        {
+          "color": "01 아이보리",
+          "code": "01"
+        },
+        {
+          "color": "02 밀크라떼",
+          "code": "02"
+        },
+        {
+          "color": "03 에그쉘",
+          "code": "03"
+        },
+        {
+          "color": "04 쿨그레이",
+          "code": "04"
+        },
+        {
+          "color": "05 브라운베이지",
+          "code": "05"
+        },
+        {
+          "color": "06 블루그레이",
+          "code": "06"
+        },
+        {
+          "color": "07 바닐라",
+          "code": "07"
+        },
+        {
+          "color": "08 옐로우카멜",
+          "code": "08"
+        },
+        {
+          "color": "09 피스타치오",
+          "code": "09"
+        },
+        {
+          "color": "10 애플그린",
+          "code": "10"
+        },
+        {
+          "color": "11 올리브",
+          "code": "11"
+        },
+        {
+          "color": "12 세이지카키",
+          "code": "12"
+        },
+        {
+          "color": "13 카푸치노",
+          "code": "13"
+        },
+        {
+          "color": "14 초코칩",
+          "code": "14"
+        },
+        {
+          "color": "15 딥브라운",
+          "code": "15"
+        },
+        {
+          "color": "16 클라우드",
+          "code": "16"
+        },
+        {
+          "color": "17 딥포레스트",
+          "code": "17"
+        },
+        {
+          "color": "18 다크네이비",
+          "code": "18"
+        },
+        {
+          "color": "19 라이트블루",
+          "code": "19"
+        },
+        {
+          "color": "20 스웨트블루",
+          "code": "20"
+        },
+        {
+          "color": "21 오션블루",
+          "code": "21"
+        },
+        {
+          "color": "22 코발트블루",
+          "code": "22"
+        },
+        {
+          "color": "23 바이올렛",
+          "code": "23"
+        },
+        {
+          "color": "24 레드",
+          "code": "24"
+        },
+        {
+          "color": "25 워터멜론",
+          "code": "25"
+        },
+        {
+          "color": "26 베이비핑크",
+          "code": "26"
+        },
+        {
+          "color": "27 소프트핑크",
+          "code": "27"
+        },
+        {
+          "color": "28 라임소르베",
+          "code": "28"
+        },
+        {
+          "color": "29 커스터드",
+          "code": "29"
+        },
+        {
+          "color": "30 팬지퍼플",
+          "code": "30"
+        },
+        {
+          "color": "31 밀크라벤더",
+          "code": "31"
+        },
+        {
+          "color": "32 토마토",
+          "code": "32"
+        },
+        {
+          "color": "33 트리그린",
+          "code": "33"
+        },
+        {
+          "color": "34 오트밀그레이",
+          "code": "34"
+        },
+        {
+          "color": "35 토프베이지",
+          "code": "35"
+        },
+        {
+          "color": "36 레몬푸딩",
+          "code": "36"
+        },
+        {
+          "color": "37 써니",
+          "code": "37"
+        },
+        {
+          "color": "38 카라멜브라운",
+          "code": "38"
+        },
+        {
+          "color": "39 밀키핑크",
+          "code": "39"
+        },
+        {
+          "color": "40 완두콩",
+          "code": "40"
+        },
+        {
+          "color": "41 쑥라떼",
+          "code": "41"
+        },
+        {
+          "color": "42 에어블루",
+          "code": "42"
+        },
+        {
+          "color": "43 소다",
+          "code": "43"
+        },
+        {
+          "color": "44 블루밍퍼플",
+          "code": "44"
+        },
+        {
+          "color": "45 스틸차콜",
+          "code": "45"
+        }
+      ]
     },
     {
       "id": "knittingtoday-5572882056",
@@ -51545,8 +51777,8 @@
       "retailer": "니팅뜨데이",
       "tier": "original",
       "weightG": 100,
-      "priceKrw": null,
-      "source": "",
+      "priceKrw": 5900,
+      "source": "https://smartstore.naver.com/knittoday/products/5572882056",
       "fiber": "캐시미어 5% 슈퍼파인 울 60% 나일론 35%",
       "fiberGroup": "wool",
       "textureGroup": "standard",
@@ -51572,7 +51804,6424 @@
           "needleMm": "4.5~5"
         }
       ],
-      "productNo": "5572882056"
+      "productNo": "5572882056",
+      "referenceUrl": "https://ssuessueknits.com/ko/product/24a0fab0-2fe2-5c6b-b317-32d9a8337d08",
+      "checkedAt": "2026-12-28",
+      "priceNote": "쓔쓔닛츠 참고가 · 판매처 미확인",
+      "colors": [
+        "001 화이트",
+        "062 바닐라",
+        "014 오트밀",
+        "015 스톤베이지",
+        "017 베이지",
+        "018 카멜",
+        "020 스카이",
+        "021 아이스블루",
+        "033 피치",
+        "031 베이비핑크",
+        "034 핑크",
+        "074 올리브",
+        "082 민트",
+        "083 라벤더",
+        "045 스틸브라운",
+        "072 딥퍼플",
+        "061 머스타드",
+        "041 와인",
+        "009 문라이트",
+        "010 애쉬그레이",
+        "012 블랙",
+        "030 네이비",
+        "043 그레이 멜란지",
+        "044 우드베이지",
+        "055 차콜"
+      ],
+      "colorCount": 25,
+      "colorOptions": [
+        {
+          "color": "001 화이트",
+          "code": "001"
+        },
+        {
+          "color": "062 바닐라",
+          "code": "062"
+        },
+        {
+          "color": "014 오트밀",
+          "code": "014"
+        },
+        {
+          "color": "015 스톤베이지",
+          "code": "015"
+        },
+        {
+          "color": "017 베이지",
+          "code": "017"
+        },
+        {
+          "color": "018 카멜",
+          "code": "018"
+        },
+        {
+          "color": "020 스카이",
+          "code": "020"
+        },
+        {
+          "color": "021 아이스블루",
+          "code": "021"
+        },
+        {
+          "color": "033 피치",
+          "code": "033"
+        },
+        {
+          "color": "031 베이비핑크",
+          "code": "031"
+        },
+        {
+          "color": "034 핑크",
+          "code": "034"
+        },
+        {
+          "color": "074 올리브",
+          "code": "074"
+        },
+        {
+          "color": "082 민트",
+          "code": "082"
+        },
+        {
+          "color": "083 라벤더",
+          "code": "083"
+        },
+        {
+          "color": "045 스틸브라운",
+          "code": "045"
+        },
+        {
+          "color": "072 딥퍼플",
+          "code": "072"
+        },
+        {
+          "color": "061 머스타드",
+          "code": "061"
+        },
+        {
+          "color": "041 와인",
+          "code": "041"
+        },
+        {
+          "color": "009 문라이트",
+          "code": "009"
+        },
+        {
+          "color": "010 애쉬그레이",
+          "code": "010"
+        },
+        {
+          "color": "012 블랙",
+          "code": "012"
+        },
+        {
+          "color": "030 네이비",
+          "code": "030"
+        },
+        {
+          "color": "043 그레이 멜란지",
+          "code": "043"
+        },
+        {
+          "color": "044 우드베이지",
+          "code": "044"
+        },
+        {
+          "color": "055 차콜",
+          "code": "055"
+        }
+      ]
+    },
+    {
+      "id": "knittingtoday-5521470028",
+      "brand": "",
+      "name": "100%코튼 로빙",
+      "tier": "original",
+      "retailer": "니팅뜨데이",
+      "weightG": 50,
+      "lengthM": 95,
+      "needleMm": "4–6",
+      "fiber": "COTTON 100%",
+      "fiberGroup": "cotton",
+      "specStatus": "partial",
+      "isDaiso": false,
+      "priceKrw": 2500,
+      "productNo": "5521470028",
+      "source": "https://smartstore.naver.com/knittoday/products/5521470028",
+      "referenceUrl": "https://ssuessueknits.com/ko/product/f63c7b0a-21fb-56bb-abae-b2deb575df13",
+      "checkedAt": "2026-12-28",
+      "priceNote": "쓔쓔닛츠 참고가 · 판매처 미확인",
+      "colors": [
+        "#1 화이트",
+        "#2 크림",
+        "#3 스카이블루",
+        "#4 핑크",
+        "#5 옐로우",
+        "#6 그린",
+        "#7 오렌지",
+        "#8 라벤더"
+      ],
+      "colorCount": 8,
+      "colorOptions": [
+        {
+          "color": "#1 화이트",
+          "code": "1"
+        },
+        {
+          "color": "#2 크림",
+          "code": "2"
+        },
+        {
+          "color": "#3 스카이블루",
+          "code": "3"
+        },
+        {
+          "color": "#4 핑크",
+          "code": "4"
+        },
+        {
+          "color": "#5 옐로우",
+          "code": "5"
+        },
+        {
+          "color": "#6 그린",
+          "code": "6"
+        },
+        {
+          "color": "#7 오렌지",
+          "code": "7"
+        },
+        {
+          "color": "#8 라벤더",
+          "code": "8"
+        }
+      ]
+    },
+    {
+      "id": "knittingtoday-5616328724",
+      "brand": "",
+      "name": "네츄럴시리즈 린넨 비스코스",
+      "tier": "original",
+      "retailer": "니팅뜨데이",
+      "weightG": null,
+      "lengthM": null,
+      "needleMm": null,
+      "fiber": "Linen 15% · Viscose 85%",
+      "fiberGroup": "rayon",
+      "specStatus": "partial",
+      "isDaiso": false,
+      "priceKrw": 3500,
+      "productNo": "5616328724",
+      "source": "https://smartstore.naver.com/knittoday/products/5616328724",
+      "referenceUrl": "https://ssuessueknits.com/ko/product/af2d5aae-fe42-58ab-94f9-6e3ad860bbb9",
+      "checkedAt": "2026-12-28",
+      "priceNote": "쓔쓔닛츠 참고가 · 판매처 미확인",
+      "colors": [
+        "펄화이트",
+        "라이트 오트밀",
+        "샌드베이지",
+        "스카이",
+        "미스트 그레이",
+        "페퍼민트",
+        "라벤더",
+        "블루네이비",
+        "블랙"
+      ],
+      "colorCount": 9,
+      "colorOptions": [
+        {
+          "color": "펄화이트",
+          "code": null
+        },
+        {
+          "color": "라이트 오트밀",
+          "code": null
+        },
+        {
+          "color": "샌드베이지",
+          "code": null
+        },
+        {
+          "color": "스카이",
+          "code": null
+        },
+        {
+          "color": "미스트 그레이",
+          "code": null
+        },
+        {
+          "color": "페퍼민트",
+          "code": null
+        },
+        {
+          "color": "라벤더",
+          "code": null
+        },
+        {
+          "color": "블루네이비",
+          "code": null
+        },
+        {
+          "color": "블랙",
+          "code": null
+        }
+      ]
+    },
+    {
+      "id": "knittingtoday-5579412822",
+      "brand": "",
+      "name": "네츄럴시리즈 린넨코튼",
+      "tier": "original",
+      "retailer": "니팅뜨데이",
+      "weightG": null,
+      "lengthM": null,
+      "needleMm": null,
+      "fiber": "Linen 55% · Cotton 45%",
+      "fiberGroup": "linen",
+      "specStatus": "partial",
+      "isDaiso": false,
+      "priceKrw": 3500,
+      "productNo": "5579412822",
+      "source": "https://smartstore.naver.com/knittoday/products/5579412822",
+      "referenceUrl": "https://ssuessueknits.com/ko/product/b5b6b940-89c0-5fa1-9d3d-00065cb612be",
+      "checkedAt": "2026-12-28",
+      "priceNote": "쓔쓔닛츠 참고가 · 판매처 미확인",
+      "colors": [
+        "아이보리",
+        "멜론",
+        "스카이",
+        "우드베이지",
+        "애쉬그레이",
+        "블루네이비",
+        "블랙"
+      ],
+      "colorCount": 7,
+      "colorOptions": [
+        {
+          "color": "아이보리",
+          "code": null
+        },
+        {
+          "color": "멜론",
+          "code": null
+        },
+        {
+          "color": "스카이",
+          "code": null
+        },
+        {
+          "color": "우드베이지",
+          "code": null
+        },
+        {
+          "color": "애쉬그레이",
+          "code": null
+        },
+        {
+          "color": "블루네이비",
+          "code": null
+        },
+        {
+          "color": "블랙",
+          "code": null
+        }
+      ]
+    },
+    {
+      "id": "knittingtoday-8290169995",
+      "brand": "",
+      "name": "네츄럴시리즈 뱀부얀 튜브얀",
+      "tier": "original",
+      "retailer": "니팅뜨데이",
+      "weightG": 100,
+      "lengthM": 650,
+      "needleMm": "4–5",
+      "fiber": "Bamboo 60% · aerocool (poly) 40%",
+      "fiberGroup": "unknown",
+      "specStatus": "partial",
+      "isDaiso": false,
+      "priceKrw": 3500,
+      "productNo": "8290169995",
+      "source": "https://smartstore.naver.com/knittoday/products/8290169995",
+      "referenceUrl": "https://ssuessueknits.com/ko/product/7f511601-9ab5-54b1-a4c3-8f4e5a1b7468",
+      "checkedAt": "2026-12-28",
+      "priceNote": "쓔쓔닛츠 참고가 · 판매처 미확인",
+      "colors": [
+        "펄화이트",
+        "모닝미스트",
+        "멜론",
+        "샤베트",
+        "차콜",
+        "페일핑크",
+        "샌드베이지"
+      ],
+      "colorCount": 7,
+      "colorOptions": [
+        {
+          "color": "펄화이트",
+          "code": null
+        },
+        {
+          "color": "모닝미스트",
+          "code": null
+        },
+        {
+          "color": "멜론",
+          "code": null
+        },
+        {
+          "color": "샤베트",
+          "code": null
+        },
+        {
+          "color": "차콜",
+          "code": null
+        },
+        {
+          "color": "페일핑크",
+          "code": null
+        },
+        {
+          "color": "샌드베이지",
+          "code": null
+        }
+      ],
+      "gaugeSamples": [
+        [
+          "4",
+          "26",
+          "35"
+        ],
+        [
+          "4.5",
+          "24",
+          "32"
+        ]
+      ]
+    },
+    {
+      "id": "knittingtoday-6650761679",
+      "brand": "",
+      "name": "네츄럴시리즈 썸머울",
+      "tier": "original",
+      "retailer": "니팅뜨데이",
+      "weightG": null,
+      "lengthM": null,
+      "needleMm": null,
+      "fiber": "Super wash Merino Wool 85% · Viscose 15%",
+      "fiberGroup": "wool",
+      "specStatus": "partial",
+      "isDaiso": false,
+      "priceKrw": 5000,
+      "productNo": "6650761679",
+      "source": "https://smartstore.naver.com/knittoday/products/6650761679",
+      "referenceUrl": "https://ssuessueknits.com/ko/product/fb02e0f1-eba0-5b2a-9388-dc24261a8e3b",
+      "checkedAt": "2026-12-28",
+      "priceNote": "쓔쓔닛츠 참고가 · 판매처 미확인",
+      "colors": [
+        "스톤베이지",
+        "민트",
+        "스톤그레이",
+        "문라이트",
+        "틸그린",
+        "네이비",
+        "블랙"
+      ],
+      "colorCount": 7,
+      "colorOptions": [
+        {
+          "color": "스톤베이지",
+          "code": null
+        },
+        {
+          "color": "민트",
+          "code": null
+        },
+        {
+          "color": "스톤그레이",
+          "code": null
+        },
+        {
+          "color": "문라이트",
+          "code": null
+        },
+        {
+          "color": "틸그린",
+          "code": null
+        },
+        {
+          "color": "네이비",
+          "code": null
+        },
+        {
+          "color": "블랙",
+          "code": null
+        }
+      ]
+    },
+    {
+      "id": "knittingtoday-5572682342",
+      "brand": "",
+      "name": "네츄럴시리즈 오가닉코튼",
+      "tier": "original",
+      "retailer": "니팅뜨데이",
+      "weightG": null,
+      "lengthM": null,
+      "needleMm": null,
+      "fiber": "ORGANIC COTTON 100%",
+      "fiberGroup": "cotton",
+      "specStatus": "partial",
+      "isDaiso": false,
+      "priceKrw": 5500,
+      "productNo": "5572682342",
+      "source": "https://smartstore.naver.com/knittoday/products/5572682342",
+      "referenceUrl": "https://ssuessueknits.com/ko/product/f25251e6-c5f3-500d-ad1b-b4d3fe73621d",
+      "checkedAt": "2026-12-28",
+      "priceNote": "쓔쓔닛츠 참고가 · 판매처 미확인",
+      "colors": [
+        "샤베트",
+        "라벤더",
+        "스노우화이트",
+        "스카이블루",
+        "피치",
+        "파우더핑크"
+      ],
+      "colorCount": 6,
+      "colorOptions": [
+        {
+          "color": "샤베트",
+          "code": null
+        },
+        {
+          "color": "라벤더",
+          "code": null
+        },
+        {
+          "color": "스노우화이트",
+          "code": null
+        },
+        {
+          "color": "스카이블루",
+          "code": null
+        },
+        {
+          "color": "피치",
+          "code": null
+        },
+        {
+          "color": "파우더핑크",
+          "code": null
+        }
+      ]
+    },
+    {
+      "id": "knittingtoday-13026657671",
+      "brand": "",
+      "name": "데님울 메리노울 콘사",
+      "tier": "original",
+      "retailer": "니팅뜨데이",
+      "weightG": 100,
+      "lengthM": 250,
+      "needleMm": "5",
+      "fiber": "MERINO WOOL 40% · ACR 60%",
+      "fiberGroup": "acrylic_blend",
+      "specStatus": "partial",
+      "isDaiso": false,
+      "priceKrw": 5500,
+      "productNo": "13026657671",
+      "source": "https://smartstore.naver.com/knittoday/products/13026657671",
+      "referenceUrl": "https://ssuessueknits.com/ko/product/df2b2b7c-b0d9-5e2f-8138-5eba2be9d894",
+      "checkedAt": "2026-12-28",
+      "priceNote": "쓔쓔닛츠 참고가 · 판매처 미확인",
+      "colors": [
+        "빈티지 블루",
+        "데님",
+        "인디고 차콜",
+        "브라운",
+        "블랙"
+      ],
+      "colorCount": 5,
+      "colorOptions": [
+        {
+          "color": "빈티지 블루",
+          "code": null
+        },
+        {
+          "color": "데님",
+          "code": null
+        },
+        {
+          "color": "인디고 차콜",
+          "code": null
+        },
+        {
+          "color": "브라운",
+          "code": null
+        },
+        {
+          "color": "블랙",
+          "code": null
+        }
+      ],
+      "gaugeSamples": [
+        [
+          "5",
+          "17",
+          "23"
+        ]
+      ]
+    },
+    {
+      "id": "knittingtoday-10624638195",
+      "brand": "",
+      "name": "라쿤울 콘사",
+      "tier": "original",
+      "retailer": "니팅뜨데이",
+      "weightG": null,
+      "lengthM": null,
+      "needleMm": null,
+      "fiber": "RACCOON 30% · SUPER FINE WOOL 30% · NYLON 40%",
+      "fiberGroup": "wool_blend",
+      "specStatus": "partial",
+      "isDaiso": false,
+      "priceKrw": 9900,
+      "productNo": "10624638195",
+      "source": "https://smartstore.naver.com/knittoday/products/10624638195",
+      "referenceUrl": "https://ssuessueknits.com/ko/product/77c132f7-8d05-5384-903a-1c162be31924",
+      "checkedAt": "2026-12-28",
+      "priceNote": "쓔쓔닛츠 참고가 · 판매처 미확인",
+      "colors": [
+        "아이보리",
+        "그레이",
+        "크림베이지",
+        "샌드베이지",
+        "우드베이지",
+        "캔디오트밀",
+        "베리핑크",
+        "아이리쉬블루",
+        "네이비",
+        "블랙"
+      ],
+      "colorCount": 10,
+      "colorOptions": [
+        {
+          "color": "아이보리",
+          "code": null
+        },
+        {
+          "color": "그레이",
+          "code": null
+        },
+        {
+          "color": "크림베이지",
+          "code": null
+        },
+        {
+          "color": "샌드베이지",
+          "code": null
+        },
+        {
+          "color": "우드베이지",
+          "code": null
+        },
+        {
+          "color": "캔디오트밀",
+          "code": null
+        },
+        {
+          "color": "베리핑크",
+          "code": null
+        },
+        {
+          "color": "아이리쉬블루",
+          "code": null
+        },
+        {
+          "color": "네이비",
+          "code": null
+        },
+        {
+          "color": "블랙",
+          "code": null
+        }
+      ]
+    },
+    {
+      "id": "knittingtoday-5520024489",
+      "brand": "",
+      "name": "모헤어 혼방",
+      "tier": "original",
+      "retailer": "니팅뜨데이",
+      "weightG": 50,
+      "lengthM": 225,
+      "needleMm": "3.5–5.5",
+      "fiber": "LAMBSWOOL 24% · MOHAIR 14% · NY 27% · ACR 35%",
+      "fiberGroup": "wool_mohair",
+      "specStatus": "partial",
+      "isDaiso": false,
+      "priceKrw": 3500,
+      "productNo": "5520024489",
+      "source": "https://smartstore.naver.com/knittoday/products/5520024489",
+      "referenceUrl": "https://ssuessueknits.com/ko/product/2269d029-f0c2-56ea-82f3-c3522d4c560e",
+      "checkedAt": "2026-12-28",
+      "priceNote": "쓔쓔닛츠 참고가 · 판매처 미확인",
+      "colors": [
+        "3C143 그레이",
+        "3C459 베이지",
+        "3C147 베이비핑크",
+        "3C167 라벤더",
+        "3CJ541 옐로우",
+        "3C025 블루"
+      ],
+      "colorCount": 6,
+      "colorOptions": [
+        {
+          "color": "3C143 그레이",
+          "code": null
+        },
+        {
+          "color": "3C459 베이지",
+          "code": null
+        },
+        {
+          "color": "3C147 베이비핑크",
+          "code": null
+        },
+        {
+          "color": "3C167 라벤더",
+          "code": null
+        },
+        {
+          "color": "3CJ541 옐로우",
+          "code": null
+        },
+        {
+          "color": "3C025 블루",
+          "code": null
+        }
+      ]
+    },
+    {
+      "id": "knittingtoday-8923043224",
+      "brand": "",
+      "name": "베이비알파카 모헤어 콘사",
+      "tier": "original",
+      "retailer": "니팅뜨데이",
+      "weightG": 100,
+      "lengthM": 800,
+      "needleMm": "1.5–2.5",
+      "fiber": "BABY ALPACA 35% · MERINO WOOL 10% · SOFT ACR 37% · NYLON 18%",
+      "fiberGroup": "wool_alpaca",
+      "specStatus": "partial",
+      "isDaiso": false,
+      "priceKrw": 13500,
+      "productNo": "8923043224",
+      "source": "https://smartstore.naver.com/knittoday/products/8923043224",
+      "referenceUrl": "https://ssuessueknits.com/ko/product/26aa74d9-5226-5b47-9161-cff575d065c9",
+      "checkedAt": "2026-12-28",
+      "priceNote": "쓔쓔닛츠 참고가 · 판매처 미확인",
+      "colors": [
+        "SNOW WHITE",
+        "LEMON",
+        "PINE TREE",
+        "OCEAN NAVY",
+        "POWDER PINK",
+        "GRAPE FRUIT",
+        "BEIGE MELANGE",
+        "DENIM GREY",
+        "VIOLET",
+        "BLACK",
+        "LT.GREY",
+        "MAPLE BROWN"
+      ],
+      "colorCount": 12,
+      "colorOptions": [
+        {
+          "color": "SNOW WHITE",
+          "code": null
+        },
+        {
+          "color": "LEMON",
+          "code": null
+        },
+        {
+          "color": "PINE TREE",
+          "code": null
+        },
+        {
+          "color": "OCEAN NAVY",
+          "code": null
+        },
+        {
+          "color": "POWDER PINK",
+          "code": null
+        },
+        {
+          "color": "GRAPE FRUIT",
+          "code": null
+        },
+        {
+          "color": "BEIGE MELANGE",
+          "code": null
+        },
+        {
+          "color": "DENIM GREY",
+          "code": null
+        },
+        {
+          "color": "VIOLET",
+          "code": null
+        },
+        {
+          "color": "BLACK",
+          "code": null
+        },
+        {
+          "color": "LT.GREY",
+          "code": null
+        },
+        {
+          "color": "MAPLE BROWN",
+          "code": null
+        }
+      ]
+    },
+    {
+      "id": "knittingtoday-6313853600",
+      "brand": "",
+      "name": "슈퍼워시 메리노울 혼방 콘사",
+      "tier": "original",
+      "retailer": "니팅뜨데이",
+      "weightG": 100,
+      "lengthM": 350,
+      "needleMm": "3.5",
+      "fiber": "Superwash Merino Wool 10% · Acr 62% · PBT 28%",
+      "fiberGroup": "acrylic_blend",
+      "specStatus": "partial",
+      "isDaiso": false,
+      "priceKrw": 5000,
+      "productNo": "6313853600",
+      "source": "https://smartstore.naver.com/knittoday/products/6313853600",
+      "referenceUrl": "https://ssuessueknits.com/ko/product/a877f408-1ad9-5d6c-8366-7fe9a01e55ae",
+      "checkedAt": "2026-12-28",
+      "priceNote": "쓔쓔닛츠 참고가 · 판매처 미확인",
+      "colors": [
+        "화이트",
+        "바닐라",
+        "베이지",
+        "애프리콧",
+        "바이올렛",
+        "아젤리아",
+        "오션그레이",
+        "마블멜란지",
+        "블랙",
+        "차콜"
+      ],
+      "colorCount": 10,
+      "colorOptions": [
+        {
+          "color": "화이트",
+          "code": null
+        },
+        {
+          "color": "바닐라",
+          "code": null
+        },
+        {
+          "color": "베이지",
+          "code": null
+        },
+        {
+          "color": "애프리콧",
+          "code": null
+        },
+        {
+          "color": "바이올렛",
+          "code": null
+        },
+        {
+          "color": "아젤리아",
+          "code": null
+        },
+        {
+          "color": "오션그레이",
+          "code": null
+        },
+        {
+          "color": "마블멜란지",
+          "code": null
+        },
+        {
+          "color": "블랙",
+          "code": null
+        },
+        {
+          "color": "차콜",
+          "code": null
+        }
+      ]
+    },
+    {
+      "id": "knittingtoday-10628975112",
+      "brand": "",
+      "name": "슈퍼파인 캐시울 콘사",
+      "tier": "original",
+      "retailer": "니팅뜨데이",
+      "weightG": null,
+      "lengthM": null,
+      "needleMm": null,
+      "fiber": "CASHMERE 10% · SUPER FINE WOOL 90%",
+      "fiberGroup": "wool_cashmere",
+      "specStatus": "partial",
+      "isDaiso": false,
+      "priceKrw": 8900,
+      "productNo": "10628975112",
+      "source": "https://smartstore.naver.com/knittoday/products/10628975112",
+      "referenceUrl": "https://ssuessueknits.com/ko/product/1b95993d-4d6d-5066-a7fa-75ec6db0a627",
+      "checkedAt": "2026-12-28",
+      "priceNote": "쓔쓔닛츠 참고가 · 판매처 미확인",
+      "colors": [
+        "아이보리",
+        "오트밀",
+        "딥그레이",
+        "베이지",
+        "시나몬",
+        "우드브라운",
+        "브릭",
+        "파우더핑크",
+        "와인",
+        "오션네이비",
+        "딥네이비",
+        "차콜",
+        "블랙"
+      ],
+      "colorCount": 13,
+      "colorOptions": [
+        {
+          "color": "아이보리",
+          "code": null
+        },
+        {
+          "color": "오트밀",
+          "code": null
+        },
+        {
+          "color": "딥그레이",
+          "code": null
+        },
+        {
+          "color": "베이지",
+          "code": null
+        },
+        {
+          "color": "시나몬",
+          "code": null
+        },
+        {
+          "color": "우드브라운",
+          "code": null
+        },
+        {
+          "color": "브릭",
+          "code": null
+        },
+        {
+          "color": "파우더핑크",
+          "code": null
+        },
+        {
+          "color": "와인",
+          "code": null
+        },
+        {
+          "color": "오션네이비",
+          "code": null
+        },
+        {
+          "color": "딥네이비",
+          "code": null
+        },
+        {
+          "color": "차콜",
+          "code": null
+        },
+        {
+          "color": "블랙",
+          "code": null
+        }
+      ]
+    },
+    {
+      "id": "knittingtoday-5521674707",
+      "brand": "",
+      "name": "울부클 램스울 링구사",
+      "tier": "original",
+      "retailer": "니팅뜨데이",
+      "weightG": 50,
+      "lengthM": 175,
+      "needleMm": "3.5–5.5",
+      "fiber": "LAMBSWOOL 38% · NY 25% · ACR 37%",
+      "fiberGroup": "wool_blend",
+      "specStatus": "partial",
+      "isDaiso": false,
+      "priceKrw": 3000,
+      "productNo": "5521674707",
+      "source": "https://smartstore.naver.com/knittoday/products/5521674707",
+      "referenceUrl": "https://ssuessueknits.com/ko/product/5bf32576-5de7-5ddb-9a18-f01da000fd82",
+      "checkedAt": "2026-12-28",
+      "priceNote": "쓔쓔닛츠 참고가 · 판매처 미확인",
+      "colors": [
+        "#143 그레이",
+        "#405 베이지",
+        "#510 블루",
+        "#521 핑크",
+        "#527 네이비"
+      ],
+      "colorCount": 5,
+      "colorOptions": [
+        {
+          "color": "#143 그레이",
+          "code": "143"
+        },
+        {
+          "color": "#405 베이지",
+          "code": "405"
+        },
+        {
+          "color": "#510 블루",
+          "code": "510"
+        },
+        {
+          "color": "#521 핑크",
+          "code": "521"
+        },
+        {
+          "color": "#527 네이비",
+          "code": "527"
+        }
+      ]
+    },
+    {
+      "id": "knittingtoday-7970462520",
+      "brand": "",
+      "name": "이태리 알파카 콘사",
+      "tier": "original",
+      "retailer": "니팅뜨데이",
+      "weightG": 100,
+      "lengthM": 650,
+      "needleMm": "2–3",
+      "fiber": "ALPACA 40% · MERINO WOOL 15% · SOFT ACR 45%",
+      "fiberGroup": "wool_alpaca",
+      "specStatus": "partial",
+      "isDaiso": false,
+      "priceKrw": 6500,
+      "productNo": "7970462520",
+      "source": "https://smartstore.naver.com/knittoday/products/7970462520",
+      "referenceUrl": "https://ssuessueknits.com/ko/product/92bc8105-b283-5eb8-a502-9f371ef161e1",
+      "checkedAt": "2026-12-28",
+      "priceNote": "쓔쓔닛츠 참고가 · 판매처 미확인",
+      "colors": [
+        "베이지",
+        "다크그레이",
+        "차콜"
+      ],
+      "colorCount": 3,
+      "colorOptions": [
+        {
+          "color": "베이지",
+          "code": null
+        },
+        {
+          "color": "다크그레이",
+          "code": null
+        },
+        {
+          "color": "차콜",
+          "code": null
+        }
+      ]
+    },
+    {
+      "id": "knittingtoday-9145108478",
+      "brand": "",
+      "name": "이태리 캐시미어 혼방 콘사",
+      "tier": "original",
+      "retailer": "니팅뜨데이",
+      "weightG": 450,
+      "lengthM": 1800,
+      "needleMm": "2–3",
+      "fiber": "CASHMERE 5% · WOOL 95%",
+      "fiberGroup": "wool_cashmere",
+      "specStatus": "partial",
+      "isDaiso": false,
+      "priceKrw": 39000,
+      "productNo": "9145108478",
+      "source": "https://smartstore.naver.com/knittoday/products/9145108478",
+      "referenceUrl": "https://ssuessueknits.com/ko/product/9d617d01-3430-5133-9035-46458dcbc49e",
+      "checkedAt": "2026-12-28",
+      "priceNote": "쓔쓔닛츠 참고가 · 판매처 미확인",
+      "colors": [
+        "화이트",
+        "그레이",
+        "브라운",
+        "피치핑크",
+        "민트",
+        "바이올렛"
+      ],
+      "colorCount": 6,
+      "colorOptions": [
+        {
+          "color": "화이트",
+          "code": null
+        },
+        {
+          "color": "그레이",
+          "code": null
+        },
+        {
+          "color": "브라운",
+          "code": null
+        },
+        {
+          "color": "피치핑크",
+          "code": null
+        },
+        {
+          "color": "민트",
+          "code": null
+        },
+        {
+          "color": "바이올렛",
+          "code": null
+        }
+      ]
+    },
+    {
+      "id": "knittingtoday-5525690497",
+      "brand": "",
+      "name": "청키 울부클 램스울 링구사",
+      "tier": "original",
+      "retailer": "니팅뜨데이",
+      "weightG": 50,
+      "lengthM": 130,
+      "needleMm": "4–6",
+      "fiber": "LAMBSWOOL 48% · NY 7% · ACR 37% · POLY 8%",
+      "fiberGroup": "wool_blend",
+      "specStatus": "partial",
+      "isDaiso": false,
+      "priceKrw": 3500,
+      "productNo": "5525690497",
+      "source": "https://smartstore.naver.com/knittoday/products/5525690497",
+      "referenceUrl": "https://ssuessueknits.com/ko/product/2bcaa619-5f3c-5124-b8a1-f0a5c69ad894",
+      "checkedAt": "2026-12-28",
+      "priceNote": "쓔쓔닛츠 참고가 · 판매처 미확인",
+      "colors": [
+        "#143 그레이",
+        "#405 베이지",
+        "#510 블루",
+        "#521 핑크",
+        "#527 네이비",
+        "퍼플"
+      ],
+      "colorCount": 6,
+      "colorOptions": [
+        {
+          "color": "#143 그레이",
+          "code": "143"
+        },
+        {
+          "color": "#405 베이지",
+          "code": "405"
+        },
+        {
+          "color": "#510 블루",
+          "code": "510"
+        },
+        {
+          "color": "#521 핑크",
+          "code": "521"
+        },
+        {
+          "color": "#527 네이비",
+          "code": "527"
+        },
+        {
+          "color": "퍼플",
+          "code": null
+        }
+      ]
+    },
+    {
+      "id": "knittingtoday-5935277105",
+      "brand": "",
+      "name": "폭스 라쿤 콘사",
+      "tier": "original",
+      "retailer": "니팅뜨데이",
+      "weightG": null,
+      "lengthM": null,
+      "needleMm": "1.5–2.5",
+      "fiber": "FOX 25% · RACCOON 25% · SUPER FINE WOOL 25% · NYLON 25%",
+      "fiberGroup": "wool_blend",
+      "specStatus": "partial",
+      "isDaiso": false,
+      "priceKrw": 12000,
+      "productNo": "5935277105",
+      "source": "https://smartstore.naver.com/knittoday/products/5935277105",
+      "referenceUrl": "https://ssuessueknits.com/ko/product/742889a3-74cb-56a1-9d28-e4af10d76d5b",
+      "checkedAt": "2026-12-28",
+      "priceNote": "쓔쓔닛츠 참고가 · 판매처 미확인",
+      "colors": [
+        "201 아이보리",
+        "209 딥오트밀",
+        "213 뉴트럴베이지",
+        "216 알파카",
+        "218 모카브라운",
+        "221 스틸브라운",
+        "232 애프리콧",
+        "236 와인",
+        "219 민트"
+      ],
+      "colorCount": 9,
+      "colorOptions": [
+        {
+          "color": "201 아이보리",
+          "code": "201"
+        },
+        {
+          "color": "209 딥오트밀",
+          "code": "209"
+        },
+        {
+          "color": "213 뉴트럴베이지",
+          "code": "213"
+        },
+        {
+          "color": "216 알파카",
+          "code": "216"
+        },
+        {
+          "color": "218 모카브라운",
+          "code": "218"
+        },
+        {
+          "color": "221 스틸브라운",
+          "code": "221"
+        },
+        {
+          "color": "232 애프리콧",
+          "code": "232"
+        },
+        {
+          "color": "236 와인",
+          "code": "236"
+        },
+        {
+          "color": "219 민트",
+          "code": "219"
+        }
+      ]
+    },
+    {
+      "id": "knittingtoday-12602002464",
+      "brand": "",
+      "name": "플루피모헤어 키드모헤어 혼방",
+      "tier": "original",
+      "retailer": "니팅뜨데이",
+      "weightG": 50,
+      "lengthM": 675,
+      "needleMm": "1.5–2.5",
+      "fiber": "Kid Mohair 20% · MERINO WOOL 42% · NYLON 38%",
+      "fiberGroup": "wool_mohair",
+      "specStatus": "partial",
+      "isDaiso": false,
+      "priceKrw": 4500,
+      "productNo": "12602002464",
+      "source": "https://smartstore.naver.com/knittoday/products/12602002464",
+      "referenceUrl": "https://ssuessueknits.com/ko/product/99014051-fdda-56d9-bcfc-9028b68b3ffc",
+      "checkedAt": "2026-12-28",
+      "priceNote": "쓔쓔닛츠 참고가 · 판매처 미확인",
+      "colors": [
+        "그레이",
+        "핑크",
+        "바이올렛",
+        "선셋",
+        "베이지",
+        "린넨",
+        "애프리콧",
+        "민트",
+        "칵테일블루"
+      ],
+      "colorCount": 9,
+      "colorOptions": [
+        {
+          "color": "그레이",
+          "code": null
+        },
+        {
+          "color": "핑크",
+          "code": null
+        },
+        {
+          "color": "바이올렛",
+          "code": null
+        },
+        {
+          "color": "선셋",
+          "code": null
+        },
+        {
+          "color": "베이지",
+          "code": null
+        },
+        {
+          "color": "린넨",
+          "code": null
+        },
+        {
+          "color": "애프리콧",
+          "code": null
+        },
+        {
+          "color": "민트",
+          "code": null
+        },
+        {
+          "color": "칵테일블루",
+          "code": null
+        }
+      ]
+    },
+    {
+      "id": "somsom-6655894274",
+      "brand": "솜솜뜨개",
+      "name": "데이지 카멜",
+      "tier": "original",
+      "retailer": "솜솜뜨개",
+      "weightG": null,
+      "lengthM": null,
+      "needleMm": null,
+      "fiber": "tasmania wool 50% · cashType polymide 40% · cashmere 5% · camel 5%",
+      "fiberGroup": "wool_cashmere",
+      "specStatus": "partial",
+      "isDaiso": false,
+      "priceKrw": 11500,
+      "productNo": "6655894274",
+      "source": "https://smartstore.naver.com/amoho/products/6655894274",
+      "referenceUrl": "https://ssuessueknits.com/ko/product/eb104b4c-90bd-5bb8-ac2b-dd10ffbbb02e",
+      "checkedAt": "2026-12-28",
+      "priceNote": "쓔쓔닛츠 참고가 · 판매처 미확인",
+      "colors": [
+        "01 화이트",
+        "02 아이보리",
+        "03 라이트오트밀",
+        "04 아몬드우유",
+        "05 실크레인",
+        "06 밀크티",
+        "07 피넛라떼",
+        "08 브라운베이지",
+        "09 모카",
+        "10 브릭브라운",
+        "11 버건디",
+        "12 체리레드",
+        "13 펌킨",
+        "14 옐로우",
+        "15 바나나",
+        "16 피치",
+        "17 페일핑크",
+        "18 라이트핑크",
+        "19 로즈핑크",
+        "20 핑크멜로우",
+        "21 핑크펀치",
+        "22 앨더베리",
+        "23 라벤더",
+        "24 블루베리",
+        "25 라이트블루",
+        "26 파우더블루",
+        "27 스틸블루",
+        "28 나티에르",
+        "29 퍼피러브",
+        "30 라이트민트",
+        "31 그린가든",
+        "32 라이트카키",
+        "33 쉘그린",
+        "34 멜란지카키",
+        "35 에버그린",
+        "36 멜란지그레이",
+        "37 딤그레이",
+        "38 네이비블루",
+        "39 블랙"
+      ],
+      "colorCount": 39,
+      "colorOptions": [
+        {
+          "color": "01 화이트",
+          "code": "01"
+        },
+        {
+          "color": "02 아이보리",
+          "code": "02"
+        },
+        {
+          "color": "03 라이트오트밀",
+          "code": "03"
+        },
+        {
+          "color": "04 아몬드우유",
+          "code": "04"
+        },
+        {
+          "color": "05 실크레인",
+          "code": "05"
+        },
+        {
+          "color": "06 밀크티",
+          "code": "06"
+        },
+        {
+          "color": "07 피넛라떼",
+          "code": "07"
+        },
+        {
+          "color": "08 브라운베이지",
+          "code": "08"
+        },
+        {
+          "color": "09 모카",
+          "code": "09"
+        },
+        {
+          "color": "10 브릭브라운",
+          "code": "10"
+        },
+        {
+          "color": "11 버건디",
+          "code": "11"
+        },
+        {
+          "color": "12 체리레드",
+          "code": "12"
+        },
+        {
+          "color": "13 펌킨",
+          "code": "13"
+        },
+        {
+          "color": "14 옐로우",
+          "code": "14"
+        },
+        {
+          "color": "15 바나나",
+          "code": "15"
+        },
+        {
+          "color": "16 피치",
+          "code": "16"
+        },
+        {
+          "color": "17 페일핑크",
+          "code": "17"
+        },
+        {
+          "color": "18 라이트핑크",
+          "code": "18"
+        },
+        {
+          "color": "19 로즈핑크",
+          "code": "19"
+        },
+        {
+          "color": "20 핑크멜로우",
+          "code": "20"
+        },
+        {
+          "color": "21 핑크펀치",
+          "code": "21"
+        },
+        {
+          "color": "22 앨더베리",
+          "code": "22"
+        },
+        {
+          "color": "23 라벤더",
+          "code": "23"
+        },
+        {
+          "color": "24 블루베리",
+          "code": "24"
+        },
+        {
+          "color": "25 라이트블루",
+          "code": "25"
+        },
+        {
+          "color": "26 파우더블루",
+          "code": "26"
+        },
+        {
+          "color": "27 스틸블루",
+          "code": "27"
+        },
+        {
+          "color": "28 나티에르",
+          "code": "28"
+        },
+        {
+          "color": "29 퍼피러브",
+          "code": "29"
+        },
+        {
+          "color": "30 라이트민트",
+          "code": "30"
+        },
+        {
+          "color": "31 그린가든",
+          "code": "31"
+        },
+        {
+          "color": "32 라이트카키",
+          "code": "32"
+        },
+        {
+          "color": "33 쉘그린",
+          "code": "33"
+        },
+        {
+          "color": "34 멜란지카키",
+          "code": "34"
+        },
+        {
+          "color": "35 에버그린",
+          "code": "35"
+        },
+        {
+          "color": "36 멜란지그레이",
+          "code": "36"
+        },
+        {
+          "color": "37 딤그레이",
+          "code": "37"
+        },
+        {
+          "color": "38 네이비블루",
+          "code": "38"
+        },
+        {
+          "color": "39 블랙",
+          "code": "39"
+        }
+      ]
+    },
+    {
+      "id": "somsom-11668506123",
+      "brand": "솜솜뜨개",
+      "name": "립파이 페이퍼 코튼",
+      "tier": "original",
+      "retailer": "솜솜뜨개",
+      "weightG": 100,
+      "lengthM": 500,
+      "needleMm": "3.5–5",
+      "fiber": "paper 80% · cotton 20%",
+      "fiberGroup": "paper",
+      "specStatus": "partial",
+      "isDaiso": false,
+      "priceKrw": 11000,
+      "productNo": "11668506123",
+      "source": "https://smartstore.naver.com/amoho/products/11668506123",
+      "referenceUrl": "https://ssuessueknits.com/ko/product/a96f4b1c-1364-530f-814b-c1ba1473e8f1",
+      "checkedAt": "2026-12-28",
+      "priceNote": "쓔쓔닛츠 참고가 · 판매처 미확인",
+      "colors": [
+        "01 아이보리",
+        "02 크림베이지",
+        "03 페일핑크",
+        "04 버블검",
+        "05 퓨어애플",
+        "06 라임그린",
+        "07 크림민트",
+        "08 엔젤블루",
+        "09 아쿠아",
+        "10 오션블루",
+        "11 네이비",
+        "12 퍼플나이트",
+        "13 라이트퍼플",
+        "14 라벤더블룸",
+        "15 바나나크림",
+        "16 아쿠아힐",
+        "17 히아신스",
+        "18 자몽"
+      ],
+      "colorCount": 18,
+      "colorOptions": [
+        {
+          "color": "01 아이보리",
+          "code": "01"
+        },
+        {
+          "color": "02 크림베이지",
+          "code": "02"
+        },
+        {
+          "color": "03 페일핑크",
+          "code": "03"
+        },
+        {
+          "color": "04 버블검",
+          "code": "04"
+        },
+        {
+          "color": "05 퓨어애플",
+          "code": "05"
+        },
+        {
+          "color": "06 라임그린",
+          "code": "06"
+        },
+        {
+          "color": "07 크림민트",
+          "code": "07"
+        },
+        {
+          "color": "08 엔젤블루",
+          "code": "08"
+        },
+        {
+          "color": "09 아쿠아",
+          "code": "09"
+        },
+        {
+          "color": "10 오션블루",
+          "code": "10"
+        },
+        {
+          "color": "11 네이비",
+          "code": "11"
+        },
+        {
+          "color": "12 퍼플나이트",
+          "code": "12"
+        },
+        {
+          "color": "13 라이트퍼플",
+          "code": "13"
+        },
+        {
+          "color": "14 라벤더블룸",
+          "code": "14"
+        },
+        {
+          "color": "15 바나나크림",
+          "code": "15"
+        },
+        {
+          "color": "16 아쿠아힐",
+          "code": "16"
+        },
+        {
+          "color": "17 히아신스",
+          "code": "17"
+        },
+        {
+          "color": "18 자몽",
+          "code": "18"
+        }
+      ]
+    },
+    {
+      "id": "somsom-11792253199",
+      "brand": "솜솜뜨개",
+      "name": "모네 코튼",
+      "tier": "original",
+      "retailer": "솜솜뜨개",
+      "weightG": null,
+      "lengthM": null,
+      "needleMm": "3–4.5",
+      "fiber": "cotton 70% · acrylic 30%",
+      "fiberGroup": "cotton_blend",
+      "specStatus": "partial",
+      "isDaiso": false,
+      "priceKrw": 13000,
+      "productNo": "11792253199",
+      "source": "https://smartstore.naver.com/amoho/products/11792253199",
+      "referenceUrl": "https://ssuessueknits.com/ko/product/363025ca-f4f1-58b2-9f8c-b8cad990d4f9",
+      "checkedAt": "2026-12-28",
+      "priceNote": "쓔쓔닛츠 참고가 · 판매처 미확인",
+      "colors": [
+        "01 화이트",
+        "02 밀크",
+        "03 망고버터",
+        "04 연두",
+        "05 오션",
+        "06 민트포그",
+        "07 하늘",
+        "08 아이스블루",
+        "09 청블루",
+        "10 에어리핑크",
+        "11 블라썸",
+        "12 페리윙클",
+        "13 라일락",
+        "14 보라",
+        "15 네이비"
+      ],
+      "colorCount": 15,
+      "colorOptions": [
+        {
+          "color": "01 화이트",
+          "code": "01"
+        },
+        {
+          "color": "02 밀크",
+          "code": "02"
+        },
+        {
+          "color": "03 망고버터",
+          "code": "03"
+        },
+        {
+          "color": "04 연두",
+          "code": "04"
+        },
+        {
+          "color": "05 오션",
+          "code": "05"
+        },
+        {
+          "color": "06 민트포그",
+          "code": "06"
+        },
+        {
+          "color": "07 하늘",
+          "code": "07"
+        },
+        {
+          "color": "08 아이스블루",
+          "code": "08"
+        },
+        {
+          "color": "09 청블루",
+          "code": "09"
+        },
+        {
+          "color": "10 에어리핑크",
+          "code": "10"
+        },
+        {
+          "color": "11 블라썸",
+          "code": "11"
+        },
+        {
+          "color": "12 페리윙클",
+          "code": "12"
+        },
+        {
+          "color": "13 라일락",
+          "code": "13"
+        },
+        {
+          "color": "14 보라",
+          "code": "14"
+        },
+        {
+          "color": "15 네이비",
+          "code": "15"
+        }
+      ]
+    },
+    {
+      "id": "somsom-13021925656",
+      "brand": "솜솜뜨개",
+      "name": "비레더 비건레더",
+      "tier": "original",
+      "retailer": "솜솜뜨개",
+      "weightG": 150,
+      "lengthM": 83,
+      "needleMm": "4.5–6",
+      "fiber": "폴리에스터 100%",
+      "fiberGroup": "polyester",
+      "specStatus": "partial",
+      "isDaiso": false,
+      "priceKrw": 13000,
+      "productNo": "13021925656",
+      "source": "https://smartstore.naver.com/amoho/products/13021925656",
+      "referenceUrl": "https://ssuessueknits.com/ko/product/35eca079-fd40-5415-b199-66eee043f826",
+      "checkedAt": "2026-12-28",
+      "priceNote": "쓔쓔닛츠 참고가 · 판매처 미확인",
+      "colors": [
+        "01 바닐라",
+        "02 밀키스카이",
+        "03 올리브",
+        "04 포레스트",
+        "05 버건디",
+        "06 테디브라운",
+        "07 딥브라운",
+        "08 블랙"
+      ],
+      "colorCount": 8,
+      "colorOptions": [
+        {
+          "color": "01 바닐라",
+          "code": "01"
+        },
+        {
+          "color": "02 밀키스카이",
+          "code": "02"
+        },
+        {
+          "color": "03 올리브",
+          "code": "03"
+        },
+        {
+          "color": "04 포레스트",
+          "code": "04"
+        },
+        {
+          "color": "05 버건디",
+          "code": "05"
+        },
+        {
+          "color": "06 테디브라운",
+          "code": "06"
+        },
+        {
+          "color": "07 딥브라운",
+          "code": "07"
+        },
+        {
+          "color": "08 블랙",
+          "code": "08"
+        }
+      ]
+    },
+    {
+      "id": "somsom-11900950215",
+      "brand": "솜솜뜨개",
+      "name": "스무디 실켓 코튼",
+      "tier": "original",
+      "retailer": "솜솜뜨개",
+      "weightG": null,
+      "lengthM": null,
+      "needleMm": null,
+      "fiber": "머서라이즈드(실켓) 가공 코튼 100%",
+      "fiberGroup": "cotton",
+      "specStatus": "partial",
+      "isDaiso": false,
+      "priceKrw": 11000,
+      "productNo": "11900950215",
+      "source": "https://smartstore.naver.com/amoho/products/11900950215",
+      "referenceUrl": "https://ssuessueknits.com/ko/product/3a65577d-5260-5352-8eaa-21902a12f40f",
+      "checkedAt": "2026-12-28",
+      "priceNote": "쓔쓔닛츠 참고가 · 판매처 미확인",
+      "colors": [
+        "01 화이트",
+        "02 요구르트",
+        "03 밀크",
+        "04 그레이베이지",
+        "05 퓨어라벤더",
+        "06 로즈쿼츠",
+        "07 블라썸",
+        "08 핑크",
+        "09 다홍",
+        "10 레드",
+        "11 오렌지",
+        "12 레몬",
+        "13 선샤인",
+        "14 라임",
+        "15 민트",
+        "16 오션",
+        "17 파우더블루",
+        "18 소라",
+        "19 마린",
+        "20 청블루",
+        "21 네이비",
+        "22 블랙",
+        "23 모카",
+        "24 썬그린",
+        "25 아몬드",
+        "26 카카오",
+        "27 라일락베리",
+        "28 소프트퍼플",
+        "29 미스트그레이"
+      ],
+      "colorCount": 29,
+      "colorOptions": [
+        {
+          "color": "01 화이트",
+          "code": "01"
+        },
+        {
+          "color": "02 요구르트",
+          "code": "02"
+        },
+        {
+          "color": "03 밀크",
+          "code": "03"
+        },
+        {
+          "color": "04 그레이베이지",
+          "code": "04"
+        },
+        {
+          "color": "05 퓨어라벤더",
+          "code": "05"
+        },
+        {
+          "color": "06 로즈쿼츠",
+          "code": "06"
+        },
+        {
+          "color": "07 블라썸",
+          "code": "07"
+        },
+        {
+          "color": "08 핑크",
+          "code": "08"
+        },
+        {
+          "color": "09 다홍",
+          "code": "09"
+        },
+        {
+          "color": "10 레드",
+          "code": "10"
+        },
+        {
+          "color": "11 오렌지",
+          "code": "11"
+        },
+        {
+          "color": "12 레몬",
+          "code": "12"
+        },
+        {
+          "color": "13 선샤인",
+          "code": "13"
+        },
+        {
+          "color": "14 라임",
+          "code": "14"
+        },
+        {
+          "color": "15 민트",
+          "code": "15"
+        },
+        {
+          "color": "16 오션",
+          "code": "16"
+        },
+        {
+          "color": "17 파우더블루",
+          "code": "17"
+        },
+        {
+          "color": "18 소라",
+          "code": "18"
+        },
+        {
+          "color": "19 마린",
+          "code": "19"
+        },
+        {
+          "color": "20 청블루",
+          "code": "20"
+        },
+        {
+          "color": "21 네이비",
+          "code": "21"
+        },
+        {
+          "color": "22 블랙",
+          "code": "22"
+        },
+        {
+          "color": "23 모카",
+          "code": "23"
+        },
+        {
+          "color": "24 썬그린",
+          "code": "24"
+        },
+        {
+          "color": "25 아몬드",
+          "code": "25"
+        },
+        {
+          "color": "26 카카오",
+          "code": "26"
+        },
+        {
+          "color": "27 라일락베리",
+          "code": "27"
+        },
+        {
+          "color": "28 소프트퍼플",
+          "code": "28"
+        },
+        {
+          "color": "29 미스트그레이",
+          "code": "29"
+        }
+      ]
+    },
+    {
+      "id": "somsom-13020834483",
+      "brand": "솜솜뜨개",
+      "name": "앨모 알파카",
+      "tier": "original",
+      "retailer": "솜솜뜨개",
+      "weightG": 100,
+      "lengthM": 180,
+      "needleMm": "5.5–7",
+      "fiber": "alpaca 90% · nylon 10%",
+      "fiberGroup": "alpaca",
+      "specStatus": "partial",
+      "isDaiso": false,
+      "priceKrw": 17000,
+      "productNo": "13020834483",
+      "source": "https://smartstore.naver.com/amoho/products/13020834483",
+      "referenceUrl": "https://ssuessueknits.com/ko/product/fb60a74c-7fe2-5e07-be55-2301d8f9afe9",
+      "checkedAt": "2026-12-28",
+      "priceNote": "쓔쓔닛츠 참고가 · 판매처 미확인",
+      "colors": [
+        "01 클라우드댄서",
+        "02 더스티베이지",
+        "03 너츠샌드",
+        "04 옐로우브라운",
+        "05 썬레드",
+        "06 자몽",
+        "07 레몬캔디",
+        "08 아보카도",
+        "09 멜란지모스",
+        "10 그린팝",
+        "11 스틸민트",
+        "12 밀크블루",
+        "13 마린블루",
+        "14 블루씨",
+        "15 그레이프",
+        "16 유니콘",
+        "17 슈가핑크",
+        "18 멜란지그레이",
+        "19 차콜"
+      ],
+      "colorCount": 19,
+      "colorOptions": [
+        {
+          "color": "01 클라우드댄서",
+          "code": "01"
+        },
+        {
+          "color": "02 더스티베이지",
+          "code": "02"
+        },
+        {
+          "color": "03 너츠샌드",
+          "code": "03"
+        },
+        {
+          "color": "04 옐로우브라운",
+          "code": "04"
+        },
+        {
+          "color": "05 썬레드",
+          "code": "05"
+        },
+        {
+          "color": "06 자몽",
+          "code": "06"
+        },
+        {
+          "color": "07 레몬캔디",
+          "code": "07"
+        },
+        {
+          "color": "08 아보카도",
+          "code": "08"
+        },
+        {
+          "color": "09 멜란지모스",
+          "code": "09"
+        },
+        {
+          "color": "10 그린팝",
+          "code": "10"
+        },
+        {
+          "color": "11 스틸민트",
+          "code": "11"
+        },
+        {
+          "color": "12 밀크블루",
+          "code": "12"
+        },
+        {
+          "color": "13 마린블루",
+          "code": "13"
+        },
+        {
+          "color": "14 블루씨",
+          "code": "14"
+        },
+        {
+          "color": "15 그레이프",
+          "code": "15"
+        },
+        {
+          "color": "16 유니콘",
+          "code": "16"
+        },
+        {
+          "color": "17 슈가핑크",
+          "code": "17"
+        },
+        {
+          "color": "18 멜란지그레이",
+          "code": "18"
+        },
+        {
+          "color": "19 차콜",
+          "code": "19"
+        }
+      ]
+    },
+    {
+      "id": "somsom-13864084313",
+      "brand": "솜솜뜨개",
+      "name": "오브 캐시미어",
+      "tier": "original",
+      "retailer": "솜솜뜨개",
+      "weightG": null,
+      "lengthM": null,
+      "needleMm": null,
+      "fiber": "ultra superfine merino wool 95% · cashmere 5%",
+      "fiberGroup": "wool_cashmere",
+      "specStatus": "partial",
+      "isDaiso": false,
+      "priceKrw": 12350,
+      "productNo": "13864084313",
+      "source": "https://smartstore.naver.com/amoho/products/13864084313",
+      "referenceUrl": "https://ssuessueknits.com/ko/product/99fbe5d9-e297-5be1-8dce-f9ddf8726ec0",
+      "checkedAt": "2026-12-28",
+      "priceNote": "쓔쓔닛츠 참고가 · 판매처 미확인",
+      "colors": [
+        "01 크림",
+        "02 실버베이지",
+        "03 쿨베이지",
+        "04 피넛멜란지",
+        "05 머쉬룸",
+        "06 모카브라운",
+        "07 카라멜브라운",
+        "08 마론브라운",
+        "09 블랙초코",
+        "10 버터",
+        "11 그린라떼",
+        "12 올드카키",
+        "13 민트캔디",
+        "14 스노우핑크",
+        "15 코랄피치",
+        "16 레드",
+        "17 빈티지퍼플",
+        "18 헤이즈라벤더",
+        "19 코튼스카이",
+        "20 히아신스블루",
+        "21 더스티블루",
+        "22 클래식블루",
+        "23 빈티지데님",
+        "24 네이비",
+        "25 멜란지그레이",
+        "26 스모크우드",
+        "27 스틸그레이",
+        "28 다크차콜",
+        "29 블랙"
+      ],
+      "colorCount": 29,
+      "colorOptions": [
+        {
+          "color": "01 크림",
+          "code": "01"
+        },
+        {
+          "color": "02 실버베이지",
+          "code": "02"
+        },
+        {
+          "color": "03 쿨베이지",
+          "code": "03"
+        },
+        {
+          "color": "04 피넛멜란지",
+          "code": "04"
+        },
+        {
+          "color": "05 머쉬룸",
+          "code": "05"
+        },
+        {
+          "color": "06 모카브라운",
+          "code": "06"
+        },
+        {
+          "color": "07 카라멜브라운",
+          "code": "07"
+        },
+        {
+          "color": "08 마론브라운",
+          "code": "08"
+        },
+        {
+          "color": "09 블랙초코",
+          "code": "09"
+        },
+        {
+          "color": "10 버터",
+          "code": "10"
+        },
+        {
+          "color": "11 그린라떼",
+          "code": "11"
+        },
+        {
+          "color": "12 올드카키",
+          "code": "12"
+        },
+        {
+          "color": "13 민트캔디",
+          "code": "13"
+        },
+        {
+          "color": "14 스노우핑크",
+          "code": "14"
+        },
+        {
+          "color": "15 코랄피치",
+          "code": "15"
+        },
+        {
+          "color": "16 레드",
+          "code": "16"
+        },
+        {
+          "color": "17 빈티지퍼플",
+          "code": "17"
+        },
+        {
+          "color": "18 헤이즈라벤더",
+          "code": "18"
+        },
+        {
+          "color": "19 코튼스카이",
+          "code": "19"
+        },
+        {
+          "color": "20 히아신스블루",
+          "code": "20"
+        },
+        {
+          "color": "21 더스티블루",
+          "code": "21"
+        },
+        {
+          "color": "22 클래식블루",
+          "code": "22"
+        },
+        {
+          "color": "23 빈티지데님",
+          "code": "23"
+        },
+        {
+          "color": "24 네이비",
+          "code": "24"
+        },
+        {
+          "color": "25 멜란지그레이",
+          "code": "25"
+        },
+        {
+          "color": "26 스모크우드",
+          "code": "26"
+        },
+        {
+          "color": "27 스틸그레이",
+          "code": "27"
+        },
+        {
+          "color": "28 다크차콜",
+          "code": "28"
+        },
+        {
+          "color": "29 블랙",
+          "code": "29"
+        }
+      ]
+    },
+    {
+      "id": "somsom-13782046490",
+      "brand": "솜솜뜨개",
+      "name": "젤리빈 폴리",
+      "tier": "original",
+      "retailer": "솜솜뜨개",
+      "weightG": 100,
+      "lengthM": 75,
+      "needleMm": "5–6",
+      "fiber": "polyester 100%",
+      "fiberGroup": "polyester",
+      "specStatus": "partial",
+      "isDaiso": false,
+      "priceKrw": 8500,
+      "productNo": "13782046490",
+      "source": "https://smartstore.naver.com/amoho/products/13782046490",
+      "referenceUrl": "https://ssuessueknits.com/ko/product/7a29d80e-1605-5600-8ced-e5c056c076f8",
+      "checkedAt": "2026-12-28",
+      "priceNote": "쓔쓔닛츠 참고가 · 판매처 미확인",
+      "colors": [
+        "01 화이트",
+        "02 아이보리",
+        "03 레몬",
+        "04 망고",
+        "05 샌드",
+        "06 허브티",
+        "07 말차",
+        "08 라임제스트",
+        "09 민트오션",
+        "10 터키블루",
+        "11 아이스",
+        "12 베이비블루",
+        "13 사파이어",
+        "14 데님진",
+        "15 네이비",
+        "16 딥블루",
+        "17 페어리핑크",
+        "18 피치핑크",
+        "19 베이비로즈",
+        "20 핑크레드",
+        "21 잼레드",
+        "22 드림",
+        "23 소프트페일",
+        "24 라벤더",
+        "25 퍼플링",
+        "26 플럼",
+        "27 뮤트그레이",
+        "28 우드베이지",
+        "29 올리브그린",
+        "30 초코브라운",
+        "31 블랙"
+      ],
+      "colorCount": 31,
+      "colorOptions": [
+        {
+          "color": "01 화이트",
+          "code": "01"
+        },
+        {
+          "color": "02 아이보리",
+          "code": "02"
+        },
+        {
+          "color": "03 레몬",
+          "code": "03"
+        },
+        {
+          "color": "04 망고",
+          "code": "04"
+        },
+        {
+          "color": "05 샌드",
+          "code": "05"
+        },
+        {
+          "color": "06 허브티",
+          "code": "06"
+        },
+        {
+          "color": "07 말차",
+          "code": "07"
+        },
+        {
+          "color": "08 라임제스트",
+          "code": "08"
+        },
+        {
+          "color": "09 민트오션",
+          "code": "09"
+        },
+        {
+          "color": "10 터키블루",
+          "code": "10"
+        },
+        {
+          "color": "11 아이스",
+          "code": "11"
+        },
+        {
+          "color": "12 베이비블루",
+          "code": "12"
+        },
+        {
+          "color": "13 사파이어",
+          "code": "13"
+        },
+        {
+          "color": "14 데님진",
+          "code": "14"
+        },
+        {
+          "color": "15 네이비",
+          "code": "15"
+        },
+        {
+          "color": "16 딥블루",
+          "code": "16"
+        },
+        {
+          "color": "17 페어리핑크",
+          "code": "17"
+        },
+        {
+          "color": "18 피치핑크",
+          "code": "18"
+        },
+        {
+          "color": "19 베이비로즈",
+          "code": "19"
+        },
+        {
+          "color": "20 핑크레드",
+          "code": "20"
+        },
+        {
+          "color": "21 잼레드",
+          "code": "21"
+        },
+        {
+          "color": "22 드림",
+          "code": "22"
+        },
+        {
+          "color": "23 소프트페일",
+          "code": "23"
+        },
+        {
+          "color": "24 라벤더",
+          "code": "24"
+        },
+        {
+          "color": "25 퍼플링",
+          "code": "25"
+        },
+        {
+          "color": "26 플럼",
+          "code": "26"
+        },
+        {
+          "color": "27 뮤트그레이",
+          "code": "27"
+        },
+        {
+          "color": "28 우드베이지",
+          "code": "28"
+        },
+        {
+          "color": "29 올리브그린",
+          "code": "29"
+        },
+        {
+          "color": "30 초코브라운",
+          "code": "30"
+        },
+        {
+          "color": "31 블랙",
+          "code": "31"
+        }
+      ]
+    },
+    {
+      "id": "somsom-13663053743",
+      "brand": "솜솜뜨개",
+      "name": "카프리 린넨 코튼",
+      "tier": "original",
+      "retailer": "솜솜뜨개",
+      "weightG": 100,
+      "lengthM": 400,
+      "needleMm": "3–4",
+      "fiber": "cotton 65% · linen 25% · rayon 10%",
+      "fiberGroup": "cotton_blend",
+      "specStatus": "partial",
+      "isDaiso": false,
+      "priceKrw": 10000,
+      "productNo": "13663053743",
+      "source": "https://smartstore.naver.com/amoho/products/13663053743",
+      "referenceUrl": "https://ssuessueknits.com/ko/product/4e4caf68-f6bd-5a6e-b16a-108ba8c38964",
+      "checkedAt": "2026-12-28",
+      "priceNote": "쓔쓔닛츠 참고가 · 판매처 미확인",
+      "colors": [
+        "01 크림",
+        "02 애쉬버블",
+        "03 페일라벤더",
+        "04 리치에이드",
+        "05 로즈피치",
+        "06 애플레드",
+        "07 레몬에이드",
+        "08 말차그린",
+        "09 시어민트",
+        "10 아쿠아",
+        "11 스카이베리",
+        "12 리버블루",
+        "13 그린네이비",
+        "14 블랙"
+      ],
+      "colorCount": 14,
+      "colorOptions": [
+        {
+          "color": "01 크림",
+          "code": "01"
+        },
+        {
+          "color": "02 애쉬버블",
+          "code": "02"
+        },
+        {
+          "color": "03 페일라벤더",
+          "code": "03"
+        },
+        {
+          "color": "04 리치에이드",
+          "code": "04"
+        },
+        {
+          "color": "05 로즈피치",
+          "code": "05"
+        },
+        {
+          "color": "06 애플레드",
+          "code": "06"
+        },
+        {
+          "color": "07 레몬에이드",
+          "code": "07"
+        },
+        {
+          "color": "08 말차그린",
+          "code": "08"
+        },
+        {
+          "color": "09 시어민트",
+          "code": "09"
+        },
+        {
+          "color": "10 아쿠아",
+          "code": "10"
+        },
+        {
+          "color": "11 스카이베리",
+          "code": "11"
+        },
+        {
+          "color": "12 리버블루",
+          "code": "12"
+        },
+        {
+          "color": "13 그린네이비",
+          "code": "13"
+        },
+        {
+          "color": "14 블랙",
+          "code": "14"
+        }
+      ]
+    },
+    {
+      "id": "somsom-12487795278",
+      "brand": "솜솜뜨개",
+      "name": "퍼피 울 모헤어",
+      "tier": "original",
+      "retailer": "솜솜뜨개",
+      "weightG": 100,
+      "lengthM": 260,
+      "needleMm": "4–6",
+      "fiber": "mohair 70% · wool 30%",
+      "fiberGroup": "mohair",
+      "specStatus": "partial",
+      "isDaiso": false,
+      "priceKrw": 28000,
+      "productNo": "12487795278",
+      "source": "https://smartstore.naver.com/amoho/products/12487795278",
+      "referenceUrl": "https://ssuessueknits.com/ko/product/29302ee2-6081-569f-90a2-edf4d6af5d05",
+      "checkedAt": "2026-12-28",
+      "priceNote": "쓔쓔닛츠 참고가 · 판매처 미확인",
+      "colors": [
+        "01 아이보리",
+        "02 소이베이지",
+        "03 초코시럽",
+        "04 페일라벤더",
+        "05 실버그레이",
+        "06 발레리나",
+        "07 핑크프로즌",
+        "08 푸시아",
+        "09 베리핑크",
+        "10 비비레드",
+        "11 오일그린",
+        "12 골드키위",
+        "13 터콰이즈",
+        "14 에버그린",
+        "15 트로피칼그린",
+        "16 헌터그린",
+        "17 베이비블루",
+        "18 스카이드림",
+        "19 스파클블루",
+        "20 더스티블루",
+        "21 네이비",
+        "22 블랙",
+        "23 로즈우드",
+        "24 딥버건디",
+        "25 마젠타",
+        "26 바이올렛",
+        "27 블루베리잼"
+      ],
+      "colorCount": 27,
+      "colorOptions": [
+        {
+          "color": "01 아이보리",
+          "code": "01"
+        },
+        {
+          "color": "02 소이베이지",
+          "code": "02"
+        },
+        {
+          "color": "03 초코시럽",
+          "code": "03"
+        },
+        {
+          "color": "04 페일라벤더",
+          "code": "04"
+        },
+        {
+          "color": "05 실버그레이",
+          "code": "05"
+        },
+        {
+          "color": "06 발레리나",
+          "code": "06"
+        },
+        {
+          "color": "07 핑크프로즌",
+          "code": "07"
+        },
+        {
+          "color": "08 푸시아",
+          "code": "08"
+        },
+        {
+          "color": "09 베리핑크",
+          "code": "09"
+        },
+        {
+          "color": "10 비비레드",
+          "code": "10"
+        },
+        {
+          "color": "11 오일그린",
+          "code": "11"
+        },
+        {
+          "color": "12 골드키위",
+          "code": "12"
+        },
+        {
+          "color": "13 터콰이즈",
+          "code": "13"
+        },
+        {
+          "color": "14 에버그린",
+          "code": "14"
+        },
+        {
+          "color": "15 트로피칼그린",
+          "code": "15"
+        },
+        {
+          "color": "16 헌터그린",
+          "code": "16"
+        },
+        {
+          "color": "17 베이비블루",
+          "code": "17"
+        },
+        {
+          "color": "18 스카이드림",
+          "code": "18"
+        },
+        {
+          "color": "19 스파클블루",
+          "code": "19"
+        },
+        {
+          "color": "20 더스티블루",
+          "code": "20"
+        },
+        {
+          "color": "21 네이비",
+          "code": "21"
+        },
+        {
+          "color": "22 블랙",
+          "code": "22"
+        },
+        {
+          "color": "23 로즈우드",
+          "code": "23"
+        },
+        {
+          "color": "24 딥버건디",
+          "code": "24"
+        },
+        {
+          "color": "25 마젠타",
+          "code": "25"
+        },
+        {
+          "color": "26 바이올렛",
+          "code": "26"
+        },
+        {
+          "color": "27 블루베리잼",
+          "code": "27"
+        }
+      ]
+    },
+    {
+      "id": "somsom-11604888938",
+      "brand": "솜솜뜨개",
+      "name": "레이니",
+      "tier": "original",
+      "retailer": "솜솜뜨개",
+      "weightG": 100,
+      "lengthM": 200,
+      "needleMm": "4.5–5.5",
+      "fiber": "cotton 61% · linen 22% · nylon 17%",
+      "fiberGroup": "cotton_blend",
+      "specStatus": "partial",
+      "isDaiso": false,
+      "priceKrw": null,
+      "productNo": "11604888938",
+      "source": "https://smartstore.naver.com/amoho/products/11604888938",
+      "referenceUrl": "https://ssuessueknits.com/ko/product/7c0b9979-5e9b-4cb3-9671-c951ac96da92",
+      "checkedAt": "2026-12-28",
+      "colors": [
+        "01 화이트",
+        "02 아이보리",
+        "03 크림",
+        "04 샌드",
+        "05 로즈베이지",
+        "06 애쉬라벤더",
+        "07 퍼플그레이",
+        "08 더스티",
+        "09 다크초콜릿",
+        "10 스카이그레이",
+        "11 애쉬블루",
+        "12 차콜",
+        "13 청키블루",
+        "14 네이비",
+        "15 블랙",
+        "16 멜란지오트밀",
+        "17 버터",
+        "18 민트그린",
+        "19 스카이",
+        "20 워터블루",
+        "21 플로럴"
+      ],
+      "colorCount": 21,
+      "colorOptions": [
+        {
+          "color": "01 화이트",
+          "code": "01"
+        },
+        {
+          "color": "02 아이보리",
+          "code": "02"
+        },
+        {
+          "color": "03 크림",
+          "code": "03"
+        },
+        {
+          "color": "04 샌드",
+          "code": "04"
+        },
+        {
+          "color": "05 로즈베이지",
+          "code": "05"
+        },
+        {
+          "color": "06 애쉬라벤더",
+          "code": "06"
+        },
+        {
+          "color": "07 퍼플그레이",
+          "code": "07"
+        },
+        {
+          "color": "08 더스티",
+          "code": "08"
+        },
+        {
+          "color": "09 다크초콜릿",
+          "code": "09"
+        },
+        {
+          "color": "10 스카이그레이",
+          "code": "10"
+        },
+        {
+          "color": "11 애쉬블루",
+          "code": "11"
+        },
+        {
+          "color": "12 차콜",
+          "code": "12"
+        },
+        {
+          "color": "13 청키블루",
+          "code": "13"
+        },
+        {
+          "color": "14 네이비",
+          "code": "14"
+        },
+        {
+          "color": "15 블랙",
+          "code": "15"
+        },
+        {
+          "color": "16 멜란지오트밀",
+          "code": "16"
+        },
+        {
+          "color": "17 버터",
+          "code": "17"
+        },
+        {
+          "color": "18 민트그린",
+          "code": "18"
+        },
+        {
+          "color": "19 스카이",
+          "code": "19"
+        },
+        {
+          "color": "20 워터블루",
+          "code": "20"
+        },
+        {
+          "color": "21 플로럴",
+          "code": "21"
+        }
+      ],
+      "gaugeSamples": [
+        [
+          "6",
+          "16",
+          "23"
+        ],
+        [
+          "7",
+          "14.5",
+          "22"
+        ],
+        [
+          "8",
+          "13",
+          "20"
+        ]
+      ]
+    },
+    {
+      "id": "somsom-9576316607",
+      "brand": "솜솜뜨개",
+      "name": "플러피",
+      "tier": "original",
+      "retailer": "솜솜뜨개",
+      "weightG": 100,
+      "lengthM": 2000,
+      "needleMm": "1.5–2.5",
+      "fiber": "cashmere 17% · mercerized wool 45% · nylon 34% · span 4%",
+      "fiberGroup": "wool_cashmere",
+      "specStatus": "partial",
+      "isDaiso": false,
+      "priceKrw": null,
+      "productNo": "9576316607",
+      "source": "https://smartstore.naver.com/amoho/products/9576316607",
+      "referenceUrl": "https://ssuessueknits.com/ko/product/2d9b5ac3-1474-437d-8e05-75c032e012fc",
+      "checkedAt": "2026-12-28",
+      "colors": [
+        "아이보리",
+        "단델리온",
+        "민트",
+        "라이트그레이",
+        "블루벨",
+        "올리브",
+        "포그베이지",
+        "허쉬",
+        "모브핑크",
+        "핫핑크",
+        "오렌지브라운",
+        "로즈",
+        "네이비",
+        "나이트벨벳",
+        "스톤그레이",
+        "딥차콜",
+        "블랙"
+      ],
+      "colorCount": 17,
+      "colorOptions": [
+        {
+          "color": "아이보리",
+          "code": null
+        },
+        {
+          "color": "단델리온",
+          "code": null
+        },
+        {
+          "color": "민트",
+          "code": null
+        },
+        {
+          "color": "라이트그레이",
+          "code": null
+        },
+        {
+          "color": "블루벨",
+          "code": null
+        },
+        {
+          "color": "올리브",
+          "code": null
+        },
+        {
+          "color": "포그베이지",
+          "code": null
+        },
+        {
+          "color": "허쉬",
+          "code": null
+        },
+        {
+          "color": "모브핑크",
+          "code": null
+        },
+        {
+          "color": "핫핑크",
+          "code": null
+        },
+        {
+          "color": "오렌지브라운",
+          "code": null
+        },
+        {
+          "color": "로즈",
+          "code": null
+        },
+        {
+          "color": "네이비",
+          "code": null
+        },
+        {
+          "color": "나이트벨벳",
+          "code": null
+        },
+        {
+          "color": "스톤그레이",
+          "code": null
+        },
+        {
+          "color": "딥차콜",
+          "code": null
+        },
+        {
+          "color": "블랙",
+          "code": null
+        }
+      ]
+    },
+    {
+      "id": "somsom-10037807183",
+      "brand": "솜솜뜨개",
+      "name": "그믐",
+      "tier": "original",
+      "retailer": "솜솜뜨개",
+      "weightG": 100,
+      "lengthM": 500,
+      "needleMm": "2–3",
+      "fiber": "슈퍼파인 메리노울 90% · 캐시미어 10%",
+      "fiberGroup": "wool_cashmere",
+      "specStatus": "partial",
+      "isDaiso": false,
+      "priceKrw": null,
+      "productNo": "10037807183",
+      "source": "https://smartstore.naver.com/amoho/products/10037807183",
+      "referenceUrl": "https://ssuessueknits.com/ko/product/ae3e22f7-b2ac-413a-a125-ca39d4b9ae8b",
+      "checkedAt": "2026-12-28",
+      "colors": [
+        "01 크림아이보리",
+        "02 이터널그레이",
+        "03 블랙",
+        "04 아일블루",
+        "05 워터리블루",
+        "06 피스타치오",
+        "07 크림애플",
+        "08 아쿠아쉬폰",
+        "09 머디블루",
+        "10 베이비핑크",
+        "11 코랄핑크",
+        "12 코지베이지",
+        "13 소프트라벤더",
+        "14 그레이프",
+        "15 스너프퍼플",
+        "16 베리핑크",
+        "17 버건디",
+        "18 레드",
+        "19 베어브라운",
+        "20 어텀그린"
+      ],
+      "colorCount": 20,
+      "colorOptions": [
+        {
+          "color": "01 크림아이보리",
+          "code": "01"
+        },
+        {
+          "color": "02 이터널그레이",
+          "code": "02"
+        },
+        {
+          "color": "03 블랙",
+          "code": "03"
+        },
+        {
+          "color": "04 아일블루",
+          "code": "04"
+        },
+        {
+          "color": "05 워터리블루",
+          "code": "05"
+        },
+        {
+          "color": "06 피스타치오",
+          "code": "06"
+        },
+        {
+          "color": "07 크림애플",
+          "code": "07"
+        },
+        {
+          "color": "08 아쿠아쉬폰",
+          "code": "08"
+        },
+        {
+          "color": "09 머디블루",
+          "code": "09"
+        },
+        {
+          "color": "10 베이비핑크",
+          "code": "10"
+        },
+        {
+          "color": "11 코랄핑크",
+          "code": "11"
+        },
+        {
+          "color": "12 코지베이지",
+          "code": "12"
+        },
+        {
+          "color": "13 소프트라벤더",
+          "code": "13"
+        },
+        {
+          "color": "14 그레이프",
+          "code": "14"
+        },
+        {
+          "color": "15 스너프퍼플",
+          "code": "15"
+        },
+        {
+          "color": "16 베리핑크",
+          "code": "16"
+        },
+        {
+          "color": "17 버건디",
+          "code": "17"
+        },
+        {
+          "color": "18 레드",
+          "code": "18"
+        },
+        {
+          "color": "19 베어브라운",
+          "code": "19"
+        },
+        {
+          "color": "20 어텀그린",
+          "code": "20"
+        }
+      ]
+    },
+    {
+      "id": "somsom-12241826107",
+      "brand": "솜솜뜨개",
+      "name": "메모리",
+      "tier": "original",
+      "retailer": "솜솜뜨개",
+      "weightG": 100,
+      "lengthM": 300,
+      "needleMm": "3–3.5",
+      "fiber": "superfine merino wool 57% · cashmere 25% · nylon 18%",
+      "fiberGroup": "wool_cashmere",
+      "specStatus": "partial",
+      "isDaiso": false,
+      "priceKrw": null,
+      "productNo": "12241826107",
+      "source": "https://smartstore.naver.com/amoho/products/12241826107",
+      "referenceUrl": "https://ssuessueknits.com/ko/product/3d2b1a0a-ad66-4c5c-b50c-2df5220805a8",
+      "checkedAt": "2026-12-28",
+      "colors": [
+        "01 화이트",
+        "02 폴라그레이",
+        "03 버블그레이",
+        "04 울프그레이",
+        "05 스톤베이지",
+        "06 테라코타",
+        "07 멜란지브라운",
+        "08 캐롯",
+        "09 애프리콧",
+        "10 머스타드",
+        "11 아오리",
+        "12 허브",
+        "13 버드그린",
+        "14 프레쉬그린",
+        "15 스카이블루",
+        "16 웨일블루",
+        "17 오리진블루",
+        "18 다크나이트",
+        "19 스틸그레이",
+        "20 아이비그레이",
+        "21 차콜",
+        "22 블랙"
+      ],
+      "colorCount": 22,
+      "colorOptions": [
+        {
+          "color": "01 화이트",
+          "code": "01"
+        },
+        {
+          "color": "02 폴라그레이",
+          "code": "02"
+        },
+        {
+          "color": "03 버블그레이",
+          "code": "03"
+        },
+        {
+          "color": "04 울프그레이",
+          "code": "04"
+        },
+        {
+          "color": "05 스톤베이지",
+          "code": "05"
+        },
+        {
+          "color": "06 테라코타",
+          "code": "06"
+        },
+        {
+          "color": "07 멜란지브라운",
+          "code": "07"
+        },
+        {
+          "color": "08 캐롯",
+          "code": "08"
+        },
+        {
+          "color": "09 애프리콧",
+          "code": "09"
+        },
+        {
+          "color": "10 머스타드",
+          "code": "10"
+        },
+        {
+          "color": "11 아오리",
+          "code": "11"
+        },
+        {
+          "color": "12 허브",
+          "code": "12"
+        },
+        {
+          "color": "13 버드그린",
+          "code": "13"
+        },
+        {
+          "color": "14 프레쉬그린",
+          "code": "14"
+        },
+        {
+          "color": "15 스카이블루",
+          "code": "15"
+        },
+        {
+          "color": "16 웨일블루",
+          "code": "16"
+        },
+        {
+          "color": "17 오리진블루",
+          "code": "17"
+        },
+        {
+          "color": "18 다크나이트",
+          "code": "18"
+        },
+        {
+          "color": "19 스틸그레이",
+          "code": "19"
+        },
+        {
+          "color": "20 아이비그레이",
+          "code": "20"
+        },
+        {
+          "color": "21 차콜",
+          "code": "21"
+        },
+        {
+          "color": "22 블랙",
+          "code": "22"
+        }
+      ],
+      "gaugeSamples": [
+        [
+          "4.0",
+          "20",
+          "30"
+        ],
+        [
+          "4.5",
+          "17",
+          "26"
+        ],
+        [
+          "5.0",
+          "16",
+          "25"
+        ]
+      ]
+    },
+    {
+      "id": "somsom-11315968218",
+      "brand": "솜솜뜨개",
+      "name": "시나몬",
+      "tier": "original",
+      "retailer": "솜솜뜨개",
+      "weightG": 100,
+      "lengthM": 500,
+      "needleMm": "2–3",
+      "fiber": "fox 20% · lambswool 50% · nylon 30%",
+      "fiberGroup": "wool_blend",
+      "specStatus": "partial",
+      "isDaiso": false,
+      "priceKrw": null,
+      "productNo": "11315968218",
+      "source": "https://smartstore.naver.com/amoho/products/11315968218",
+      "referenceUrl": "https://ssuessueknits.com/ko/product/950237d0-c04c-4afa-b401-8b08250355d5",
+      "checkedAt": "2026-12-28",
+      "colors": [
+        "01 아이보리",
+        "02 라이트오트밀",
+        "03 웜그레이지",
+        "04 초코라떼",
+        "05 베어브라운",
+        "06 샌달우드",
+        "07 펌킨치즈",
+        "08 로즈포그",
+        "09 코랄아몬드",
+        "10 빈티지와인",
+        "11 팜므베리",
+        "12 씨드그린",
+        "13 클로버",
+        "14 블랙올리브",
+        "15 클라우디민트",
+        "16 미스티블루",
+        "17 블루진",
+        "18 차콜네이비",
+        "19 실버샌드",
+        "20 앤틱그레이",
+        "21 프렌치블랙"
+      ],
+      "colorCount": 21,
+      "colorOptions": [
+        {
+          "color": "01 아이보리",
+          "code": "01"
+        },
+        {
+          "color": "02 라이트오트밀",
+          "code": "02"
+        },
+        {
+          "color": "03 웜그레이지",
+          "code": "03"
+        },
+        {
+          "color": "04 초코라떼",
+          "code": "04"
+        },
+        {
+          "color": "05 베어브라운",
+          "code": "05"
+        },
+        {
+          "color": "06 샌달우드",
+          "code": "06"
+        },
+        {
+          "color": "07 펌킨치즈",
+          "code": "07"
+        },
+        {
+          "color": "08 로즈포그",
+          "code": "08"
+        },
+        {
+          "color": "09 코랄아몬드",
+          "code": "09"
+        },
+        {
+          "color": "10 빈티지와인",
+          "code": "10"
+        },
+        {
+          "color": "11 팜므베리",
+          "code": "11"
+        },
+        {
+          "color": "12 씨드그린",
+          "code": "12"
+        },
+        {
+          "color": "13 클로버",
+          "code": "13"
+        },
+        {
+          "color": "14 블랙올리브",
+          "code": "14"
+        },
+        {
+          "color": "15 클라우디민트",
+          "code": "15"
+        },
+        {
+          "color": "16 미스티블루",
+          "code": "16"
+        },
+        {
+          "color": "17 블루진",
+          "code": "17"
+        },
+        {
+          "color": "18 차콜네이비",
+          "code": "18"
+        },
+        {
+          "color": "19 실버샌드",
+          "code": "19"
+        },
+        {
+          "color": "20 앤틱그레이",
+          "code": "20"
+        },
+        {
+          "color": "21 프렌치블랙",
+          "code": "21"
+        }
+      ],
+      "gaugeSamples": [
+        [
+          "4.5",
+          "21",
+          "28"
+        ],
+        [
+          "5",
+          "18",
+          "24"
+        ]
+      ]
+    },
+    {
+      "id": "somsom-12265974457",
+      "brand": "솜솜뜨개",
+      "name": "별무리",
+      "tier": "original",
+      "retailer": "솜솜뜨개",
+      "weightG": 150,
+      "lengthM": 1200,
+      "needleMm": "1.5–2.5",
+      "fiber": null,
+      "fiberGroup": "unknown",
+      "specStatus": "partial",
+      "isDaiso": false,
+      "priceKrw": 25500,
+      "productNo": "12265974457",
+      "source": "https://smartstore.naver.com/amoho/products/12265974457",
+      "referenceUrl": "https://ssuessueknits.com/ko/product/f9d0aea0-4af8-4b12-97d8-47b118b5d057",
+      "checkedAt": "2026-12-28",
+      "priceNote": "쓔쓔닛츠 참고가 · 판매처 미확인",
+      "colors": [
+        "01 실버문",
+        "02 버치",
+        "03 오트밀",
+        "04 베이지",
+        "05 오트밀크",
+        "06 옐로우",
+        "07 민트",
+        "08 워터",
+        "09 블루",
+        "10 아쿠아",
+        "11 윈드워즈",
+        "12 핑크",
+        "13 로즈",
+        "14 라벤더",
+        "15 퍼플링",
+        "16 그레이",
+        "17 아이언",
+        "18 블랙",
+        "19 청록",
+        "20 페어레드"
+      ],
+      "colorCount": 20,
+      "colorOptions": [
+        {
+          "color": "01 실버문",
+          "code": "01"
+        },
+        {
+          "color": "02 버치",
+          "code": "02"
+        },
+        {
+          "color": "03 오트밀",
+          "code": "03"
+        },
+        {
+          "color": "04 베이지",
+          "code": "04"
+        },
+        {
+          "color": "05 오트밀크",
+          "code": "05"
+        },
+        {
+          "color": "06 옐로우",
+          "code": "06"
+        },
+        {
+          "color": "07 민트",
+          "code": "07"
+        },
+        {
+          "color": "08 워터",
+          "code": "08"
+        },
+        {
+          "color": "09 블루",
+          "code": "09"
+        },
+        {
+          "color": "10 아쿠아",
+          "code": "10"
+        },
+        {
+          "color": "11 윈드워즈",
+          "code": "11"
+        },
+        {
+          "color": "12 핑크",
+          "code": "12"
+        },
+        {
+          "color": "13 로즈",
+          "code": "13"
+        },
+        {
+          "color": "14 라벤더",
+          "code": "14"
+        },
+        {
+          "color": "15 퍼플링",
+          "code": "15"
+        },
+        {
+          "color": "16 그레이",
+          "code": "16"
+        },
+        {
+          "color": "17 아이언",
+          "code": "17"
+        },
+        {
+          "color": "18 블랙",
+          "code": "18"
+        },
+        {
+          "color": "19 청록",
+          "code": "19"
+        },
+        {
+          "color": "20 페어레드",
+          "code": "20"
+        }
+      ]
+    },
+    {
+      "id": "somsom-8262568131",
+      "brand": "솜솜뜨개",
+      "name": "어푸",
+      "tier": "original",
+      "retailer": "솜솜뜨개",
+      "weightG": 100,
+      "lengthM": 300,
+      "needleMm": "3–3.5",
+      "fiber": null,
+      "fiberGroup": "unknown",
+      "specStatus": "partial",
+      "isDaiso": false,
+      "priceKrw": null,
+      "productNo": "8262568131",
+      "source": "https://smartstore.naver.com/amoho/products/8262568131",
+      "referenceUrl": "https://ssuessueknits.com/ko/product/37847a54-48ef-4e46-8911-fe59f5a97a75",
+      "checkedAt": "2026-12-28",
+      "colors": [
+        "01 스노우",
+        "02 바닐라오트밀",
+        "03 토피넛",
+        "04 코코아",
+        "05 누디옐로우",
+        "06 레몬크림",
+        "07 연두",
+        "08 페퍼민트",
+        "09 소프트카키",
+        "10 리프그린",
+        "11 블루벨",
+        "12 어텐션",
+        "13 다프네블루",
+        "14 딥오션",
+        "15 데님진",
+        "16 퍼플헤더",
+        "17 페일그레이",
+        "18 토프그레이",
+        "19 블랙",
+        "20 플럼퍼플",
+        "21 라일락",
+        "22 페일핑크",
+        "23 모브핑크",
+        "24 레드",
+        "25 플라밍고",
+        "26 피치"
+      ],
+      "colorCount": 26,
+      "colorOptions": [
+        {
+          "color": "01 스노우",
+          "code": "01"
+        },
+        {
+          "color": "02 바닐라오트밀",
+          "code": "02"
+        },
+        {
+          "color": "03 토피넛",
+          "code": "03"
+        },
+        {
+          "color": "04 코코아",
+          "code": "04"
+        },
+        {
+          "color": "05 누디옐로우",
+          "code": "05"
+        },
+        {
+          "color": "06 레몬크림",
+          "code": "06"
+        },
+        {
+          "color": "07 연두",
+          "code": "07"
+        },
+        {
+          "color": "08 페퍼민트",
+          "code": "08"
+        },
+        {
+          "color": "09 소프트카키",
+          "code": "09"
+        },
+        {
+          "color": "10 리프그린",
+          "code": "10"
+        },
+        {
+          "color": "11 블루벨",
+          "code": "11"
+        },
+        {
+          "color": "12 어텐션",
+          "code": "12"
+        },
+        {
+          "color": "13 다프네블루",
+          "code": "13"
+        },
+        {
+          "color": "14 딥오션",
+          "code": "14"
+        },
+        {
+          "color": "15 데님진",
+          "code": "15"
+        },
+        {
+          "color": "16 퍼플헤더",
+          "code": "16"
+        },
+        {
+          "color": "17 페일그레이",
+          "code": "17"
+        },
+        {
+          "color": "18 토프그레이",
+          "code": "18"
+        },
+        {
+          "color": "19 블랙",
+          "code": "19"
+        },
+        {
+          "color": "20 플럼퍼플",
+          "code": "20"
+        },
+        {
+          "color": "21 라일락",
+          "code": "21"
+        },
+        {
+          "color": "22 페일핑크",
+          "code": "22"
+        },
+        {
+          "color": "23 모브핑크",
+          "code": "23"
+        },
+        {
+          "color": "24 레드",
+          "code": "24"
+        },
+        {
+          "color": "25 플라밍고",
+          "code": "25"
+        },
+        {
+          "color": "26 피치",
+          "code": "26"
+        }
+      ]
+    },
+    {
+      "id": "somsom-10844724306",
+      "brand": "솜솜뜨개",
+      "name": "토핑",
+      "tier": "original",
+      "retailer": "솜솜뜨개",
+      "weightG": 100,
+      "lengthM": 425,
+      "needleMm": "2–3",
+      "fiber": "super fine wool 65% · nep 5% · cash nylon 30%",
+      "fiberGroup": "wool_blend",
+      "specStatus": "partial",
+      "isDaiso": false,
+      "priceKrw": null,
+      "productNo": "10844724306",
+      "source": "https://smartstore.naver.com/amoho/products/10844724306",
+      "referenceUrl": "https://ssuessueknits.com/ko/product/18592652-765f-49c5-abea-7d3f3d5c5797",
+      "checkedAt": "2026-12-28",
+      "colors": [
+        "01 캔디",
+        "02 레몬",
+        "03 스트로베리",
+        "04 카푸치노",
+        "05 오트밀",
+        "06 그레인",
+        "07 핑크그레이",
+        "08 네이비",
+        "09 레드",
+        "10 그린",
+        "11 블랙",
+        "12 차콜",
+        "14 블루그레이",
+        "13 브라우니"
+      ],
+      "colorCount": 14,
+      "colorOptions": [
+        {
+          "color": "01 캔디",
+          "code": "01"
+        },
+        {
+          "color": "02 레몬",
+          "code": "02"
+        },
+        {
+          "color": "03 스트로베리",
+          "code": "03"
+        },
+        {
+          "color": "04 카푸치노",
+          "code": "04"
+        },
+        {
+          "color": "05 오트밀",
+          "code": "05"
+        },
+        {
+          "color": "06 그레인",
+          "code": "06"
+        },
+        {
+          "color": "07 핑크그레이",
+          "code": "07"
+        },
+        {
+          "color": "08 네이비",
+          "code": "08"
+        },
+        {
+          "color": "09 레드",
+          "code": "09"
+        },
+        {
+          "color": "10 그린",
+          "code": "10"
+        },
+        {
+          "color": "11 블랙",
+          "code": "11"
+        },
+        {
+          "color": "12 차콜",
+          "code": "12"
+        },
+        {
+          "color": "14 블루그레이",
+          "code": "14"
+        },
+        {
+          "color": "13 브라우니",
+          "code": "13"
+        }
+      ]
+    },
+    {
+      "id": "somsom-12079037857",
+      "brand": "솜솜뜨개",
+      "name": "후르츠",
+      "tier": "original",
+      "retailer": "솜솜뜨개",
+      "weightG": 100,
+      "lengthM": 250,
+      "needleMm": "3.5–4.5",
+      "fiber": "viscose 25% · wool 13% · nylon 16% · poly 46%",
+      "fiberGroup": "polyester",
+      "specStatus": "partial",
+      "isDaiso": false,
+      "priceKrw": null,
+      "productNo": "12079037857",
+      "source": "https://smartstore.naver.com/amoho/products/12079037857",
+      "referenceUrl": "https://ssuessueknits.com/ko/product/510acb3a-fe15-4c8a-9242-1e9729898f7e",
+      "checkedAt": "2026-12-28",
+      "colors": [
+        "1 코코넛",
+        "02 멜란지그레이",
+        "03 돌체라떼",
+        "04 마카다미아",
+        "05 멜란지펌킨",
+        "06 유자",
+        "07 페일민트",
+        "08 어스그린",
+        "09 돌핀",
+        "10 토네이도",
+        "11 데님블루",
+        "12 라이트퍼플",
+        "13 블루베리",
+        "14 드래곤",
+        "15 라벤더",
+        "16 페일핑크",
+        "17 핑크유니콘",
+        "18 레드",
+        "19 포도주스",
+        "20 브라운",
+        "21 차콜",
+        "22 민트레몬",
+        "23 아쿠아마린",
+        "24 파파야"
+      ],
+      "colorCount": 24,
+      "colorOptions": [
+        {
+          "color": "1 코코넛",
+          "code": "1"
+        },
+        {
+          "color": "02 멜란지그레이",
+          "code": "02"
+        },
+        {
+          "color": "03 돌체라떼",
+          "code": "03"
+        },
+        {
+          "color": "04 마카다미아",
+          "code": "04"
+        },
+        {
+          "color": "05 멜란지펌킨",
+          "code": "05"
+        },
+        {
+          "color": "06 유자",
+          "code": "06"
+        },
+        {
+          "color": "07 페일민트",
+          "code": "07"
+        },
+        {
+          "color": "08 어스그린",
+          "code": "08"
+        },
+        {
+          "color": "09 돌핀",
+          "code": "09"
+        },
+        {
+          "color": "10 토네이도",
+          "code": "10"
+        },
+        {
+          "color": "11 데님블루",
+          "code": "11"
+        },
+        {
+          "color": "12 라이트퍼플",
+          "code": "12"
+        },
+        {
+          "color": "13 블루베리",
+          "code": "13"
+        },
+        {
+          "color": "14 드래곤",
+          "code": "14"
+        },
+        {
+          "color": "15 라벤더",
+          "code": "15"
+        },
+        {
+          "color": "16 페일핑크",
+          "code": "16"
+        },
+        {
+          "color": "17 핑크유니콘",
+          "code": "17"
+        },
+        {
+          "color": "18 레드",
+          "code": "18"
+        },
+        {
+          "color": "19 포도주스",
+          "code": "19"
+        },
+        {
+          "color": "20 브라운",
+          "code": "20"
+        },
+        {
+          "color": "21 차콜",
+          "code": "21"
+        },
+        {
+          "color": "22 민트레몬",
+          "code": "22"
+        },
+        {
+          "color": "23 아쿠아마린",
+          "code": "23"
+        },
+        {
+          "color": "24 파파야",
+          "code": "24"
+        }
+      ]
+    },
+    {
+      "id": "somsom-12345181918",
+      "brand": "솜솜뜨개",
+      "name": "소보로",
+      "tier": "original",
+      "retailer": "솜솜뜨개",
+      "weightG": 100,
+      "lengthM": 220,
+      "needleMm": "4.5–6",
+      "fiber": "울 100%",
+      "fiberGroup": "wool",
+      "specStatus": "partial",
+      "isDaiso": false,
+      "priceKrw": 10000,
+      "productNo": "12345181918",
+      "source": "https://smartstore.naver.com/amoho/products/12345181918",
+      "referenceUrl": "https://ssuessueknits.com/ko/product/287f842f-21f9-4ae8-acb4-0fab6827b396",
+      "checkedAt": "2026-12-28",
+      "priceNote": "쓔쓔닛츠 참고가 · 판매처 미확인",
+      "colors": [
+        "01 크림",
+        "02 라이트베이지",
+        "03 포그베이지",
+        "04 토프브라운",
+        "05 가넷레드",
+        "06 로지",
+        "07 핑크블러쉬",
+        "08 레모네이드",
+        "09 페일민트",
+        "10 데일그린",
+        "11 슈가블루",
+        "12 블루레인",
+        "13 토파즈블루",
+        "14 시멘트그레이",
+        "15 라이트그레이",
+        "16 라일락가든",
+        "17 비올레타",
+        "18 그레이모브",
+        "19 로즈빈",
+        "20 머드브라운",
+        "21 피칸넛",
+        "22 코랄헤이즈",
+        "23 시나몬라떼",
+        "24 에그버터",
+        "25 메론우유",
+        "26 올리브",
+        "27 소다블루",
+        "28 스모키",
+        "29 딥오션",
+        "30 블랙"
+      ],
+      "colorCount": 30,
+      "colorOptions": [
+        {
+          "color": "01 크림",
+          "code": "01"
+        },
+        {
+          "color": "02 라이트베이지",
+          "code": "02"
+        },
+        {
+          "color": "03 포그베이지",
+          "code": "03"
+        },
+        {
+          "color": "04 토프브라운",
+          "code": "04"
+        },
+        {
+          "color": "05 가넷레드",
+          "code": "05"
+        },
+        {
+          "color": "06 로지",
+          "code": "06"
+        },
+        {
+          "color": "07 핑크블러쉬",
+          "code": "07"
+        },
+        {
+          "color": "08 레모네이드",
+          "code": "08"
+        },
+        {
+          "color": "09 페일민트",
+          "code": "09"
+        },
+        {
+          "color": "10 데일그린",
+          "code": "10"
+        },
+        {
+          "color": "11 슈가블루",
+          "code": "11"
+        },
+        {
+          "color": "12 블루레인",
+          "code": "12"
+        },
+        {
+          "color": "13 토파즈블루",
+          "code": "13"
+        },
+        {
+          "color": "14 시멘트그레이",
+          "code": "14"
+        },
+        {
+          "color": "15 라이트그레이",
+          "code": "15"
+        },
+        {
+          "color": "16 라일락가든",
+          "code": "16"
+        },
+        {
+          "color": "17 비올레타",
+          "code": "17"
+        },
+        {
+          "color": "18 그레이모브",
+          "code": "18"
+        },
+        {
+          "color": "19 로즈빈",
+          "code": "19"
+        },
+        {
+          "color": "20 머드브라운",
+          "code": "20"
+        },
+        {
+          "color": "21 피칸넛",
+          "code": "21"
+        },
+        {
+          "color": "22 코랄헤이즈",
+          "code": "22"
+        },
+        {
+          "color": "23 시나몬라떼",
+          "code": "23"
+        },
+        {
+          "color": "24 에그버터",
+          "code": "24"
+        },
+        {
+          "color": "25 메론우유",
+          "code": "25"
+        },
+        {
+          "color": "26 올리브",
+          "code": "26"
+        },
+        {
+          "color": "27 소다블루",
+          "code": "27"
+        },
+        {
+          "color": "28 스모키",
+          "code": "28"
+        },
+        {
+          "color": "29 딥오션",
+          "code": "29"
+        },
+        {
+          "color": "30 블랙",
+          "code": "30"
+        }
+      ]
+    },
+    {
+      "id": "somsom-10991119757",
+      "brand": "솜솜뜨개",
+      "name": "· 단종, 200g/400g 옵션 베이글",
+      "tier": "original",
+      "retailer": "솜솜뜨개",
+      "weightG": null,
+      "lengthM": null,
+      "needleMm": "4–4.5",
+      "fiber": "수퍼파인 메리노울 100%",
+      "fiberGroup": "wool",
+      "specStatus": "partial",
+      "isDaiso": false,
+      "priceKrw": null,
+      "productNo": "10991119757",
+      "source": "https://smartstore.naver.com/amoho/products/10991119757",
+      "referenceUrl": "https://ssuessueknits.com/ko/product/a24d47fb-fb3a-479b-a686-d30f45f9ee12",
+      "checkedAt": "2026-12-28",
+      "colors": [
+        "01 아이보리",
+        "02 크림옐로우",
+        "03 웜그레이",
+        "04 문라이트",
+        "05 라벤더그레이",
+        "06 오트밀",
+        "07 카푸치노크림",
+        "08 런던그레이",
+        "09 코튼블루",
+        "10 미스트블루",
+        "11 데님블루",
+        "12 트윙클블루",
+        "13 마린블루",
+        "14 멜론쉬폰",
+        "15 클로버",
+        "16 오션브리즈",
+        "17 미드나잇그린",
+        "18 네이비",
+        "19 레드",
+        "20 버건디",
+        "21 브릭브라운",
+        "22 그레이프",
+        "23 라벤더",
+        "24 퍼플링",
+        "25 세레나데핑크",
+        "26 테라코타",
+        "27 모브핑크",
+        "28 로즈타우페",
+        "29 버블검",
+        "30 슬레이트그레이",
+        "31 쉐도우"
+      ],
+      "colorCount": 31,
+      "colorOptions": [
+        {
+          "color": "01 아이보리",
+          "code": "01"
+        },
+        {
+          "color": "02 크림옐로우",
+          "code": "02"
+        },
+        {
+          "color": "03 웜그레이",
+          "code": "03"
+        },
+        {
+          "color": "04 문라이트",
+          "code": "04"
+        },
+        {
+          "color": "05 라벤더그레이",
+          "code": "05"
+        },
+        {
+          "color": "06 오트밀",
+          "code": "06"
+        },
+        {
+          "color": "07 카푸치노크림",
+          "code": "07"
+        },
+        {
+          "color": "08 런던그레이",
+          "code": "08"
+        },
+        {
+          "color": "09 코튼블루",
+          "code": "09"
+        },
+        {
+          "color": "10 미스트블루",
+          "code": "10"
+        },
+        {
+          "color": "11 데님블루",
+          "code": "11"
+        },
+        {
+          "color": "12 트윙클블루",
+          "code": "12"
+        },
+        {
+          "color": "13 마린블루",
+          "code": "13"
+        },
+        {
+          "color": "14 멜론쉬폰",
+          "code": "14"
+        },
+        {
+          "color": "15 클로버",
+          "code": "15"
+        },
+        {
+          "color": "16 오션브리즈",
+          "code": "16"
+        },
+        {
+          "color": "17 미드나잇그린",
+          "code": "17"
+        },
+        {
+          "color": "18 네이비",
+          "code": "18"
+        },
+        {
+          "color": "19 레드",
+          "code": "19"
+        },
+        {
+          "color": "20 버건디",
+          "code": "20"
+        },
+        {
+          "color": "21 브릭브라운",
+          "code": "21"
+        },
+        {
+          "color": "22 그레이프",
+          "code": "22"
+        },
+        {
+          "color": "23 라벤더",
+          "code": "23"
+        },
+        {
+          "color": "24 퍼플링",
+          "code": "24"
+        },
+        {
+          "color": "25 세레나데핑크",
+          "code": "25"
+        },
+        {
+          "color": "26 테라코타",
+          "code": "26"
+        },
+        {
+          "color": "27 모브핑크",
+          "code": "27"
+        },
+        {
+          "color": "28 로즈타우페",
+          "code": "28"
+        },
+        {
+          "color": "29 버블검",
+          "code": "29"
+        },
+        {
+          "color": "30 슬레이트그레이",
+          "code": "30"
+        },
+        {
+          "color": "31 쉐도우",
+          "code": "31"
+        }
+      ]
+    },
+    {
+      "id": "somsom-10852466339",
+      "brand": "솜솜뜨개",
+      "name": "뮬리",
+      "tier": "original",
+      "retailer": "솜솜뜨개",
+      "weightG": 100,
+      "lengthM": 1300,
+      "needleMm": "1.5–2.5",
+      "fiber": "키드 모헤어 55% · 울 15% · 나일론 30%",
+      "fiberGroup": "mohair",
+      "specStatus": "partial",
+      "isDaiso": false,
+      "priceKrw": 19500,
+      "productNo": "10852466339",
+      "source": "https://smartstore.naver.com/amoho/products/10852466339",
+      "referenceUrl": "https://ssuessueknits.com/ko/product/d88b6c11-e0b8-4209-a03b-783dc8a03349",
+      "checkedAt": "2026-12-28",
+      "priceNote": "쓔쓔닛츠 참고가 · 판매처 미확인",
+      "colors": [
+        "01 스노우",
+        "02 크림베이지",
+        "03 허니레몬",
+        "21 시트러스",
+        "04 썸머브리즈",
+        "05 버터그린",
+        "13 모스",
+        "14 스모크그린",
+        "06 허니듀",
+        "07 쉬폰민트",
+        "08 헤이즈블루",
+        "09 드림",
+        "16 아쿠아",
+        "17 인디고",
+        "10 글로우퍼플",
+        "20 퍼플레인",
+        "11 베리",
+        "18 체리핑크",
+        "23 플럼허그",
+        "24 블랙",
+        "12 트루레드",
+        "15 멀버리레드",
+        "22 브릭오렌지",
+        "19 초코퍼지"
+      ],
+      "colorCount": 24,
+      "colorOptions": [
+        {
+          "color": "01 스노우",
+          "code": "01"
+        },
+        {
+          "color": "02 크림베이지",
+          "code": "02"
+        },
+        {
+          "color": "03 허니레몬",
+          "code": "03"
+        },
+        {
+          "color": "21 시트러스",
+          "code": "21"
+        },
+        {
+          "color": "04 썸머브리즈",
+          "code": "04"
+        },
+        {
+          "color": "05 버터그린",
+          "code": "05"
+        },
+        {
+          "color": "13 모스",
+          "code": "13"
+        },
+        {
+          "color": "14 스모크그린",
+          "code": "14"
+        },
+        {
+          "color": "06 허니듀",
+          "code": "06"
+        },
+        {
+          "color": "07 쉬폰민트",
+          "code": "07"
+        },
+        {
+          "color": "08 헤이즈블루",
+          "code": "08"
+        },
+        {
+          "color": "09 드림",
+          "code": "09"
+        },
+        {
+          "color": "16 아쿠아",
+          "code": "16"
+        },
+        {
+          "color": "17 인디고",
+          "code": "17"
+        },
+        {
+          "color": "10 글로우퍼플",
+          "code": "10"
+        },
+        {
+          "color": "20 퍼플레인",
+          "code": "20"
+        },
+        {
+          "color": "11 베리",
+          "code": "11"
+        },
+        {
+          "color": "18 체리핑크",
+          "code": "18"
+        },
+        {
+          "color": "23 플럼허그",
+          "code": "23"
+        },
+        {
+          "color": "24 블랙",
+          "code": "24"
+        },
+        {
+          "color": "12 트루레드",
+          "code": "12"
+        },
+        {
+          "color": "15 멀버리레드",
+          "code": "15"
+        },
+        {
+          "color": "22 브릭오렌지",
+          "code": "22"
+        },
+        {
+          "color": "19 초코퍼지",
+          "code": "19"
+        }
+      ]
+    },
+    {
+      "id": "somsom-11328723357",
+      "brand": "솜솜뜨개",
+      "name": "드리밍",
+      "tier": "original",
+      "retailer": "솜솜뜨개",
+      "weightG": 100,
+      "lengthM": 500,
+      "needleMm": "3–3.5",
+      "fiber": "울 80% · 캐시미어 5% · cash nylon 15%",
+      "fiberGroup": "wool_cashmere",
+      "specStatus": "partial",
+      "isDaiso": false,
+      "priceKrw": 9000,
+      "productNo": "11328723357",
+      "source": "https://smartstore.naver.com/amoho/products/11328723357",
+      "referenceUrl": "https://ssuessueknits.com/ko/product/6dcbcdc5-3dc7-48f9-ae6c-9a9aea921ec2",
+      "checkedAt": "2026-12-28",
+      "priceNote": "쓔쓔닛츠 참고가 · 판매처 미확인",
+      "colors": [
+        "01 아이보리",
+        "02 바질크림",
+        "03 누디너트",
+        "04 네추럴우드",
+        "05 테디브라운",
+        "06 레드브라운",
+        "07 레드카펫",
+        "08 크림핑크",
+        "09 피치핑크",
+        "10 핑크마쉬멜로",
+        "11 멜란지로즈",
+        "12 샴페인로즈",
+        "13 로즈브라운",
+        "14 마카롱레몬",
+        "15 바나나스플릿",
+        "16 스프링그린",
+        "17 그리너리",
+        "18 베이크드그린",
+        "19 멜란지카키",
+        "20 아이비그린",
+        "21 블루라군",
+        "22 에어리블루",
+        "23 더치블루",
+        "24 프렌치블루",
+        "25 라벤더그레이",
+        "26 퍼플드림",
+        "27 마블그레이",
+        "28 올드그레이",
+        "29 스모키차콜",
+        "30 딥네이비"
+      ],
+      "colorCount": 30,
+      "colorOptions": [
+        {
+          "color": "01 아이보리",
+          "code": "01"
+        },
+        {
+          "color": "02 바질크림",
+          "code": "02"
+        },
+        {
+          "color": "03 누디너트",
+          "code": "03"
+        },
+        {
+          "color": "04 네추럴우드",
+          "code": "04"
+        },
+        {
+          "color": "05 테디브라운",
+          "code": "05"
+        },
+        {
+          "color": "06 레드브라운",
+          "code": "06"
+        },
+        {
+          "color": "07 레드카펫",
+          "code": "07"
+        },
+        {
+          "color": "08 크림핑크",
+          "code": "08"
+        },
+        {
+          "color": "09 피치핑크",
+          "code": "09"
+        },
+        {
+          "color": "10 핑크마쉬멜로",
+          "code": "10"
+        },
+        {
+          "color": "11 멜란지로즈",
+          "code": "11"
+        },
+        {
+          "color": "12 샴페인로즈",
+          "code": "12"
+        },
+        {
+          "color": "13 로즈브라운",
+          "code": "13"
+        },
+        {
+          "color": "14 마카롱레몬",
+          "code": "14"
+        },
+        {
+          "color": "15 바나나스플릿",
+          "code": "15"
+        },
+        {
+          "color": "16 스프링그린",
+          "code": "16"
+        },
+        {
+          "color": "17 그리너리",
+          "code": "17"
+        },
+        {
+          "color": "18 베이크드그린",
+          "code": "18"
+        },
+        {
+          "color": "19 멜란지카키",
+          "code": "19"
+        },
+        {
+          "color": "20 아이비그린",
+          "code": "20"
+        },
+        {
+          "color": "21 블루라군",
+          "code": "21"
+        },
+        {
+          "color": "22 에어리블루",
+          "code": "22"
+        },
+        {
+          "color": "23 더치블루",
+          "code": "23"
+        },
+        {
+          "color": "24 프렌치블루",
+          "code": "24"
+        },
+        {
+          "color": "25 라벤더그레이",
+          "code": "25"
+        },
+        {
+          "color": "26 퍼플드림",
+          "code": "26"
+        },
+        {
+          "color": "27 마블그레이",
+          "code": "27"
+        },
+        {
+          "color": "28 올드그레이",
+          "code": "28"
+        },
+        {
+          "color": "29 스모키차콜",
+          "code": "29"
+        },
+        {
+          "color": "30 딥네이비",
+          "code": "30"
+        }
+      ]
+    },
+    {
+      "id": "somsom-9536996631",
+      "brand": "솜솜뜨개",
+      "name": "수플레 콘사",
+      "tier": "original",
+      "retailer": "솜솜뜨개",
+      "weightG": 100,
+      "lengthM": 300,
+      "needleMm": "4.5–5",
+      "fiber": "울 65% · 캐시미어 10% · 나일론 25%",
+      "fiberGroup": "wool_cashmere",
+      "specStatus": "partial",
+      "isDaiso": false,
+      "priceKrw": 11000,
+      "productNo": "9536996631",
+      "source": "https://smartstore.naver.com/amoho/products/9536996631",
+      "referenceUrl": "https://ssuessueknits.com/ko/product/6830bdba-32d0-422b-a251-563933972d6d",
+      "checkedAt": "2026-12-28",
+      "priceNote": "쓔쓔닛츠 참고가 · 판매처 미확인",
+      "colors": [
+        "01 아이보리",
+        "02 펄베이지",
+        "03 오트그레이",
+        "08 테디베어",
+        "09 벨벳레드",
+        "10 산타",
+        "11 젤라트옐로우",
+        "12 민트크림",
+        "13 글루미스카이",
+        "14 올리브",
+        "15 베이그레이",
+        "17 라이트차콜",
+        "18 슬레이트블루",
+        "19 스모크블루",
+        "20 마리나블루",
+        "21 아로나블루",
+        "22 네이비",
+        "23 인디고블랙",
+        "24 고블린",
+        "26 일루션",
+        "27 라벤더페리",
+        "28 허쉬라벤더",
+        "29 쉘핑크",
+        "30 블러쉬핑크",
+        "31 샤론핑크",
+        "32 라임요거트",
+        "33 팜그린",
+        "34 밀키블루",
+        "35 아쿠아블루",
+        "36 오션네이비",
+        "37 버건디베리",
+        "38 호지브라운",
+        "39 마운틴그레이",
+        "40 다크차콜"
+      ],
+      "colorCount": 34,
+      "colorOptions": [
+        {
+          "color": "01 아이보리",
+          "code": "01"
+        },
+        {
+          "color": "02 펄베이지",
+          "code": "02"
+        },
+        {
+          "color": "03 오트그레이",
+          "code": "03"
+        },
+        {
+          "color": "08 테디베어",
+          "code": "08"
+        },
+        {
+          "color": "09 벨벳레드",
+          "code": "09"
+        },
+        {
+          "color": "10 산타",
+          "code": "10"
+        },
+        {
+          "color": "11 젤라트옐로우",
+          "code": "11"
+        },
+        {
+          "color": "12 민트크림",
+          "code": "12"
+        },
+        {
+          "color": "13 글루미스카이",
+          "code": "13"
+        },
+        {
+          "color": "14 올리브",
+          "code": "14"
+        },
+        {
+          "color": "15 베이그레이",
+          "code": "15"
+        },
+        {
+          "color": "17 라이트차콜",
+          "code": "17"
+        },
+        {
+          "color": "18 슬레이트블루",
+          "code": "18"
+        },
+        {
+          "color": "19 스모크블루",
+          "code": "19"
+        },
+        {
+          "color": "20 마리나블루",
+          "code": "20"
+        },
+        {
+          "color": "21 아로나블루",
+          "code": "21"
+        },
+        {
+          "color": "22 네이비",
+          "code": "22"
+        },
+        {
+          "color": "23 인디고블랙",
+          "code": "23"
+        },
+        {
+          "color": "24 고블린",
+          "code": "24"
+        },
+        {
+          "color": "26 일루션",
+          "code": "26"
+        },
+        {
+          "color": "27 라벤더페리",
+          "code": "27"
+        },
+        {
+          "color": "28 허쉬라벤더",
+          "code": "28"
+        },
+        {
+          "color": "29 쉘핑크",
+          "code": "29"
+        },
+        {
+          "color": "30 블러쉬핑크",
+          "code": "30"
+        },
+        {
+          "color": "31 샤론핑크",
+          "code": "31"
+        },
+        {
+          "color": "32 라임요거트",
+          "code": "32"
+        },
+        {
+          "color": "33 팜그린",
+          "code": "33"
+        },
+        {
+          "color": "34 밀키블루",
+          "code": "34"
+        },
+        {
+          "color": "35 아쿠아블루",
+          "code": "35"
+        },
+        {
+          "color": "36 오션네이비",
+          "code": "36"
+        },
+        {
+          "color": "37 버건디베리",
+          "code": "37"
+        },
+        {
+          "color": "38 호지브라운",
+          "code": "38"
+        },
+        {
+          "color": "39 마운틴그레이",
+          "code": "39"
+        },
+        {
+          "color": "40 다크차콜",
+          "code": "40"
+        }
+      ]
+    },
+    {
+      "id": "somsom-13744507735",
+      "brand": "솜솜뜨개",
+      "name": "머핀 콘사",
+      "tier": "original",
+      "retailer": "솜솜뜨개",
+      "weightG": 100,
+      "lengthM": 250,
+      "needleMm": "4.5–6",
+      "fiber": "메리노 울 50% · 나일론 50%",
+      "fiberGroup": "wool_blend",
+      "specStatus": "partial",
+      "isDaiso": false,
+      "priceKrw": 8000,
+      "productNo": "13744507735",
+      "source": "https://smartstore.naver.com/amoho/products/13744507735",
+      "referenceUrl": "https://ssuessueknits.com/ko/product/0f490b4d-a6e3-4e4e-bd45-edda65c6c2c9",
+      "checkedAt": "2026-12-28",
+      "priceNote": "쓔쓔닛츠 참고가 · 판매처 미확인",
+      "colors": [
+        "01 화이트",
+        "02 크림버터",
+        "03 콘옐로우",
+        "04 아이베이지",
+        "05 베이크드오트",
+        "06 브라운",
+        "07 허브크림",
+        "08 애쉬민트",
+        "09 가든그린",
+        "10 딥세이지",
+        "11 마카롱핑크",
+        "12 블러쉬로즈",
+        "13 버블검",
+        "14 체리레드",
+        "15 밀크스카이",
+        "16 하버블루",
+        "17 퓨어블루",
+        "18 네이비",
+        "19 페어리",
+        "20 소프트라일락",
+        "21 벨벳퍼플",
+        "22 라이트그레이",
+        "23 더스티데님",
+        "24 멜란지차콜",
+        "25 블랙"
+      ],
+      "colorCount": 25,
+      "colorOptions": [
+        {
+          "color": "01 화이트",
+          "code": "01"
+        },
+        {
+          "color": "02 크림버터",
+          "code": "02"
+        },
+        {
+          "color": "03 콘옐로우",
+          "code": "03"
+        },
+        {
+          "color": "04 아이베이지",
+          "code": "04"
+        },
+        {
+          "color": "05 베이크드오트",
+          "code": "05"
+        },
+        {
+          "color": "06 브라운",
+          "code": "06"
+        },
+        {
+          "color": "07 허브크림",
+          "code": "07"
+        },
+        {
+          "color": "08 애쉬민트",
+          "code": "08"
+        },
+        {
+          "color": "09 가든그린",
+          "code": "09"
+        },
+        {
+          "color": "10 딥세이지",
+          "code": "10"
+        },
+        {
+          "color": "11 마카롱핑크",
+          "code": "11"
+        },
+        {
+          "color": "12 블러쉬로즈",
+          "code": "12"
+        },
+        {
+          "color": "13 버블검",
+          "code": "13"
+        },
+        {
+          "color": "14 체리레드",
+          "code": "14"
+        },
+        {
+          "color": "15 밀크스카이",
+          "code": "15"
+        },
+        {
+          "color": "16 하버블루",
+          "code": "16"
+        },
+        {
+          "color": "17 퓨어블루",
+          "code": "17"
+        },
+        {
+          "color": "18 네이비",
+          "code": "18"
+        },
+        {
+          "color": "19 페어리",
+          "code": "19"
+        },
+        {
+          "color": "20 소프트라일락",
+          "code": "20"
+        },
+        {
+          "color": "21 벨벳퍼플",
+          "code": "21"
+        },
+        {
+          "color": "22 라이트그레이",
+          "code": "22"
+        },
+        {
+          "color": "23 더스티데님",
+          "code": "23"
+        },
+        {
+          "color": "24 멜란지차콜",
+          "code": "24"
+        },
+        {
+          "color": "25 블랙",
+          "code": "25"
+        }
+      ]
+    },
+    {
+      "id": "somsom-11039481510",
+      "brand": "솜솜뜨개",
+      "name": "쉬폰 콘사",
+      "tier": "original",
+      "retailer": "솜솜뜨개",
+      "weightG": 100,
+      "lengthM": 220,
+      "needleMm": "4.5–5.5",
+      "fiber": "울 52% · 나일론 32% · 아크릴 16%",
+      "fiberGroup": "wool_blend",
+      "specStatus": "partial",
+      "isDaiso": false,
+      "priceKrw": 10500,
+      "productNo": "11039481510",
+      "source": "https://smartstore.naver.com/amoho/products/11039481510",
+      "referenceUrl": "https://ssuessueknits.com/ko/product/3cebcdec-9ac1-41a0-8bb6-a1ee98354ab5",
+      "checkedAt": "2026-12-28",
+      "priceNote": "쓔쓔닛츠 참고가 · 판매처 미확인",
+      "colors": [
+        "01 화이트",
+        "02 페일베이지",
+        "03 그레이지",
+        "04 베이지브라운",
+        "05 토스트",
+        "06 카키브라운",
+        "07 초콜렛",
+        "08 파우더핑크",
+        "09 튤립",
+        "10 레모나",
+        "11 바나나",
+        "12 크림애플",
+        "13 세이지",
+        "14 올리브",
+        "15 네온그린",
+        "16 카키",
+        "17 블루벨",
+        "18 아쿠아드림",
+        "19 팬텀블루",
+        "20 소라",
+        "21 사파이어블루",
+        "22 스톰블루",
+        "23 미드나잇",
+        "24 네이비",
+        "25 라벤더",
+        "26 퍼플베리",
+        "27 페일그레이",
+        "28 문그레이",
+        "29 딥그레이"
+      ],
+      "colorCount": 29,
+      "colorOptions": [
+        {
+          "color": "01 화이트",
+          "code": "01"
+        },
+        {
+          "color": "02 페일베이지",
+          "code": "02"
+        },
+        {
+          "color": "03 그레이지",
+          "code": "03"
+        },
+        {
+          "color": "04 베이지브라운",
+          "code": "04"
+        },
+        {
+          "color": "05 토스트",
+          "code": "05"
+        },
+        {
+          "color": "06 카키브라운",
+          "code": "06"
+        },
+        {
+          "color": "07 초콜렛",
+          "code": "07"
+        },
+        {
+          "color": "08 파우더핑크",
+          "code": "08"
+        },
+        {
+          "color": "09 튤립",
+          "code": "09"
+        },
+        {
+          "color": "10 레모나",
+          "code": "10"
+        },
+        {
+          "color": "11 바나나",
+          "code": "11"
+        },
+        {
+          "color": "12 크림애플",
+          "code": "12"
+        },
+        {
+          "color": "13 세이지",
+          "code": "13"
+        },
+        {
+          "color": "14 올리브",
+          "code": "14"
+        },
+        {
+          "color": "15 네온그린",
+          "code": "15"
+        },
+        {
+          "color": "16 카키",
+          "code": "16"
+        },
+        {
+          "color": "17 블루벨",
+          "code": "17"
+        },
+        {
+          "color": "18 아쿠아드림",
+          "code": "18"
+        },
+        {
+          "color": "19 팬텀블루",
+          "code": "19"
+        },
+        {
+          "color": "20 소라",
+          "code": "20"
+        },
+        {
+          "color": "21 사파이어블루",
+          "code": "21"
+        },
+        {
+          "color": "22 스톰블루",
+          "code": "22"
+        },
+        {
+          "color": "23 미드나잇",
+          "code": "23"
+        },
+        {
+          "color": "24 네이비",
+          "code": "24"
+        },
+        {
+          "color": "25 라벤더",
+          "code": "25"
+        },
+        {
+          "color": "26 퍼플베리",
+          "code": "26"
+        },
+        {
+          "color": "27 페일그레이",
+          "code": "27"
+        },
+        {
+          "color": "28 문그레이",
+          "code": "28"
+        },
+        {
+          "color": "29 딥그레이",
+          "code": "29"
+        }
+      ]
+    },
+    {
+      "id": "somsom-12074989900",
+      "brand": "솜솜뜨개",
+      "name": "소바 콘사",
+      "tier": "original",
+      "retailer": "솜솜뜨개",
+      "weightG": 100,
+      "lengthM": 300,
+      "needleMm": "4.5–6",
+      "fiber": "Compact Cotton 100%",
+      "fiberGroup": "cotton",
+      "specStatus": "partial",
+      "isDaiso": false,
+      "priceKrw": 8000,
+      "productNo": "12074989900",
+      "source": "https://smartstore.naver.com/amoho/products/12074989900",
+      "referenceUrl": "https://ssuessueknits.com/ko/product/9e0a1c08-13a3-4db4-b17d-12a00450d29c",
+      "checkedAt": "2026-12-28",
+      "priceNote": "쓔쓔닛츠 참고가 · 판매처 미확인",
+      "colors": [
+        "01 화이트",
+        "02 아이그레이",
+        "03 펄베이지",
+        "04 모카브라운",
+        "05 레드빈",
+        "06 칠리",
+        "07 퓨어레드",
+        "08 스칼렛",
+        "09 트루핑크",
+        "10 코랄베이지",
+        "11 캔디드",
+        "12 아이스핑크",
+        "13 스킨핑크",
+        "14 비타민",
+        "15 달리아",
+        "16 페일옐로우",
+        "17 라임캔디",
+        "18 스피어민트",
+        "19 세이지",
+        "20 애플민트",
+        "21 클로버",
+        "22 아쿠아",
+        "23 워터브리즈",
+        "24 소다캔디",
+        "25 클리어스카이",
+        "26 아이시블루",
+        "27 프로스트블루",
+        "28 카프리",
+        "29 다이브",
+        "30 릴리",
+        "31 베이비라벤더",
+        "32 푸룬",
+        "33 퍼플헤이즈",
+        "34 빈티지차콜",
+        "35 블랙",
+        "36 카키",
+        "37 올리브그린"
+      ],
+      "colorCount": 37,
+      "colorOptions": [
+        {
+          "color": "01 화이트",
+          "code": "01"
+        },
+        {
+          "color": "02 아이그레이",
+          "code": "02"
+        },
+        {
+          "color": "03 펄베이지",
+          "code": "03"
+        },
+        {
+          "color": "04 모카브라운",
+          "code": "04"
+        },
+        {
+          "color": "05 레드빈",
+          "code": "05"
+        },
+        {
+          "color": "06 칠리",
+          "code": "06"
+        },
+        {
+          "color": "07 퓨어레드",
+          "code": "07"
+        },
+        {
+          "color": "08 스칼렛",
+          "code": "08"
+        },
+        {
+          "color": "09 트루핑크",
+          "code": "09"
+        },
+        {
+          "color": "10 코랄베이지",
+          "code": "10"
+        },
+        {
+          "color": "11 캔디드",
+          "code": "11"
+        },
+        {
+          "color": "12 아이스핑크",
+          "code": "12"
+        },
+        {
+          "color": "13 스킨핑크",
+          "code": "13"
+        },
+        {
+          "color": "14 비타민",
+          "code": "14"
+        },
+        {
+          "color": "15 달리아",
+          "code": "15"
+        },
+        {
+          "color": "16 페일옐로우",
+          "code": "16"
+        },
+        {
+          "color": "17 라임캔디",
+          "code": "17"
+        },
+        {
+          "color": "18 스피어민트",
+          "code": "18"
+        },
+        {
+          "color": "19 세이지",
+          "code": "19"
+        },
+        {
+          "color": "20 애플민트",
+          "code": "20"
+        },
+        {
+          "color": "21 클로버",
+          "code": "21"
+        },
+        {
+          "color": "22 아쿠아",
+          "code": "22"
+        },
+        {
+          "color": "23 워터브리즈",
+          "code": "23"
+        },
+        {
+          "color": "24 소다캔디",
+          "code": "24"
+        },
+        {
+          "color": "25 클리어스카이",
+          "code": "25"
+        },
+        {
+          "color": "26 아이시블루",
+          "code": "26"
+        },
+        {
+          "color": "27 프로스트블루",
+          "code": "27"
+        },
+        {
+          "color": "28 카프리",
+          "code": "28"
+        },
+        {
+          "color": "29 다이브",
+          "code": "29"
+        },
+        {
+          "color": "30 릴리",
+          "code": "30"
+        },
+        {
+          "color": "31 베이비라벤더",
+          "code": "31"
+        },
+        {
+          "color": "32 푸룬",
+          "code": "32"
+        },
+        {
+          "color": "33 퍼플헤이즈",
+          "code": "33"
+        },
+        {
+          "color": "34 빈티지차콜",
+          "code": "34"
+        },
+        {
+          "color": "35 블랙",
+          "code": "35"
+        },
+        {
+          "color": "36 카키",
+          "code": "36"
+        },
+        {
+          "color": "37 올리브그린",
+          "code": "37"
+        }
+      ]
+    },
+    {
+      "id": "somsom-13663216438",
+      "brand": "솜솜뜨개",
+      "name": "포니 콘사",
+      "tier": "original",
+      "retailer": "솜솜뜨개",
+      "weightG": 100,
+      "lengthM": 700,
+      "needleMm": "3–3.5",
+      "fiber": "Super Fine Merino Wool 25% · Cotton 18% · Modal 17% · Nylon 40%",
+      "fiberGroup": "unknown",
+      "specStatus": "partial",
+      "isDaiso": false,
+      "priceKrw": 11000,
+      "productNo": "13663216438",
+      "source": "https://smartstore.naver.com/amoho/products/13663216438",
+      "referenceUrl": "https://ssuessueknits.com/ko/product/7b4fc69d-7e3c-4965-a45b-7e768bbd50e8",
+      "checkedAt": "2026-12-28",
+      "priceNote": "쓔쓔닛츠 참고가 · 판매처 미확인",
+      "colors": [
+        "01 화이트",
+        "02 펄브리즈",
+        "03 두유라떼",
+        "04 테디베이지",
+        "05 스모키브라운",
+        "06 초코브라운",
+        "07 프림핑크",
+        "08 로잘리",
+        "09 레드",
+        "10 우베크림",
+        "11 바나나푸딩",
+        "12 메로나",
+        "13 모스그린",
+        "14 소프트블루",
+        "15 코발트",
+        "16 네이비",
+        "17 미드그레이",
+        "18 딤차콜",
+        "19 블랙"
+      ],
+      "colorCount": 19,
+      "colorOptions": [
+        {
+          "color": "01 화이트",
+          "code": "01"
+        },
+        {
+          "color": "02 펄브리즈",
+          "code": "02"
+        },
+        {
+          "color": "03 두유라떼",
+          "code": "03"
+        },
+        {
+          "color": "04 테디베이지",
+          "code": "04"
+        },
+        {
+          "color": "05 스모키브라운",
+          "code": "05"
+        },
+        {
+          "color": "06 초코브라운",
+          "code": "06"
+        },
+        {
+          "color": "07 프림핑크",
+          "code": "07"
+        },
+        {
+          "color": "08 로잘리",
+          "code": "08"
+        },
+        {
+          "color": "09 레드",
+          "code": "09"
+        },
+        {
+          "color": "10 우베크림",
+          "code": "10"
+        },
+        {
+          "color": "11 바나나푸딩",
+          "code": "11"
+        },
+        {
+          "color": "12 메로나",
+          "code": "12"
+        },
+        {
+          "color": "13 모스그린",
+          "code": "13"
+        },
+        {
+          "color": "14 소프트블루",
+          "code": "14"
+        },
+        {
+          "color": "15 코발트",
+          "code": "15"
+        },
+        {
+          "color": "16 네이비",
+          "code": "16"
+        },
+        {
+          "color": "17 미드그레이",
+          "code": "17"
+        },
+        {
+          "color": "18 딤차콜",
+          "code": "18"
+        },
+        {
+          "color": "19 블랙",
+          "code": "19"
+        }
+      ]
+    },
+    {
+      "id": "somsom-11396275470",
+      "brand": "솜솜뜨개",
+      "name": "뉴보름 콘사",
+      "tier": "original",
+      "retailer": "솜솜뜨개",
+      "weightG": 100,
+      "lengthM": 500,
+      "needleMm": "3–3.5",
+      "fiber": "tasmania wool 90% · cashmere 10%",
+      "fiberGroup": "wool_cashmere",
+      "specStatus": "partial",
+      "isDaiso": false,
+      "priceKrw": 13500,
+      "productNo": "11396275470",
+      "source": "https://smartstore.naver.com/amoho/products/11396275470",
+      "referenceUrl": "https://ssuessueknits.com/ko/product/60cccf19-c01a-4deb-855d-e18746b9faf8",
+      "checkedAt": "2026-12-28",
+      "priceNote": "쓔쓔닛츠 참고가 · 판매처 미확인",
+      "colors": [
+        "01 아이보리",
+        "02 클라우디",
+        "03 애쉬베이지",
+        "04 오트아이보리",
+        "05 허니오트",
+        "06 소이라떼",
+        "07 슈크림",
+        "08 버터",
+        "09 페일핑크",
+        "10 프롤리핑크",
+        "11 다크로즈",
+        "12 페일그린",
+        "13 민트",
+        "14 그린멜란지",
+        "15 라벤더포그",
+        "16 퍼플페일",
+        "17 바이올렛",
+        "18 라벤더블루",
+        "19 캔디바",
+        "20 아이스워터",
+        "21 글루미블루",
+        "22 워시진",
+        "23 스카이블루",
+        "24 네이비블루",
+        "25 레드",
+        "27 카멜",
+        "30 브라운",
+        "31 스톤브라운",
+        "32 샌디브라운",
+        "33 뉴트럴그레이",
+        "34 레인그레이",
+        "35 얼그레이크림",
+        "36 말차",
+        "37 아이리스",
+        "38 인디고블루",
+        "39 올드플럼",
+        "40 다크블루",
+        "41 카키블랙",
+        "26 러스트",
+        "28 코코아",
+        "29 버건디멜란지"
+      ],
+      "colorCount": 41,
+      "colorOptions": [
+        {
+          "color": "01 아이보리",
+          "code": "01"
+        },
+        {
+          "color": "02 클라우디",
+          "code": "02"
+        },
+        {
+          "color": "03 애쉬베이지",
+          "code": "03"
+        },
+        {
+          "color": "04 오트아이보리",
+          "code": "04"
+        },
+        {
+          "color": "05 허니오트",
+          "code": "05"
+        },
+        {
+          "color": "06 소이라떼",
+          "code": "06"
+        },
+        {
+          "color": "07 슈크림",
+          "code": "07"
+        },
+        {
+          "color": "08 버터",
+          "code": "08"
+        },
+        {
+          "color": "09 페일핑크",
+          "code": "09"
+        },
+        {
+          "color": "10 프롤리핑크",
+          "code": "10"
+        },
+        {
+          "color": "11 다크로즈",
+          "code": "11"
+        },
+        {
+          "color": "12 페일그린",
+          "code": "12"
+        },
+        {
+          "color": "13 민트",
+          "code": "13"
+        },
+        {
+          "color": "14 그린멜란지",
+          "code": "14"
+        },
+        {
+          "color": "15 라벤더포그",
+          "code": "15"
+        },
+        {
+          "color": "16 퍼플페일",
+          "code": "16"
+        },
+        {
+          "color": "17 바이올렛",
+          "code": "17"
+        },
+        {
+          "color": "18 라벤더블루",
+          "code": "18"
+        },
+        {
+          "color": "19 캔디바",
+          "code": "19"
+        },
+        {
+          "color": "20 아이스워터",
+          "code": "20"
+        },
+        {
+          "color": "21 글루미블루",
+          "code": "21"
+        },
+        {
+          "color": "22 워시진",
+          "code": "22"
+        },
+        {
+          "color": "23 스카이블루",
+          "code": "23"
+        },
+        {
+          "color": "24 네이비블루",
+          "code": "24"
+        },
+        {
+          "color": "25 레드",
+          "code": "25"
+        },
+        {
+          "color": "27 카멜",
+          "code": "27"
+        },
+        {
+          "color": "30 브라운",
+          "code": "30"
+        },
+        {
+          "color": "31 스톤브라운",
+          "code": "31"
+        },
+        {
+          "color": "32 샌디브라운",
+          "code": "32"
+        },
+        {
+          "color": "33 뉴트럴그레이",
+          "code": "33"
+        },
+        {
+          "color": "34 레인그레이",
+          "code": "34"
+        },
+        {
+          "color": "35 얼그레이크림",
+          "code": "35"
+        },
+        {
+          "color": "36 말차",
+          "code": "36"
+        },
+        {
+          "color": "37 아이리스",
+          "code": "37"
+        },
+        {
+          "color": "38 인디고블루",
+          "code": "38"
+        },
+        {
+          "color": "39 올드플럼",
+          "code": "39"
+        },
+        {
+          "color": "40 다크블루",
+          "code": "40"
+        },
+        {
+          "color": "41 카키블랙",
+          "code": "41"
+        },
+        {
+          "color": "26 러스트",
+          "code": "26"
+        },
+        {
+          "color": "28 코코아",
+          "code": "28"
+        },
+        {
+          "color": "29 버건디멜란지",
+          "code": "29"
+        }
+      ]
+    },
+    {
+      "id": "somsom-10524747574",
+      "brand": "솜솜뜨개",
+      "name": "코지 콘사",
+      "tier": "original",
+      "retailer": "솜솜뜨개",
+      "weightG": 100,
+      "lengthM": 400,
+      "needleMm": "4–4.5",
+      "fiber": "raccoon 30% · superfine merino wool 30% · nylon 40%",
+      "fiberGroup": "wool_blend",
+      "specStatus": "partial",
+      "isDaiso": false,
+      "priceKrw": 12000,
+      "productNo": "10524747574",
+      "source": "https://smartstore.naver.com/amoho/products/10524747574",
+      "referenceUrl": "https://ssuessueknits.com/ko/product/a4c8f495-9c63-4fdd-985b-33b7726c35ef",
+      "checkedAt": "2026-12-28",
+      "priceNote": "쓔쓔닛츠 참고가 · 판매처 미확인",
+      "colors": [
+        "01 아이보리",
+        "02 포그옐로우",
+        "03 헤이즈",
+        "04 오트그레이",
+        "05 클라우드블루",
+        "06 그린릴리",
+        "07 드림오션",
+        "08 소프트라벤더",
+        "09 블루밍핑크",
+        "10 크림슨핑크",
+        "11 애쉬그레이",
+        "12 펄그레이",
+        "13 마룬그레이",
+        "14 올리브카키",
+        "15 미스트민트",
+        "16 다크그린",
+        "17 스모크",
+        "18 인디고네이비",
+        "19 홀리데이",
+        "20 루비레드",
+        "21 드라이로즈",
+        "22 다크시나몬",
+        "23 파인바크",
+        "24 머스타드",
+        "25 스트로베리",
+        "26 그레이프",
+        "27 모스베일"
+      ],
+      "colorCount": 27,
+      "colorOptions": [
+        {
+          "color": "01 아이보리",
+          "code": "01"
+        },
+        {
+          "color": "02 포그옐로우",
+          "code": "02"
+        },
+        {
+          "color": "03 헤이즈",
+          "code": "03"
+        },
+        {
+          "color": "04 오트그레이",
+          "code": "04"
+        },
+        {
+          "color": "05 클라우드블루",
+          "code": "05"
+        },
+        {
+          "color": "06 그린릴리",
+          "code": "06"
+        },
+        {
+          "color": "07 드림오션",
+          "code": "07"
+        },
+        {
+          "color": "08 소프트라벤더",
+          "code": "08"
+        },
+        {
+          "color": "09 블루밍핑크",
+          "code": "09"
+        },
+        {
+          "color": "10 크림슨핑크",
+          "code": "10"
+        },
+        {
+          "color": "11 애쉬그레이",
+          "code": "11"
+        },
+        {
+          "color": "12 펄그레이",
+          "code": "12"
+        },
+        {
+          "color": "13 마룬그레이",
+          "code": "13"
+        },
+        {
+          "color": "14 올리브카키",
+          "code": "14"
+        },
+        {
+          "color": "15 미스트민트",
+          "code": "15"
+        },
+        {
+          "color": "16 다크그린",
+          "code": "16"
+        },
+        {
+          "color": "17 스모크",
+          "code": "17"
+        },
+        {
+          "color": "18 인디고네이비",
+          "code": "18"
+        },
+        {
+          "color": "19 홀리데이",
+          "code": "19"
+        },
+        {
+          "color": "20 루비레드",
+          "code": "20"
+        },
+        {
+          "color": "21 드라이로즈",
+          "code": "21"
+        },
+        {
+          "color": "22 다크시나몬",
+          "code": "22"
+        },
+        {
+          "color": "23 파인바크",
+          "code": "23"
+        },
+        {
+          "color": "24 머스타드",
+          "code": "24"
+        },
+        {
+          "color": "25 스트로베리",
+          "code": "25"
+        },
+        {
+          "color": "26 그레이프",
+          "code": "26"
+        },
+        {
+          "color": "27 모스베일",
+          "code": "27"
+        }
+      ],
+      "gaugeSamples": [
+        [
+          "4",
+          "23",
+          "33"
+        ]
+      ]
+    },
+    {
+      "id": "somsom-5603810614",
+      "brand": "솜솜뜨개",
+      "name": "아르떼 모헤어 콘사",
+      "tier": "original",
+      "retailer": "솜솜뜨개",
+      "weightG": 150,
+      "lengthM": 2250,
+      "needleMm": "1.5–2.5",
+      "fiber": "mohair 26% · wool 25% · nylon 46% · span 3%",
+      "fiberGroup": "wool_mohair",
+      "specStatus": "partial",
+      "isDaiso": false,
+      "priceKrw": 19500,
+      "productNo": "5603810614",
+      "source": "https://smartstore.naver.com/amoho/products/5603810614",
+      "referenceUrl": "https://ssuessueknits.com/ko/product/6f1468a8-05d8-47d5-95ba-72a66de539c6",
+      "checkedAt": "2026-12-28",
+      "priceNote": "쓔쓔닛츠 참고가 · 판매처 미확인",
+      "colors": [
+        "아르떼 화이트",
+        "아르떼 오트밀",
+        "아르떼 아이보리",
+        "아르떼 피치",
+        "아르떼 브라운",
+        "아르떼 보라빛",
+        "아르떼 라벤더",
+        "아르떼 플럼",
+        "아르떼 자몽",
+        "아르떼 귤",
+        "아르떼 연두",
+        "아르떼 에메랄드",
+        "아르떼 포레스트",
+        "아르떼 호수",
+        "아르떼 푸름",
+        "아르떼 가을",
+        "아르떼 노을",
+        "아르떼 딥블루",
+        "아르떼 미드나잇"
+      ],
+      "colorCount": 19,
+      "colorOptions": [
+        {
+          "color": "아르떼 화이트",
+          "code": null
+        },
+        {
+          "color": "아르떼 오트밀",
+          "code": null
+        },
+        {
+          "color": "아르떼 아이보리",
+          "code": null
+        },
+        {
+          "color": "아르떼 피치",
+          "code": null
+        },
+        {
+          "color": "아르떼 브라운",
+          "code": null
+        },
+        {
+          "color": "아르떼 보라빛",
+          "code": null
+        },
+        {
+          "color": "아르떼 라벤더",
+          "code": null
+        },
+        {
+          "color": "아르떼 플럼",
+          "code": null
+        },
+        {
+          "color": "아르떼 자몽",
+          "code": null
+        },
+        {
+          "color": "아르떼 귤",
+          "code": null
+        },
+        {
+          "color": "아르떼 연두",
+          "code": null
+        },
+        {
+          "color": "아르떼 에메랄드",
+          "code": null
+        },
+        {
+          "color": "아르떼 포레스트",
+          "code": null
+        },
+        {
+          "color": "아르떼 호수",
+          "code": null
+        },
+        {
+          "color": "아르떼 푸름",
+          "code": null
+        },
+        {
+          "color": "아르떼 가을",
+          "code": null
+        },
+        {
+          "color": "아르떼 노을",
+          "code": null
+        },
+        {
+          "color": "아르떼 딥블루",
+          "code": null
+        },
+        {
+          "color": "아르떼 미드나잇",
+          "code": null
+        }
+      ]
+    },
+    {
+      "id": "somsom-10389992627",
+      "brand": "솜솜뜨개",
+      "name": "잼잼 콘사",
+      "tier": "original",
+      "retailer": "솜솜뜨개",
+      "weightG": 200,
+      "lengthM": 660,
+      "needleMm": "4–4.5",
+      "fiber": "cotton 60% · modal 40%",
+      "fiberGroup": "cotton_blend",
+      "specStatus": "partial",
+      "isDaiso": false,
+      "priceKrw": 18000,
+      "productNo": "10389992627",
+      "source": "https://smartstore.naver.com/amoho/products/10389992627",
+      "referenceUrl": "https://ssuessueknits.com/ko/product/6b55afc8-20cf-48b7-909f-2c0acc8b3e79",
+      "checkedAt": "2026-12-28",
+      "priceNote": "쓔쓔닛츠 참고가 · 판매처 미확인",
+      "colors": [
+        "01 화이트",
+        "02 아이보리",
+        "03 크림베이지",
+        "04 헤이즐넛",
+        "05 버터",
+        "06 레몬파르페",
+        "07 릴리그린",
+        "08 레트로그린",
+        "09 코튼캔디",
+        "10 프림피치",
+        "11 핑크펀치",
+        "12 썬키스트",
+        "13 토마토",
+        "14 소다크림",
+        "15 워터리블루",
+        "16 아일랜드블루",
+        "17 딥네이비",
+        "18 쉐도우블랙",
+        "19 라벤더포그",
+        "20 밀키베리",
+        "21 드림퍼플",
+        "22 딥페어리"
+      ],
+      "colorCount": 22,
+      "colorOptions": [
+        {
+          "color": "01 화이트",
+          "code": "01"
+        },
+        {
+          "color": "02 아이보리",
+          "code": "02"
+        },
+        {
+          "color": "03 크림베이지",
+          "code": "03"
+        },
+        {
+          "color": "04 헤이즐넛",
+          "code": "04"
+        },
+        {
+          "color": "05 버터",
+          "code": "05"
+        },
+        {
+          "color": "06 레몬파르페",
+          "code": "06"
+        },
+        {
+          "color": "07 릴리그린",
+          "code": "07"
+        },
+        {
+          "color": "08 레트로그린",
+          "code": "08"
+        },
+        {
+          "color": "09 코튼캔디",
+          "code": "09"
+        },
+        {
+          "color": "10 프림피치",
+          "code": "10"
+        },
+        {
+          "color": "11 핑크펀치",
+          "code": "11"
+        },
+        {
+          "color": "12 썬키스트",
+          "code": "12"
+        },
+        {
+          "color": "13 토마토",
+          "code": "13"
+        },
+        {
+          "color": "14 소다크림",
+          "code": "14"
+        },
+        {
+          "color": "15 워터리블루",
+          "code": "15"
+        },
+        {
+          "color": "16 아일랜드블루",
+          "code": "16"
+        },
+        {
+          "color": "17 딥네이비",
+          "code": "17"
+        },
+        {
+          "color": "18 쉐도우블랙",
+          "code": "18"
+        },
+        {
+          "color": "19 라벤더포그",
+          "code": "19"
+        },
+        {
+          "color": "20 밀키베리",
+          "code": "20"
+        },
+        {
+          "color": "21 드림퍼플",
+          "code": "21"
+        },
+        {
+          "color": "22 딥페어리",
+          "code": "22"
+        }
+      ],
+      "gaugeSamples": [
+        [
+          "3.5",
+          "24",
+          "33"
+        ],
+        [
+          "4",
+          "23",
+          "32"
+        ]
+      ]
+    },
+    {
+      "id": "somsom-10245193019",
+      "brand": "솜솜뜨개",
+      "name": "하모니 콘사",
+      "tier": "original",
+      "retailer": "솜솜뜨개",
+      "weightG": 100,
+      "lengthM": 600,
+      "needleMm": "2–3",
+      "fiber": "Supima Cotton 100%",
+      "fiberGroup": "cotton",
+      "specStatus": "partial",
+      "isDaiso": false,
+      "priceKrw": 10000,
+      "productNo": "10245193019",
+      "source": "https://smartstore.naver.com/amoho/products/10245193019",
+      "referenceUrl": "https://ssuessueknits.com/ko/product/6591c247-8135-45c9-95b5-d1faea2ecb5c",
+      "checkedAt": "2026-12-28",
+      "priceNote": "쓔쓔닛츠 참고가 · 판매처 미확인",
+      "colors": [
+        "01 아이보리",
+        "02 소프트크림",
+        "03 스위트콘",
+        "04 도브",
+        "05 리틀포레스트",
+        "06 그린티",
+        "07 터키",
+        "08 버블솝",
+        "09 키티블루",
+        "10 세레니티",
+        "11 웨이브블루",
+        "12 딥네이비",
+        "13 틸블랙",
+        "14 밀크초코",
+        "15 모카로즈",
+        "16 페어리핑크",
+        "17 라이트피치",
+        "18 라일락크림",
+        "19 베이비라벤더",
+        "20 자카란다"
+      ],
+      "colorCount": 20,
+      "colorOptions": [
+        {
+          "color": "01 아이보리",
+          "code": "01"
+        },
+        {
+          "color": "02 소프트크림",
+          "code": "02"
+        },
+        {
+          "color": "03 스위트콘",
+          "code": "03"
+        },
+        {
+          "color": "04 도브",
+          "code": "04"
+        },
+        {
+          "color": "05 리틀포레스트",
+          "code": "05"
+        },
+        {
+          "color": "06 그린티",
+          "code": "06"
+        },
+        {
+          "color": "07 터키",
+          "code": "07"
+        },
+        {
+          "color": "08 버블솝",
+          "code": "08"
+        },
+        {
+          "color": "09 키티블루",
+          "code": "09"
+        },
+        {
+          "color": "10 세레니티",
+          "code": "10"
+        },
+        {
+          "color": "11 웨이브블루",
+          "code": "11"
+        },
+        {
+          "color": "12 딥네이비",
+          "code": "12"
+        },
+        {
+          "color": "13 틸블랙",
+          "code": "13"
+        },
+        {
+          "color": "14 밀크초코",
+          "code": "14"
+        },
+        {
+          "color": "15 모카로즈",
+          "code": "15"
+        },
+        {
+          "color": "16 페어리핑크",
+          "code": "16"
+        },
+        {
+          "color": "17 라이트피치",
+          "code": "17"
+        },
+        {
+          "color": "18 라일락크림",
+          "code": "18"
+        },
+        {
+          "color": "19 베이비라벤더",
+          "code": "19"
+        },
+        {
+          "color": "20 자카란다",
+          "code": "20"
+        }
+      ],
+      "gaugeSamples": [
+        [
+          "3.5",
+          "26",
+          "32"
+        ],
+        [
+          "4",
+          "24",
+          "30"
+        ]
+      ]
+    },
+    {
+      "id": "somsom-8436911743",
+      "brand": "솜솜뜨개",
+      "name": "러스크 콘사",
+      "tier": "original",
+      "retailer": "솜솜뜨개",
+      "weightG": 100,
+      "lengthM": 450,
+      "needleMm": "2–3",
+      "fiber": "fine soft shetland wool 100%",
+      "fiberGroup": "wool",
+      "specStatus": "partial",
+      "isDaiso": false,
+      "priceKrw": 10000,
+      "productNo": "8436911743",
+      "source": "https://smartstore.naver.com/amoho/products/8436911743",
+      "referenceUrl": "https://ssuessueknits.com/ko/product/7cde114c-a2f0-4dc6-aed7-768d8057ba70",
+      "checkedAt": "2026-12-28",
+      "priceNote": "쓔쓔닛츠 참고가 · 판매처 미확인",
+      "colors": [
+        "01 아이보리",
+        "02 머쉬크림",
+        "03 베이지",
+        "04 누가샌드",
+        "05 코코볼",
+        "06 도브테일",
+        "07 브라우니",
+        "08 크로프터",
+        "09 브릭브라운",
+        "10 레드",
+        "11 어텀",
+        "12 진저핑크",
+        "13 로즈",
+        "14 핑크솔트",
+        "15 올드로즈",
+        "16 블랙베리",
+        "17 포도크림",
+        "18 레몬샤벳",
+        "19 허그민트",
+        "20 민트",
+        "21 올리브",
+        "22 썸머그린",
+        "23 레인보우",
+        "24 블루그레이",
+        "25 청키에메랄드",
+        "26 돌핀",
+        "27 데님진",
+        "28 코튼블루",
+        "29 블루",
+        "31 코발트",
+        "32 네이비",
+        "33 실버그레이",
+        "34 그레이",
+        "35 스모크",
+        "36 차콜",
+        "37 블랙",
+        "아쿠아"
+      ],
+      "colorCount": 37,
+      "colorOptions": [
+        {
+          "color": "01 아이보리",
+          "code": "01"
+        },
+        {
+          "color": "02 머쉬크림",
+          "code": "02"
+        },
+        {
+          "color": "03 베이지",
+          "code": "03"
+        },
+        {
+          "color": "04 누가샌드",
+          "code": "04"
+        },
+        {
+          "color": "05 코코볼",
+          "code": "05"
+        },
+        {
+          "color": "06 도브테일",
+          "code": "06"
+        },
+        {
+          "color": "07 브라우니",
+          "code": "07"
+        },
+        {
+          "color": "08 크로프터",
+          "code": "08"
+        },
+        {
+          "color": "09 브릭브라운",
+          "code": "09"
+        },
+        {
+          "color": "10 레드",
+          "code": "10"
+        },
+        {
+          "color": "11 어텀",
+          "code": "11"
+        },
+        {
+          "color": "12 진저핑크",
+          "code": "12"
+        },
+        {
+          "color": "13 로즈",
+          "code": "13"
+        },
+        {
+          "color": "14 핑크솔트",
+          "code": "14"
+        },
+        {
+          "color": "15 올드로즈",
+          "code": "15"
+        },
+        {
+          "color": "16 블랙베리",
+          "code": "16"
+        },
+        {
+          "color": "17 포도크림",
+          "code": "17"
+        },
+        {
+          "color": "18 레몬샤벳",
+          "code": "18"
+        },
+        {
+          "color": "19 허그민트",
+          "code": "19"
+        },
+        {
+          "color": "20 민트",
+          "code": "20"
+        },
+        {
+          "color": "21 올리브",
+          "code": "21"
+        },
+        {
+          "color": "22 썸머그린",
+          "code": "22"
+        },
+        {
+          "color": "23 레인보우",
+          "code": "23"
+        },
+        {
+          "color": "24 블루그레이",
+          "code": "24"
+        },
+        {
+          "color": "25 청키에메랄드",
+          "code": "25"
+        },
+        {
+          "color": "26 돌핀",
+          "code": "26"
+        },
+        {
+          "color": "27 데님진",
+          "code": "27"
+        },
+        {
+          "color": "28 코튼블루",
+          "code": "28"
+        },
+        {
+          "color": "29 블루",
+          "code": "29"
+        },
+        {
+          "color": "31 코발트",
+          "code": "31"
+        },
+        {
+          "color": "32 네이비",
+          "code": "32"
+        },
+        {
+          "color": "33 실버그레이",
+          "code": "33"
+        },
+        {
+          "color": "34 그레이",
+          "code": "34"
+        },
+        {
+          "color": "35 스모크",
+          "code": "35"
+        },
+        {
+          "color": "36 차콜",
+          "code": "36"
+        },
+        {
+          "color": "37 블랙",
+          "code": "37"
+        },
+        {
+          "color": "아쿠아",
+          "code": null
+        }
+      ],
+      "gaugeSamples": [
+        [
+          "3.5",
+          "26",
+          "34"
+        ],
+        [
+          "4",
+          "23",
+          "32"
+        ]
+      ]
     }
   ]
 }
