@@ -3198,7 +3198,7 @@ label,.direct-form label{color:var(--muted)}
     }
 
     async function init() {
-      const res = await fetch("./yarns.json?v=734");
+      const res = await fetch("./yarns.json?v=761");
       const data = await res.json();
       catalogRows=data.yarns; yarns=expandPlyOptions(catalogRows);
       const footerUpdatedEl = document.getElementById("footerUpdatedAt");
