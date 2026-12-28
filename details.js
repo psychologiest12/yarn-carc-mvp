@@ -14,9 +14,14 @@ function scarfAd(p){
     <a href="https://link.coupang.com/a/jOgHiSYCPY" target="_blank" rel="sponsored noopener noreferrer" style="display:inline-block;background:#394f41;color:white;padding:10px 14px;border-radius:10px">쿠팡에서 핸즈온 목도리 상품 보기 ↗</a>
   </aside>`;
 }
+function chooseColor(y,c){
+  if(!c||!y.colors?.includes(c))return y;
+  const v=y.colorOptions?.find(o=>o.color===c);
+  return {...y,selectedColor:c,...(v&&Object.hasOwn(v,'priceKrw')?{priceKrw:v.priceKrw}:{}),...(v?.stockStatus?{stockStatus:v.stockStatus}:{})};
+}
 function colorDetails(y){
   const colors=Array.isArray(y.colors)?y.colors.filter(c=>typeof c==='string'&&c.trim()):[];
-  return colors.length?'<details><summary>색상 목록 · '+colors.length+'개</summary><p>'+colors.map(c=>esc(c)).join(' · ')+'</p></details>':'';
+  return colors.length?'<label>색상<select data-color><option value="">색상 선택 ('+colors.length+')</option>'+colors.map(c=>'<option'+(c===y.selectedColor?' selected':'')+'>'+esc(c)+'</option>').join('')+'</select></label>':'';
 }
 function installDetails(items,manual) {
   const dlg=document.createElement('dialog');
@@ -25,7 +30,7 @@ function installDetails(items,manual) {
   document.body.append(dlg);
   const byId=new Map(items.map(y=>[y.id,y]));
   let stack=[];
-  function open(ys,p=null,index=0,size=0) {
+  function open(ys,p=null,index=0,size=0,color='') {
     if(!ys.length){
       dlg.innerHTML=`<div class="yr-head"><strong>도안 상세</strong><button class="chip" data-close>닫기</button></div>
         ${patternInfo(p)}
@@ -40,7 +45,7 @@ function installDetails(items,manual) {
       dlg.scrollTop=0;
       return;
     }
-    const y=ys[index];
+    const y=chooseColor(ys[index],color);
     const parent=y.parentId?byId.get(y.parentId):y.plyOptions?y:null;
     const chips=parent&&!p?'<div role="group" aria-label="합수 선택">'+parent.plyOptions.map(o=>
       '<button type="button" class="chip'+(o.id===y.id?' active':'')+'" aria-pressed="'+(o.id===y.id)+'" data-ply="'+esc(o.id)+'">'+o.ply+'합</button>').join(' ')+'</div><small>'+esc(parent.plyNote)+'</small>':'';
@@ -72,6 +77,12 @@ function installDetails(items,manual) {
       ${p?'<button class="chip" data-edit>도안 정보 보완</button>':''}
       <section class="yr"></section>${scarfAd(p)}`;
     showRanking(dlg.querySelector('.yr'),y,meters);
+    const picker=dlg.querySelector('[data-color]');
+    if(picker)picker.onchange=()=>{
+      open(ys,p,index,size,picker.value);
+      const field=dlg.querySelector('[data-meters]');
+      if(field&&meters){field.value=meters;field.oninput()}
+    };
     const input=dlg.querySelector('[data-meters]');
     if(input)input.oninput=()=>{
       meters=input.validity.valid && input.valueAsNumber>0 ? input.valueAsNumber : 0;
@@ -79,7 +90,7 @@ function installDetails(items,manual) {
     };
     for(const [key,value] of [['original',index],['size',size]]){
       const s=dlg.querySelector('[data-'+key+']');
-      if(s){s.value=value;s.onchange=()=>open(ys,p,key==='original'?+s.value:index,key==='size'?+s.value:0)}
+      if(s){s.value=value;s.onchange=()=>open(ys,p,key==='original'?+s.value:index,key==='size'?+s.value:0,key==='size'?color:'')}
     }
     dlg.onclick=e=>{
       if(e.target.closest('[data-close]')){if(stack.length)stack.pop()();else dlg.close()}
@@ -99,7 +110,7 @@ function installDetails(items,manual) {
       if(e.target.closest('[data-yarn]')){
         const order=dlg.querySelector('.yr select').value,top=dlg.scrollTop,grid=dlg.querySelector('.yr-grid').scrollTop;
         stack.push(()=>{
-        open(ys,p,index,size);
+        open(ys,p,index,size,color);
         const restored=dlg.querySelector('[data-meters]');
         if(restored && meters){restored.value=meters;restored.oninput()}
         const sort=dlg.querySelector('.yr select');
