@@ -1307,7 +1307,7 @@ label,.direct-form label{color:var(--muted)}
       </div>
       <div class="modal-body">
         <section id="atab-list">
-          <p class="m-hint">목록에서 고르면 스펙과 출처가 함께 들어가요. 브랜드나 실 이름으로 찾아보세요.</p>
+          <p class="m-hint">목록에서 고르면 스펙과 출처가 함께 들어가요. 판매처·브랜드·실 이름으로 찾아보세요.</p>
           <input id="altSearch" type="search" inputmode="search" placeholder="브랜드·실 이름 검색 (예: 다이소, 쎄비, 선데이)" autocomplete="off" aria-label="추가할 실 검색" />
           <div id="altPickList" class="alt-pick-list"></div>
         </section>
@@ -1720,7 +1720,7 @@ label,.direct-form label{color:var(--muted)}
     };
     function yarnSearchText(y) {
       const aliasKey = Object.keys(SEARCH_ALIAS).find((k) => String(y.brand || "").includes(k));
-      return softKo(`${y.brand} ${y.name} ${y.nameKo || ""} ${y.daisoCode || ""} ${aliasKey ? SEARCH_ALIAS[aliasKey] : ""}`);
+      return softKo(`${y.retailer || ""} ${y.brand} ${y.name} ${y.nameKo || ""} ${y.daisoCode || ""} ${aliasKey ? SEARCH_ALIAS[aliasKey] : ""}`);
     }
     function buildSearchIndex() {
       searchIndex = yarns.map((y) => ({ y, text: yarnSearchText(y) }));
@@ -4582,7 +4582,7 @@ label,.direct-form label{color:var(--muted)}
           const gt = y.gaugeSts10cm != null ? `${y.gaugeSts10cm}코` : "게이지 미확인";
           return `<button type="button" class="alt-pick-item" data-pick="${esc(y.id)}" ${already || full ? "disabled" : ""}>
             <span class="alt-pick-main">
-              <span class="alt-pick-name">${esc(yarnDisplayName(y))}</span>
+              <span class="alt-pick-name">${y.retailer && y.retailer!==y.brand ? esc(y.retailer)+" · " : ""}${esc(yarnDisplayName(y))}</span>
               <span class="alt-pick-sub"><span class="tier-tag m-tag ${tag.cls}">${esc(tag.label)}</span> ${esc(w)} · ${esc(l)} · ${esc(gt)} · ${esc(fiberLabel(y.fiberGroup))}${yarnStockLabel(y) ? ` · ${esc(yarnStockLabel(y))}` : ""}</span>
             </span>
             <span class="alt-pick-act">${isRec ? "유사실" : already ? "비교 중" : "＋ 추가"}</span>
