@@ -1636,6 +1636,7 @@ label,.direct-form label{color:var(--muted)}
       return dup ? m[2].trim() : raw;
     }
     function yarnDisplayName(y) {
+      if(y?.productNo==='5572882056')return y.retailer+' · '+y.name;
       if (!y) return "";
       const brand = String(y.brand || "").trim();
       const name = cleanYarnName(y.name, brand);
@@ -3197,7 +3198,7 @@ label,.direct-form label{color:var(--muted)}
     }
 
     async function init() {
-      const res = await fetch("./yarns.json?v=721");
+      const res = await fetch("./yarns.json?v=734");
       const data = await res.json();
       catalogRows=data.yarns; yarns=expandPlyOptions(catalogRows);
       const footerUpdatedEl = document.getElementById("footerUpdatedAt");
@@ -4582,7 +4583,7 @@ label,.direct-form label{color:var(--muted)}
           const gt = y.gaugeSts10cm != null ? `${y.gaugeSts10cm}코` : "게이지 미확인";
           return `<button type="button" class="alt-pick-item" data-pick="${esc(y.id)}" ${already || full ? "disabled" : ""}>
             <span class="alt-pick-main">
-              <span class="alt-pick-name">${y.retailer && y.retailer!==y.brand ? esc(y.retailer)+" · " : ""}${esc(yarnDisplayName(y))}</span>
+              <span class="alt-pick-name">${y.retailer && y.retailer!==y.brand && !yarnDisplayName(y).startsWith(y.retailer) ? esc(y.retailer)+" · " : ""}${esc(yarnDisplayName(y))}</span>
               <span class="alt-pick-sub"><span class="tier-tag m-tag ${tag.cls}">${esc(tag.label)}</span> ${esc(w)} · ${esc(l)} · ${esc(gt)} · ${esc(fiberLabel(y.fiberGroup))}${yarnStockLabel(y) ? ` · ${esc(yarnStockLabel(y))}` : ""}</span>
             </span>
             <span class="alt-pick-act">${isRec ? "유사실" : already ? "비교 중" : "＋ 추가"}</span>
