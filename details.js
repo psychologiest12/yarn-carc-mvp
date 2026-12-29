@@ -23,9 +23,27 @@ function originalPhoto(y){
   const src=y && y.retailer==='솜솜뜨개' && yarnImageUrl(y);
   return src ? `<img class="original-photo" src="${esc(src)}" alt="${esc(y.name)} 대표 사진" referrerpolicy="no-referrer" style="display:block;width:100%;height:180px;object-fit:contain;margin:10px auto" onerror="this.remove()">` : '';
 }
+// #808: 실 상세 색상 선택기 — <select> 대신 색상 칩 그리드. colorOptions의 swatchUrl(실제 확인한 색상별 스와치 이미지)·hex(판매처 옵션에서 확인한 색상값)만 쓰고, 없으면 텍스트 칩으로 둔다. 추측 이미지·임의 hex 금지.
 function colorDetails(y){
   const colors=Array.isArray(y.colors)?y.colors.filter(c=>typeof c==='string'&&c.trim()):[];
-  return colors.length?'<label>색상<select data-color><option value="">색상 선택 ('+colors.length+')</option>'+colors.map(c=>'<option'+(c===y.selectedColor?' selected':'')+'>'+esc(c)+'</option>').join('')+'</select></label>':'';
+  if(!colors.length)return '';
+  const opts=Array.isArray(y.colorOptions)?y.colorOptions:[];
+  const byColor=new Map(opts.filter(o=>o&&typeof o.color==='string').map(o=>[o.color,o]));
+  const selected=colors.includes(y.selectedColor)?y.selectedColor:'';
+  const chip=c=>{
+    const o=byColor.get(c)||{};
+    const img=typeof o.swatchUrl==='string'&&/^https:\/\//i.test(o.swatchUrl)?o.swatchUrl:'';
+    const hex=typeof o.hex==='string'&&/^#[0-9a-f]{6}$/i.test(o.hex)?o.hex:'';
+    const on=c===selected;
+    const media=img
+      ?'<span class="color-swatch"><img src="'+esc(img)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>'
+      :hex?'<span class="color-swatch color-swatch--hex" style="background-color:'+esc(hex)+'" aria-hidden="true"></span>':'';
+    return '<button type="button" class="color-chip'+(img?' has-img':hex?' has-hex':' is-text')+'" data-color-chip="'+esc(c)+'" aria-pressed="'+on+'" title="'+esc(c)+'">'+media+'<span class="color-chip-name">'+esc(c)+'</span></button>';
+  };
+  return '<div class="color-picker" role="group" aria-label="색상 선택 ('+colors.length+'종)">'
+    +'<div class="color-head"><span class="color-count">색상 <b>'+colors.length+'</b>종</span>'
+    +(selected?'<span class="color-picked" data-color-picked><span aria-hidden="true">✓</span> '+esc(selected)+'</span>':'')
+    +'</div><div class="color-grid">'+colors.map(chip).join('')+'</div></div>';
 }
 // #802: 실 상세 팝업에 판매처(사이트) 링크. source(판매처 URL)가 없으면 referenceUrl을 참고 페이지로 보여 주고, 둘 다 없으면 숨긴다.
 function yarnSiteLink(y){
@@ -49,6 +67,15 @@ function installDetails(items,manual) {
   document.body.append(dlg);
   const byId=new Map(items.map(y=>[y.id,y]));
   let stack=[];
+  let keepScroll=null;
+  // #808: 색상 스와치 이미지 로드 실패 시 빈 프레임을 남기지 않고 텍스트 칩으로 자동 fallback.
+  dlg.addEventListener('error',e=>{
+    const t=e.target;
+    if(t&&t.tagName==='IMG'&&t.parentNode&&t.parentNode.classList&&t.parentNode.classList.contains('color-swatch')){
+      t.parentNode.classList.add('is-fallback');
+      t.remove();
+    }
+  },true);
   function open(ys,p=null,index=0,size=0,color='') {
     if(!ys.length){
       dlg.classList.remove('yr-dialog--yarn');
@@ -106,12 +133,6 @@ function installDetails(items,manual) {
       ${scarfAd(p)}
       </div>`;
     showRanking(dlg.querySelector('.yr'),y,meters);
-    const picker=dlg.querySelector('[data-color]');
-    if(picker)picker.onchange=()=>{
-      open(ys,p,index,size,picker.value);
-      const field=dlg.querySelector('[data-meters]');
-      if(field&&meters){field.value=meters;field.oninput()}
-    };
     const input=dlg.querySelector('[data-meters]');
     if(input)input.oninput=()=>{
       meters=input.validity.valid && input.valueAsNumber>0 ? input.valueAsNumber : 0;
@@ -123,7 +144,18 @@ function installDetails(items,manual) {
     }
     dlg.onclick=e=>{
       if(e.target.closest('[data-close]')){if(stack.length)stack.pop()();else dlg.close()}
-        const option=e.target.closest('[data-ply]');
+      // #808: 색상 칩 선택 — 같은 팝업을 선택 색상으로 다시 그리고, 스크롤 위치(팝업·칩 그리드)는 그대로 유지한다.
+      const colorChip=e.target.closest('[data-color-chip]');
+      if(colorChip){
+        if(colorChip.getAttribute('aria-pressed')==='true')return;
+        const grid=dlg.querySelector('.color-grid');
+        keepScroll={top:dlg.scrollTop,grid:grid?grid.scrollTop:0};
+        open(ys,p,index,size,colorChip.dataset.colorChip);
+        const field=dlg.querySelector('[data-meters]');
+        if(field&&meters){field.value=meters;field.oninput()}
+        return;
+      }
+      const option=e.target.closest('[data-ply]');
       if(option){open([byId.get(option.dataset.ply)]);return;}
       if(e.target.closest('[data-edit]')){dlg.close();manual(p)}
       if(e.target.closest('[data-pick]')){
@@ -149,8 +181,13 @@ function installDetails(items,manual) {
       }
     };
     if(!dlg.open)dlg.showModal();
-    dlg.scrollTop=0;
-    dlg.querySelector('[data-close]').focus();
+    dlg.querySelector('[data-close]').focus({preventScroll:true});
+    if(keepScroll){
+      dlg.scrollTop=keepScroll.top;
+      const grid=dlg.querySelector('.color-grid');
+      if(grid)grid.scrollTop=keepScroll.grid;
+      keepScroll=null;
+    }else dlg.scrollTop=0;
   }
   document.addEventListener('click',e=>{
     if(e.target.closest('[data-pick]'))return;
