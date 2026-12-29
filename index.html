@@ -361,29 +361,27 @@
       --orig-w: 96px; --alt-w: 148px; --col-gap: 8px;
       overflow-x: auto; overflow-y: hidden;
       -webkit-overflow-scrolling: touch;
-      scroll-snap-type: x mandatory;
-      scroll-padding-left: calc(var(--orig-w) + var(--col-gap));
       padding: 6px 0 8px;
       scrollbar-width: none;
     }
     .matrix-scroll::-webkit-scrollbar { display: none; }
     @media (min-width: 601px) { .matrix-scroll { --orig-w: 116px; --alt-w: 156px; } }
-    .matrix-track { display: flex; align-items: stretch; gap: var(--col-gap); width: 100%; margin: 0 auto; }
+    /* #816: 대체실이 3개 이상이라 가로 스크롤이 생겨도 카드가 서로 겹치거나 잘리지 않도록
+       원작실 카드의 좌측 sticky를 없애고, 트랙은 좌측 정렬(flex-start) 가로 스크롤로 둔다. */
+    .matrix-track { display: flex; align-items: stretch; justify-content: flex-start; gap: var(--col-gap); width: 100%; margin: 0; }
     .matrix-track > .mcol { flex: 1 1 0; width: auto; }
     .m-spacer { flex: 0 0 auto; height: 1px; }
     .mcol {
       background: #fff; border: 1.5px solid var(--line); border-radius: 14px;
       padding: 8px; display: flex; flex-direction: column; position: relative; min-width: 0;
     }
-    .mcol-alt { flex: 0 0 var(--alt-w); width: var(--alt-w); scroll-snap-align: start; cursor: pointer; }
+    .mcol-alt { flex: 0 0 var(--alt-w); width: var(--alt-w); cursor: pointer; }
     .mcol-alt.selected { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
     .mcol-alt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .mcol-orig {
       flex: 0 0 var(--orig-w); width: var(--orig-w);
-      position: sticky; left: 0; z-index: 3;
       background: linear-gradient(180deg, #F2F4F6 0%, #fff 72%);
       border-color: #E5E8EB; cursor: default;
-      box-shadow: 6px 0 10px -6px rgba(27,42,61,0.22);
     }
     .mcol-head { height: 212px; padding: 2px 2px 4px; display: flex; flex-direction: column; gap: 2px; overflow: hidden; }
     .m-reason { margin-top: 3px; font-size: 10px; line-height: 1.32; font-weight: 700; color: #3D4A5C; background: #F2F4F6; border: 1px solid #E5E8EB; border-radius: 7px; padding: 4px 5px; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
@@ -430,7 +428,7 @@
     .m-btn.detail-active { border-color: var(--ink); background: var(--ink); color: #fff; }
     .m-btn-link { min-height: 44px; border-radius: 10px; background: var(--accent); color: #fff; font-size: 12.5px; font-weight: 800; text-decoration: none; display: flex; align-items: center; justify-content: center; padding: 6px 4px; text-align: center; line-height: 1.25; }
     .m-btn-link.disabled { background: #F2F4F6; color: var(--muted); cursor: default; }
-    .mcol-ghost { flex: 0 0 var(--alt-w); width: var(--alt-w); scroll-snap-align: start; border: 1.5px dashed #E5E8EB; border-radius: 14px; background: #F2F4F6; color: var(--muted); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 12px; font-size: 12.5px; font-weight: 800; font-family: inherit; cursor: pointer; min-height: 380px; }
+    .mcol-ghost { flex: 0 0 var(--alt-w); width: var(--alt-w); border: 1.5px dashed #E5E8EB; border-radius: 14px; background: #F2F4F6; color: var(--muted); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 12px; font-size: 12.5px; font-weight: 800; font-family: inherit; cursor: pointer; min-height: 380px; }
     .mcol-ghost .plus { width: 40px; height: 40px; border-radius: 50%; background: #fff; border: 1px dashed #E5E8EB; color: var(--accent); font-size: 22px; display: flex; align-items: center; justify-content: center; }
     .matrix-hint { text-align: center; font-size: 11.5px; color: var(--muted); font-weight: 600; margin: 2px 0 0; }
     .matrix-empty { background: #fff; border: 1.5px dashed var(--line); border-radius: 16px; padding: 20px 14px; text-align: center; font-size: 13.5px; color: var(--muted); }
@@ -1061,7 +1059,7 @@ label,.direct-form label{color:var(--muted)}
 .filter-foot-actions .btn-primary { flex: 1 1 auto; width: auto; margin: 0; min-height: 48px; }
 .filter-foot-actions .btn-primary:disabled { opacity: .45; cursor: not-allowed; }
 </style>
-<link rel="stylesheet" href="recommend.css?v=20261229-808">
+<link rel="stylesheet" href="recommend.css?v=20261229-814">
 </head>
 <body>
   <div class="wrap">
@@ -1609,7 +1607,7 @@ label,.direct-form label{color:var(--muted)}
 
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
   <script src="recommend.js?v=20261226-609"></script>
-  <script src="details.js?v=808"></script>
+  <script src="details.js?v=814"></script>
   <script>
     let yarns = [], catalogRows=[];
     // 실·도안 등록 요청 Google Form — ‘입력 완료’ 시 백그라운드 formResponse 자동 전송에 쓴다.
@@ -2987,6 +2985,9 @@ label,.direct-form label{color:var(--muted)}
       if (bd) bd.open = false;
       render();
       scrollToResults();
+      // #816: 비교 가로 스크롤은 항상 왼쪽(원작실)부터 보이게 한다.
+      const matrixScrollEl = document.getElementById("matrixScroll");
+      if (matrixScrollEl) matrixScrollEl.scrollLeft = 0;
     }
 
     function scrollToResults() {
@@ -3629,6 +3630,8 @@ label,.direct-form label{color:var(--muted)}
     let selectedAltKey = null;
     let detailAltKey = null;
     let detailModalOpen = false;
+    // #816: details.js 통합 '실 상세'를 여는 함수(installDetails 반환값에 붙여 둔다).
+    let openYarnDetail = null;
     let resizeTimer = null;
 
     // ---- 공통 모달 포커스 관리: 열 때 호출 버튼 기억 → 첫 요소로 이동 → Tab 트랩 → 닫을 때 복귀 ----
@@ -4540,6 +4543,14 @@ label,.direct-form label{color:var(--muted)}
     }
 
     function openDetailModal(key, trigger) {
+      // #816 대표님 지시: 비교 화면의 '자세히 보기'도 예전 별도 상세 팝업(추천 이유·합사 주의·장단점)이 아니라
+      // 검색·도안과 같은 통합 '실 상세'(details.js yr-dialog)로 연다.
+      // yarns.json에 등록된 실(db·rec·원작실)이면 통합 뷰를 열고, 직접 입력한 미등록 실만 기존 상세를 유지한다.
+      const entry = key === "original" ? null : altList.find((x) => x.key === key);
+      const yarnId = key === "original"
+        ? (selectedOrig && selectedOrig.id)
+        : ((entry && (entry.kind === "db" || entry.kind === "rec")) ? entry.yarnId : null);
+      if (yarnId && typeof openYarnDetail === "function" && openYarnDetail(yarnId)) return;
       const modal = document.getElementById("detailModal");
       if (modal && !modal.classList.contains("hidden")) return;
       rememberModalOpener("detailModal", trigger, { returnAct: "detail", returnKey: key, returnEl: null });
@@ -5363,6 +5374,7 @@ label,.direct-form label{color:var(--muted)}
       }
       el('directHome').onclick=el('manualEntry').onclick=()=>manual();
       const openPattern=installDetails([...items,...yarns],manual);
+      openYarnDetail=id=>openPattern.openYarn(id);
       function list(){
         if(pat){
           el('resultTools').classList.add('hidden');el('appliedFilters').classList.add('hidden');

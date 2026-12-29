@@ -68,6 +68,8 @@ function installDetails(items,manual) {
   const byId=new Map(items.map(y=>[y.id,y]));
   let stack=[];
   let keepScroll=null;
+  // #814/#816: 좌측 정보 열의 스크롤 요소 — 도안 상세는 .yr-info-col, 실 상세는 .yr-info가 독립 스크롤한다.
+  const leftScroller=()=>dlg.querySelector('.yr-info-col')||(dlg.classList.contains('yr-dialog--yarn')?dlg.querySelector('.yr-info'):null);
   // #808: 색상 스와치 이미지 로드 실패 시 빈 프레임을 남기지 않고 텍스트 칩으로 자동 fallback.
   dlg.addEventListener('error',e=>{
     const t=e.target;
@@ -78,7 +80,7 @@ function installDetails(items,manual) {
   },true);
   function open(ys,p=null,index=0,size=0,color='') {
     if(!ys.length){
-      dlg.classList.remove('yr-dialog--yarn');
+      dlg.classList.remove('yr-dialog--yarn','yr-dialog--pattern');
       dlg.innerHTML=`<div class="yr-head"><strong>도안 상세</strong><button class="chip" data-close>닫기</button></div>
         ${patternInfo(p)}
         <h3>사용실 정보 확인 중</h3>
@@ -97,7 +99,7 @@ function installDetails(items,manual) {
     const chips=parent&&!p?'<div role="group" aria-label="합수 선택">'+parent.plyOptions.map(o=>
       '<button type="button" class="chip'+(o.id===y.id?' active':'')+'" aria-pressed="'+(o.id===y.id)+'" data-ply="'+esc(o.id)+'">'+o.ply+'합</button>').join(' ')+'</div><small>'+esc(parent.plyNote)+'</small>':'';
     if(y.plyOptions){
-      dlg.classList.add('yr-dialog--yarn');
+      dlg.classList.add('yr-dialog--yarn');dlg.classList.remove('yr-dialog--pattern');
       dlg.innerHTML='<div class="yr-head"><strong>실 상세</strong><button class="chip" data-close>닫기</button></div><h3>'+esc(yarnDisplayName(y))+'</h3><p>비교할 합수를 선택하세요.</p>'+chips;
       dlg.onclick=e=>{
         if(e.target.closest('[data-close]'))dlg.close();
@@ -116,8 +118,12 @@ function installDetails(items,manual) {
       y.isPack ? '1볼 가격 확인 중' : (y.priceKrw && fmt(y.priceKrw)+'원'),y.retailer,yarnStockLabel(y)].filter(Boolean);
     const yarnMode=!p;
     dlg.classList.toggle('yr-dialog--yarn',yarnMode);
+    dlg.classList.toggle('yr-dialog--pattern',!yarnMode);
+    // #814: 도안 상세도 PC(≥1024px)에서 실 상세처럼 가로 2열로 펼칠 수 있게, 도안 정보·원작실 정보를 왼쪽 열(.yr-info-col)로 묶는다. 모바일에서는 일반 블록으로 흐른다.
+    const colOpen=yarnMode?'':'<div class="yr-info-col">',colClose=yarnMode?'':'</div>';
     dlg.innerHTML=`<div class="yr-head"><strong>${p?'도안':'실'} 상세</strong><button class="chip" data-close>${stack.length?'뒤로':'닫기'}</button></div>
-      <div class="yr-body${yarnMode?' yr-body--yarn':''}">
+      <div class="yr-body${yarnMode?' yr-body--yarn':' yr-body--pattern'}">
+      ${colOpen}
       ${p?patternInfo(p):''}
       ${ys.length>1?'<select aria-label="원작실" data-original>'+ys.map((a,i)=>`<option value="${i}">${esc(yarnDisplayName(a))}</option>`).join('')+'</select>':''}
       <div class="yr-info">
@@ -129,6 +135,7 @@ function installDetails(items,manual) {
       ${n>1 && (ys.length===1 || p?.gramsByYarn?.[y.id])?'<select aria-label="도안 사이즈" data-size>'+Array.from({length:n},(_,i)=>{const amt=amounts?.[i]?amounts[i]+'g':(p.ballsPerSize?.[i]||'–')+esc(p.ballUnit||'');return `<option value="${i}">${sizeLabels?esc(sizeLabels[i])+' · ':'도안 순서 '+(i+1)+' · '}${amt}</option>`;}).join('')+'</select>':''}
       ${p?'<button class="chip" data-edit>도안 정보 보완</button>':''}
       </div>
+      ${colClose}
       <div class="yr-results"><section class="yr"></section></div>
       ${scarfAd(p)}
       </div>`;
@@ -149,7 +156,8 @@ function installDetails(items,manual) {
       if(colorChip){
         if(colorChip.getAttribute('aria-pressed')==='true')return;
         const grid=dlg.querySelector('.color-grid');
-        keepScroll={top:dlg.scrollTop,grid:grid?grid.scrollTop:0};
+        const col=leftScroller();
+        keepScroll={top:dlg.scrollTop,grid:grid?grid.scrollTop:0,col:col?col.scrollTop:0};
         open(ys,p,index,size,colorChip.dataset.colorChip);
         const field=dlg.querySelector('[data-meters]');
         if(field&&meters){field.value=meters;field.oninput()}
@@ -170,6 +178,7 @@ function installDetails(items,manual) {
       }
       if(e.target.closest('[data-yarn]')){
         const order=dlg.querySelector('.yr select').value,top=dlg.scrollTop,grid=dlg.querySelector('.yr-grid').scrollTop;
+        const col=leftScroller(),colTop=col?col.scrollTop:0;
         stack.push(()=>{
         open(ys,p,index,size,color);
         const restored=dlg.querySelector('[data-meters]');
@@ -177,6 +186,8 @@ function installDetails(items,manual) {
         const sort=dlg.querySelector('.yr select');
         sort.value=order;sort.onchange();
         dlg.scrollTop=top;dlg.querySelector('.yr-grid').scrollTop=grid;
+        const col=leftScroller();
+        if(col)col.scrollTop=colTop;
         });
       }
     };
@@ -186,6 +197,8 @@ function installDetails(items,manual) {
       dlg.scrollTop=keepScroll.top;
       const grid=dlg.querySelector('.color-grid');
       if(grid)grid.scrollTop=keepScroll.grid;
+      const col=leftScroller();
+      if(col)col.scrollTop=keepScroll.col||0;
       keepScroll=null;
     }else dlg.scrollTop=0;
   }
@@ -197,7 +210,10 @@ function installDetails(items,manual) {
     if(y){if(!dlg.open)stack=[];open([y])}
   });
   window.addEventListener('hashchange',()=>dlg.close());
-  return p=>{stack=[];open((p.yarnIds||[]).map(id=>byId.get(id)).filter(y=>y&&!y.plyOptions),p)};
+  const openPattern=p=>{stack=[];open((p.yarnIds||[]).map(id=>byId.get(id)).filter(y=>y&&!y.plyOptions),p)};
+  // #816: 비교 화면의 '자세히 보기'에서도 검색에서 여는 것과 같은 '실 상세'(통합 뷰)를 연다. 등록 실 id를 받는다.
+  openPattern.openYarn=id=>{const y=byId.get(id);if(!y)return false;stack=[];open([y]);return true};
+  return openPattern;
 }
 
 // #573/#574 보강: 도안 사이즈 선택 라벨. patterns.json의 sizeLabels 우선, 없으면 patterns/kit의 specFacts '사이즈'(예: "XS (S) M (L) XL (2XL) 3XL")를 파싱한다.
