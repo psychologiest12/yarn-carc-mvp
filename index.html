@@ -1430,12 +1430,18 @@ label,.direct-form label{color:var(--muted)}
           </div>
           <div class="direct-form">
             <div class="full">
-              <label for="diName">실 또는 도안 이름 (브랜드 포함) <span class="req">*</span></label>
+              <label for="diName"><span id="entryTitle">실 이름 (브랜드 포함)</span> <span class="req">*</span></label>
               <input id="diName" placeholder="예: 쎄비 하비울 / 바늘이야기 연희 목도리" autocomplete="off" />
               <div class="di-error hidden" id="diNameErr">실 또는 도안 이름을 입력해 주세요.</div>
             </div>
             <div class="full">
-              <label for="diUrl">판매처 · 참고 URL (선택)</label>
+              <div id="patternFields" hidden style="margin-bottom:14px">
+              <label for="diOriginal">원작실 이름 (브랜드 포함)</label>
+              <input id="diOriginal" placeholder="예: 낙양모사 블리스" autocomplete="off">
+              <div id="sizeBox" hidden><label for="diSize">사이즈별 소요량</label><select id="diSize"></select></div>
+              <small id="gaugeReview" role="status"></small>
+            </div>
+            <label for="diUrl">판매처 · 참고 URL (선택)</label>
               <input id="diUrl" type="url" inputmode="url" placeholder="https://… 상품·도안 페이지 주소" autocomplete="off" />
             </div>
             <div>
@@ -2632,7 +2638,20 @@ label,.direct-form label{color:var(--muted)}
         filled.push(id);
       };
       const name = y ? yarnDisplayName(y) : (parsed.yarnName || "");
-      put("diName", name);
+      if(directKind==='도안'){
+        resetUsage();
+        put('diOriginal',parsed.original||name);
+        if(parsed.counts){
+          sizeField.add(new Option('사이즈 선택',''));
+          parsed.counts.forEach((n,i)=>sizeField.add(new Option((i+1)+'사이즈 · '+n+'볼',n)));
+          document.getElementById('sizeBox').hidden=false;
+          setInputVal('diBalls','');
+        }
+        if(parsed.review){
+          setInputVal('diGauge','');
+          document.getElementById('gaugeReview').textContent=parsed.review;
+        }
+      }else put("diName", name);
       put("diG", parsed.weightG);
       put("diM", parsed.lengthM);
       put("diGauge", parsed.gaugeSts);
@@ -2664,6 +2683,7 @@ label,.direct-form label{color:var(--muted)}
 
       if (runId !== ocrRunId) return;
       const filled = fillDirectFormFromOcr(parsed);
+      document.querySelector('#directModal .modal-body').scrollTop=0;
       const nameEl = document.getElementById("diName");
       if (nameEl && nameEl.value.trim()) document.getElementById("diNameErr").classList.add("hidden");
       const note = document.getElementById("directOcrNote");
@@ -2738,6 +2758,30 @@ label,.direct-form label{color:var(--muted)}
         ocrActiveRunId = -1;
         const raw = (res && res.data && res.data.text) || "";
         const parsed = parseOcrText(raw);
+        if(directKind==='도안'){
+          const line=raw.match(/원\s*작\s*실\s*[:：]?\s*([^\n]+?)\s+([0-9() ]+)\s*볼/);
+          const unit=raw.match(/(\d+(?:\.\d+)?)\s*g\s*[=＝]\s*(\d+(?:\.\d+)?)\s*m\b/i);
+          if(line){
+            parsed.original=line[1].trim();
+            const nums=(line[2].match(/\d+/g)||[]).map(Number);
+            if(nums.length>1){
+              parsed.balls=null;
+              const sizes=raw.match(/사이즈\s*[:：]?\s*([0-9() ]+)/)?.[1].match(/\d+/g);
+              if(sizes?.length===nums.length&&sizes.every((n,i)=>+n===i+1))parsed.counts=nums;
+            }
+            if(nums.length===1)parsed.balls=nums[0];
+            const norm=s=>s.replace(/\s/g,'');
+            const hits=yarns.filter(y=>[y.retailer,y.brand].some(b=>b&&norm(b+y.name)===norm(parsed.original)));
+            parsed.yarn=hits.length===1?hits[0]:null;
+            parsed.yarnName=parsed.original;
+          }
+          if(unit){parsed.weightG=+unit[1];parsed.lengthM=+unit[2];}
+          const uncertain=raw.match(/10\s*[x×]\s*10\s*cm\s*안에\s*(\d{3})\s+(\d+)단/i);
+          if(uncertain){
+            parsed.gaugeSts=null;
+            parsed.review='게이지 확인 필요 · 사진에서 “'+uncertain[1]+' '+uncertain[2]+'단”으로 읽혔어요. 원본의 코수를 직접 입력해 주세요.';
+          }
+        }
         document.getElementById("ocrRawText").textContent = raw.slice(0, 1200);
         document.getElementById("ocrRaw").classList.remove("hidden");
         const items = buildOcrItems(parsed);
@@ -2904,7 +2948,19 @@ label,.direct-form label{color:var(--muted)}
       if (submit) submit.textContent = directTab === "photo" ? "직접 입력으로 계속" : "입력 완료";
     }
 
+    const originalField=document.getElementById('diOriginal');
+    const sizeField=document.getElementById('diSize');
+    sizeField.onchange=()=>setInputVal('diBalls',sizeField.value);
+    function resetUsage(){
+      sizeField.replaceChildren();
+      document.getElementById('sizeBox').hidden=true;
+      document.getElementById('gaugeReview').textContent='';
+    }
     function setDirectKind(kind) {
+      const pattern=kind==='도안';
+      document.getElementById('patternFields').hidden=!pattern;
+      document.getElementById('entryTitle').textContent=pattern?'도안 이름':'실 이름 (브랜드 포함)';
+      document.getElementById('diName').placeholder=pattern?'예: 덴덴 후드티':'예: 낙양모사 블리스';
       directKind = kind === "도안" ? "도안" : "실";
       document.querySelectorAll(".di-kind button").forEach((b) => {
         const on = b.dataset.dikind === directKind;
@@ -2924,7 +2980,7 @@ label,.direct-form label{color:var(--muted)}
       if (!m) return;
       if (!m.classList.contains("hidden")) { focusFirstInModal("directModal", "#diName"); return; }
       rememberModalOpener("directModal", o.trigger || document.activeElement);
-      setDirectKind(o.kind || "실");
+      resetUsage(); originalField.value=""; setDirectKind(o.kind || "실");
       switchDirectTab(o.tab || "direct");
       const ocrNote = document.getElementById("directOcrNote");
       if (ocrNote) { ocrNote.textContent = ""; ocrNote.classList.add("hidden"); }
@@ -2973,6 +3029,8 @@ label,.direct-form label{color:var(--muted)}
       return {
         kind: directKind,
         name: txt("diName"),
+        original:directKind==='도안'?originalField.value.trim():'',
+        size:directKind==='도안'&&sizeField.value?sizeField.selectedIndex:null,
         url: txt("diUrl"),
         g: num("diG"), m: num("diM"),
         gauge: num("diGauge"), basisW: num("diBasisW"), basisH: num("diBasisH"),
@@ -2985,6 +3043,8 @@ label,.direct-form label{color:var(--muted)}
     // 규격 · 메모 문항(entry.921325531)에 보낼 문자열 자동 조합
     function buildDirectMemo(d) {
       const parts = [];
+      if(d.original)parts.push('원작실 '+d.original);
+      if(d.size)parts.push('사이즈 '+d.size);
       if (d.g != null || d.m != null) {
         parts.push(`1볼 ${[d.g != null ? d.g + "g" : null, d.m != null ? d.m + "m" : null].filter(Boolean).join(" / ")}`);
       }
@@ -3026,7 +3086,8 @@ label,.direct-form label{color:var(--muted)}
       cancelActiveOcr();
       origOcrPhotoBound = false;
       clearOrigFieldsForOcr();
-      document.getElementById("origName").value = d.name;
+      const displayName=[d.name,d.original,d.size?'사이즈 '+d.size:''].filter(Boolean).join(' · ');
+      document.getElementById("origName").value = displayName;
       setInputVal("origPrice", d.price);
       setInputVal("origBalls", d.balls);
       setInputVal("origM", d.m);
@@ -3035,7 +3096,7 @@ label,.direct-form label{color:var(--muted)}
       setInputVal("origGaugeBasisW", d.basisW);
       setInputVal("origGaugeBasisH", d.basisH);
       origBasisAssumed = false;
-      selectedOrig = { name: d.name, kind: d.kind };
+      selectedOrig = { name: displayName, kind: d.kind };
       if (d.fiberText) selectedOrig.fiber = d.fiberText;
       if (d.fiberGroup) selectedOrig.fiberGroup = d.fiberGroup;
       if (d.needle) selectedOrig.needleMm = /mm/i.test(d.needle) ? d.needle : d.needle + "mm";
