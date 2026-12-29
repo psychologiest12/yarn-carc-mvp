@@ -722,7 +722,9 @@
       "daisoCode": null,
       "note": "공식 페이지 게이지 숫자 옆에 단위(cm) 표기는 없음 — 3¾-4mm 바늘 권장과 함께 22-24 sts / 30-32 rows로 표기(10cm 표준).",
       "partial": true,
-      "imageUrl": "https://d1wtanddiqif0k.cloudfront.net/spree/images/attachments/000/014/661/product/Z036000_00228_B.jpg?1725165675"
+      "imageUrl": "https://d1wtanddiqif0k.cloudfront.net/spree/images/attachments/000/014/661/product/Z036000_00228_B.jpg?1725165675",
+      "gaugeNote": "22–24코 × 30–32단",
+      "gaugeSource": "https://knitrowan.com/products/felted-tweed"
     },
     {
       "id": "isager-alpaca-1",
@@ -800,7 +802,9 @@
       "daisoCode": null,
       "note": null,
       "partial": true,
-      "imageUrl": "https://en.filcolana.dk/media/catalog/category/filcolana_arwetta.JPG.webp"
+      "imageUrl": "https://en.filcolana.dk/media/catalog/category/filcolana_arwetta.JPG.webp",
+      "gaugeNote": "10cm 28–32코 × 36–42단",
+      "gaugeSource": "https://en.filcolana.dk/yarns/arwetta-classic.html"
     },
     {
       "id": "sevy-origin-wool",
@@ -2594,7 +2598,9 @@
       "checkedAt": "2026-12-24",
       "isDaiso": false,
       "daisoCode": null,
-      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1240010000843.jpg?r=20260129085337"
+      "imageUrl": "https://www.banul.co.kr/shopimages/banulfren/1240010000843.jpg?r=20260129085337",
+      "gaugeNote": "17코 × 25단 · 대바늘 5mm · 메리야스 (실키키 참고)",
+      "gaugeSource": "https://silkiki.co.kr/yarns/649749bb-119a-5bd3-a5d0-93f9cbb9f42f"
     },
     {
       "id": "banul_3486047",
@@ -4757,7 +4763,9 @@
         ],
         "firstVariantDescription": "≒ 50g/55m"
       },
-      "imageUrl": "https://sevy.co.kr/web/product/big/202501/1e7b9dbf911e0ae303a8a63de28e3fc9.jpg"
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/1e7b9dbf911e0ae303a8a63de28e3fc9.jpg",
+      "gaugeNote": "11코 × 16단 · 대바늘 5.5mm · 메리야스 (실키키 참고)",
+      "gaugeSource": "https://silkiki.co.kr/yarns/42e77c0a-ad91-58e6-bf62-7e1cf6a77b92"
     },
     {
       "id": "sevy-37-다올한지",
@@ -5267,7 +5275,9 @@
         ],
         "firstVariantDescription": "≒80g/78m, 울혼방"
       },
-      "imageUrl": "https://sevy.co.kr/web/product/big/202612/68f88af0f376d6c09cb2ae48f22a5dd3.jpg"
+      "imageUrl": "https://sevy.co.kr/web/product/big/202612/68f88af0f376d6c09cb2ae48f22a5dd3.jpg",
+      "gaugeNote": "11코 × 16단 · 대바늘 8mm · 메리야스 (실키키 참고)",
+      "gaugeSource": "https://silkiki.co.kr/yarns/199b4ce4-bdc2-5855-9ae3-b9c08d039a5b"
     },
     {
       "id": "sevy-167-코튼-누들",
@@ -5327,7 +5337,9 @@
         ],
         "firstVariantDescription": "≒50g/190m, 코마 면100%"
       },
-      "imageUrl": "https://sevy.co.kr/web/product/big/202510/80a19e3b322b168480116a58571c2874.jpg"
+      "imageUrl": "https://sevy.co.kr/web/product/big/202510/80a19e3b322b168480116a58571c2874.jpg",
+      "gaugeNote": "25코 × 41단 · 대바늘 3mm · 메리야스 (실키키 참고)",
+      "gaugeSource": "https://silkiki.co.kr/yarns/b734703f-f5ee-5a3e-90af-8f4436344479"
     },
     {
       "id": "sevy-182-코튼-필",
@@ -5687,7 +5699,9 @@
         ],
         "firstVariantDescription": "≒100g/230m, 면100%"
       },
-      "imageUrl": "https://sevy.co.kr/web/product/big/202501/10c1945ac2971c8e9f26b538267e18b8.jpg"
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/10c1945ac2971c8e9f26b538267e18b8.jpg",
+      "gaugeNote": "18코 × 26단 · 대바늘 5mm · 메리야스 (실키키 참고)",
+      "gaugeSource": "https://silkiki.co.kr/yarns/b1f850ab-afe1-5f4c-802f-42e878627c07"
     },
     {
       "id": "sevy-283-보니보니",
@@ -6137,7 +6151,9 @@
         ],
         "firstVariantDescription": "≒ 75g (±2g) / 235m, Mercerized Cotton 100%"
       },
-      "imageUrl": "https://sevy.co.kr/web/product/big/202501/7ce6475e1a7eb7a21e592fa093410929.jpg"
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/7ce6475e1a7eb7a21e592fa093410929.jpg",
+      "gaugeNote": "26코 × 34단 · 대바늘 3.5mm · 메리야스 (실키키 참고)",
+      "gaugeSource": "https://silkiki.co.kr/yarns/aec101af-ca4c-591d-8523-e6950cfc42b5"
     },
     {
       "id": "sevy-379-필-트위스트-마크라메",
@@ -6407,7 +6423,9 @@
         ],
         "firstVariantDescription": "≒40g/90m, Extra Fine Wool 80%, Poly 20%"
       },
-      "imageUrl": "https://sevy.co.kr/web/product/big/202412/29015b6c5accca10b920e49b7989f4d5.jpg"
+      "imageUrl": "https://sevy.co.kr/web/product/big/202412/29015b6c5accca10b920e49b7989f4d5.jpg",
+      "gaugeNote": "19코 × 26단 · 대바늘 4.5mm · 메리야스 (실키키 참고)",
+      "gaugeSource": "https://silkiki.co.kr/yarns/67afc131-0f10-5c04-8ef9-144107d7df6a"
     },
     {
       "id": "sevy-469-몬디알-폴로",
@@ -6557,7 +6575,9 @@
         ],
         "firstVariantDescription": "≒50g(±2g) / 125m, Mercerized Cotton 100%"
       },
-      "imageUrl": "https://sevy.co.kr/web/product/big/202412/b48f0a53c423efdfc79b5e11411c0ac1.jpg"
+      "imageUrl": "https://sevy.co.kr/web/product/big/202412/b48f0a53c423efdfc79b5e11411c0ac1.jpg",
+      "gaugeNote": "25코 × 34단 · 대바늘 3.5mm · 메리야스 (실키키 참고)",
+      "gaugeSource": "https://silkiki.co.kr/yarns/e2261139-688c-5b8f-b866-9d5b7ef0befb"
     },
     {
       "id": "sevy-520-루피-내츄럴",
@@ -6647,7 +6667,9 @@
         ],
         "firstVariantDescription": "≒50g/320m,, 유기농면 100%"
       },
-      "imageUrl": "https://sevy.co.kr/web/product/big/202501/f3040af5330227bd75d4c9b80464f186.jpg"
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/f3040af5330227bd75d4c9b80464f186.jpg",
+      "gaugeNote": "19코 × 25단 · 대바늘 4.5mm · 메리야스 (실키키 참고)",
+      "gaugeSource": "https://silkiki.co.kr/yarns/8c4026ac-a415-58e9-ad02-602f8d38bb70"
     },
     {
       "id": "sevy-577-오가닉코튼",
@@ -6677,7 +6699,9 @@
         ],
         "firstVariantDescription": "≒40g/265m, 유기농면 100%"
       },
-      "imageUrl": "https://sevy.co.kr/web/product/big/202501/aeeb122a3c68d2ecb6a827bb14e3a5df.jpg"
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/aeeb122a3c68d2ecb6a827bb14e3a5df.jpg",
+      "gaugeNote": "23코 × 32단 · 대바늘 4mm · 메리야스 (실키키 참고)",
+      "gaugeSource": "https://silkiki.co.kr/yarns/cefc5651-5e99-5674-abd1-e215eba22ca9"
     },
     {
       "id": "sevy-579-촉촉-수세미-미니-10볼-세트-3종",
@@ -6738,7 +6762,9 @@
         ],
         "firstVariantDescription": "≒50g(±2g) / 105m, 메리노울 30%, 면 70%"
       },
-      "imageUrl": "https://sevy.co.kr/web/product/big/202611/288a8a0d7dfb0353798c618444646b99.jpg"
+      "imageUrl": "https://sevy.co.kr/web/product/big/202611/288a8a0d7dfb0353798c618444646b99.jpg",
+      "gaugeNote": "16코 × 24단 · 대바늘 5.5mm · 메리야스 (실키키 참고)",
+      "gaugeSource": "https://silkiki.co.kr/yarns/d74a134a-a6d0-513a-a703-44325e15ed65"
     },
     {
       "id": "sevy-625-보타니울-파인",
@@ -6768,7 +6794,9 @@
         ],
         "firstVariantDescription": "≒50g/125m, 6ply, 메리노울100%, 캐시미어터치"
       },
-      "imageUrl": "https://sevy.co.kr/web/product/big/202501/10dbd2a9629ee72d96ffffba260ac33f.jpg"
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/10dbd2a9629ee72d96ffffba260ac33f.jpg",
+      "gaugeNote": "22코 × 30단 · 대바늘 4mm · 메리야스 (실키키 참고)",
+      "gaugeSource": "https://silkiki.co.kr/yarns/d346f52e-48a9-521d-9a6c-bc324e735625"
     },
     {
       "id": "sevy-639-보타니울",
@@ -6798,7 +6826,9 @@
         ],
         "firstVariantDescription": "≒50g/90m, 8ply, 엑스트라 파인 메리노울100%"
       },
-      "imageUrl": "https://sevy.co.kr/web/product/big/202501/f1bd01f3083d77ef9dada8e4cede675b.jpg"
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/f1bd01f3083d77ef9dada8e4cede675b.jpg",
+      "gaugeNote": "18코 × 24단 · 대바늘 5mm · 메리야스 (실키키 참고)",
+      "gaugeSource": "https://silkiki.co.kr/yarns/ca1803d8-3fcf-5b5e-9d32-388725f9b229"
     },
     {
       "id": "sevy-694-쎄비-마크라메-로프",
@@ -7099,7 +7129,9 @@
         ],
         "firstVariantDescription": "≒40g/160m, 피마코튼 100%"
       },
-      "imageUrl": "https://sevy.co.kr/web/product/big/202501/0417c1985d7fe89f90be3db6b562a4c3.jpg"
+      "imageUrl": "https://sevy.co.kr/web/product/big/202501/0417c1985d7fe89f90be3db6b562a4c3.jpg",
+      "gaugeNote": "32코 × 45단 · 대바늘 3.5mm · 메리야스 (실키키 참고)",
+      "gaugeSource": "https://silkiki.co.kr/yarns/613507dd-52ff-5338-a639-df5a6c5ab1b3"
     },
     {
       "id": "sevy-854-베이비-알파카-코튼",
@@ -7129,7 +7161,9 @@
         ],
         "firstVariantDescription": "≒50g/215m, 베이비알파카 11%, 울 17%, 코튼 72%"
       },
-      "imageUrl": "https://sevy.co.kr/web/product/big/202412/966587ff563124bffd7eb06d70795dbe.jpg"
+      "imageUrl": "https://sevy.co.kr/web/product/big/202412/966587ff563124bffd7eb06d70795dbe.jpg",
+      "gaugeNote": "26코 × 32단 · 대바늘 3.5mm · 메리야스 (실키키 참고)",
+      "gaugeSource": "https://silkiki.co.kr/yarns/cf0d3689-499b-5603-b958-722c3da282c9"
     },
     {
       "id": "sevy-861-메리노-코튼-핸드다이드",
@@ -7580,7 +7614,9 @@
         ],
         "firstVariantDescription": "≒100g/100m, 아크릴 70%, 울 30%"
       },
-      "imageUrl": "https://sevy.co.kr/web/product/big/202412/e556e1355d6d14611a774f008510e328.jpg"
+      "imageUrl": "https://sevy.co.kr/web/product/big/202412/e556e1355d6d14611a774f008510e328.jpg",
+      "gaugeNote": "12코 × 16단 · 대바늘 8mm · 메리야스 (실키키 참고)",
+      "gaugeSource": "https://silkiki.co.kr/yarns/e2420b1f-4c60-5d42-ba49-d775fb91f3aa"
     },
     {
       "id": "sevy-1267-빅울",
@@ -7640,7 +7676,9 @@
         ],
         "firstVariantDescription": "≒25g/207m, 베이비알파카 혼방"
       },
-      "imageUrl": "https://sevy.co.kr/web/product/big/202510/d5532c0e02b45e38ff95bee2844030a7.jpg"
+      "imageUrl": "https://sevy.co.kr/web/product/big/202510/d5532c0e02b45e38ff95bee2844030a7.jpg",
+      "gaugeNote": "20코 × 30단 · 대바늘 4mm · 메리야스 (실키키 참고)",
+      "gaugeSource": "https://silkiki.co.kr/yarns/ecf815fb-80a9-5f8c-baa4-80db8b915a8f"
     },
     {
       "id": "sevy-1297-셔닐벨벳",
@@ -7670,7 +7708,9 @@
         ],
         "firstVariantDescription": "≒100g/160m, Polyester 100%"
       },
-      "imageUrl": "https://sevy.co.kr/web/product/big/202412/c55bb5b8eff10588b40128372a8523d8.jpg"
+      "imageUrl": "https://sevy.co.kr/web/product/big/202412/c55bb5b8eff10588b40128372a8523d8.jpg",
+      "gaugeNote": "13.5코 × 21단 · 대바늘 6mm · 메리야스 (실키키 참고)",
+      "gaugeSource": "https://silkiki.co.kr/yarns/411a130f-707c-51b0-8062-af1fb1e0d1fb"
     },
     {
       "id": "sevy-1735-코튼노비아-베리에",
@@ -7760,7 +7800,9 @@
         ],
         "firstVariantDescription": "≒50g/190m, Cotton 70%, Polyamidic 30%"
       },
-      "imageUrl": "https://sevy.co.kr/web/product/big/202510/06fe0004a508354891ce3e3bf16eadad.jpg"
+      "imageUrl": "https://sevy.co.kr/web/product/big/202510/06fe0004a508354891ce3e3bf16eadad.jpg",
+      "gaugeNote": "25코 × 35단 · 대바늘 4mm · 메리야스 (실키키 참고)",
+      "gaugeSource": "https://silkiki.co.kr/yarns/e7c18bfe-3cf6-59ac-85e3-57845e6313a4"
     },
     {
       "id": "sevy-1891-컬리-알파카",
@@ -7790,7 +7832,9 @@
         ],
         "firstVariantDescription": "≒50g/85m, 알파카/울 혼방"
       },
-      "imageUrl": "https://sevy.co.kr/web/product/big/202601/dece53ef850bbc4c09942112d455df24.jpg"
+      "imageUrl": "https://sevy.co.kr/web/product/big/202601/dece53ef850bbc4c09942112d455df24.jpg",
+      "gaugeNote": "11코 × 16단 · 대바늘 7mm · 메리야스 (실키키 참고)",
+      "gaugeSource": "https://silkiki.co.kr/yarns/a04d412b-7ded-56bc-9008-7c03d9aa6f83"
     },
     {
       "id": "sevy-1892-프리티울",
@@ -8450,7 +8494,9 @@
         ],
         "firstVariantDescription": "≒200g(±6g) /860m, 미쉘 베이비 알파카 30%, 파인 울 30%, 캐시 나일론 40%"
       },
-      "imageUrl": "https://sevy.co.kr/web/product/big/202601/d7cfdaf2254daa7e028b8db4aa77d68c.jpg"
+      "imageUrl": "https://sevy.co.kr/web/product/big/202601/d7cfdaf2254daa7e028b8db4aa77d68c.jpg",
+      "gaugeNote": "24코 × 40단 · 대바늘 3.5mm · 메리야스 (실키키 참고)",
+      "gaugeSource": "https://silkiki.co.kr/yarns/99579b67-27db-573e-8e6e-f234c989496b"
     },
     {
       "id": "sevy-3949-소피아레",
@@ -8480,7 +8526,9 @@
         ],
         "firstVariantDescription": "≒100g(±3g) / 260m, 아크릴 100%"
       },
-      "imageUrl": "https://sevy.co.kr/web/product/big/202601/22683266a5c4e2c8b76979d0217b3116.jpg"
+      "imageUrl": "https://sevy.co.kr/web/product/big/202601/22683266a5c4e2c8b76979d0217b3116.jpg",
+      "gaugeNote": "17코 × 23단 · 대바늘 4.5mm · 메리야스 (실키키 참고)",
+      "gaugeSource": "https://silkiki.co.kr/yarns/a4d3d985-2e59-5281-9fb9-d2aa01c452a4"
     },
     {
       "id": "sevy-3989-돌리",
@@ -13467,7 +13515,9 @@
         "533"
       ],
       "colorCount": 27,
-      "verificationStatus": "verified"
+      "verificationStatus": "verified",
+      "gaugeNote": "21코 × 35단 · 대바늘 4mm · 메리야스 (실키키 참고)",
+      "gaugeSource": "https://silkiki.co.kr/yarns/1e40bc35-eaaa-5e44-8577-a33ea84061b3"
     },
     {
       "id": "linea-5897-텐션-더포의-장점만을-담아-낸-슬림버전-출시-사계절-소품용실",
@@ -15061,7 +15111,9 @@
       "daisoCode": null,
       "imageUrl": "https://isagerstrik.dk/wp-content/uploads/Isager-Soft-Fine_E2s_web.jpg",
       "note": "공식 표기(영문): 63% Alpaca, 26% Silk and 11% Yak",
-      "verificationStatus": "verified"
+      "verificationStatus": "verified",
+      "gaugeNote": "10cm 3.5mm 21코×32단 / 4.5mm 16코×26단",
+      "gaugeSource": "https://isagerstrik.dk/en/product/isager-soft-fine/"
     },
     {
       "id": "isager-boucle",
@@ -15493,7 +15545,9 @@
       "daisoCode": null,
       "imageUrl": "https://isagerstrik.dk/wp-content/uploads/Tannisby_E0_web.jpg",
       "note": "공식 표기(영문): 100% Wool",
-      "verificationStatus": "verified"
+      "verificationStatus": "verified",
+      "gaugeNote": "10cm 5mm 16코×24단 / 6mm 15코×22단",
+      "gaugeSource": "https://isagerstrik.dk/en/product/tannisby/"
     },
     {
       "id": "isager-mulberry-silk",
@@ -15565,7 +15619,9 @@
       "daisoCode": null,
       "imageUrl": "https://isagerstrik.dk/wp-content/uploads/UH-Uld-2-fv-0.jpg",
       "note": "공식 표기(영문): 100% wool",
-      "verificationStatus": "verified"
+      "verificationStatus": "verified",
+      "gaugeNote": "3mm 26코×30단",
+      "gaugeSource": "https://isagerstrik.dk/en/product/uld-2/"
     },
     {
       "id": "isager-trio-2-2",
@@ -15637,7 +15693,9 @@
       "daisoCode": null,
       "imageUrl": "https://isagerstrik.dk/wp-content/uploads/Uh-Uld-1-fv-0.jpg",
       "note": "공식 표기(영문): 100% Wool",
-      "verificationStatus": "verified"
+      "verificationStatus": "verified",
+      "gaugeNote": "3mm 28코×34단",
+      "gaugeSource": "https://isagerstrik.dk/en/product/uld-1/"
     },
     {
       "id": "isager-tversted",
@@ -15661,7 +15719,9 @@
       "daisoCode": null,
       "imageUrl": "https://isagerstrik.dk/wp-content/uploads/UH-Tversted-fv-0_web.jpg",
       "note": "공식 표기(영문): 100% wool",
-      "verificationStatus": "verified"
+      "verificationStatus": "verified",
+      "gaugeNote": "4mm 17코×30단 / 5mm 15코×22단",
+      "gaugeSource": "https://isagerstrik.dk/en/product/tversted/"
     },
     {
       "id": "knitt-2173337-10-1-밀크얀-50g",
@@ -16761,7 +16821,9 @@
       "availability": "in_stock",
       "specStatus": "partial",
       "imageOk": true,
-      "imageStatus": 206
+      "imageStatus": 206,
+      "gaugeNote": "18.5코 × 24단 · 대바늘 5mm · 메리야스 (실키키 참고)",
+      "gaugeSource": "https://silkiki.co.kr/yarns/3f98e00d-0d95-574e-b9e4-d14567ceb9de"
     },
     {
       "id": "ancalls-5202-앵콜스made-아르고dk-5ply",
@@ -25627,7 +25689,9 @@
       "availability": "partial",
       "specStatus": "partial",
       "imageOk": true,
-      "imageStatus": 206
+      "imageStatus": 206,
+      "gaugeNote": "6코 × 10단 · 대바늘 10mm · 메리야스 (실키키 참고)",
+      "gaugeSource": "https://silkiki.co.kr/yarns/7cfc9daf-b97b-56d7-b8b3-c79f3c1747e0"
     },
     {
       "id": "ancalls-5185-앵콜스made-2mm-이미리-메탈라인",
@@ -42724,7 +42788,9 @@
       "availability": "in_stock",
       "specStatus": "partial",
       "imageOk": true,
-      "imageStatus": 206
+      "imageStatus": 206,
+      "gaugeNote": "19코*26단",
+      "gaugeSource": "https://www.knitter.kr/shop/shopdetail.html?branduid=1740930"
     },
     {
       "id": "knitter-1740422-포피-poppy-알파카-울-코튼-혼방-50g-110m",
@@ -42948,7 +43014,9 @@
       "availability": "in_stock",
       "specStatus": "partial",
       "imageOk": true,
-      "imageStatus": 206
+      "imageStatus": 206,
+      "gaugeNote": "18코*24단",
+      "gaugeSource": "https://www.knitter.kr/shop/shopdetail.html?branduid=221470"
     },
     {
       "id": "knitter-218995-눈꽃사-snowflake-100g-24-color-울혼방-20",
@@ -43109,7 +43177,9 @@
       "availability": "in_stock",
       "specStatus": "partial",
       "imageOk": true,
-      "imageStatus": 206
+      "imageStatus": 206,
+      "gaugeNote": "22코 30단",
+      "gaugeSource": "https://www.annknitting.com/shop/shopdetail.html?branduid=1000002270"
     },
     {
       "id": "ann-1000002315-스너글리-버니-손뜨개실-서다수입실-고급실-털실",
@@ -43274,7 +43344,9 @@
       "availability": "in_stock",
       "specStatus": "partial",
       "imageOk": true,
-      "imageStatus": 206
+      "imageStatus": 206,
+      "gaugeNote": "22-20코 30-28단",
+      "gaugeSource": "https://www.annknitting.com/shop/shopdetail.html?branduid=1000003878"
     },
     {
       "id": "ann-1000002431-dmc-eco-vita-size-4-디엠씨-에코비타-사이즈-4",
@@ -43329,7 +43401,9 @@
       "availability": "in_stock",
       "specStatus": "verified",
       "imageOk": true,
-      "imageStatus": 206
+      "imageStatus": 206,
+      "gaugeNote": "14코 23단",
+      "gaugeSource": "https://www.annknitting.com/shop/shopdetail.html?branduid=1000002431"
     },
     {
       "id": "ann-1000005010-anne-ripae-pure-linen-앤-리페-퓨어-린넨-1",
@@ -43374,7 +43448,9 @@
       "availability": "in_stock",
       "specStatus": "partial",
       "imageOk": true,
-      "imageStatus": 206
+      "imageStatus": 206,
+      "gaugeNote": "블로킹 후 1가닥 10cm 22–26코 (2.5–3.25mm)",
+      "gaugeSource": "https://www.annknitting.com/shop/shopdetail.html?branduid=1000005010"
     },
     {
       "id": "ann-1000004716-rowan-kid-calssic-로완-키드-클래식-뜨개실-1볼",
@@ -43434,7 +43510,9 @@
       "availability": "in_stock",
       "specStatus": "verified",
       "imageOk": true,
-      "imageStatus": 206
+      "imageStatus": 206,
+      "gaugeNote": "10cm 18–19코 × 23–25단 (5–5.5mm)",
+      "gaugeSource": "https://www.annknitting.com/shop/shopdetail.html?branduid=1000004716"
     },
     {
       "id": "ann-1000004779-rowan-alpaca-sparkle-로완-알파카-스파클-뜨개",
@@ -43471,7 +43549,9 @@
       "availability": "in_stock",
       "specStatus": "verified",
       "imageOk": true,
-      "imageStatus": 206
+      "imageStatus": 206,
+      "gaugeNote": "13코*20단",
+      "gaugeSource": "https://www.annknitting.com/shop/shopdetail.html?branduid=1000004779"
     },
     {
       "id": "ann-1000004724-rowan-fine-lace-로완-파인-레이스-뜨개실-1볼-5",
@@ -43593,7 +43673,9 @@
       "availability": "in_stock",
       "specStatus": "verified",
       "imageOk": true,
-      "imageStatus": 206
+      "imageStatus": 206,
+      "gaugeNote": "18코*24단",
+      "gaugeSource": "https://www.annknitting.com/shop/shopdetail.html?branduid=1000004659"
     },
     {
       "id": "ann-1000004628-jamieson-s-of-shetland-shetland-sp",
@@ -44393,7 +44475,9 @@
       "availability": "in_stock",
       "specStatus": "verified",
       "imageOk": true,
-      "imageStatus": 206
+      "imageStatus": 206,
+      "gaugeNote": "22코 28단",
+      "gaugeSource": "https://www.annknitting.com/shop/shopdetail.html?branduid=1000002826"
     },
     {
       "id": "ann-1000004172-lamana-verona-라마나-베로나-뜨개실-1볼-25g",
@@ -44581,7 +44665,9 @@
       "availability": "in_stock",
       "specStatus": "verified",
       "imageOk": true,
-      "imageStatus": 206
+      "imageStatus": 206,
+      "gaugeNote": "22코*28단",
+      "gaugeSource": "https://www.annknitting.com/shop/shopdetail.html?branduid=1000002316"
     },
     {
       "id": "ann-1157985-코모-트위드-손뜨개실-라마나수입실-고급실-25g-120m-수퍼",
@@ -44663,7 +44749,9 @@
       "availability": "in_stock",
       "specStatus": "verified",
       "imageOk": true,
-      "imageStatus": 206
+      "imageStatus": 206,
+      "gaugeNote": "20-22코*28-30단",
+      "gaugeSource": "https://www.annknitting.com/shop/shopdetail.html?branduid=1157677"
     },
     {
       "id": "ann-1000002271-셔틀랜드-손뜨개실-라마나수입실-페어아일특화-고급실-털실",
@@ -44833,7 +44921,9 @@
       "availability": "in_stock",
       "specStatus": "partial",
       "imageOk": true,
-      "imageStatus": 206
+      "imageStatus": 206,
+      "gaugeNote": "7.5~9코 10-12.5 단",
+      "gaugeSource": "https://www.annknitting.com/shop/shopdetail.html?branduid=1000003309"
     },
     {
       "id": "ann-1000003067-lamana-como-grande-라마나-코모-그란데-뜨개실",
@@ -44973,7 +45063,9 @@
       "availability": "in_stock",
       "specStatus": "verified",
       "imageOk": true,
-      "imageStatus": 206
+      "imageStatus": 206,
+      "gaugeNote": "8.5코*12단",
+      "gaugeSource": "https://www.annknitting.com/shop/shopdetail.html?branduid=1157602"
     },
     {
       "id": "ann-595501-엘라래-클래식-1볼-100g-울-100-펠팅-실-펠팅-잘-되는",
@@ -45120,7 +45212,9 @@
       "availability": "in_stock",
       "specStatus": "verified",
       "imageOk": true,
-      "imageStatus": 206
+      "imageStatus": 206,
+      "gaugeNote": "28-30단*20-22코",
+      "gaugeSource": "https://www.annknitting.com/shop/shopdetail.html?branduid=653489"
     },
     {
       "id": "ann-1000002283-메리다-손뜨개실-라마나수입실-고급실-양말-털실",
@@ -45231,7 +45325,9 @@
       "availability": "in_stock",
       "specStatus": "verified",
       "imageOk": true,
-      "imageStatus": 206
+      "imageStatus": 206,
+      "gaugeNote": "22코 28단",
+      "gaugeSource": "https://www.annknitting.com/shop/shopdetail.html?branduid=1000002728"
     },
     {
       "id": "ann-1157983-베르가모-손뜨개실-라마나수입실-고급실-25g-65m-수퍼-라이",
@@ -45599,7 +45695,9 @@
       "availability": "in_stock",
       "specStatus": "verified",
       "imageOk": true,
-      "imageStatus": 206
+      "imageStatus": 206,
+      "gaugeNote": "22코*28단",
+      "gaugeSource": "https://www.annknitting.com/shop/shopdetail.html?branduid=1152780"
     },
     {
       "id": "ann-1152788-울리-헤리티지-손뜨개실-디엠씨수입실-고급실-메리노-울-100",
@@ -45801,7 +45899,9 @@
       "availability": "in_stock",
       "specStatus": "verified",
       "imageOk": true,
-      "imageStatus": 206
+      "imageStatus": 206,
+      "gaugeNote": "22-24단*14-16코",
+      "gaugeSource": "https://www.annknitting.com/shop/shopdetail.html?branduid=653817"
     },
     {
       "id": "ann-635170-친환경-고급-수세미-도안-제공-손뜨개실-고급실-털실",
@@ -45924,7 +46024,9 @@
       "availability": "in_stock",
       "specStatus": "verified",
       "imageOk": true,
-      "imageStatus": 206
+      "imageStatus": 206,
+      "gaugeNote": "19-21코 26-28단",
+      "gaugeSource": "https://www.annknitting.com/shop/shopdetail.html?branduid=1000003113"
     },
     {
       "id": "ann-1000003108-노로-비올라-수입-뜨개실-고급-실-털실",
@@ -46010,7 +46112,9 @@
       "availability": "partial",
       "specStatus": "verified",
       "imageOk": true,
-      "imageStatus": 206
+      "imageStatus": 206,
+      "gaugeNote": "22코 28단",
+      "gaugeSource": "https://www.annknitting.com/shop/shopdetail.html?branduid=1000002804"
     },
     {
       "id": "ann-1000002812-써다-캐시미어-메리노-실크-디케이-이태리-뜨개실-영국-브랜드",
@@ -46063,7 +46167,9 @@
       "availability": "in_stock",
       "specStatus": "verified",
       "imageOk": true,
-      "imageStatus": 206
+      "imageStatus": 206,
+      "gaugeNote": "22코 28단",
+      "gaugeSource": "https://www.annknitting.com/shop/shopdetail.html?branduid=1000002812"
     },
     {
       "id": "ann-1000002689-리본엑스엘-네덜란드에서온-프리미엄-패브릭얀-뜨개실",
@@ -46805,7 +46911,9 @@
       "availability": "in_stock",
       "specStatus": "verified",
       "imageOk": true,
-      "imageStatus": 206
+      "imageStatus": 206,
+      "gaugeNote": "32코*42단",
+      "gaugeSource": "https://www.annknitting.com/shop/shopdetail.html?branduid=678225"
     },
     {
       "id": "ann-678211-캐시미어-질리-손뜨개실-얀뜰리에수입실-캐시미어100-고급실-털",
@@ -46852,7 +46960,9 @@
       "availability": "in_stock",
       "specStatus": "verified",
       "imageOk": true,
-      "imageStatus": 206
+      "imageStatus": 206,
+      "gaugeNote": "22코*30단",
+      "gaugeSource": "https://www.annknitting.com/shop/shopdetail.html?branduid=678211"
     },
     {
       "id": "ann-677080-jute-주트-06-그레이-미스트",
@@ -47170,7 +47280,9 @@
       "availability": "in_stock",
       "specStatus": "verified",
       "imageOk": true,
-      "imageStatus": 206
+      "imageStatus": 206,
+      "gaugeNote": "18코*24단",
+      "gaugeSource": "https://www.annknitting.com/shop/shopdetail.html?branduid=88868"
     },
     {
       "id": "ann-88052-캐시메리노-스포트-베이비-캐시메리노-50g-엘라래",
@@ -47218,7 +47330,9 @@
       "availability": "in_stock",
       "specStatus": "verified",
       "imageOk": true,
-      "imageStatus": 206
+      "imageStatus": 206,
+      "gaugeNote": "25코*34단",
+      "gaugeSource": "https://www.annknitting.com/shop/shopdetail.html?branduid=88052"
     },
     {
       "id": "ann-652036-즈파게티-미니-해피-9-컬러-믹스-손뜨개실-훅트수입실-고급실",
@@ -52205,7 +52319,9 @@
           "24",
           "32"
         ]
-      ]
+      ],
+      "gaugeNote": "4mm 대바늘 26코 35단 4.5mm 대바늘 24코 32단",
+      "gaugeSource": "https://ssuessueknits.com/ko/product/7f511601-9ab5-54b1-a4c3-8f4e5a1b7468"
     },
     {
       "id": "knittingtoday-6650761679",
@@ -52377,7 +52493,9 @@
           "17",
           "23"
         ]
-      ]
+      ],
+      "gaugeNote": "5mm대바늘 사용 17코 23단 (세탁전)",
+      "gaugeSource": "https://ssuessueknits.com/ko/product/df2b2b7c-b0d9-5e2f-8138-5eba2be9d894"
     },
     {
       "id": "knittingtoday-10624638195",
@@ -54638,7 +54756,9 @@
           "13",
           "20"
         ]
-      ]
+      ],
+      "gaugeNote": "10x10cm 세탁전 기준: 1합 6mm=16코 23단, 1합 7mm=14.5코 22단, 1합 8mm=13코 20단",
+      "gaugeSource": "https://ssuessueknits.com/ko/product/7c0b9979-5e9b-4cb3-9671-c951ac96da92"
     },
     {
       "id": "somsom-9576316607",
@@ -55022,7 +55142,9 @@
           "16",
           "25"
         ]
-      ]
+      ],
+      "gaugeNote": "세탁후 기준(단수축 있음, 손땀오차 있을 수 있음): 1합 4.0mm 메리야스무늬 20코*30단, 1합 4.5mm 17코*26단, 1합 5.0mm 16코*25단",
+      "gaugeSource": "https://ssuessueknits.com/ko/product/3d2b1a0a-ad66-4c5c-b50c-2df5220805a8"
     },
     {
       "id": "somsom-11315968218",
@@ -55163,7 +55285,9 @@
           "18",
           "24"
         ]
-      ]
+      ],
+      "gaugeNote": "10x10cm 세탁전: 2합 4.5mm=21코28단, 2합5mm=18코24단",
+      "gaugeSource": "https://ssuessueknits.com/ko/product/950237d0-c04c-4afa-b401-8b08250355d5"
     },
     {
       "id": "somsom-12265974457",
@@ -56549,7 +56673,13 @@
           "color": "40 다크차콜",
           "code": "40"
         }
-      ]
+      ],
+      "gaugeNote": "22코 28단 / 10cm · 4.5mm",
+      "gaugeSource": "https://ssuessueknits.com/ko/product/6830bdba-32d0-422b-a251-563933972d6d",
+      "gaugeSts10cm": 22,
+      "gaugeRows10cm": 28,
+      "gaugeBasisW": 10,
+      "gaugeBasisH": 10
     },
     {
       "id": "somsom-13744507735",
@@ -56699,7 +56829,13 @@
           "color": "25 블랙",
           "code": "25"
         }
-      ]
+      ],
+      "gaugeNote": "20코 31단 / 10cm · 4.5mm",
+      "gaugeSource": "https://ssuessueknits.com/ko/product/0f490b4d-a6e3-4e4e-bd45-edda65c6c2c9",
+      "gaugeSts10cm": 20,
+      "gaugeRows10cm": 31,
+      "gaugeBasisW": 10,
+      "gaugeBasisH": 10
     },
     {
       "id": "somsom-11039481510",
@@ -56869,7 +57005,13 @@
           "color": "29 딥그레이",
           "code": "29"
         }
-      ]
+      ],
+      "gaugeNote": "18코 23단 / 10cm · 5mm",
+      "gaugeSource": "https://ssuessueknits.com/ko/product/3cebcdec-9ac1-41a0-8bb6-a1ee98354ab5",
+      "gaugeSts10cm": 18,
+      "gaugeRows10cm": 23,
+      "gaugeBasisW": 10,
+      "gaugeBasisH": 10
     },
     {
       "id": "somsom-12074989900",
@@ -57079,7 +57221,13 @@
           "color": "37 올리브그린",
           "code": "37"
         }
-      ]
+      ],
+      "gaugeNote": "23코 34단 / 10cm · 4.5mm",
+      "gaugeSource": "https://ssuessueknits.com/ko/product/9e0a1c08-13a3-4db4-b17d-12a00450d29c",
+      "gaugeSts10cm": 23,
+      "gaugeRows10cm": 34,
+      "gaugeBasisW": 10,
+      "gaugeBasisH": 10
     },
     {
       "id": "somsom-13663216438",
@@ -57199,7 +57347,13 @@
           "color": "19 블랙",
           "code": "19"
         }
-      ]
+      ],
+      "gaugeNote": "28코 36단 / 10cm · 3.5mm",
+      "gaugeSource": "https://ssuessueknits.com/ko/product/7b4fc69d-7e3c-4965-a45b-7e768bbd50e8",
+      "gaugeSts10cm": 28,
+      "gaugeRows10cm": 36,
+      "gaugeBasisW": 10,
+      "gaugeBasisH": 10
     },
     {
       "id": "somsom-11396275470",
@@ -57429,7 +57583,13 @@
           "color": "29 버건디멜란지",
           "code": "29"
         }
-      ]
+      ],
+      "gaugeNote": "29코 42단 / 10cm · 3mm",
+      "gaugeSource": "https://ssuessueknits.com/ko/product/60cccf19-c01a-4deb-855d-e18746b9faf8",
+      "gaugeSts10cm": 29,
+      "gaugeRows10cm": 42,
+      "gaugeBasisW": 10,
+      "gaugeBasisH": 10
     },
     {
       "id": "somsom-10524747574",
@@ -57596,7 +57756,9 @@
           "23",
           "33"
         ]
-      ]
+      ],
+      "gaugeNote": "4mm 23코 33단",
+      "gaugeSource": "https://ssuessueknits.com/ko/product/a4c8f495-9c63-4fdd-985b-33b7726c35ef"
     },
     {
       "id": "somsom-5603810614",
@@ -57863,7 +58025,9 @@
           "23",
           "32"
         ]
-      ]
+      ],
+      "gaugeNote": "3.5mm 24코 33단 / 4mm 23코 32단",
+      "gaugeSource": "https://ssuessueknits.com/ko/product/6b55afc8-20cf-48b7-909f-2c0acc8b3e79"
     },
     {
       "id": "somsom-10245193019",
@@ -58000,7 +58164,9 @@
           "24",
           "30"
         ]
-      ]
+      ],
+      "gaugeNote": "2합 3.5mm 26코 32단 (세탁 전) / 2합 4mm 24코 30단 (세탁 전)",
+      "gaugeSource": "https://ssuessueknits.com/ko/product/6591c247-8135-45c9-95b5-d1faea2ecb5c"
     },
     {
       "id": "somsom-8436911743",
@@ -58010,7 +58176,7 @@
       "retailer": "솜솜뜨개",
       "weightG": 100,
       "lengthM": 450,
-      "needleMm": "2–3",
+      "needleMm": "3.5–5",
       "fiber": "fine soft shetland wool 100%",
       "fiberGroup": "wool",
       "specStatus": "partial",
@@ -58221,8 +58387,20 @@
           "4",
           "23",
           "32"
+        ],
+        [
+          "4.5",
+          "20",
+          "30"
+        ],
+        [
+          "5",
+          "18",
+          "28"
         ]
-      ]
+      ],
+      "gaugeNote": "메리야스 1합 3.5mm 26코×34단 / 4mm 23코×32단 · 2합 4.5mm 20코×30단 / 5mm 18코×28단",
+      "gaugeSource": "https://smartstore.naver.com/amoho/products/8436911743"
     }
   ]
 }

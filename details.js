@@ -64,7 +64,7 @@ function installDetails(items,manual) {
     let meters=patternMeters(p,y,size);
     const sizeLabels=patternSizeLabels(p,n);
     const specs=[y.weightG && y.weightG+'g',y.lengthM && y.lengthM+'m',y.fiber,
-      y.needleMm && '바늘 '+y.needleMm+'mm', y.gaugeSts10cm && '10cm당 '+y.gaugeSts10cm+'코',
+      y.needleMm && '바늘 '+y.needleMm+'mm', y.gaugeNote ? '참고 게이지 '+y.gaugeNote : y.gaugeSts10cm && '10cm당 '+y.gaugeSts10cm+'코',
       y.isPack ? '1볼 가격 확인 중' : (y.priceKrw && fmt(y.priceKrw)+'원'),y.retailer,yarnStockLabel(y)].filter(Boolean);
     dlg.innerHTML=`<div class="yr-head"><strong>${p?'도안':'실'} 상세</strong><button class="chip" data-close>${stack.length?'뒤로':'닫기'}</button></div>
       ${p?patternInfo(p):''}
