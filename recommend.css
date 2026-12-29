@@ -74,3 +74,38 @@
 .all-row-btn .photo-slot{margin-bottom:5px}
 .all-row-btn:focus-visible{outline:2px solid #196647;outline-offset:2px;border-radius:6px}
 .yr-dialog>.photo-slot:not(.is-loaded){height:48px;display:grid;place-items:center}
+/* #802: 실 상세 팝업 — PC(>=768px)에서는 가로로 넓게(최대 1440px) 띄우고 유사실 그리드를 4~6열로 펼친다. 모바일(<768px)은 기존 여백 유지. */
+.yr-dialog .yr-body>.photo-slot{display:block;width:100%;height:220px}
+.yr-dialog .yr-body>.photo-slot img{object-fit:contain}
+.yr-dialog .yr-body>.photo-slot:not(.is-loaded){height:48px;display:grid;place-items:center}
+.yr-dialog .yr-results{min-width:0}
+@media (min-width:768px){
+  .yr-dialog.yr-dialog--yarn{width:min(calc(100vw - 32px),1440px);max-width:none;max-height:calc(100dvh - 32px);padding:0 24px 28px;border-radius:24px}
+  .yr-dialog.yr-dialog--yarn>.yr-head:first-child{margin:0 -24px;padding:12px 24px}
+  .yr-dialog.yr-dialog--yarn .yr-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));max-height:none;overflow:visible;gap:10px}
+}
+@media (min-width:1024px){
+  .yr-dialog.yr-dialog--yarn .yr-body--yarn{display:grid;grid-template-columns:clamp(260px,24vw,340px) minmax(0,1fr);column-gap:24px;align-items:start}
+  .yr-dialog.yr-dialog--yarn .yr-info{position:sticky;top:78px}
+  .yr-dialog.yr-dialog--yarn .yr{margin:12px 0 8px}
+}
+/* #808: 실 상세 색상 선택기 — <select> 대신 색상 칩 그리드. 이미지 스와치(colorOptions.swatchUrl)·hex 색원(colorOptions.hex)·텍스트 칩 순으로 표시한다. */
+.color-picker{margin:14px 0 6px}
+.color-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 7px}
+.color-count{font-size:13px;font-weight:650;color:#50655c;letter-spacing:-.01em;white-space:nowrap}
+.color-count b{color:#253731;font-weight:750}
+.color-picked{min-width:0;font-size:12.5px;font-weight:650;color:#196647;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.color-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(102px,1fr));gap:6px;max-height:min(264px,38dvh);overflow:auto;padding:6px;border:1px solid #e4e9e7;border-radius:12px;background-color:#f8faf8;background-image:linear-gradient(#f8faf8 30%,rgba(248,250,248,0)),linear-gradient(rgba(248,250,248,0),#f8faf8 70%),radial-gradient(farthest-side at 50% 100%,rgba(30,50,40,.16),transparent),radial-gradient(farthest-side at 50% 0,rgba(30,50,40,.10),transparent);background-repeat:no-repeat;background-size:100% 26px,100% 26px,100% 8px,100% 8px;background-position:top,bottom,bottom,top;background-attachment:local,local,scroll,scroll}
+.color-chip{display:flex;align-items:center;gap:6px;min-height:44px;padding:5px 6px;border:1.5px solid #dde6df;border-radius:10px;background:#fff;font:inherit;font-size:12px;line-height:1.3;color:#253731;text-align:left;cursor:pointer}
+.color-chip:hover{border-color:#9cc5b2}
+.color-chip[aria-pressed="true"]{border-color:#196647;background:#e9f4ed;box-shadow:inset 0 0 0 1px #196647}
+.color-chip:focus-visible{outline:2px solid #196647;outline-offset:2px}
+.color-swatch{flex:0 0 30px;width:30px;height:30px;border-radius:8px;overflow:hidden;background:#eef2ef;box-shadow:inset 0 0 0 1px rgba(20,40,32,.08)}
+.color-swatch img{display:block;width:100%;height:100%;object-fit:cover}
+.color-swatch.is-fallback{display:none}
+.color-chip-name{min-width:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+.color-chip.is-text{justify-content:center;text-align:center}
+@media (min-width:768px){
+  .color-grid{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}
+  .yr-dialog--yarn .color-grid{max-height:min(300px,40dvh)}
+}

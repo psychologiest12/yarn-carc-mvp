@@ -56,6 +56,9 @@
 | `checkedAt` | string | 확인일 (`YYYY-MM-DD`) |
 | `isDaiso` | boolean | 다이소 실 여부 |
 | `daisoCode` | string \| null | 다이소 상품 코드(품번) |
+| `colors`, `colorCount` | string[] \| null, number \| null | 색상명 목록(문자열 배열)과 그 길이 |
+| `colorOptions` | array (선택) | 색상별 `color`, `code`, `swatchUrl`(실제 확인한 스와치 사진 https URL), `hex`(판매처 옵션에서 확인한 색상값), `priceKrw`, `stockStatus`. 실 상세 색상 칩이 이미지·hex·텍스트 순으로 사용한다 |
+| `colorSource` | string (선택) | 색상 스와치를 확인한 실키키 실 페이지 URL(`source`와 다를 때) |
 
 ## 데이터 원칙 — 미확인 값 추정 금지
 
