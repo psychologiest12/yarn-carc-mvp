@@ -27,6 +27,21 @@ function colorDetails(y){
   const colors=Array.isArray(y.colors)?y.colors.filter(c=>typeof c==='string'&&c.trim()):[];
   return colors.length?'<label>색상<select data-color><option value="">색상 선택 ('+colors.length+')</option>'+colors.map(c=>'<option'+(c===y.selectedColor?' selected':'')+'>'+esc(c)+'</option>').join('')+'</select></label>':'';
 }
+// #802: 실 상세 팝업에 판매처(사이트) 링크. source(판매처 URL)가 없으면 referenceUrl을 참고 페이지로 보여 주고, 둘 다 없으면 숨긴다.
+function yarnSiteLink(y){
+  const seller=safeExternalUrl(y);
+  const ref=seller?'':(y.referenceUrl?safeExternalUrl({sourceUrl:y.referenceUrl}):'');
+  const href=seller||ref;
+  if(!href)return '';
+  return `<div class="detail-link-row yr-site-row"><a class="m-btn-link" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${seller?'사이트 방문하기':'참고 페이지 보기'} ↗</a></div>`;
+}
+// #802: 실 상세 스펙 줄의 게이지 문구. gaugeNote → 10cm 코수 → gaugeSamples 순으로 보여 준다.
+function gaugeSpec(y){
+  if(y.gaugeNote)return '참고 게이지 '+y.gaugeNote;
+  if(y.gaugeSts10cm)return '10cm당 '+y.gaugeSts10cm+'코';
+  const s=Array.isArray(y.gaugeSamples)?y.gaugeSamples.filter(a=>Array.isArray(a)&&a.length>=3):[];
+  return s.length?'참고 게이지 '+s.map(a=>[a[0]&&a[0]+'mm',a[1]+'코',a[2]+'단'].filter(Boolean).join(' ')).join(' / '):'';
+}
 function installDetails(items,manual) {
   const dlg=document.createElement('dialog');
   dlg.className='yr-dialog';
@@ -36,6 +51,7 @@ function installDetails(items,manual) {
   let stack=[];
   function open(ys,p=null,index=0,size=0,color='') {
     if(!ys.length){
+      dlg.classList.remove('yr-dialog--yarn');
       dlg.innerHTML=`<div class="yr-head"><strong>도안 상세</strong><button class="chip" data-close>닫기</button></div>
         ${patternInfo(p)}
         <h3>사용실 정보 확인 중</h3>
@@ -54,6 +70,7 @@ function installDetails(items,manual) {
     const chips=parent&&!p?'<div role="group" aria-label="합수 선택">'+parent.plyOptions.map(o=>
       '<button type="button" class="chip'+(o.id===y.id?' active':'')+'" aria-pressed="'+(o.id===y.id)+'" data-ply="'+esc(o.id)+'">'+o.ply+'합</button>').join(' ')+'</div><small>'+esc(parent.plyNote)+'</small>':'';
     if(y.plyOptions){
+      dlg.classList.add('yr-dialog--yarn');
       dlg.innerHTML='<div class="yr-head"><strong>실 상세</strong><button class="chip" data-close>닫기</button></div><h3>'+esc(yarnDisplayName(y))+'</h3><p>비교할 합수를 선택하세요.</p>'+chips;
       dlg.onclick=e=>{
         if(e.target.closest('[data-close]'))dlg.close();
@@ -68,18 +85,26 @@ function installDetails(items,manual) {
     let meters=patternMeters(p,y,size);
     const sizeLabels=patternSizeLabels(p,n);
     const specs=[y.weightG && y.weightG+'g',y.lengthM && y.lengthM+'m',y.fiber,
-      y.needleMm && '바늘 '+y.needleMm+'mm', y.gaugeNote ? '참고 게이지 '+y.gaugeNote : y.gaugeSts10cm && '10cm당 '+y.gaugeSts10cm+'코',
+      y.needleMm && '바늘 '+y.needleMm+'mm', gaugeSpec(y),
       y.isPack ? '1볼 가격 확인 중' : (y.priceKrw && fmt(y.priceKrw)+'원'),y.retailer,yarnStockLabel(y)].filter(Boolean);
+    const yarnMode=!p;
+    dlg.classList.toggle('yr-dialog--yarn',yarnMode);
     dlg.innerHTML=`<div class="yr-head"><strong>${p?'도안':'실'} 상세</strong><button class="chip" data-close>${stack.length?'뒤로':'닫기'}</button></div>
+      <div class="yr-body${yarnMode?' yr-body--yarn':''}">
       ${p?patternInfo(p):''}
       ${ys.length>1?'<select aria-label="원작실" data-original>'+ys.map((a,i)=>`<option value="${i}">${esc(yarnDisplayName(a))}</option>`).join('')+'</select>':''}
+      <div class="yr-info">
       <h3>${p?'원작실 · ':''}${esc(yarnDisplayName(y))}</h3>
       ${originalPhoto(y)}${chips}<p>${esc(specs.join(' · '))}</p>
       ${colorDetails(y)}
+      ${yarnSiteLink(y)}
       ${p && !meters?'<p>필요 길이를 알면 실 구매액을 계산할 수 있어요.</p><label>선택 사이즈에 필요한 길이(m) <input type="number" min="1" step="any" placeholder="예: 250" data-meters></label><p>여유분을 제외한 길이를 입력하세요.</p>':''}
       ${n>1 && (ys.length===1 || p?.gramsByYarn?.[y.id])?'<select aria-label="도안 사이즈" data-size>'+Array.from({length:n},(_,i)=>{const amt=amounts?.[i]?amounts[i]+'g':(p.ballsPerSize?.[i]||'–')+esc(p.ballUnit||'');return `<option value="${i}">${sizeLabels?esc(sizeLabels[i])+' · ':'도안 순서 '+(i+1)+' · '}${amt}</option>`;}).join('')+'</select>':''}
       ${p?'<button class="chip" data-edit>도안 정보 보완</button>':''}
-      <section class="yr"></section>${scarfAd(p)}`;
+      </div>
+      <div class="yr-results"><section class="yr"></section></div>
+      ${scarfAd(p)}
+      </div>`;
     showRanking(dlg.querySelector('.yr'),y,meters);
     const picker=dlg.querySelector('[data-color]');
     if(picker)picker.onchange=()=>{

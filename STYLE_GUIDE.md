@@ -64,6 +64,8 @@
 
 - **실·도안 상세 팝업 헤더 고정(#595)**: `dialog.yr-dialog`는 `padding:0 20px 20px`(상단 패딩 제거)로 두고, 첫 자식 헤더 `.yr-dialog > .yr-head:first-child`만 `position:sticky; top:0; z-index:10; margin:0 -20px; padding:12px 20px; background:#fff; border-bottom:1px solid #e4e9e7`로 상단에 고정한다. 헤더가 다이얼로그 상단(둥근 모서리 안쪽)까지 닿아 스크롤된 본문이 헤더 위·뒤로 비치지 않는다. 유사실 정렬 영역(`.yr` 내부의 `.yr-head`)은 같은 클래스를 쓰지만 직계 첫 자식이 아니므로 고정되지 않는다.
 
+- **실 상세 팝업 PC 가로 확장·사이트 방문하기·게이지 표시(#802)**: `details.js`가 실 상세(`p` 없음)를 열 때 `dialog.yr-dialog`에 `yr-dialog--yarn` 클래스를 주고 본문을 `.yr-body > .yr-info + .yr-results`로 나눈다. `≥768px`에서는 팝업을 `width:min(calc(100vw - 32px),1440px); max-height:calc(100dvh - 32px); padding:0 24px 28px; border-radius:24px`(헤더 `margin:0 -24px; padding:12px 24px`)로 넓히고 유사실 그리드를 `repeat(auto-fill,minmax(150px,1fr))`(1280px에서 5열, 내부 스크롤 없이 팝업 전체 스크롤)로 펼친다. `≥1024px`는 `.yr-body--yarn`을 2열 그리드(`clamp(260px,24vw,340px) 1fr`, `column-gap:24px`)로 두고 왼쪽 `.yr-info`를 헤더 아래(`top:78px`)에 sticky로 붙인다. 모바일(<768px)은 기존 `width:min(660px,96vw); padding:0 20px 20px` 흐름 그대로다. 도안 상세(`p` 있음)는 `yr-dialog--yarn`이 없어 기존 660px 팝업과 3열 그리드를 유지한다. 실 상세 스펙 아래에는 `source`(판매처 URL)가 있으면 `사이트 방문하기 ↗`, 없고 `referenceUrl`이 있으면 `참고 페이지 보기 ↗`를 원작실 상세와 같은 `.detail-link-row > a.m-btn-link`(주색 버튼, 48px, `target="_blank" rel="noopener noreferrer"`)로 두고 둘 다 없으면 숨긴다. 게이지 문구는 `gaugeSpec()`이 `gaugeNote` → `gaugeSts10cm` → `gaugeSamples` 순으로 만들고 `니팅뜨데이` 7종에 실키키 판매처 표기 게이지를 `gaugeNote`/`gaugeSource`로 추가했다.
+
 ## 새 화면 적용 원칙
 
 새 페이지에서도 index.html의 공통 CSS 변수와 기존 컴포넌트를 우선 사용한다. 새 색상·폰트 크기를 도입할 때는 이 문서와 공통 변수를 함께 변경한다. 

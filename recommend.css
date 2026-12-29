@@ -74,3 +74,18 @@
 .all-row-btn .photo-slot{margin-bottom:5px}
 .all-row-btn:focus-visible{outline:2px solid #196647;outline-offset:2px;border-radius:6px}
 .yr-dialog>.photo-slot:not(.is-loaded){height:48px;display:grid;place-items:center}
+/* #802: 실 상세 팝업 — PC(>=768px)에서는 가로로 넓게(최대 1440px) 띄우고 유사실 그리드를 4~6열로 펼친다. 모바일(<768px)은 기존 여백 유지. */
+.yr-dialog .yr-body>.photo-slot{display:block;width:100%;height:220px}
+.yr-dialog .yr-body>.photo-slot img{object-fit:contain}
+.yr-dialog .yr-body>.photo-slot:not(.is-loaded){height:48px;display:grid;place-items:center}
+.yr-dialog .yr-results{min-width:0}
+@media (min-width:768px){
+  .yr-dialog.yr-dialog--yarn{width:min(calc(100vw - 32px),1440px);max-width:none;max-height:calc(100dvh - 32px);padding:0 24px 28px;border-radius:24px}
+  .yr-dialog.yr-dialog--yarn>.yr-head:first-child{margin:0 -24px;padding:12px 24px}
+  .yr-dialog.yr-dialog--yarn .yr-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));max-height:none;overflow:visible;gap:10px}
+}
+@media (min-width:1024px){
+  .yr-dialog.yr-dialog--yarn .yr-body--yarn{display:grid;grid-template-columns:clamp(260px,24vw,340px) minmax(0,1fr);column-gap:24px;align-items:start}
+  .yr-dialog.yr-dialog--yarn .yr-info{position:sticky;top:78px}
+  .yr-dialog.yr-dialog--yarn .yr{margin:12px 0 8px}
+}
