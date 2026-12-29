@@ -1566,7 +1566,7 @@ label,.direct-form label{color:var(--muted)}
 
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
   <script src="recommend.js?v=20261226-609"></script>
-  <script src="details.js?v=784"></script>
+  <script src="details.js?v=798"></script>
   <script>
     let yarns = [], catalogRows=[];
     // 실·도안 등록 요청 Google Form — ‘입력 완료’ 시 백그라운드 formResponse 자동 전송에 쓴다.
@@ -3198,7 +3198,7 @@ label,.direct-form label{color:var(--muted)}
     }
 
     async function init() {
-      const res = await fetch("./yarns.json?v=784");
+      const res = await fetch("./yarns.json?v=798");
       const data = await res.json();
       catalogRows=data.yarns; yarns=expandPlyOptions(catalogRows);
       const footerUpdatedEl = document.getElementById("footerUpdatedAt");
@@ -4176,6 +4176,7 @@ label,.direct-form label{color:var(--muted)}
       const money=v=>v==null?"":fmt(v)+"원";
       return `<div class="detail-head"><div class="detail-title" id="detailModalTitle">원작실 · ${esc(ctx.origName)}${yarnSpecBadge(ctx.origYarn)}</div>
         <button type="button" class="detail-close" data-act="detail-close" aria-label="상세 닫기">×</button></div>
+        ${originalPhoto(ctx.origYarn)}
         <div class="detail-grid">
           ${row("1볼 중량",a.weightG && a.weightG+"g")}${row("1볼 길이",a.lengthM && a.lengthM+"m")}
           ${row("1볼 가격",money(a.priceKrw))}

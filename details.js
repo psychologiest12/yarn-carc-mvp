@@ -19,6 +19,10 @@ function chooseColor(y,c){
   const v=y.colorOptions?.find(o=>o.color===c);
   return {...y,selectedColor:c,...(v&&Object.hasOwn(v,'priceKrw')?{priceKrw:v.priceKrw}:{}),...(v?.stockStatus?{stockStatus:v.stockStatus}:{})};
 }
+function originalPhoto(y){
+  const src=y && y.retailer==='솜솜뜨개' && yarnImageUrl(y);
+  return src ? `<img class="original-photo" src="${esc(src)}" alt="${esc(y.name)} 대표 사진" referrerpolicy="no-referrer" style="display:block;width:100%;height:180px;object-fit:contain;margin:10px auto" onerror="this.remove()">` : '';
+}
 function colorDetails(y){
   const colors=Array.isArray(y.colors)?y.colors.filter(c=>typeof c==='string'&&c.trim()):[];
   return colors.length?'<label>색상<select data-color><option value="">색상 선택 ('+colors.length+')</option>'+colors.map(c=>'<option'+(c===y.selectedColor?' selected':'')+'>'+esc(c)+'</option>').join('')+'</select></label>':'';
@@ -70,7 +74,7 @@ function installDetails(items,manual) {
       ${p?patternInfo(p):''}
       ${ys.length>1?'<select aria-label="원작실" data-original>'+ys.map((a,i)=>`<option value="${i}">${esc(yarnDisplayName(a))}</option>`).join('')+'</select>':''}
       <h3>${p?'원작실 · ':''}${esc(yarnDisplayName(y))}</h3>
-      ${chips}<p>${esc(specs.join(' · '))}</p>
+      ${originalPhoto(y)}${chips}<p>${esc(specs.join(' · '))}</p>
       ${colorDetails(y)}
       ${p && !meters?'<p>필요 길이를 알면 실 구매액을 계산할 수 있어요.</p><label>선택 사이즈에 필요한 길이(m) <input type="number" min="1" step="any" placeholder="예: 250" data-meters></label><p>여유분을 제외한 길이를 입력하세요.</p>':''}
       ${n>1 && (ys.length===1 || p?.gramsByYarn?.[y.id])?'<select aria-label="도안 사이즈" data-size>'+Array.from({length:n},(_,i)=>{const amt=amounts?.[i]?amounts[i]+'g':(p.ballsPerSize?.[i]||'–')+esc(p.ballUnit||'');return `<option value="${i}">${sizeLabels?esc(sizeLabels[i])+' · ':'도안 순서 '+(i+1)+' · '}${amt}</option>`;}).join('')+'</select>':''}
